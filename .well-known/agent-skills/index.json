@@ -3,7 +3,7 @@
   "description": "Free collection of browser-based developer tools. No signup, no tracking, all client-side.",
   "version": "1.0.0",
   "homepage": "https://tools.scoreroute.com/",
-  "tool_count": 400,
+  "tool_count": 401,
   "categories": [
     "ai-language",
     "calculators",
@@ -2820,6 +2820,13 @@
       "category": "calculators",
       "markdown_url": "https://tools.scoreroute.com/tools/mouse-sensitivity-converter/.md",
       "description": "Free mouse sensitivity converter for FPS games. Convert sens between Valorant, CS2, Overwatch 2, Apex and 100+ games...."
+    },
+    {
+      "name": "Video Merger - Combine Multiple Videos Online Free",
+      "url": "https://tools.scoreroute.com/tools/video-merger/",
+      "category": "media",
+      "markdown_url": "https://tools.scoreroute.com/tools/video-merger/.md",
+      "description": "Free online video merger. Combine multiple MP4, WebM, MOV clips into one. Drag to reorder, no upload, 100% private in..."
     }
   ],
   "skills": [
@@ -5622,6 +5629,13 @@
       "category": "calculators",
       "markdown_url": "https://tools.scoreroute.com/tools/mouse-sensitivity-converter/.md",
       "description": "Free mouse sensitivity converter for FPS games. Convert sens between Valorant, CS2, Overwatch 2, Apex and 100+ games...."
+    },
+    {
+      "name": "Video Merger - Combine Multiple Videos Online Free",
+      "url": "https://tools.scoreroute.com/tools/video-merger/",
+      "category": "media",
+      "markdown_url": "https://tools.scoreroute.com/tools/video-merger/.md",
+      "description": "Free online video merger. Combine multiple MP4, WebM, MOV clips into one. Drag to reorder, no upload, 100% private in..."
     }
   ]
 }

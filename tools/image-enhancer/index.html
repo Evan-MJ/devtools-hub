@@ -428,7 +428,8 @@
         let currentFmt = 'image/png';
         let debounceTimer = null;
         let processing = false;
-        let lastProcessedDataUrl = null;
+        let lastProcessedBlob = null;
+        let lastProcessedUrl = null;
 
         // Sliders
         const sliders = ['brightness', 'contrast', 'hdr', 'saturation', 'vibrance', 'temperature', 'tint', 'sharpness', 'denoise'];
@@ -570,7 +571,7 @@
             progressFill.style.width = '0%';
             progress.classList.add('visible');
 
-            setTimeout(function() {
+            setTimeout(async function() {
                 try {
                     const w = originalImage.naturalWidth;
                     const h = originalImage.naturalHeight;
@@ -774,9 +775,10 @@
                     progressFill.style.width = '98%';
 
                     const quality = currentFmt === 'image/jpeg' ? 0.92 : undefined;
-                    const dataUrl = canvas.toDataURL(currentFmt, quality);
-                    lastProcessedDataUrl = dataUrl;
-                    compAfter.src = dataUrl;
+                    lastProcessedBlob = await new Promise(resolve => canvas.toBlob(resolve, currentFmt, quality));
+                    if (!lastProcessedBlob) throw new Error('Encoding failed');
+                    lastProcessedUrl = URL.createObjectURL(lastProcessedBlob);
+                    compAfter.src = lastProcessedUrl;
                     compAfterWrap.style.width = '50%';
 
                     const endTime = performance.now();
@@ -785,7 +787,7 @@
                     // Stats
                     document.getElementById('statOrig').textContent = infoDims.textContent;
                     document.getElementById('statNew').textContent = cw + ' × ' + ch;
-                    const sizeKB = Math.round(dataUrl.length * 3 / 4 / 1024);
+                    const sizeKB = Math.round(lastProcessedBlob.size);
                     document.getElementById('statSize').textContent = formatBytes(sizeKB * 1024);
                     const presetLabel = (currentPreset === 'none') ? 'Custom' : (currentPreset.charAt(0).toUpperCase() + currentPreset.slice(1));
                     document.getElementById('statPreset').textContent = presetLabel;
@@ -826,12 +828,12 @@
 
         // Download
         downloadBtn.addEventListener('click', function() {
-            if (!lastProcessedDataUrl) return;
+            if (!lastProcessedBlob) return;
             const a = document.createElement('a');
             const ext = currentFmt === 'image/jpeg' ? 'jpg' : (currentFmt === 'image/webp' ? 'webp' : 'png');
             const baseName = originalFileName.replace(/\.[^.]+$/, '') || 'enhanced-image';
             a.download = baseName + '-enhanced.' + ext;
-            a.href = lastProcessedDataUrl;
+            a.href = lastProcessedUrl;
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
@@ -839,12 +841,10 @@
 
         // Copy to clipboard
         copyBtn.addEventListener('click', async function() {
-            if (!lastProcessedDataUrl) return;
+            if (!lastProcessedBlob) return;
             try {
-                const res = await fetch(lastProcessedDataUrl);
-                const blob = await res.blob();
                 if (navigator.clipboard && window.ClipboardItem) {
-                    await navigator.clipboard.write([new ClipboardItem({ [blob.type]: blob })]);
+                    await navigator.clipboard.write([new ClipboardItem({ [lastProcessedBlob.type]: lastProcessedBlob })]);
                     showStatus('copy-status', 'Copied to clipboard!', 'success');
                 } else {
                     showStatus('copy-status', 'Clipboard not supported. Please use Download.', 'error');
@@ -858,7 +858,11 @@
         clearBtn.addEventListener('click', function() {
             originalImage = null;
             originalDataUrl = null;
-            lastProcessedDataUrl = null;
+            lastProcessedBlob = null;
+            if (lastProcessedUrl) {
+                URL.revokeObjectURL(lastProcessedUrl);
+                lastProcessedUrl = null;
+            }
             fileInput.value = '';
             dropzone.classList.remove('has-file');
             infoBar.classList.remove('visible');
