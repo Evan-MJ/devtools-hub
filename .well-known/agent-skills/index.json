@@ -3,7 +3,7 @@
   "description": "Free collection of browser-based developer tools. No signup, no tracking, all client-side.",
   "version": "1.0.0",
   "homepage": "https://tools.scoreroute.com/",
-  "tool_count": 401,
+  "tool_count": 402,
   "categories": [
     "ai-language",
     "calculators",
@@ -2827,6 +2827,13 @@
       "category": "media",
       "markdown_url": "https://tools.scoreroute.com/tools/video-merger/.md",
       "description": "Free online video merger. Combine multiple MP4, WebM, MOV clips into one. Drag to reorder, no upload, 100% private in..."
+    },
+    {
+      "name": "AI Regex Generator - Natural Language to Regex",
+      "url": "https://tools.scoreroute.com/tools/regex-generator/",
+      "category": "generators",
+      "markdown_url": "https://tools.scoreroute.com/tools/regex-generator/.md",
+      "description": "Free AI Regex Generator. Describe needs in plain English, get working regex with explanation. Test and copy instantly..."
     }
   ],
   "skills": [
@@ -5636,6 +5643,13 @@
       "category": "media",
       "markdown_url": "https://tools.scoreroute.com/tools/video-merger/.md",
       "description": "Free online video merger. Combine multiple MP4, WebM, MOV clips into one. Drag to reorder, no upload, 100% private in..."
+    },
+    {
+      "name": "AI Regex Generator - Natural Language to Regex",
+      "url": "https://tools.scoreroute.com/tools/regex-generator/",
+      "category": "generators",
+      "markdown_url": "https://tools.scoreroute.com/tools/regex-generator/.md",
+      "description": "Free AI Regex Generator. Describe needs in plain English, get working regex with explanation. Test and copy instantly..."
     }
   ]
 }

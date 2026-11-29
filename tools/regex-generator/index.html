@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Regex Generator - Natural Language to Regex</title>
+  <meta name="description" content="Free AI Regex Generator. Describe needs in plain English, get working regex with explanation. Test and copy instantly. No signup.">
+  <link rel="canonical" href="https://tools.scoreroute.com/tools/regex-generator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AI Regex Generator - Natural Language to Regex">
+  <meta property="og:description" content="Free AI Regex Generator. Describe needs in plain English, get working regex with explanation. Test and copy instantly. No signup.">
+  <meta property="og:url" content="https://tools.scoreroute.com/tools/regex-generator/">
+  <meta property="og:image" content="https://tools.scoreroute.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Regex Generator - Natural Language to Regex | DevTools Hub">
+  <meta name="twitter:description" content="Free AI Regex Generator. Describe needs in plain English, get working regex with explanation. Test and copy instantly. No signup.">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "AI Regex Generator - Natural Language to Regex",
+    "description": "Free AI Regex Generator. Describe needs in plain English, get working regex with explanation. Test and copy instantly. No signup.",
+    "url": "https://tools.scoreroute.com/tools/regex-generator/",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@id": "https://tools.scoreroute.com/#author"
+    },
+    "publisher": {
+      "@id": "https://tools.scoreroute.com/#organization"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>AI Regex Generator</h1>
+      <p class="subtitle">Describe what you need in plain English → Get a working regex with explanation</p>
+      <nav class="breadcrumb">
+        <a href="/">Home</a> > <a href="/tools/">Tools</a> > <a href="/tools/generators/">Generators</a> > <span>AI Regex Generator</span>
+        <a href="/tools/feedback/" class="feedback-link">Report Problem</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <section class="tool-page">
+      <div class="tool-main">
+        <h2>Generate Regex from Natural Language</h2>
+        
+        <div class="input-group">
+          <label for="description">What should the regex match?</label>
+          <textarea id="description" placeholder="e.g., email address, phone number (US format), date in YYYY-MM-DD, URL starting with https, 6-digit postal code, credit card number, IPv4 address, hex color code, etc." rows="4"></textarea>
+          <div class="hint">Be specific: mention format, length, allowed characters, edge cases</div>
+        </div>
+
+        <div class="options-row">
+          <div class="option-group">
+            <label>Flags</label>
+            <div class="flag-checkboxes">
+              <label><input type="checkbox" id="flag-g" checked> g (global)</label>
+              <label><input type="checkbox" id="flag-i"> i (case insensitive)</label>
+              <label><input type="checkbox" id="flag-m"> m (multiline)</label>
+              <label><input type="checkbox" id="flag-s"> s (dotAll)</label>
+              <label><input type="checkbox" id="flag-u"> u (unicode)</label>
+              <label><input type="checkbox" id="flag-y"> y (sticky)</label>
+            </div>
+          </div>
+          <div class="option-group">
+            <label for="flavor">Flavor</label>
+            <select id="flavor">
+              <option value="javascript">JavaScript</option>
+              <option value="python">Python</option>
+              <option value="pcre">PCRE (PHP, R, etc.)</option>
+              <option value="go">Go (RE2)</option>
+              <option value="java">Java</option>
+              <option value="rust">Rust</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="btn-group">
+          <button onclick="generateRegex()" class="btn btn-primary" id="generateBtn">Generate Regex</button>
+          <button onclick="clearAll()" class="btn btn-secondary">Clear</button>
+          <button onclick="loadExample('email')" class="btn">Email</button>
+          <button onclick="loadExample('phone')" class="btn">Phone (US)</button>
+          <button onclick="loadExample('date')" class="btn">Date (ISO)</button>
+          <button onclick="loadExample('url')" class="btn">URL</button>
+          <button onclick="loadExample('ipv4')" class="btn">IPv4</button>
+        </div>
+
+        <div id="status" class="status"></div>
+
+        <div id="resultSection" class="result-section" style="display:none;">
+          <h3>Generated Regex</h3>
+          <div class="regex-output">
+            <code id="regexOutput"></code>
+            <button onclick="copyRegex()" class="copy-btn" title="Copy regex">Copy</button>
+          </div>
+          
+          <h3>Explanation</h3>
+          <div id="explanation" class="explanation"></div>
+
+          <h3>Test Your Regex</h3>
+          <div class="test-area">
+            <label for="testInput">Test String</label>
+            <textarea id="testInput" placeholder="Paste text to test against the regex..." rows="6"></textarea>
+            <div class="test-controls">
+              <button onclick="testRegex()" class="btn btn-primary" id="testBtn">Test Match</button>
+              <button onclick="clearTest()" class="btn btn-secondary">Clear Test</button>
+            </div>
+            <div id="testResult" class="test-result"></div>
+          </div>
+
+          <h3>Match Details</h3>
+          <div id="matchDetails" class="match-details"></div>
+        </div>
+
+        <div id="patternsSection" class="patterns-section">
+          <h3>Common Patterns Library</h3>
+          <p class="patterns-hint">Click any pattern to use it directly</p>
+          <div class="patterns-grid" id="patternsGrid"></div>
+        </div>
+      </div>
+
+      <div class="info-section">
+        <details class="faq-item">
+          <summary>How does the AI Regex Generator work?</summary>
+          <p>Describe your matching requirement in plain English (e.g., "email address with optional subdomain"). Our AI generates a precise regular expression tailored to your description, along with a human-readable explanation of each part.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Which regex flavors are supported?</summary>
+          <p>JavaScript, Python, PCRE (PHP, R), Go (RE2), Java, and Rust. The generator adapts syntax for the selected flavor — for example, named capture groups use <code>?<name></code> in JavaScript/Python but <code>?P<name></code> in Python/PCRE.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I test the regex before using it?</summary>
+          <p>Yes. After generation, use the built-in tester: paste your test string, click "Test Match", and see real-time highlights of full matches, capture groups, and positions. It runs in your browser — no data leaves your device.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What if the AI generates an incorrect regex?</summary>
+          <p>Regex generation from natural language is probabilistic. Always test with your actual data. You can refine by adding more details to your description (e.g., "must not match trailing spaces", "allow optional parentheses around area code"). The tester helps you verify edge cases instantly.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Are there ready-made patterns for common use cases?</summary>
+          <p>Yes. The "Common Patterns Library" below includes battle-tested regexes for emails, URLs, phones, dates, IPs, credit cards, color codes, and more. Click any pattern to load it into the generator and customize further.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is my data private?</summary>
+          <p>Yes. Your description and test strings never leave your browser except for the AI generation request (sent to our backend which forwards to AI providers). No logs are stored. The tester runs entirely client-side.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>&copy; 2026 DevTools Hub | <a href="/">Free Developer Tools</a></p>
+  </footer>
+  <script src="/tools.js"></script>
+  <script>
+    // Common patterns library
+    const COMMON_PATTERNS = [
+      { name: 'Email', pattern: '^[a-zA-Z0-9.!#$%&’*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*$', desc: 'Standard email (RFC 5322 simplified)' },
+      { name: 'URL (HTTP/HTTPS)', pattern: '^https?://(?:[a-zA-Z0-9-]+\\.)+[a-zA-Z]{2,}(?:/[^\\s]*)?$', desc: 'Web URLs with optional path' },
+      { name: 'US Phone', pattern: '^\\(?([0-9]{3})\\)?[-.\\s]?([0-9]{3})[-.\\s]?([0-9]{4})$', desc: '(555) 123-4567 or 555-123-4567' },
+      { name: 'International Phone', pattern: '^\\+?[1-9]\\d{1,14}$', desc: 'E.164 format (up to 15 digits)' },
+      { name: 'Date (YYYY-MM-DD)', pattern: '^\\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])$', desc: 'ISO 8601 date, validates month/day ranges' },
+      { name: 'Date (DD/MM/YYYY)', pattern: '^(?:0[1-9]|[12]\\d|3[01])/(?:0[1-9]|1[0-2])/\\d{4}$', desc: 'European date format' },
+      { name: 'Time (24h)', pattern: '^(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d)?$', desc: 'HH:MM or HH:MM:SS' },
+      { name: 'IPv4 Address', pattern: '^(?:(?:25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)\\.){3}(?:25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)$', desc: 'Dotted decimal, each octet 0-255' },
+      { name: 'IPv6 Address', pattern: '^((?:[0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}|::(?:[0-9a-fA-F]{1,4}:){0,6}[0-9a-fA-F]{1,4}|(?:[0-9a-fA-F]{1,4})?::(?:[0-9a-fA-F]{1,4}:){0,5}[0-9a-fA-F]{1,4})$', desc: 'Full and compressed IPv6' },
+      { name: 'MAC Address', pattern: '^([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})$', desc: 'AA:BB:CC:DD:EE:FF or AA-BB-CC-DD-EE-FF' },
+      { name: 'Hex Color', pattern: '^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$', desc: '#RGB or #RRGGBB' },
+      { name: 'RGB Color', pattern: '^rgb\\(\\s*(\\d{1,3})\\s*,\\s*(\\d{1,3})\\s*,\\s*(\\d{1,3})\\s*\\)$', desc: 'rgb(255, 128, 0)' },
+      { name: 'Credit Card', pattern: '^(?:4[0-9]{12}(?:[0-9]{3})?|5[1-5][0-9]{14}|3[47][0-9]{13}|3(?:0[0-5]|[68][0-9])[0-9]{11}|6(?:011|5[0-9]{2})[0-9]{12})$', desc: 'Visa, Mastercard, Amex, Diners, Discover' },
+      { name: 'ISBN-13', pattern: '^(?:97[89])[0-9]{10}$', desc: '13-digit book ISBN' },
+      { name: 'UUID v4', pattern: '^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$', desc: 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx' },
+      { name: 'Slug / URL Segment', pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$', desc: 'lowercase, hyphens, no leading/trailing hyphen' },
+      { name: 'Strong Password', pattern: '^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{8,}$', desc: 'Min 8 chars, upper, lower, digit, special' },
+      { name: 'Base64', pattern: '^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$', desc: 'Valid base64 with padding' },
+      { name: 'JWT Token', pattern: '^[A-Za-z0-9-_=]+\\.[A-Za-z0-9-_=]+\\.?[A-Za-z0-9-_.+/=]*$', desc: 'Three base64url parts separated by dots' },
+      { name: 'Semantic Version', pattern: '^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$', desc: 'Major.Minor.Patch[-prerelease][+build]' },
+      { name: 'CSS Class/ID', pattern: '^[a-zA-Z][a-zA-Z0-9_-]*$', desc: 'Valid CSS identifier (no leading digit)' },
+      { name: 'HTML Tag', pattern: '^<([a-z][a-z0-9]*)\\b[^>]*>(?:(?!<\\1>).)*</\\1>|<([a-z][a-z0-9]*)\\b[^>]*/?>', desc: 'Matching open/close tags or self-closing' },
+      { name: 'JSON (simple)', pattern: '^\\s*(\\[.*\\]|\\{.*\\})\\s*$', desc: 'Starts with [ or {, ends with ] or }' },
+    ];
+
+    let currentRegex = '';
+    let currentFlags = 'g';
+
+    function getFlags() {
+      const flags = [];
+      if (document.getElementById('flag-g').checked) flags.push('g');
+      if (document.getElementById('flag-i').checked) flags.push('i');
+      if (document.getElementById('flag-m').checked) flags.push('m');
+      if (document.getElementById('flag-s').checked) flags.push('s');
+      if (document.getElementById('flag-u').checked) flags.push('u');
+      if (document.getElementById('flag-y').checked) flags.push('y');
+      return flags.join('');
+    }
+
+    function setFlags(flagsStr) {
+      const checkboxes = ['g','i','m','s','u','y'];
+      checkboxes.forEach(f => {
+        document.getElementById('flag-' + f).checked = flagsStr.includes(f);
+      });
+    }
+
+    function showStatus(msg, type = 'info') {
+      const el = document.getElementById('status');
+      el.textContent = msg;
+      el.className = 'status ' + type;
+    }
+
+    function hideStatus() {
+      const el = document.getElementById('status');
+      el.textContent = '';
+      el.className = 'status';
+    }
+
+    async function generateRegex() {
+      const description = document.getElementById('description').value.trim();
+      if (!description) {
+        showStatus('Please describe what you want to match', 'info');
+        return;
+      }
+
+      const flavor = document.getElementById('flavor').value;
+      const flags = getFlags();
+
+      showStatus('Generating regex with AI...', 'info');
+      document.getElementById('generateBtn').disabled = true;
+
+      try {
+        const response = await fetch('/api/regex-generator', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ description, flavor, flags })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error || 'Generation failed');
+        }
+
+        currentRegex = data.regex;
+        currentFlags = flags;
+
+        document.getElementById('regexOutput').textContent = currentRegex;
+        document.getElementById('explanation').innerHTML = data.explanation || '<p>No explanation provided.</p>';
+        document.getElementById('resultSection').style.display = 'block';
+        document.getElementById('testInput').value = '';
+        document.getElementById('testResult').innerHTML = '';
+        document.getElementById('matchDetails').innerHTML = '';
+
+        showStatus('Regex generated successfully!', 'success');
+      } catch (e) {
+        showStatus('Error: ' + e.message, 'error');
+      } finally {
+        document.getElementById('generateBtn').disabled = false;
+      }
+    }
+
+    function clearAll() {
+      document.getElementById('description').value = '';
+      document.getElementById('testInput').value = '';
+      document.getElementById('regexOutput').textContent = '';
+      document.getElementById('explanation').innerHTML = '';
+      document.getElementById('testResult').innerHTML = '';
+      document.getElementById('matchDetails').innerHTML = '';
+      document.getElementById('resultSection').style.display = 'none';
+      setFlags('g');
+      hideStatus();
+    }
+
+    function copyRegex() {
+      if (!currentRegex) return;
+      navigator.clipboard.writeText(currentRegex).then(() => {
+        showStatus('Regex copied to clipboard!', 'success');
+        setTimeout(hideStatus, 2000);
+      });
+    }
+
+    function testRegex() {
+      const testStr = document.getElementById('testInput').value;
+      if (!testStr) {
+        showStatus('Enter a test string', 'info');
+        return;
+      }
+      if (!currentRegex) {
+        showStatus('Generate a regex first', 'info');
+        return;
+      }
+
+      try {
+        const regex = new RegExp(currentRegex, currentFlags);
+        const matches = [];
+        let match;
+        
+        if (currentFlags.includes('g')) {
+          while ((match = regex.exec(testStr)) !== null) {
+            matches.push({
+              full: match[0],
+              index: match.index,
+              groups: match.slice(1)
+            });
+            if (match.index === regex.lastIndex) regex.lastIndex++;
+          }
+        } else {
+          match = regex.exec(testStr);
+          if (match) {
+            matches.push({
+              full: match[0],
+              index: match.index,
+              groups: match.slice(1)
+            });
+          }
+        }
+
+        let highlighted = testStr;
+        let offset = 0;
+        matches.forEach((m, i) => {
+          const start = m.index + offset;
+          const end = start + m.full.length;
+          highlighted = highlighted.slice(0, start) + '<mark class="match-highlight" data-match="' + i + '">' + escapeHtml(m.full) + '</mark>' + highlighted.slice(end);
+          offset += '<mark class="match-highlight" data-match="' + i + '">'.length + '</mark>'.length;
+        });
+
+        document.getElementById('testResult').innerHTML = matches.length > 0
+          ? '<div class="test-success">✓ ' + matches.length + ' match(es) found</div><div class="highlighted-text">' + highlighted + '</div>'
+          : '<div class="test-fail">✗ No matches found</div>';
+
+        if (matches.length > 0) {
+          let detailsHtml = '<table><thead><tr><th>#</th><th>Match</th><th>Position</th><th>Groups</th></tr></thead><tbody>';
+          matches.forEach((m, i) => {
+            detailsHtml += '<tr><td>' + (i+1) + '</td><td><code>' + escapeHtml(m.full) + '</code></td><td>' + m.index + '</td><td>' + (m.groups.length ? m.groups.map((g, j) => '<code>$' + (j+1) + ':</code> ' + escapeHtml(g)).join(', ') : '—') + '</td></tr>';
+          });
+          detailsHtml += '</tbody></table>';
+          document.getElementById('matchDetails').innerHTML = detailsHtml;
+        } else {
+          document.getElementById('matchDetails').innerHTML = '';
+        }
+
+        showStatus('Test complete', 'success');
+        setTimeout(hideStatus, 2000);
+      } catch (e) {
+        showStatus('Invalid regex: ' + e.message, 'error');
+      }
+    }
+
+    function clearTest() {
+      document.getElementById('testInput').value = '';
+      document.getElementById('testResult').innerHTML = '';
+      document.getElementById('matchDetails').innerHTML = '';
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>').replace(/"/g, '"').replace(/'/g, "'");
+    }
+
+    function loadExample(type) {
+      const examples = {
+        email: 'email address with optional subdomain and standard TLD',
+        phone: 'US phone number with optional parentheses, spaces, dashes, or dots',
+        date: 'date in YYYY-MM-DD format with valid month (01-12) and day (01-31)',
+        url: 'HTTPS URL with domain and optional path/query',
+        ipv4: 'IPv4 address with four octets 0-255 separated by dots'
+      };
+      document.getElementById('description').value = examples[type] || '';
+      generateRegex();
+    }
+
+    function renderPatterns() {
+      const grid = document.getElementById('patternsGrid');
+      grid.innerHTML = COMMON_PATTERNS.map(p => 
+        '<div class="pattern-card" onclick="usePattern(\'' + escapeJs(p.pattern) + '\', \'' + escapeJs(p.name) + '\')">' +
+          '<div class="pattern-name">' + p.name + '</div>' +
+          '<div class="pattern-regex"><code>' + escapeHtml(p.pattern) + '</code></div>' +
+          '<div class="pattern-desc">' + p.desc + '</div>' +
+        '</div>'
+      ).join('');
+    }
+
+    function escapeJs(str) {
+      return str.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '\\"').replace(/\n/g, '\\n').replace(/\r/g, '\\r');
+    }
+
+    function usePattern(pattern, name) {
+      document.getElementById('description').value = name + ' pattern';
+      currentRegex = pattern;
+      currentFlags = getFlags();
+      document.getElementById('regexOutput').textContent = pattern;
+      document.getElementById('explanation').innerHTML = '<p>Loaded from patterns library: <strong>' + name + '</strong>. Click "Test Match" to try it.</p>';
+      document.getElementById('resultSection').style.display = 'block';
+      showStatus('Pattern loaded: ' + name, 'success');
+      setTimeout(hideStatus, 2000);
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      renderPatterns();
+      document.getElementById('description').addEventListener('keydown', e => {
+        if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+          generateRegex();
+        }
+      });
+    });
+  </script>
+  <style>
+    .input-group { margin-bottom: 1rem; }
+    .input-group label { display: block; margin-bottom: 0.5rem; font-weight: 500; }
+    .input-group textarea { width: 100%; padding: 0.75rem; border: 1px solid #333; background: #1a1a2e; color: #fff; border-radius: 6px; font-family: inherit; font-size: 1rem; resize: vertical; }
+    .input-group .hint { font-size: 0.85rem; color: #888; margin-top: 0.25rem; }
+    .options-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+    .option-group label { display: block; margin-bottom: 0.5rem; font-weight: 500; }
+    .flag-checkboxes { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .flag-checkboxes label { display: flex; align-items: center; gap: 0.25rem; font-size: 0.9rem; cursor: pointer; }
+    .flag-checkboxes input { accent-color: #667eea; }
+    .option-group select { width: 100%; padding: 0.5rem; border: 1px solid #333; background: #1a1a2e; color: #fff; border-radius: 6px; }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+    .result-section { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #333; }
+    .regex-output { position: relative; background: #0f0f23; padding: 1rem; border-radius: 6px; overflow-x: auto; margin-bottom: 1rem; }
+    .regex-output code { font-size: 1.1rem; color: #7eb3ff; font-family: 'JetBrains Mono', monospace; }
+    .regex-output .copy-btn { position: absolute; top: 0.5rem; right: 0.5rem; padding: 0.25rem 0.5rem; font-size: 0.8rem; }
+    .explanation { background: #1a1a2e; padding: 1rem; border-radius: 6px; line-height: 1.6; }
+    .explanation code { background: #0f0f23; padding: 0.1rem 0.3rem; border-radius: 3px; color: #7eb3ff; }
+    .test-area { margin-top: 1.5rem; }
+    .test-area label { display: block; margin-bottom: 0.5rem; font-weight: 500; }
+    .test-area textarea { width: 100%; padding: 0.75rem; border: 1px solid #333; background: #1a1a2e; color: #fff; border-radius: 6px; font-family: inherit; font-size: 1rem; resize: vertical; margin-bottom: 0.5rem; }
+    .test-controls { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+    .test-result { margin-top: 1rem; }
+    .test-success { color: #4ade80; font-weight: 500; margin-bottom: 0.5rem; }
+    .test-fail { color: #f87171; font-weight: 500; margin-bottom: 0.5rem; }
+    .highlighted-text { background: #1a1a2e; padding: 1rem; border-radius: 6px; white-space: pre-wrap; word-break: break-word; }
+    .highlighted-text mark { background: #667eea; color: #0f0f23; padding: 0 2px; border-radius: 2px; }
+    .match-details { margin-top: 1.5rem; overflow-x: auto; }
+    .match-details table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    .match-details th, .match-details td { padding: 0.5rem; text-align: left; border-bottom: 1px solid #333; }
+    .match-details code { background: #0f0f23; padding: 0.1rem 0.3rem; border-radius: 3px; color: #7eb3ff; }
+    .patterns-section { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #333; }
+    .patterns-hint { color: #888; font-size: 0.9rem; margin-bottom: 1rem; }
+    .patterns-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0.75rem; }
+    .pattern-card { background: #1a1a2e; border: 1px solid #333; border-radius: 6px; padding: 0.75rem; cursor: pointer; transition: border-color 0.2s, transform 0.2s; }
+    .pattern-card:hover { border-color: #667eea; transform: translateY(-2px); }
+    .pattern-name { font-weight: 600; color: #7eb3ff; margin-bottom: 0.25rem; }
+    .pattern-regex { font-size: 0.8rem; overflow-x: auto; margin-bottom: 0.25rem; }
+    .pattern-regex code { color: #aaa; }
+    .pattern-desc { font-size: 0.75rem; color: #888; }
+    .status.success { color: #4ade80; }
+    .status.error { color: #f87171; }
+    .status.info { color: #60a5fa; }
+    @media (max-width: 640px) {
+      .options-row { grid-template-columns: 1fr; }
+      .btn-group { flex-direction: column; }
+      .btn-group button { width: 100%; }
+    }
+  </style>
+
+</body>
+</html>
