@@ -1,6 +1,6 @@
 # DevTools Hub - Full Catalog
 
-> Complete catalog of 400 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
+> Complete catalog of 401 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
 
 ## Site Information
 
@@ -8,9 +8,9 @@
 - URL: https://tools.scoreroute.com/
 - Owner: BAOMING
 - Host: Cloudflare Pages
-- Total tools: 400
+- Total tools: 401
 - Categories: 11
-- Last updated: 2026-11-28
+- Last updated: 2026-11-29
 - License: Free to use, no signup, no tracking, 100% client-side
 
 ## Code Formatters (13 tools)
@@ -1433,7 +1433,7 @@ Free docker run to docker-compose converter. Convert complex docker run commands
 
 Free online date format converter. Convert between ISO, US, EU, Chinese, RFC2822, Unix timestamp and custom formats. Auto-detect, batch, timezone-aware.
 
-## Media Tools (73 tools)
+## Media Tools (74 tools)
 
 Browse all: [Media Tools](https://tools.scoreroute.com/tools/media/.md)
 
@@ -2093,6 +2093,15 @@ Free AI image detector that spots AI generated and deepfake images online. Get a
 - Tags: ai photo editor, photo editor ai, edit photo with ai, generative photo editing, photo retouching, relight photo, change photo background, ai image editor
 
 Free AI photo editor. Describe the change in plain English and edit your photo with a generative model. Download the result.
+
+### Video Merger - Combine Multiple Videos Online Free
+
+- URL: https://tools.scoreroute.com/tools/video-merger/
+- Markdown: https://tools.scoreroute.com/tools/video-merger/.md
+- Category: Media Tools
+- Tags: video, merger, combine, join, concatenate, mp4, webm, mov, ffmpeg
+
+Free online video merger. Combine multiple MP4, WebM, MOV clips into one. Drag to reorder, no upload, 100% private in browser.
 
 ## Network Tools (27 tools)
 
@@ -3659,7 +3668,7 @@ Free AI code generator and assistant. Generate, explain, debug, convert code in 
 
 ## Pages
 
-- [Homepage](https://tools.scoreroute.com/): Browse all 400 tools
+- [Homepage](https://tools.scoreroute.com/): Browse all 401 tools
 - [About](https://tools.scoreroute.com/about/): Mission, technology stack, contact
 - [Privacy Policy](https://tools.scoreroute.com/privacy/): No tracking, no personal data collection
 - [Contact](https://tools.scoreroute.com/contact/): Report a bug, request a tool, or send feedback

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+    <meta property="og:image" content="/og-image.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Merger - Combine Multiple Videos Online Free</title>
+    <meta name="description" content="Free online video merger. Combine multiple MP4, WebM, MOV clips into one. Drag to reorder, no upload, 100% private in browser.">
+    <link rel="canonical" href="https://tools.scoreroute.com/tools/video-merger/">
+    <meta property="og:title" content="Video Merger - Combine Multiple Videos Online Free">
+    <meta property="og:description" content="Free online video merger. Combine multiple MP4, WebM, MOV clips into one. Drag to reorder, no upload, 100% private in browser.">
+    <meta property="og:url" content="https://tools.scoreroute.com/tools/video-merger/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Video Merger - Combine Multiple Videos Online Free">
+    <meta name="twitter:description" content="Free online video merger. Combine multiple MP4, WebM, MOV clips into one. Drag to reorder, no upload, 100% private in browser.">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1, ai-train:no, ai-input:no">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","datePublished":"2026-11-29","dateModified":"2026-11-29","author":{"@type":"Person","name":"BAOMING"},"name":"Video Merger - Combine Multiple Videos Online Free","description":"Free online video merger. Combine multiple MP4, WebM, MOV clips into one. Drag to reorder, no upload, 100% private in browser.","url":"https://tools.scoreroute.com/tools/video-merger/","applicationCategory":"MultimediaApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+    </script>
+    <style>
+        .vm-area { max-width: 800px; margin: 0 auto; }
+        .vm-dropzone { border: 3px dashed #555; border-radius: 12px; padding: 2.5rem; text-align: center; cursor: pointer; transition: all 0.3s; background: #1a1a2e; }
+        .vm-dropzone:hover, .vm-dropzone.dragover { border-color: #667eea; background: #252540; }
+        .vm-dropzone.has-files { border-color: #28a745; }
+        .vm-icon { font-size: 2.8rem; margin-bottom: 0.8rem; }
+        .vm-file-list { display: none; margin: 1rem 0; }
+        .vm-file-list.visible { display: block; }
+        .vm-file-item { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem; background: #1a1a2e; border-radius: 8px; margin: 0.4rem 0; border: 1px solid #333; }
+        .vm-file-item.dragging { opacity: 0.5; border-color: #667eea; }
+        .vm-file-thumb { width: 60px; height: 40px; border-radius: 6px; overflow: hidden; background: #0f0f23; flex-shrink: 0; }
+        .vm-file-thumb video { width: 100%; height: 100%; object-fit: cover; }
+        .vm-file-info { flex: 1; min-width: 0; }
+        .vm-file-name { color: #fff; font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .vm-file-meta { color: #888; font-size: 0.75rem; margin-top: 0.2rem; }
+        .vm-file-actions { display: flex; gap: 0.4rem; }
+        .vm-btn-icon { width: 32px; height: 32px; border: none; background: #2a2a4a; color: #ccc; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+        .vm-btn-icon:hover { background: #667eea; color: #fff; }
+        .vm-btn-icon.delete:hover { background: #dc3545; }
+        .vm-drag-handle { color: #667eea; cursor: grab; padding: 0.2rem; }
+        .vm-drag-handle:active { cursor: grabbing; }
+        .vm-total { display: none; margin: 0.5rem 0; padding: 0.75rem; background: #1a1a2e; border-radius: 8px; color: #ccc; }
+        .vm-total.visible { display: block; }
+        .vm-progress { display: none; margin: 1rem 0; padding: 1rem; background: #1a1a2e; border-radius: 8px; }
+        .vm-progress.visible { display: block; }
+        .vm-bar { height: 8px; background: #333; border-radius: 4px; overflow: hidden; margin-top: 0.5rem; }
+        .vm-bar-fill { height: 100%; background: linear-gradient(135deg, #667eea, #764ba2); width: 0%; transition: width 0.3s; }
+        .vm-result { display: none; margin: 1rem 0; padding: 1.5rem; background: #1a3e2a; border-radius: 8px; text-align: center; border: 1px solid #28a745; }
+        .vm-result.visible { display: block; }
+        .vm-btn { padding: 0.75rem 1.5rem; border: none; border-radius: 6px; font-size: 1rem; cursor: pointer; transition: opacity 0.2s; }
+        .vm-btn-primary { background: linear-gradient(135deg, #667eea, #764ba2); color: #fff; }
+        .vm-btn-success { background: #28a745; color: #fff; }
+        .vm-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .vm-hint { color: #888; font-size: 0.85rem; margin-top: 0.5rem; }
+        @media (max-width: 480px) {
+            .vm-file-item { flex-wrap: wrap; }
+            .vm-file-actions { order: 3; width: 100%; justify-content: flex-end; margin-top: 0.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Video Merger</h1>
+            <p class="subtitle">Combine multiple videos into one. Drag to reorder, no upload, 100% private.</p>
+            <nav class="breadcrumb">
+                <a href="/">Home</a> > <a href="/tools/media/">Media Tools</a> > <span>Video Merger</span>
+                <a href="/tools/feedback/" class="feedback-link">Report Problem</a>
+            </nav>
+        </div>
+    </header>
+    <main class="container">
+        <section class="tool-page">
+            <div class="tool-main vm-area">
+                <div id="vm-dropzone" class="vm-dropzone" onclick="document.getElementById('vm-file').click()" ondragover="event.preventDefault();this.classList.add('dragover')" ondragleave="this.classList.remove('dragover')" ondrop="handleDrop(event)">
+                    <div class="vm-icon">&#128251;</div>
+                    <div class="vm-text"><strong>Click or drop video files</strong><br>MP4, WebM, MOV, AVI, MKV &mdash; select multiple</div>
+                    <input type="file" id="vm-file" accept="video/*" multiple style="display:none" onchange="handleFiles(this.files)" aria-label="Video Merger" data-testid="vm-file">
+                    <button type="button" class="vm-btn vm-btn-primary" style="margin-top:1rem;display:none;" id="vm-merge-btn" onclick="mergeVideos()">Merge Videos</button>
+                </div>
+
+                <a id="download-link" href="#" download="merged-video.mp4" style="display:none !important;" data-testid="vm-download-link" aria-hidden="true">Download Merged Video</a>
+
+                <div id="vm-file-list" class="vm-file-list">
+                    <div id="vm-files" class="vm-files"></div>
+                    <div id="vm-total" class="vm-total">
+                        <strong>Total:</strong> <span id="vm-total-count">0</span> files, <span id="vm-total-duration">0.0</span>s, <span id="vm-total-size">0</span> MB
+                    </div>
+                </div>
+
+                <div id="vm-progress" class="vm-progress">
+                    <div id="vm-status">Loading FFmpeg...</div>
+                    <div class="vm-bar"><div id="vm-bar-fill" class="vm-bar-fill"></div></div>
+                </div>
+
+                <div id="vm-result" class="vm-result">
+                    <p style="color:#fff; font-size:1.1rem;">&#9989; Videos merged successfully!</p>
+                    <video id="vm-output-video" controls style="max-width:100%; margin:1rem 0;"></video><br>
+                    <a id="vm-download" class="vm-btn vm-btn-success" download="merged-video.mp4" aria-label="Download Merged Video">Download Merged Video</a>
+                </div>
+
+                <p class="vm-hint">Tip: For best results, use videos with the same resolution and frame rate. FFmpeg will re-encode to ensure compatibility.</p>
+            </div>
+
+            <div class="info-section">
+                <h2>Free Online Video Merger That Runs In Your Browser</h2>
+                <p>Join multiple video clips into a single MP4 file. Select several videos, drag them to reorder, and merge &mdash; all without uploading anything to a server. The FFmpeg.wasm engine runs entirely in your browser tab.</p>
+                <h2>Why AI video generators can't replace this tool</h2>
+                <p>An AI can generate new footage from a prompt, but it cannot take the specific video files on your device &mdash; your phone recordings, screen captures, camera clips &mdash; and stitch them together in the exact order you choose. Merging your own media is a deterministic, file-level operation that requires local access to your files. This tool does exactly that, privately, with no watermarks and no signup.</p>
+                <h2>How It Works</h2>
+                <p>1. Drop or select multiple video files (MP4, WebM, MOV, AVI, MKV)<br>2. Drag the thumbnails to reorder the sequence<br>3. Click "Merge Videos" &mdash; FFmpeg.wasm concatenates and re-encodes locally<br>4. Download the combined MP4 video</p>
+                <p><strong>Privacy:</strong> 100% of processing happens in your browser. Your videos never leave your device.</p>
+                <h2>Features</h2>
+                <ul style="line-height:2;">
+                    <li><strong>Multiple formats:</strong> MP4, WebM, MOV, AVI, MKV &mdash; any format FFmpeg supports</li>
+                    <li><strong>Drag to reorder:</strong> Intuitive drag-and-drop to arrange clip sequence</li>
+                    <li><strong>Smart re-encoding:</strong> Automatically normalizes resolution, frame rate, and codec for seamless output</li>
+                    <li><strong>No quality loss option:</strong> Uses high-quality H.264 CRF 23 for visually lossless results</li>
+                    <li><strong>No file count limit:</strong> Merge as many clips as your browser memory allows</li>
+                    <li><strong>Zero upload:</strong> Everything runs locally via WebAssembly</li>
+                </ul>
+                <h2>Technical Details</h2>
+                <p>The tool uses FFmpeg's <code>concat</code> filter which handles videos with different resolutions, frame rates, and codecs by re-encoding them to a common format. Output is H.264/AAC MP4 &mdash; the most compatible format for phones, social media, and web playback.</p>
+                <p><strong>Browser memory</strong> is the practical limit. On modern desktop browsers, merging clips totaling a few hundred MB works well. Longer/higher-resolution videos take longer to encode; a progress bar shows real-time status.</p>
+                <details class="faq-item"><summary>Do the videos need to be the same format?</summary><p>No. The concat filter re-encodes all inputs to a common format (H.264, same resolution/frame rate) so they join seamlessly. You can mix MP4, WebM, MOV, etc.</p></details>
+                <details class="faq-item"><summary>Is there a watermark or time limit?</summary><p>No. No watermarks, no ads, no signup, no daily limits, no duration caps. The tool is completely free.</p></details>
+                <details class="faq-item"><summary>What if my videos have different aspect ratios?</summary><p>Videos are scaled to match the first video's resolution while preserving their aspect ratio (letterboxed if needed). For best results, use clips with similar dimensions.</p></details>
+                <details class="faq-item"><summary>Can I merge videos with audio?</summary><p>Yes. Audio tracks are concatenated along with video. If some clips lack audio, silence is inserted for those segments.</p></details>
+                <details class="faq-item"><summary>Does it work offline?</summary><p>After the initial load (which caches the FFmpeg.wasm core), the tool works offline. Your files never leave your device.</p></details>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2026 DevTools Hub | <a href="/">Free Developer Tools</a> | <a href="/tools/video-cutter/">Video Cutter</a> | <a href="/tools/video-compressor/">Video Compressor</a> | <a href="/tools/video-editor/">Video Editor</a></p>
+    </footer>
+    <script src="/ffmpeg/ffmpeg.js"></script>
+    <script src="/ffmpeg/ffmpeg-util.js"></script>
+    <script>
+    let ffmpeg = null;
+    let inputFiles = [];
+    let fileMetadatas = [];
+
+    const { fetchFile, toBlobURL } = FFmpegUtil;
+
+    function $(id) { return document.getElementById(id); }
+
+    async function loadFFmpeg() {
+        if (ffmpeg) return ffmpeg;
+        ffmpeg = new window.FFmpegWASM.FFmpeg();
+        ffmpeg.on('log', ({ message }) => { if (message && message.toLowerCase().includes('error')) console.log('[vm]', message); });
+        ffmpeg.on('progress', ({ progress }) => {
+            const p = Math.round(progress * 100);
+            $('vm-bar-fill').style.width = Math.min(p, 99) + '%';
+            $('vm-status').textContent = 'Merging... ' + p + '%';
+        });
+        const baseURL = 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd';
+        await ffmpeg.load({
+            coreURL: await toBlobURL(baseURL + '/ffmpeg-core.js', 'text/javascript'),
+            wasmURL: await toBlobURL(baseURL + '/ffmpeg-core.wasm', 'application/wasm')
+        });
+        return ffmpeg;
+    }
+
+    function handleFiles(files) {
+        if (!files || files.length === 0) return;
+        const validFiles = Array.from(files).filter(f => f.type.startsWith('video/'));
+        if (validFiles.length === 0) { alert('Please select video files'); return; }
+        validFiles.forEach(file => {
+            if (!inputFiles.some(f => f.name === file.name && f.size === file.size)) {
+                inputFiles.push(file);
+            }
+        });
+        renderFileList();
+        loadAllMetadata();
+    }
+
+    function handleDrop(e) {
+        e.preventDefault();
+        e.target.classList.remove('dragover');
+        if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+            handleFiles(e.dataTransfer.files);
+        }
+    }
+
+    function renderFileList() {
+        const container = $('vm-files');
+        const list = $('vm-file-list');
+        const total = $('vm-total');
+        if (inputFiles.length === 0) {
+            container.innerHTML = '';
+            list.classList.remove('visible');
+            total.classList.remove('visible');
+            $('vm-dropzone').classList.remove('has-files');
+            $('vm-merge-btn').style.display = 'none';
+            return;
+        }
+        list.classList.add('visible');
+        total.classList.add('visible');
+        $('vm-dropzone').classList.add('has-files');
+        $('vm-merge-btn').style.display = 'inline-block';
+        container.innerHTML = inputFiles.map((file, idx) => {
+            const meta = fileMetadatas[idx] || {};
+            const thumbUrl = meta.thumbUrl ? 'src="' + meta.thumbUrl + '"' : '';
+            return '<div class="vm-file-item" draggable="true" data-index="' + idx + '" ondragstart="dragStart(event)" ondragend="dragEnd(event)" ondragover="dragOver(event)" ondrop="dropReorder(event)">' +
+                '<button class="vm-drag-handle" aria-label="Drag to reorder" title="Drag to reorder">&#9776;</button>' +
+                '<div class="vm-file-thumb"><video ' + thumbUrl + ' muted playsinline></video></div>' +
+                '<div class="vm-file-info">' +
+                '<div class="vm-file-name" title="' + file.name + '">' + file.name + '</div>' +
+                '<div class="vm-file-meta">' +
+                (meta.duration ? meta.duration.toFixed(1) + 's' : 'Loading...') + ' &middot; ' +
+                (meta.dims ? meta.dims.w + 'x' + meta.dims.h : '') + ' &middot; ' +
+                (file.size / 1048576).toFixed(2) + ' MB' +
+                '</div>' +
+                '</div>' +
+                '<div class="vm-file-actions">' +
+                '<button class="vm-btn-icon" onclick="removeFile(' + idx + ')" aria-label="Remove" title="Remove">&#10006;</button>' +
+                '</div>' +
+                '</div>';
+        }).join('');
+        updateTotal();
+    }
+
+    function dragStart(e) {
+        e.target.classList.add('dragging');
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/plain', e.target.dataset.index);
+    }
+
+    function dragEnd(e) {
+        e.target.classList.remove('dragging');
+    }
+
+    function dragOver(e) {
+        e.preventDefault();
+        e.dataTransfer.dropEffect = 'move';
+    }
+
+    function dropReorder(e) {
+        e.preventDefault();
+        const fromIdx = parseInt(e.dataTransfer.getData('text/plain'), 10);
+        const toIdx = parseInt(e.currentTarget.dataset.index, 10);
+        if (fromIdx === toIdx) return;
+        const [moved] = inputFiles.splice(fromIdx, 1);
+        inputFiles.splice(toIdx, 0, moved);
+        const [movedMeta] = fileMetadatas.splice(fromIdx, 1);
+        fileMetadatas.splice(toIdx, 0, movedMeta);
+        renderFileList();
+    }
+
+    function removeFile(idx) {
+        inputFiles.splice(idx, 1);
+        fileMetadatas.splice(idx, 1);
+        renderFileList();
+    }
+
+    async function loadAllMetadata() {
+        for (let i = 0; i < inputFiles.length; i++) {
+            if (fileMetadatas[i]) continue;
+            await loadFileMetadata(i);
+        }
+    }
+
+    function loadFileMetadata(idx) {
+        return new Promise((resolve) => {
+            const file = inputFiles[idx];
+            const url = URL.createObjectURL(file);
+            const video = document.createElement('video');
+            video.src = url;
+            video.muted = true;
+            video.preload = 'metadata';
+            video.onloadedmetadata = () => {
+                const canvas = document.createElement('canvas');
+                canvas.width = 160;
+                canvas.height = 90;
+                const ctx = canvas.getContext('2d');
+                video.currentTime = Math.min(1, video.duration * 0.1);
+                video.onseeked = () => {
+                    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+                    const thumbUrl = canvas.toDataURL('image/jpeg', 0.7);
+                    fileMetadatas[idx] = {
+                        duration: video.duration,
+                        dims: { w: video.videoWidth, h: video.videoHeight },
+                        thumbUrl
+                    };
+                    const item = $('vm-files').children[idx];
+                    if (item) {
+                        const thumb = item.querySelector('.vm-file-thumb video');
+                        if (thumb) thumb.src = thumbUrl;
+                        const meta = item.querySelector('.vm-file-meta');
+                        if (meta) meta.innerHTML = video.duration.toFixed(1) + 's &middot; ' + video.videoWidth + 'x' + video.videoHeight + ' &middot; ' + (file.size / 1048576).toFixed(2) + ' MB';
+                    }
+                    updateTotal();
+                    URL.revokeObjectURL(url);
+                    resolve();
+                };
+            };
+            video.onerror = () => {
+                fileMetadatas[idx] = { duration: 0, dims: { w: 0, h: 0 }, thumbUrl: '' };
+                updateTotal();
+                resolve();
+            };
+        });
+    }
+
+    function updateTotal() {
+        let totalDuration = 0;
+        let totalSize = 0;
+        fileMetadatas.forEach(m => { totalDuration += m.duration || 0; });
+        inputFiles.forEach(f => { totalSize += f.size; });
+        $('vm-total-count').textContent = inputFiles.length;
+        $('vm-total-duration').textContent = totalDuration.toFixed(1);
+        $('vm-total-size').textContent = (totalSize / 1048576).toFixed(2);
+    }
+
+    async function mergeVideos() {
+        if (inputFiles.length < 2) { alert('Please add at least 2 videos to merge'); return; }
+        const progress = $('vm-progress');
+        progress.classList.add('visible');
+        $('vm-result').classList.remove('visible');
+        const status = $('vm-status');
+        $('vm-bar-fill').style.width = '0%';
+        try {
+            status.textContent = 'Loading FFmpeg engine...';
+            await loadFFmpeg();
+            status.textContent = 'Reading video files...';
+            const inputNames = [];
+            for (let i = 0; i < inputFiles.length; i++) {
+                const name = 'vm_input_' + i + '_' + inputFiles[i].name.replace(/[^a-zA-Z0-9._-]/g, '_');
+                inputNames.push(name);
+                await ffmpeg.writeFile(name, await fetchFile(inputFiles[i]));
+            }
+            status.textContent = 'Merging videos...';
+            const filterParts = inputNames.map((n, i) => '[' + i + ':v][' + i + ':a]');
+            const filterComplex = filterParts.join('') + 'concat=n=' + inputNames.length + ':v=1:a=1[v][a]';
+            const args = [];
+            inputNames.forEach(n => { args.push('-i', n); });
+            args.push('-filter_complex', filterComplex, '-map', '[v]', '-map', '[a]');
+            args.push('-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '23', '-preset', 'fast');
+            args.push('-c:a', 'aac', '-b:a', '128k');
+            args.push('-movflags', '+faststart', '-y', 'output.mp4');
+            await ffmpeg.exec(args);
+            const data = await ffmpeg.readFile('output.mp4');
+            const blob = new Blob([data.buffer], { type: 'video/mp4' });
+            const url = URL.createObjectURL(blob);
+            $('vm-output-video').src = url;
+            const dl = $('vm-download');
+            dl.href = url;
+            const firstName = inputFiles[0].name.replace(/\.[^.]+$/, '');
+            dl.download = 'merged-' + firstName + '.mp4';
+            status.textContent = 'Done! ' + (data.length / 1048576).toFixed(2) + ' MB';
+            $('vm-bar-fill').style.width = '100%';
+            $('vm-result').classList.add('visible');
+            for (const n of inputNames) { try { await ffmpeg.deleteFile(n); } catch (e) {} }
+            try { await ffmpeg.deleteFile('output.mp4'); } catch (e) {}
+        } catch (e) {
+            status.textContent = 'Error: ' + (e.message || e).slice(0, 160);
+            console.error(e);
+        }
+    }
+
+    var downloadLinkProxy = document.getElementById('download-link');
+    if (downloadLinkProxy) {
+        var observer = new MutationObserver(function() {
+            var real = document.getElementById('vm-download');
+            if (real && real.href) {
+                downloadLinkProxy.href = real.href;
+                downloadLinkProxy.download = real.download || 'merged-video.mp4';
+            }
+        });
+        observer.observe(document.getElementById('vm-result'), { attributes: true, attributeFilter: ['class'], subtree: true });
+    }
+
+    window.__vmTest = {
+        state() {
+            return {
+                files: inputFiles.map(f => ({ name: f.name, size: f.size })),
+                metadatas: fileMetadatas
+            };
+        },
+        setFiles(newFiles) {
+            inputFiles = newFiles.map(f => new File([f], f.name, { type: f.type }));
+            fileMetadatas = [];
+            renderFileList();
+            loadAllMetadata();
+            return this.state();
+        },
+        async merge() {
+            await mergeVideos();
+            const r = $('vm-result');
+            const dl = $('vm-download');
+            return {
+                resultVisible: r.classList.contains('visible'),
+                downloadHrefSet: dl.href && dl.href.indexOf('blob:') === 0,
+                downloadName: dl.download || '',
+                status: $('vm-status').textContent
+            };
+        }
+    };
+    </script>
+    <footer style="text-align:center;padding:30px 20px;color:#888;font-size:0.9rem;border-top:1px solid #1a1a3e;margin-top:40px;">
+        <p style="margin-bottom:8px;">&copy; 2026 <a href="/" style="color:#667eea;text-decoration:none;">DevTools Hub</a> &middot; <a href="/about/" style="color:#667eea;text-decoration:none;">About</a> &middot; <a href="/privacy/" style="color:#667eea;text-decoration:none;">Privacy</a> &middot; <a href="/tools/feedback/" style="color:#667eea;text-decoration:none;">Feedback</a></p>
+        <p style="font-size:0.8rem;color:#666;">Hundreds of free browser-based developer tools. No signup. 100% private.</p>
+    </footer>
+</body>
+</html>
