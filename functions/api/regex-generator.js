@@ -1,5 +1,3 @@
-import { aiChat } from '../../libs/ai-provider.js';
-
 export async function onRequest(context) {
   const headers = {
     'Content-Type': 'application/json',
@@ -65,26 +63,37 @@ Flags user wants: ${flags}
 
 Generate the regex pattern:`;
 
+  // Try dynamic import of ai-provider.js with fallback
+  let aiChat = null;
   try {
-    const ai = await aiChat(env, {
-      messages: [
-        { role: 'system', content: systemPrompt },
-        { role: 'user', content: userPrompt }
-      ],
-      temperature: 0.1,
-      max_tokens: 500
-    });
-
-    const regex = cleanRegex(ai.content);
-    
-    if (regex && regex.length > 0 && regex.length < 500 && looksLikeRegex(regex)) {
-      return regex;
-    }
+    const mod = await import('../../libs/ai-provider.js');
+    aiChat = mod.aiChat;
   } catch (e) {
-    console.warn('AI generation failed, using fallback:', e.message);
+    console.warn('ai-provider.js import failed, using rule-based fallback:', e.message);
   }
 
-  // Fallback to rule-based generation for common patterns
+  if (aiChat) {
+    try {
+      const ai = await aiChat(env, {
+        messages: [
+          { role: 'system', content: systemPrompt },
+          { role: 'user', content: userPrompt }
+        ],
+        temperature: 0.1,
+        max_tokens: 500
+      });
+
+      const regex = cleanRegex(ai.content);
+      
+      if (regex && regex.length > 0 && regex.length < 500 && looksLikeRegex(regex)) {
+        return regex;
+      }
+    } catch (e) {
+      console.warn('aiChat failed, using rule-based fallback:', e.message);
+    }
+  }
+
+  // Final fallback: rule-based generation
   return generateRuleBasedRegex(description, flavor);
 }
 
@@ -207,22 +216,33 @@ Flavor: ${flavor}
 
 Explain this regex in HTML format with <code> tags for regex elements.`;
 
+  // Try aiChat first
+  let aiChat = null;
   try {
-    const ai = await aiChat(env, {
-      messages: [
-        { role: 'system', content: systemPrompt },
-        { role: 'user', content: userPrompt }
-      ],
-      temperature: 0.3,
-      max_tokens: 800
-    });
-
-    const explanation = ai.content?.trim();
-    if (explanation && explanation.length > 50) {
-      return explanation;
-    }
+    const mod = await import('../../libs/ai-provider.js');
+    aiChat = mod.aiChat;
   } catch (e) {
-    console.warn('Explanation generation failed:', e.message);
+    console.warn('ai-provider.js import failed for explanation:', e.message);
+  }
+
+  if (aiChat) {
+    try {
+      const ai = await aiChat(env, {
+        messages: [
+          { role: 'system', content: systemPrompt },
+          { role: 'user', content: userPrompt }
+        ],
+        temperature: 0.3,
+        max_tokens: 800
+      });
+
+      const explanation = ai.content?.trim();
+      if (explanation && explanation.length > 50) {
+        return explanation;
+      }
+    } catch (e) {
+      console.warn('aiChat explanation failed:', e.message);
+    }
   }
 
   return generateBasicExplanation(regex);
