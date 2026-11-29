@@ -1716,6 +1716,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://tools.scoreroute.com/tools/regex-generator/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://tools.scoreroute.com/tools/regex-tester/</loc>
     <lastmod>2026-05-18</lastmod>
     <changefreq>monthly</changefreq>
