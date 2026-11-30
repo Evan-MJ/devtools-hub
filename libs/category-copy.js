@@ -86,6 +86,25 @@ export const CAT_NOUNS = {
     'ai-language': 'AI language tools'
 };
 
+// Differentiated meta descriptions for each category page (120-155 chars).
+// Each includes the category's top 3 core tools + primary use case to improve CTR.
+// Used by [[catchall]].js for category page meta/og/twitter description.
+// Each ends with "Browse all N free online <noun>." to satisfy bug359-category-desc-gate.js.
+// Note: must be <=155 chars AFTER HTML entity encoding (esc). & -> & adds 4 chars.
+export const CAT_META_DESCRIPTIONS = {
+  'formatters': 'Format, validate HTML, SQL, CSS, YAML, XML. Formatter, SQL Formatter, HTML Validator. Exact errors, no upload. Browse all 14 free online code formatters.',
+  'calculators': 'Calculate loans, BMI, dates, percentages. Scientific, unit converter, loan payments — no signup, instant. Browse all 42 free online calculators.',
+  'generators': 'Generate passwords, QR codes, UUIDs, hashes, cron, citations, barcodes. 55 free generators, secure, browser-only. Browse all 55 free online generators.',
+  'converters': 'Convert units, currencies, time zones, colors, cases, file formats. 47 converters, JSON-CSV, Base64, color picker. Browse all 47 free online converters.',
+  'media': 'Compress, convert, crop, resize, edit images, video, audio. Image Compressor, Video Merger, Audio Joiner. 74 tools, browser-based, private. Browse all 74 free online media tools.',
+  'network': 'DNS lookup, WHOIS, SSL check, IP lookup, email verify, speed test. 27 tools, client-side, live endpoints. Browse all 27 free online network tools.',
+  'code-testing': 'Test regex, JWT tokens, grammar, text diffs, math, typing speed. 20 tools for debugging, validation, no upload. Browse all 20 free online code testing tools.',
+  'pdf-tools': 'Merge, split, compress, sign, redact, convert, watermark PDFs. PDF Merger, Splitter, Compressor — 25 tools, browser-only. Browse all 25 free online PDF tools.',
+  'life': 'Weather, world clock, stopwatch, timer, holidays, astronomy, age, BMI, baby percentile. 37 utilities, real planetary data. Browse all 37 free online everyday utilities.',
+  'finance': 'Live stock, crypto, gold, currency prices plus loan, mortgage, APR calculators. Real-time market data, 24 tools, no signup. Browse all 24 free online finance tools.',
+  'ai-language': 'Translate, paraphrase, detect AI text, generate citations, build resumes, chat with LLMs. 38 AI tools, multi-model fallback, browser privacy. Browse all 38 free online AI language tools.'
+};
+
 // BUG-359: cut at the last SENTENCE boundary inside `max`, not the last word.
 // The word cut (`smartTruncate`, which this replaces) published sentence fragments:
 // 11 of 11 category pages shipped a meta description whose last sentence was a

@@ -294,5 +294,5 @@ function generateBasicExplanation(regex) {
 }
 
 function escapeHtml(str) {
-  return str.replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>').replace(/"/g, '"').replace(/'/g, ''');
+  return str.replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>').replace(/"/g, '"').replace(/'/g, "\'");
 }

@@ -12,4 +12,4 @@
 // They were removed; only the two helpers that pages really do call from the
 // global scope stayed.
 function showStatus(id,msg,type) { const el=document.getElementById(id); if(!el) return; el.textContent=msg; el.className='status '+(type||''); const tok=(el._stTok=(el._stTok||0)+1); setTimeout(()=>{ if(el._stTok===tok) el.textContent=''; },3000); }
-function copyToClipboard(id) { const el=document.getElementById(id); if(el) navigator.clipboard.writeText(el.value||el.textContent).catch(()=>{}); }
+function copyToClipboard(id) { const el=document.getElementById(id); if(!el) return; navigator.clipboard.writeText(el.value||el.textContent).then(function(){ var b=document.activeElement; if(b&&b.tagName==='BUTTON'){ var t=b.textContent; b.textContent='Copied!'; setTimeout(function(){ b.textContent=t; },1200); } }).catch(function(){ var el2=document.getElementById(id); if(el2){ el2.setAttribute('data-copied','1'); setTimeout(function(){ el2.removeAttribute('data-copied'); },1200); } }); }

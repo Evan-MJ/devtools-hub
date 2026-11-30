@@ -69,6 +69,20 @@ main li a { text-decoration: underline; }
 .copy-btn:hover { background: #2d2d55; border-color: #7eb3ff; color: #a3c8ff; }
 .copy-btn:active { transform: translateY(1px); }
 .copy-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+/* Unified tool alert system — replaces .status.*, .tool-notice, inline red text */
+.tool-alert { display: none; padding: 12px 16px; border-radius: 8px; margin: 12px 0; font-size: 0.9rem; display: flex; align-items: flex-start; gap: 10px; }
+.tool-alert.show { display: flex; }
+.tool-alert::before { flex-shrink: 0; font-size: 1.1rem; line-height: 1; }
+.tool-alert--error { background: rgba(239, 68, 68, 0.15); color: #ef4444; border: 1px solid #ef4444; }
+.tool-alert--error::before { content: "✕"; }
+.tool-alert--success { background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid #10b981; }
+.tool-alert--success::before { content: "✓"; }
+.tool-alert--info { background: rgba(102, 126, 234, 0.15); color: #7eb3ff; border: 1px solid #667eea; }
+.tool-alert--info::before { content: "ℹ"; }
+.tool-alert--warning { background: rgba(250, 204, 21, 0.15); color: #f59e0b; border: 1px solid #f59e0b; }
+.tool-alert--warning::before { content: "⚠"; }
+
+/* Legacy status classes — kept for backward compatibility during transition */
 .status { padding: 12px 16px; border-radius: 8px; margin-top: 12px; font-size: 0.9rem; display: none; }
 .status.success { background: rgba(16, 185, 129, 0.15); color: #10b981; display: block; }
 .status.error { background: rgba(239, 68, 68, 0.15); color: #ef4444; display: block; }
@@ -185,6 +199,41 @@ footer a { color: #7eb3ff; text-decoration: underline; }
 }
 .search-container.cat-search {
     position: relative;
+}
+.cat-tag-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #2a2a4a;
+}
+.cat-tag-btn {
+    background: #252545;
+    color: #888;
+    border: 1px solid #3a3a5a;
+    padding: 4px 10px;
+    border-radius: 16px;
+    cursor: pointer;
+    font-size: 0.75rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: all 0.2s;
+}
+.cat-tag-btn:hover {
+    background: #2d2d55;
+    border-color: #7eb3ff;
+    color: #7eb3ff;
+}
+.cat-tag-btn.active {
+    background: #7eb3ff;
+    color: #0a0d14;
+    border-color: #7eb3ff;
+    font-weight: 600;
+}
+.cat-tag-btn:focus-visible {
+    outline: 3px solid #7eb3ff;
+    outline-offset: 2px;
 }
 .no-results {
     text-align: center;

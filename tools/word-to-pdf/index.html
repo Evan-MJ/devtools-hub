@@ -278,11 +278,11 @@
     function handleFile(file) {
         errorEl.classList.remove('visible');
         if (!file.name.toLowerCase().endsWith('.docx')) {
-            showError('Only .docx files are supported. Please select a file with the .docx extension.');
+            showNotice('Only .docx files are supported. Please select a file with the .docx extension.');
             return;
         }
         if (file.size > 50 * 1024 * 1024) {
-            showError('File size exceeds 50 MB. Please use a smaller file.');
+            showNotice('File size exceeds 50 MB. Please use a smaller file.');
             return;
         }
         currentFile = file;

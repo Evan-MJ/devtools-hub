@@ -6,7 +6,7 @@
 // nine times too.
 //
 // One parser, one fetch, one contract:
-//   slug | category | featured | isnew | name | description | tags
+//   slug | category | featured | isnew | name | description | tags | example_input
 //
 // A row is a tool only if it carries a name and a description (six fields or more).
 export function parseManifest(text) {
@@ -23,7 +23,8 @@ export function parseManifest(text) {
       isnew: (p[3] || '').trim() === 'yes',
       name: (p[4] || '').trim(),
       desc: (p[5] || '').trim(),
-      tags: (p[6] || '').split(',').map(s => s.trim()).filter(Boolean)
+      tags: (p[6] || '').split(',').map(s => s.trim()).filter(Boolean),
+      example_input: (p[7] || '').trim()
     });
   }
   return tools;
