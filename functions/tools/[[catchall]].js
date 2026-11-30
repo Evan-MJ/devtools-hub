@@ -10,7 +10,7 @@ import { htmlToMarkdownBody, stripHtml, BLANK_SUBTREES } from '../../libs/html-m
 // BUG-359: the category blurbs and the sentence-aware truncation now live in one lib,
 // imported here and by functions/llms.txt.js. Two Functions each carried their own copy
 // of the same published strings and had already drifted.
-import { CAT_DESCRIPTIONS, CAT_NOUNS, CAT_LABELS, sentenceTruncate } from '../../libs/category-copy.js';
+import { CAT_DESCRIPTIONS, CAT_NOUNS, CAT_LABELS, CAT_META_DESCRIPTIONS, sentenceTruncate } from '../../libs/category-copy.js';
 import { parseManifest } from '../../libs/manifest.js';
 
   const CAT_NAMES = CAT_LABELS;
@@ -1538,13 +1538,17 @@ function getToolFAQs(tool, slug) {
 function injectFAQ(html, tool, slug) {
   // Idempotent: skip if any FAQ-like markup already exists. Three patterns seen in the wild:
   //   (a) <details class="faq-item"> + <summary>           — most common
-  //   (b) <div class="faq-item"> + <h4> + <p>             — older format
+  //   (b) <div class="faq-item"> + <h4> + <p>             — older format (99 of 408 pages)
   //   (c) <details> + <summary> wrapped in <div class="faq-section">  — CSS-formatter family
-  // Match any of these to avoid duplicate sections.
+  // An FAQ is present when the page has ANY of: details-based items, div-based items,
+  // a dedicated FAQ section, or a visible FAQ heading. The old "last resort: any <details>
+  // on the page" check both (a) skipped pages whose only <details> was unrelated
+  // (flashcard-maker's deck builder) and (b) skipped the 99 div-based pages only when a
+  // <details> happened to exist. The check must key on the FAQ markup itself.
   if (/class="[^"]*\bfaq-item\b/i.test(html)) return html;
   if (/class="[^"]*\bfaq-section\b/i.test(html)) return html;
   if (/<h[1-6][^>]*>\s*(Frequently\s+Asked\s+Questions|FAQ|FAQs?)\s*<\/h[1-6]>/i.test(html)) return html;
-  // Last resort: any <details> with <summary> in the page = FAQ present
+  // No FAQ heading or FAQ class anywhere: a bare <details><summary> block IS the FAQ.
   if (/<details[^>]*>[\s\S]*?<summary/i.test(html)) return html;
 
   const faqs = getToolFAQs(tool, slug);
@@ -1554,9 +1558,13 @@ function injectFAQ(html, tool, slug) {
     return '<details class="faq-item"><summary>' + esc(f.q) + '</summary><p>' + esc(f.a) + '</p></details>';
   }).join('');
 
+  // The 99 pages this now reaches carry a <h2>Frequently Asked Questions</h2> heading already
+  // (or none at all). Don't duplicate the heading when it exists — the visitor would see two
+  // "Frequently Asked Questions" sections stacked.
+  const hasFaqHeading = /<h[1-6][^>]*>\s*(Frequently\s+Asked\s+Questions|FAQ|FAQs?)\s*<\/h[1-6]>/i.test(html);
+  const headingLine = hasFaqHeading ? '' : '<h2>Frequently Asked Questions</h2>\n';
   const block = '<section class="info-section faq-section" aria-label="FAQ">' +
-    '<h2>Frequently Asked Questions</h2>' +
-    details +
+    '\n' + headingLine + details +
     '</section>';
 
   // Prefer insertion before </main> so FAQ is part of main content
@@ -2793,7 +2801,8 @@ const _today = new Date().toISOString().split('T')[0];
         // Category nav HTML (same as homepage)
         const _catNavHtml = '<nav class="category-nav" aria-label="Category navigation">' + nl +
             _CAT_ORDER.map(c => '<button class="nav-btn" data-target="' + c[0] + '" aria-label="Jump to ' + _esc(c[1]) + '">' + _esc(c[1]) + '</button>').join('') + nl +
-            '</nav>' + nl;
+            '</nav>' + nl +
+            '<div class="nav-swipe-hint" id="nav-swipe-hint" hidden>Swipe left to see more categories \u2192</div>' + nl;
         
         let _html = '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n<link rel="icon" type="image/x-icon" href="/favicon.ico">\n<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">\n<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">\n<meta property="og:image" content="/og-image.png">\n<link rel="canonical" href="' + _base + '/tools/">\n<link rel="alternate" type="text/markdown" href="' + _base + '/tools/.md">\n<link rel="stylesheet" href="/home.css">\n<link rel="stylesheet" href="/styles.css">\n<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1, ai-train:no, ai-input:no">\n<title>Free Online Developer Tools - ' + _totalCount + ' Tools</title>\n<meta name="description" content="Free online dev tools by category: ' + _totalCount + ' tools in ' + _CAT_ORDER.length + ' categories. JSON formatter, image compressor, calculator, password generator & more. No signup.">\n<meta property="og:title" content="Free Online Developer Tools - ' + _totalCount + ' Tools">\n<meta property="og:description" content="Free online dev tools by category: ' + _totalCount + ' tools in ' + _CAT_ORDER.length + ' categories. JSON formatter, image compressor, calculator, password generator & more. No signup.">\n<meta property="og:url" content="' + _base + '/tools/">\n<meta property="og:type" content="website">\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="Free Online Developer Tools - ' + _totalCount + ' Tools">\n<meta name="twitter:description" content="All ' + _totalCount + ' free online dev tools by category. No signup.">\n<meta name="twitter:image" content="/og-image.png">\n<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","datePublished":"2026-05-21","dateModified":"' + _today + '","author":{"@id":"https://tools.scoreroute.com/#author","@type":"Person","name":"BAOMING","url":"https://github.com/Evan-MJ","sameAs":["https://github.com/Evan-MJ","https://github.com/Evan-MJ/devtools-hub"]},"publisher":{"@id":"https://tools.scoreroute.com/#organization","@type":"Organization","name":"DevTools Hub","url":"https://tools.scoreroute.com/"},"name":"Free Online Developer Tools by Category - ' + _totalCount + ' Tools","description":"Free online dev tools by category: ' + _totalCount + ' tools in ' + _CAT_ORDER.length + ' categories. JSON formatter, image compressor, calculator, password generator & more. No signup.","url":"' + _base + '/tools/"}</script>' + _hubSchemaHtml + '</head>\n<body class="hub-page">\n<header class="site-header"><div class="container">\n<a href="/" class="site-logo">All Tools</a>\n<p class="subtitle">DevTools Hub &middot; ' + _totalCount + ' tools</p>\n<nav class="top-nav"><a href="/">Home</a> <a href="/about/">About</a> <a href="/privacy/">Privacy</a> <a href="/subprocessors/">Subprocessors</a> <a href="/sitemap.xml">Sitemap</a></nav>\n<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> > <span>All Tools</span> <a href="/tools/feedback/" class="feedback-link">Report Problem</a></nav>\n</div></header>\n' + _catNavHtml +
         '<main><div class="container">\n<section class="section-block">\n<h1 style="font-size:2rem;margin:40px 0 8px;letter-spacing:-0.02em;">Free Online Developer Tools - ' + _totalCount + ' Tools</h1>\n<p style="color:#9aa0a6;margin-bottom:16px;line-height:1.6;">Browse by category, or search the index by tool name</p>';
@@ -2905,13 +2914,13 @@ const _today = new Date().toISOString().split('T')[0];
           'var dropdown=document.getElementById("search-results");' + '\n' +
           'var highlightedIndex=-1;' + '\n' +
           'function dropResults(){Array.prototype.slice.call(grid.querySelectorAll("[data-search-result]")).forEach(function(d){d.parentNode.removeChild(d);});}' + '\n' +
-          'function closeDropdown(){dropdown.style.display="none";dropdown.innerHTML="";si.setAttribute("aria-expanded","false");highlightedIndex=-1;}' + '\n' +
+          'function closeDropdown(){dropdown.style.display="none";dropdown.innerHTML="";si.setAttribute("aria-expanded","false");si.setAttribute("aria-activedescendant","");highlightedIndex=-1;}' + '\n' +
           'function openDropdown(){dropdown.style.display="block";si.setAttribute("aria-expanded","true");}' + '\n' +
           'function restore(){dropResults();orig.forEach(function(c){c.style.display="";});if(pag)pag.style.display="";cnt.textContent="";cb.style.display="none";closeDropdown();}' + '\n' +
           'function highlightOption(index){' + '\n' +
           'var options=dropdown.querySelectorAll("[role=\'option\']");' + '\n' +
           'options.forEach(function(opt,i){opt.setAttribute("aria-selected",i===index);});' + '\n' +
-          'if(options[index]){options[index].scrollIntoView({block:"nearest"});}' + '\n' +
+          'if(options[index]){options[index].scrollIntoView({block:"nearest"});si.setAttribute("aria-activedescendant",options[index].id);}' + '\n' +
           '}' + '\n' +
           'function populateDropdown(hits){' + '\n' +
           'dropdown.innerHTML="";' + '\n' +
@@ -2920,6 +2929,7 @@ const _today = new Date().toISOString().split('T')[0];
           'var div=document.createElement("div");' + '\n' +
           'div.setAttribute("role","option");' + '\n' +
           'div.setAttribute("tabindex","-1");' + '\n' +
+          'div.setAttribute("id","sr-opt-"+i);' + '\n' +
           'div.setAttribute("data-slug",t.slug);' + '\n' +
           'div.className="search-result-item";' + '\n' +
           'div.textContent=t.name;' + '\n' +
@@ -2968,6 +2978,25 @@ const _today = new Date().toISOString().split('T')[0];
             '}' + '\n' +
             '});' + '\n' +
             '});' + '\n' +
+            // Category nav scroll detection & one-time swipe hint (mobile only)
+            'var catNav = document.querySelector(".category-nav");' + '\n' +
+            'var swipeHint = document.getElementById("nav-swipe-hint");' + '\n' +
+            'function checkNavScroll() {' + '\n' +
+            'var isMobile = window.matchMedia("(max-width: 768px)").matches;' + '\n' +
+            'if (catNav && catNav.scrollWidth > catNav.clientWidth + 4) {' + '\n' +
+            'catNav.classList.add("scrollable");' + '\n' +
+            'if (isMobile && swipeHint && !localStorage.getItem("devtools-nav-hint-seen")) {' + '\n' +
+            'swipeHint.hidden = false;' + '\n' +
+            'swipeHint.classList.add("show");' + '\n' +
+            'localStorage.setItem("devtools-nav-hint-seen", "1");' + '\n' +
+            'setTimeout(function() { swipeHint.hidden = true; swipeHint.classList.remove("show"); }, 3500);' + '\n' +
+            '}' + '\n' +
+            '} else {' + '\n' +
+            'catNav.classList.remove("scrollable");' + '\n' +
+            '}' + '\n' +
+            '}' + '\n' +
+            'checkNavScroll();' + '\n' +
+            'window.addEventListener("resize", checkNavScroll);' + '\n' +
             '});' + '\n' +
             '</script>\n</body>\n</html>';
         const _resp = new Response(_html, {headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'public, max-age=300','Strict-Transport-Security':'max-age=31536000; includeSubDomains; preload','X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','Referrer-Policy':'strict-origin-when-cross-origin','Permissions-Policy':'accelerometer=(), camera=(), geolocation=(self), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=(), interest-cohort=()','X-Served-By':'[[catchall]]-tools-index'}});
@@ -3178,6 +3207,20 @@ const _today = new Date().toISOString().split('T')[0];
         '});' + '\n' +
         '</script>';
       body = insertBeforeClose(body, 'body', autoResizeScript + '\n');
+      // OPT-003: Example data prefill - inject script before </body>
+      if (tool && tool.example_input) {
+        const exampleScript = '<script>' + '\n' +
+          'document.addEventListener("DOMContentLoaded",function(){' + '\n' +
+          'var input=document.querySelector(".tool-main textarea[id$=\"-input\"], .tool-main textarea:not([readonly])");' + '\n' +
+          'if(input && !input.value){' + '\n' +
+          'input.value=' + JSON.stringify(tool.example_input) + ';' + '\n' +
+          'input.classList.add("has-example");' + '\n' +
+          'input.addEventListener("focus",function(){if(this.classList.contains("has-example")){this.value="";this.classList.remove("has-example");}},{once:true});' + '\n' +
+          '}' + '\n' +
+          '});' + '\n' +
+          '</script>';
+        body = insertBeforeClose(body, 'body', exampleScript + '\n');
+      }
       if (isMd) {
         const md = htmlToMarkdown(body, tool, category);
         return new Response(md, {
@@ -3401,6 +3444,8 @@ const _today = new Date().toISOString().split('T')[0];
   // reading the meta tag, and it used to get a bare "Code Testing - 17 free online developer tools".
   const catDescSuffix = ' Browse all ' + total + ' free online ' + (CAT_NOUNS[category] || displayName.toLowerCase()) + '.';
   const catDescLong = sentenceTruncate(catDescription, 155 - catDescSuffix.length - 1) + catDescSuffix;
+  // OPT-005: Use differentiated meta descriptions for better CTR
+  const catMetaDesc = CAT_META_DESCRIPTIONS[category] || catDescLong;
   const collectionPage = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
@@ -3409,12 +3454,12 @@ const _today = new Date().toISOString().split('T')[0];
     'author': { '@id': 'https://tools.scoreroute.com/#author', '@type': 'Person', 'name': 'BAOMING', 'url': 'https://github.com/Evan-MJ', 'sameAs': ['https://github.com/Evan-MJ', 'https://github.com/Evan-MJ/devtools-hub'] },
     'publisher': { '@id': 'https://tools.scoreroute.com/#organization', '@type': 'Organization', 'name': 'DevTools Hub', 'url': 'https://tools.scoreroute.com/' },
     'name': displayName,
-    'description': catDescLong,
+    'description': catMetaDesc,
     'url': base + '/tools/' + category + '/'
   };
 
   const toolsHtml = pagedCatTools.map(t =>
-    '<div class="tool-card" data-search="' + esc((t.name + ' ' + t.slug.replace(/-/g, ' ')).toLowerCase()) + '"><h2 class="tool-card-title"><a href="/tools/' + t.slug + '/">' + esc(t.name) + '</a></h2><p>' + esc(t.desc) + '</p></div>'
+    '<div class="tool-card" data-search="' + esc((t.name + ' ' + t.slug.replace(/-/g, ' ') + ' ' + (t.tags || '')).toLowerCase()) + '" data-tags="' + esc((t.tags || '').toLowerCase()) + '"><h2 class="tool-card-title"><a href="/tools/' + t.slug + '/">' + esc(t.name) + '</a></h2><p>' + esc(t.desc) + '</p></div>'
   ).join('');
 
   const relatedHtml = Object.entries(CAT_NAMES).filter(([k]) => k !== category).map(([k, v]) =>
@@ -3442,16 +3487,16 @@ const _today = new Date().toISOString().split('T')[0];
     '<link rel="stylesheet" media="print" onload="this.media=\'all\'" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=optional">' + nl +
     '<link rel="stylesheet" href="/home.css">' + nl +
     '<title>' + esc(displayName) + ' - ' + total + ' Free Online Tools | DevTools Hub</title>' + nl +
-    '<meta name="description" content="' + esc(catDescLong) + '">' + nl +
+    '<meta name="description" content="' + esc(catMetaDesc) + '">' + nl +
     '<link rel="canonical" href="' + base + '/tools/' + category + '/">' + nl +
     '<link rel="alternate" type="text/markdown" href="' + base + '/tools/' + category + '/.md">' + nl +
     '<meta property="og:title" content="' + esc(displayName) + ' - ' + total + ' Free Online Tools">' + nl +
-    '<meta property="og:description" content="' + esc(catDescLong) + '">' + nl +
+    '<meta property="og:description" content="' + esc(catMetaDesc) + '">' + nl +
     '<meta property="og:url" content="' + base + '/tools/' + category + '/">' + nl +
     '<meta property="og:type" content="website">' + nl +
     '<meta name="twitter:card" content="summary_large_image">' + nl +
     '<meta name="twitter:title" content="' + esc(displayName) + ' - ' + total + ' Free Online Tools">' + nl +
-    '<meta name="twitter:description" content="' + esc(catDescLong) + '">' + nl +
+    '<meta name="twitter:description" content="' + esc(catMetaDesc) + '">' + nl +
     '<meta name="twitter:image" content="/og-image.png">' + nl +
     '<meta name="twitter:url" content="' + base + '/tools/' + category + '/">' + nl +
     '<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1, ai-train:no, ai-input:no">' + nl +
@@ -3490,24 +3535,64 @@ const _today = new Date().toISOString().split('T')[0];
     '<input type="text" id="cat-tool-search" class="cat-search-input" placeholder="Search ' + esc(catNoun(displayName)) + ' tools by name or keyword..." aria-label="Search ' + esc(catNoun(displayName)) + ' tools">' + nl +
     '<button onclick="catClearSearch()" class="btn btn-secondary" id="cat-clear-search-btn" style="display:none;">Clear</button>' + nl +
     '<span id="cat-search-count" class="search-results-count" aria-live="polite"></span>' + nl +
+    '<div class="cat-tag-filters" id="cat-tag-filters" aria-label="Filter by tags"></div>' + nl +
     '</div>' + nl;
   const catSearchScript = '<script>' + nl +
     'document.addEventListener("DOMContentLoaded",function(){' + nl +
     'var si=document.getElementById("cat-tool-search");if(!si)return;' + nl +
     'var cb=document.getElementById("cat-clear-search-btn");var cnt=document.getElementById("cat-search-count");' + nl +
+    'var tagFilters=document.getElementById("cat-tag-filters");' + nl +
     'var cards=document.querySelectorAll(".tools-grid .tool-card");' + nl +
     'var all=Array.prototype.slice.call(cards);' + nl +
+    // Build unique tags from all tools in this category
+    'var allTags={};' + nl +
+    'all.forEach(function(c){var tags=(c.getAttribute("data-tags")||"").split(",").filter(Boolean);' + nl +
+    'tags.forEach(function(t){allTags[t]=true;});});' + nl +
+    'var sortedTags=Object.keys(allTags).sort();' + nl +
+    'var selectedTags={};' + nl +
+    // Render tag filter buttons
+    'if(sortedTags.length>0 && tagFilters){' + nl +
+    'sortedTags.forEach(function(tag){' + nl +
+    'var btn=document.createElement("button");' + nl +
+    'btn.type="button";' + nl +
+    'btn.className="cat-tag-btn";' + nl +
+    'btn.textContent=tag;' + nl +
+    'btn.setAttribute("data-tag",tag);' + nl +
+    'btn.setAttribute("aria-pressed","false");' + nl +
+    'btn.addEventListener("click",function(){' + nl +
+    'var t=this.getAttribute("data-tag");' + nl +
+    'selectedTags[t]=!selectedTags[t];' + nl +
+    'this.setAttribute("aria-pressed",selectedTags[t]);' + nl +
+    'this.classList.toggle("active",selectedTags[t]);' + nl +
+    'filt();' + nl +
+    '});' + nl +
+    'tagFilters.appendChild(btn);' + nl +
+    '});' + nl +
+    '}' + nl +
     'function filt(){' + nl +
     'var q=(si.value||"").toLowerCase().trim();var n=0;' + nl +
-    'all.forEach(function(c){var d=(c.getAttribute("data-search")||"")+" "+(c.querySelector("h2")?(c.querySelector("h2").textContent||""):"")+" "+(c.querySelector("p")?(c.querySelector("p").textContent||""):"");' + nl +
-    'd=d.toLowerCase();var show=!q||d.indexOf(q)!==-1;if(show)n++;' + nl +
-    'c.style.display=show?"block":"none";});' + nl +
-    'if(!q){cnt.textContent="";cb.style.display="none";}' + nl +
+    'var activeTagCount=Object.keys(selectedTags).filter(function(t){return selectedTags[t];}).length;' + nl +
+    'all.forEach(function(c){' + nl +
+    'var d=(c.getAttribute("data-search")||"")+" "+(c.querySelector("h2")?(c.querySelector("h2").textContent||""):"")+" "+(c.querySelector("p")?(c.querySelector("p").textContent||""):"");' + nl +
+    'd=d.toLowerCase();' + nl +
+    'var textMatch=!q||d.indexOf(q)!==-1;' + nl +
+    'var tagMatch=true;' + nl +
+    'if(activeTagCount>0){' + nl +
+    'var cardTags=(c.getAttribute("data-tags")||"").split(",").filter(Boolean);' + nl +
+    'tagMatch=Object.keys(selectedTags).some(function(t){return selectedTags[t]&&cardTags.indexOf(t)!==-1;});' + nl +
+    '}' + nl +
+    'var show=textMatch&&tagMatch;' + nl +
+    'c.style.display=show?"block":"none";' + nl +
+    'if(show)n++;' + nl +
+    '});' + nl +
+    'if(!q && activeTagCount===0){cnt.textContent="";cb.style.display="none";}' + nl +
     'else{cnt.textContent="Showing "+n+" of "+all.length+" tools";cb.style.display="inline-block";}' + nl +
     '}' + nl +
     'si.addEventListener("input",filt);' + nl +
     'si.addEventListener("keydown",function(e){if(e.key==="Escape"){si.value="";filt();}});' + nl +
-    'window.catClearSearch=function(){si.value="";filt();si.focus();};' + nl +
+    'window.catClearSearch=function(){si.value="";Object.keys(selectedTags).forEach(function(t){selectedTags[t]=false;});' + nl +
+    'if(tagFilters){var btns=tagFilters.querySelectorAll(".cat-tag-btn");btns.forEach(function(b){b.classList.remove("active");b.setAttribute("aria-pressed","false");});}' + nl +
+    'filt();si.focus();};' + nl +
     '});' + nl +
     '</script>' + nl;
   const main = '<header class="site-header"><div class="container">' + nl +

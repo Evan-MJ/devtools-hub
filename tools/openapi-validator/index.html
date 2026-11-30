@@ -181,17 +181,19 @@
         if (swaggerParserLoaded && yamlLoaded) return;
         
         try {
-            // Load SwaggerParser
+            // Load SwaggerParser from jsdelivr ESM bundle (v10.1.0)
+            // The default export is the SwaggerParser class with static validate method
             if (!swaggerParserLoaded) {
-                const module = await import('https://esm.sh/@apidevtools/swagger-parser@10.1.1');
-                window.SwaggerParser = module.default;
+                const module = await import('https://cdn.jsdelivr.net/npm/@apidevtools/swagger-parser@10.1.0/+esm');
+                const SwaggerParser = module.default;
+                window.SwaggerParser = { validate: SwaggerParser.validate.bind(SwaggerParser) };
                 swaggerParserLoaded = true;
             }
             
-            // Load js-yaml
+            // Load js-yaml from esm.sh
             if (!yamlLoaded) {
-                const module = await import('https://esm.sh/js-yaml@4.1.0');
-                window.yaml = { load: module.load, dump: module.dump };
+                const { load, dump } = await import('https://esm.sh/js-yaml@4.1.0');
+                window.yaml = { load, dump };
                 yamlLoaded = true;
             }
         } catch (e) {
@@ -469,9 +471,8 @@
             const spec = parseSpec(text, format);
             currentSpec = spec;
 
-            // Validate using SwaggerParser
-            const parser = new window.SwaggerParser();
-            await parser.validate(spec);
+            // Validate using SwaggerParser static validate method
+            await window.SwaggerParser.validate(spec);
 
             // Success
             const version = spec.openapi || spec.swagger;

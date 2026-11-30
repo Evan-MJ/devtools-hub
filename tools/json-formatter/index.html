@@ -204,7 +204,10 @@
         }
         function copyToClipboard(id) {
             const e = document.getElementById(id);
-            if (e && e.value) navigator.clipboard.writeText(e.value);
+            if (e && e.value) navigator.clipboard.writeText(e.value).then(function() {
+                const b = document.activeElement;
+                if (b && b.tagName === 'BUTTON') { const t = b.textContent; b.textContent = 'Copied!'; setTimeout(function() { b.textContent = t; }, 1200); }
+            }).catch(function(){});
         }
         function loadJSONExample() {
             const example = '{\n  "name": "John Doe",\n  "age": 30,\n  "city": "New York",\n  "skills": ["JavaScript", "Python", "TypeScript"],\n  "address": {\n    "street": "123 Main St",\n    "zipcode": "10001"\n  },\n  "isActive": true,\n  "lastLogin": "2026-01-15T10:30:00Z"\n}';

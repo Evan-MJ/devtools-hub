@@ -511,7 +511,7 @@ export async function onRequest(context) {
     '<section class="hero">' + nl +
     '<h2>Developer tools that work.</h2>' + nl +
     '<p>' + totalCount + ' free utilities for code formatting, file conversion, online calculators, AI assistance, and more. No signup, no upload, no tracking.</p>' + nl +
-    '<div class="hero-search"><input type="search" id="tool-search" aria-label="Search all ' + totalCount + ' developer tools" placeholder="Search ' + totalCount + ' tools..." autocomplete="off" autofocus><div id="tool-search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div></div>' + nl +
+    '<div class="hero-search"><input type="search" id="tool-search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="tool-search-results" aria-label="Search all ' + totalCount + ' developer tools" placeholder="Search ' + totalCount + ' tools..." autocomplete="off" autofocus><div id="tool-search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div></div>' + nl +
     '<p class="hero-meta">Popular: ' + popular.map(t => '<a href="/tools/' + t.slug + '/">' + esc(t.name) + '</a>').join(' &middot; ') + '</p>' + nl +
     '</section>' + nl +
     (popular.length > 0 ? '<section class="section-block" id="popular"><div class="section-header"><h2>Popular Tools</h2><span class="section-count">' + popular.length + ' most-used</span></div><div class="tools-grid">' + popHtml + '</div></section>' + nl : '') +
@@ -572,18 +572,19 @@ export async function onRequest(context) {
     'function renderOut(list, q){' + nl +
     // BUG-387: the AI boost is written first, the local list under it, and the local list
     // skips the slugs the AI already shows (so the two do not duplicate each other).
-    'if (!list.length && !aiBlock) { out.hidden = true; out.innerHTML = ""; return; }' + nl +
+    'if (!list.length && !aiBlock) { out.hidden = true; out.innerHTML = ""; si.setAttribute("aria-expanded", "false"); si.setAttribute("aria-activedescendant", ""); return; }' + nl +
     'var h = "";' + nl +
     'var shown = 0;' + nl +
     'for (var i = 0; i < list.length && shown < 40; i++) {' + nl +
     'var t = list[i];' + nl +
     'if (aiSlugs[t.slug]) continue;' + nl +
     'shown++;' + nl +
-    'h += \'<a class="search-hit" role="option" href="/tools/\' + esc(t.slug) + \'/\"><strong>\' + esc(t.name) + \'</strong><span>\' + esc(t.cat) + \' &middot; /tools/\' + esc(t.slug) + "/</span></a>";' + nl +
+    'h += \'<a class="search-hit" role="option" id="sr-opt-\' + shown + \'" href="/tools/\' + esc(t.slug) + \'/"><strong>\' + esc(t.name) + \'</strong><span>\' + esc(t.cat) + \' &middot; /tools/\' + esc(t.slug) + "/</span></a>";' + nl +
     '}' + nl +
     'if (list.length > shown) h += \'<p class="search-hit-more">Showing \' + shown + \' of \' + list.length + \' matches &mdash; refine your search.</p>\';' + nl +
     'out.innerHTML = aiBlock + h;' + nl +
     'out.hidden = false;' + nl +
+    'si.setAttribute("aria-expanded", "true");' + nl +
     '}' + nl +
     'var localFilter = function(q){' + nl +
     'var n = 0, popN = 0, pinnedN = 0;' + nl +
@@ -625,7 +626,7 @@ export async function onRequest(context) {
     // 'keyword' = the substring matcher. Before, every row said "AI", which is a lie for a
     // curated row — and the curated row is now the FIRST one.
     'var via = t.via === "alias" ? "Curated" : (t.via === "keyword" ? "Match" : "AI");' + nl +
-    'return \'<a class="search-hit ai-hit" role="option" href="/tools/\' + esc(t.slug) + \'/\"><strong>\' + esc(t.name) + \'</strong><span>\' + via + \' &middot; /tools/\' + esc(t.slug) + "/</span></a>";' + nl +
+    'return \'<a class="search-hit ai-hit" role="option" id="sr-opt-ai-\' + t.slug + \'" href="/tools/\' + esc(t.slug) + \'/"><strong>\' + esc(t.name) + \'</strong><span>\' + via + \' &middot; /tools/\' + esc(t.slug) + "/</span></a>";' + nl +
     '}).join("");' + nl +
     // BUG-390: the block header says "AI boost" only when the block really holds a model
     // pick. When the curated answer answered the query, calling the whole block "AI" would
@@ -690,7 +691,8 @@ export async function onRequest(context) {
     'if (!out.hidden && (e.key === "ArrowDown" || e.key === "ArrowUp" || e.key === "Enter" || e.key === "Escape")) {' + nl +
     'e.preventDefault();' + nl +
     'var hits = out.querySelectorAll(".search-hit[role=option]");' + nl +
-    'if (!hits.length) return;' + nl +
+    'if (!hits.length) { si.setAttribute("aria-expanded", "false"); return; }' + nl +
+    'si.setAttribute("aria-expanded", "true");' + nl +
     'var current = out.querySelector(".search-hit[aria-selected=true]");' + nl +
     'var index = current ? Array.from(hits).indexOf(current) : -1;' + nl +
     'if (e.key === "ArrowDown") {' + nl +
@@ -699,13 +701,17 @@ export async function onRequest(context) {
     'index = Math.max(index - 1, 0);' + nl +
     '} else if (e.key === "Enter" && index >= 0) {' + nl +
     'hits[index].click();' + nl +
+    'si.setAttribute("aria-expanded", "false");' + nl +
     'return;' + nl +
     '} else if (e.key === "Escape") {' + nl +
     'out.hidden = true;' + nl +
+    'si.setAttribute("aria-expanded", "false");' + nl +
+    'si.setAttribute("aria-activedescendant", "");' + nl +
     'si.blur();' + nl +
     'return;' + nl +
     '}' + nl +
     'hits.forEach(function(h, i) { h.setAttribute("aria-selected", i === index); });' + nl +
+    'si.setAttribute("aria-activedescendant", index >= 0 ? hits[index].id : "");' + nl +
     'hits[index].scrollIntoView({ block: "nearest" });' + nl +
     '}' + nl +
     '});' + nl +
