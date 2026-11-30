@@ -17,22 +17,26 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 echo "[build] Regenerating tool-dates.json from authored/git evidence..."
+date +"%H:%M:%S"
 node scripts/gen-tool-dates.js
 
 # The three static fallbacks (sitemap.xml / llms.txt / llms-full.txt) are served
 # when a Function cannot answer. They are regenerated from the real Functions on
 # every build so they can never describe half the site.
 echo "[build] Regenerating static fallbacks (sitemap.xml / llms.txt / llms-full.txt)..."
+date +"%H:%M:%S"
 node scripts/regen-static-fallbacks.js
 
 # The manifest-derived head metadata inside every tool page file, using the real
 # Function as the oracle. Idempotent; exits non-zero if a page still differs.
 echo "[build] Regenerating the manifest-derived head metadata in every tool page..."
+date +"%H:%M:%S"
 node scripts/gen-tool-meta.js
 
 # .well-known/agent-skills/index.json + .well-known/mcp/server-card.json are
 # generated from manifest.txt (the single source of truth).
 echo "[build] Regenerating .well-known AI-discovery surfaces..."
+date +"%H:%M:%S"
 bash scripts/regen-agent-skills.sh
 
 # ------------------------------------------------------------------- gates ----
@@ -117,6 +121,7 @@ echo "[build] no hardcoded tool count in static HTML"
 # A non-zero exit here stops the build, and a stopped build means Cloudflare
 # keeps the previous deployment live.
 echo "[build] Running the gate list from scripts/gates.json..."
+date +"%H:%M:%S"
 node scripts/verify-gates.js
 
 # ---------------------------------------------------------------- asset set ----
@@ -127,6 +132,7 @@ node scripts/verify-gates.js
 #   .git .wrangler node_modules .env .dev.vars -> never published
 #   the test harness -> same list as the old direct-upload gate
 echo "[build] Assembling dist/ ..."
+date +"%H:%M:%S"
 rm -rf dist
 mkdir -p dist
 tar -cf - \
