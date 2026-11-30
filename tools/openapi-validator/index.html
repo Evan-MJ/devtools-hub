@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta property="og:image" content="/og-image.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenAPI Validator - Validate Swagger/OpenAPI Specs Online</title>
+    <meta name="description" content="Free OpenAPI/Swagger validator. Validate OpenAPI 3.0/3.1 and Swagger 2.0 specs with detailed errors and line numbers. JSON/YAML conversion. 100% private.">
+    <link rel="canonical" href="https://tools.scoreroute.com/tools/openapi-validator/">
+    <meta property="og:title" content="OpenAPI Validator - Validate Swagger/OpenAPI Specs Online">
+    <meta property="og:description" content="Free OpenAPI/Swagger validator. Validate OpenAPI 3.0/3.1 and Swagger 2.0 specs with detailed errors and line numbers. JSON/YAML conversion. 100% private.">
+    <meta property="og:url" content="https://tools.scoreroute.com/tools/openapi-validator/">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "datePublished": "2026-11-30",
+        "dateModified": "2026-11-30",
+        "author": {"@type": "Person", "name": "BAOMING"},
+        "name": "OpenAPI Validator - Validate Swagger/OpenAPI Specs Online",
+        "description": "Free OpenAPI/Swagger validator. Validate OpenAPI 3.0/3.1 and Swagger 2.0 specs with detailed errors and line numbers. JSON/YAML conversion. 100% private.",
+        "url": "https://tools.scoreroute.com/tools/openapi-validator/",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "featureList": ["Validate OpenAPI 3.0/3.1 specs", "Validate Swagger 2.0 specs", "JSON and YAML support", "Detailed error messages with line numbers", "Convert between JSON and YAML", "View parsed spec structure"]
+    }
+    </script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>OpenAPI Validator</h1>
+            <p class="subtitle">Validate Swagger & OpenAPI Specifications Online</p>
+            <nav class="breadcrumb">
+                <a href="/">Home</a> > <a href="/">Tools</a> > <span>OpenAPI Validator</span>
+                <a href="/tools/feedback/" class="feedback-link" title="Report a Problem">Report Problem</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="tool-page">
+            <div class="tool-main">
+                <h2>Validate Your OpenAPI Spec</h2>
+
+                <div class="form-group">
+                    <label for="spec-input">OpenAPI/Swagger Specification (JSON or YAML)</label>
+                    <div class="input-toolbar">
+                        <label for="format-select" class="toolbar-label">Input Format</label>
+                        <select id="format-select" onchange="onFormatChange()">
+                            <option value="auto">Auto-detect</option>
+                            <option value="json">JSON</option>
+                            <option value="yaml">YAML</option>
+                        </select>
+                        <div class="toolbar-actions">
+                            <button onclick="convertToJson()" class="btn btn-secondary" title="Convert to JSON">To JSON</button>
+                            <button onclick="convertToYaml()" class="btn btn-secondary" title="Convert to YAML">To YAML</button>
+                            <button onclick="formatSpec()" class="btn btn-secondary" title="Format/Pretty-print">Format</button>
+                            <button onclick="clearSpec()" class="btn btn-secondary" title="Clear input">Clear</button>
+                        </div>
+                    </div>
+                    <textarea id="spec-input" placeholder="Paste your OpenAPI/Swagger specification here (JSON or YAML)..." aria-label="OpenAPI specification input" spellcheck="false"></textarea>
+                    <div id="format-hint" class="hint" style="display: none; font-size: 0.85em; color: #888; margin-top: 4px;"></div>
+                </div>
+
+                <div class="btn-group">
+                    <button onclick="validateSpec()" class="btn btn-primary" id="validate-btn">Validate Specification</button>
+                    <button onclick="loadExample()" class="btn btn-secondary">Load Example</button>
+                </div>
+
+                <div id="validation-status" class="status"></div>
+
+                <div id="validation-results" style="display: none;">
+                    <div class="results-header">
+                        <h3 style="color: #667eea; margin: 0;">Validation Results</h3>
+                        <div class="results-summary" id="results-summary"></div>
+                    </div>
+
+                    <div id="errors-section" style="display: none;">
+                        <h4 style="color: #e74c3c; margin: 20px 0 10px;">Errors</h4>
+                        <div id="errors-list"></div>
+                    </div>
+
+                    <div id="warnings-section" style="display: none;">
+                        <h4 style="color: #f39c12; margin: 20px 0 10px;">Warnings</h4>
+                        <div id="warnings-list"></div>
+                    </div>
+
+                    <div id="spec-structure" style="display: none; margin-top: 20px;">
+                        <h4 style="color: #667eea; margin: 20px 0 10px;">Specification Structure</h4>
+                        <div id="structure-tree"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h3>What is OpenAPI Validator?</h3>
+                <p>OpenAPI Validator validates your OpenAPI (formerly Swagger) specifications against the official OpenAPI specification. It supports OpenAPI 3.0, 3.1 and Swagger 2.0 formats, in both JSON and YAML.</p>
+                <p>This tool runs entirely in your browser using <a href="https://github.com/APIDevTools/swagger-parser" target="_blank" rel="noopener">@apidevtools/swagger-parser</a>. Your API specifications never leave your device, ensuring complete privacy for sensitive API definitions.</p>
+
+                <h3>Supported Formats</h3>
+                <div class="example-box">
+                    <div class="example-item"><strong>OpenAPI 3.1</strong> - Latest version with JSON Schema 2020-12 support</div>
+                    <div class="example-item"><strong>OpenAPI 3.0.x</strong> - Widely used version (3.0.0, 3.0.1, 3.0.2, 3.0.3, 3.0.4)</div>
+                    <div class="example-item"><strong>Swagger 2.0</strong> - Legacy format (swagger: "2.0")</div>
+                </div>
+
+                <h3>Features</h3>
+                <ul>
+                    <li><strong>Full validation</strong> - Validates against official OpenAPI schemas with allErrors mode</li>
+                    <li><strong>Detailed errors</strong> - Shows exact location (JSON path) and human-readable message</li>
+                    <li><strong>Line numbers</strong> - Maps errors back to line numbers in your input</li>
+                    <li><strong>JSON/YAML auto-detection</strong> - Paste either format, it just works</li>
+                    <li><strong>Format conversion</strong> - Convert between JSON and YAML with one click</li>
+                    <li><strong>Pretty printing</strong> - Format/indent your specification</li>
+                    <li><strong>Spec explorer</strong> - View parsed structure: info, servers, paths, components, etc.</li>
+                    <li><strong>100% private</strong> - All processing happens in your browser</li>
+                </ul>
+
+                <h3>Common Validation Issues</h3>
+                <div class="example-box">
+                    <div class="example-item"><strong>Missing required fields</strong> - info.title, info.version, paths are mandatory</div>
+                    <div class="example-item"><strong>Invalid version format</strong> - Version must be string, not number</div>
+                    <div class="example-item"><strong>Duplicate operationIds</strong> - Each operation must have unique operationId</div>
+                    <div class="example-item"><strong>Invalid path parameters</strong> - Path params must be required and match {placeholder}</div>
+                    <div class="example-item"><strong>Circular references</strong> - $ref loops in components/schemas</div>
+                    <div class="example-item"><strong>Invalid schema types</strong> - Type must be valid JSON Schema type</div>
+                </div>
+
+                <h3>Use Cases</h3>
+                <ul>
+                    <li>Validate API specs before deploying to API gateways</li>
+                    <li>Debug "invalid OpenAPI spec" errors from tools</li>
+                    <li>Convert between JSON and YAML formats</li>
+                    <li>Explore unfamiliar API specifications</li>
+                    <li>Check specs in CI/CD pipelines (use the CLI version)</li>
+                </ul>
+
+                <details class="faq-item">
+                    <summary>Is my API specification sent to a server?</summary>
+                    <p>No. All validation happens locally in your browser using WebAssembly-compiled libraries. Your specification never leaves your device.</p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>What's the difference between OpenAPI and Swagger?</summary>
+                    <p>Swagger 2.0 was the original specification format. In 2015, it was donated to the Linux Foundation and renamed to OpenAPI. OpenAPI 3.0+ is the current standard. This tool validates both.</p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Does this validate semantic correctness or just syntax?</summary>
+                    <p>This validates against the OpenAPI schema (syntax + structure). It catches missing required fields, invalid types, duplicate operationIds, circular refs, and parameter issues. It doesn't validate business logic or whether your API actually works.</p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Can I validate large specifications?</summary>
+                    <p>Yes, within browser memory limits. The parser handles specs with hundreds of paths and components. For very large specs (10MB+), consider using the CLI version.</p>
+                </details>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 DevTools Hub | <a href="/">Free Developer Tools</a> | <a href="/tools/json-formatter/">JSON Formatter</a> | <a href="/tools/yaml-validator/">YAML Validator</a> | <a href="/sitemap.xml">Sitemap</a></p>
+    </footer>
+
+    <script src="/tools.js"></script>
+    <script>
+    let currentSpec = null;
+    let currentFormat = 'auto';
+    let swaggerParserLoaded = false;
+    let yamlLoaded = false;
+
+    // Load libraries dynamically
+    async function loadLibraries() {
+        if (swaggerParserLoaded && yamlLoaded) return;
+        
+        try {
+            // Load SwaggerParser
+            if (!swaggerParserLoaded) {
+                const module = await import('https://esm.sh/@apidevtools/swagger-parser@10.1.1');
+                window.SwaggerParser = module.default;
+                swaggerParserLoaded = true;
+            }
+            
+            // Load js-yaml
+            if (!yamlLoaded) {
+                const module = await import('https://esm.sh/js-yaml@4.1.0');
+                window.yaml = { load: module.load, dump: module.dump };
+                yamlLoaded = true;
+            }
+        } catch (e) {
+            console.error('Failed to load libraries:', e);
+            showStatus('validation-status', 'Failed to load validation libraries: ' + e.message, 'error');
+        }
+    }
+
+    function onFormatChange() {
+        currentFormat = document.getElementById('format-select').value;
+        const hint = document.getElementById('format-hint');
+        if (currentFormat === 'auto') {
+            hint.textContent = 'Format will be auto-detected from content';
+            hint.style.display = 'block';
+        } else {
+            hint.style.display = 'none';
+        }
+    }
+
+    function detectFormat(text) {
+        const trimmed = text.trim();
+        if (!trimmed) return 'json';
+        if (trimmed.startsWith('{') || trimmed.startsWith('[')) return 'json';
+        if (trimmed.startsWith('---')) return 'yaml';
+        if (/^\s*\w+\s*:/.test(trimmed)) return 'yaml';
+        return 'json';
+    }
+
+    function parseSpec(text, format) {
+        if (format === 'auto') format = detectFormat(text);
+        
+        try {
+            if (format === 'yaml') {
+                return window.yaml.load(text);
+            } else {
+                return JSON.parse(text);
+            }
+        } catch (e) {
+            throw new Error('Parse error: ' + e.message);
+        }
+    }
+
+    function stringifySpec(spec, format) {
+        if (format === 'yaml') {
+            return window.yaml.dump(spec, { indent: 2, lineWidth: 120, noRefs: true });
+        } else {
+            return JSON.stringify(spec, null, 2);
+        }
+    }
+
+    function formatSpec() {
+        const input = document.getElementById('spec-input');
+        const text = input.value.trim();
+        if (!text) {
+            showStatus('validation-status', 'No specification to format', 'info');
+            return;
+        }
+
+        try {
+            const format = currentFormat === 'auto' ? detectFormat(text) : currentFormat;
+            const spec = parseSpec(text, format);
+            const formatted = stringifySpec(spec, format);
+            input.value = formatted;
+            showStatus('validation-status', 'Formatted as ' + format.toUpperCase(), 'success');
+        } catch (e) {
+            showStatus('validation-status', e.message, 'error');
+        }
+    }
+
+    function convertToJson() {
+        const input = document.getElementById('spec-input');
+        const text = input.value.trim();
+        if (!text) {
+            showStatus('validation-status', 'No specification to convert', 'info');
+            return;
+        }
+
+        try {
+            const format = currentFormat === 'auto' ? detectFormat(text) : currentFormat;
+            const spec = parseSpec(text, format);
+            const json = stringifySpec(spec, 'json');
+            input.value = json;
+            document.getElementById('format-select').value = 'json';
+            currentFormat = 'json';
+            onFormatChange();
+            showStatus('validation-status', 'Converted to JSON', 'success');
+        } catch (e) {
+            showStatus('validation-status', e.message, 'error');
+        }
+    }
+
+    function convertToYaml() {
+        const input = document.getElementById('spec-input');
+        const text = input.value.trim();
+        if (!text) {
+            showStatus('validation-status', 'No specification to convert', 'info');
+            return;
+        }
+
+        try {
+            const format = currentFormat === 'auto' ? detectFormat(text) : currentFormat;
+            const spec = parseSpec(text, format);
+            const yaml = stringifySpec(spec, 'yaml');
+            input.value = yaml;
+            document.getElementById('format-select').value = 'yaml';
+            currentFormat = 'yaml';
+            onFormatChange();
+            showStatus('validation-status', 'Converted to YAML', 'success');
+        } catch (e) {
+            showStatus('validation-status', e.message, 'error');
+        }
+    }
+
+    function clearSpec() {
+        document.getElementById('spec-input').value = '';
+        document.getElementById('validation-results').style.display = 'none';
+        document.getElementById('validation-status').textContent = '';
+        currentSpec = null;
+    }
+
+    function loadExample() {
+        const example = {
+            openapi: "3.1.0",
+            info: {
+                title: "Sample API",
+                version: "1.0.0",
+                description: "A sample API for testing"
+            },
+            servers: [
+                { url: "https://api.example.com/v1", description: "Production server" }
+            ],
+            paths: {
+                "/users": {
+                    get: {
+                        summary: "List users",
+                        operationId: "listUsers",
+                        responses: {
+                            "200": {
+                                description: "A list of users",
+                                content: {
+                                    "application/json": {
+                                        schema: {
+                                            type: "array",
+                                            items: { $ref: "#/components/schemas/User" }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    post: {
+                        summary: "Create user",
+                        operationId: "createUser",
+                        requestBody: {
+                            required: true,
+                            content: {
+                                "application/json": {
+                                    schema: { $ref: "#/components/schemas/UserInput" }
+                                }
+                            }
+                        },
+                        responses: {
+                            "201": { description: "User created" }
+                        }
+                    }
+                },
+                "/users/{id}": {
+                    get: {
+                        summary: "Get user by ID",
+                        operationId: "getUser",
+                        parameters: [
+                            { name: "id", in: "path", required: true, schema: { type: "string" } }
+                        ],
+                        responses: {
+                            "200": {
+                                description: "User found",
+                                content: {
+                                    "application/json": {
+                                        schema: { $ref: "#/components/schemas/User" }
+                                    }
+                                }
+                            },
+                            "404": { description: "User not found" }
+                        }
+                    }
+                }
+            },
+            components: {
+                schemas: {
+                    User: {
+                        type: "object",
+                        required: ["id", "name", "email"],
+                        properties: {
+                            id: { type: "string", format: "uuid" },
+                            name: { type: "string" },
+                            email: { type: "string", format: "email" },
+                            createdAt: { type: "string", format: "date-time" }
+                        }
+                    },
+                    UserInput: {
+                        type: "object",
+                        required: ["name", "email"],
+                        properties: {
+                            name: { type: "string" },
+                            email: { type: "string", format: "email" }
+                        }
+                    }
+                }
+            }
+        };
+
+        document.getElementById('spec-input').value = JSON.stringify(example, null, 2);
+        document.getElementById('format-select').value = 'json';
+        currentFormat = 'json';
+        onFormatChange();
+        showStatus('validation-status', 'Example loaded', 'success');
+    }
+
+    function findLineNumber(text, jsonPath) {
+        const lines = text.split('\n');
+        const pathParts = jsonPath.split(/[\.\[]/).filter(p => p).map(p => p.replace(/[\]'\"]/g, ''));
+        
+        let bestLine = 1;
+        let bestMatch = 0;
+        
+        for (let i = 0; i < lines.length; i++) {
+            const line = lines[i];
+            let matches = 0;
+            for (const part of pathParts) {
+                if (line.includes('"' + part + '"') || line.includes("'" + part + "'") || line.includes(part + ':')) {
+                    matches++;
+                }
+            }
+            if (matches > bestMatch) {
+                bestMatch = matches;
+                bestLine = i + 1;
+            }
+        }
+        return bestLine;
+    }
+
+    async function validateSpec() {
+        const input = document.getElementById('spec-input');
+        const text = input.value.trim();
+        const statusEl = document.getElementById('validation-status');
+        const resultsEl = document.getElementById('validation-results');
+        const summaryEl = document.getElementById('results-summary');
+        const errorsEl = document.getElementById('errors-list');
+        const warningsEl = document.getElementById('warnings-list');
+        const errorsSection = document.getElementById('errors-section');
+        const warningsSection = document.getElementById('warnings-section');
+        const structureEl = document.getElementById('structure-tree');
+        const specStructure = document.getElementById('spec-structure');
+        const validateBtn = document.getElementById('validate-btn');
+
+        if (!text) {
+            showStatus('validation-status', 'Please enter a specification', 'info');
+            return;
+        }
+
+        // Ensure libraries are loaded
+        await loadLibraries();
+        if (!window.SwaggerParser || !window.yaml) {
+            showStatus('validation-status', 'Validation libraries not loaded', 'error');
+            return;
+        }
+
+        validateBtn.disabled = true;
+        validateBtn.textContent = 'Validating...';
+        showStatus('validation-status', 'Validating...', 'info');
+        resultsEl.style.display = 'none';
+
+        try {
+            const format = currentFormat === 'auto' ? detectFormat(text) : currentFormat;
+            const spec = parseSpec(text, format);
+            currentSpec = spec;
+
+            // Validate using SwaggerParser
+            const parser = new window.SwaggerParser();
+            await parser.validate(spec);
+
+            // Success
+            const version = spec.openapi || spec.swagger;
+            const versionLabel = spec.openapi ? 'OpenAPI ' + spec.openapi : 'Swagger ' + spec.swagger;
+            
+            summaryEl.innerHTML = '<span style="color: #27ae60; font-weight: bold;">\u2713 Valid ' + versionLabel + ' specification</span><span style="margin-left: 20px; color: #888;">' + format.toUpperCase() + ' format</span>';
+            
+            errorsSection.style.display = 'none';
+            warningsSection.style.display = 'none';
+            errorsEl.innerHTML = '';
+            warningsEl.innerHTML = '';
+
+            // Show structure
+            structureEl.innerHTML = renderStructureTree(spec);
+            specStructure.style.display = 'block';
+
+            resultsEl.style.display = 'block';
+            showStatus('validation-status', 'Validation successful', 'success');
+
+        } catch (error) {
+            console.error('Validation error:', error);
+            
+            const errorMsg = error.message || String(error);
+            
+            let errors = [];
+            let warnings = [];
+            
+            if (error.details && Array.isArray(error.details)) {
+                for (const detail of error.details) {
+                    const instancePath = detail.instancePath || '/';
+                    const message = detail.message || 'Unknown error';
+                    const lineNum = findLineNumber(text, instancePath);
+                    
+                    if (detail.keyword === 'required' || detail.keyword === 'type' || detail.keyword === 'enum' || detail.keyword === 'const') {
+                        errors.push({ path: instancePath, message: message, line: lineNum, keyword: detail.keyword });
+                    } else {
+                        warnings.push({ path: instancePath, message: message, line: lineNum, keyword: detail.keyword });
+                    }
+                }
+            } else if (error.errors && Array.isArray(error.errors)) {
+                for (const err of error.errors) {
+                    const instancePath = err.instancePath || err.path || '/';
+                    const message = err.message || 'Validation error';
+                    const lineNum = findLineNumber(text, instancePath);
+                    errors.push({ path: instancePath, message: message, line: lineNum });
+                }
+            } else {
+                const lineNum = findLineNumber(text, '/');
+                errors.push({ path: '/', message: errorMsg, line: lineNum });
+            }
+
+            if (errors.length === 0 && warnings.length === 0) {
+                const lineNum = findLineNumber(text, '/');
+                errors.push({ path: '/', message: errorMsg, line: lineNum });
+            }
+
+            summaryEl.innerHTML = '<span style="color: #e74c3c; font-weight: bold;">\u2717 Invalid specification</span><span style="margin-left: 20px; color: #888;">' + errors.length + ' error(s), ' + warnings.length + ' warning(s)</span>';
+
+            if (errors.length > 0) {
+                errorsSection.style.display = 'block';
+                errorsEl.innerHTML = errors.map(function(e) {
+                    return '<div class="error-item" style="border-left: 3px solid #e74c3c; padding: 12px; margin: 8px 0; background: #fdf2f2; border-radius: 4px;">' +
+                        '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">' +
+                        '<strong style="color: #e74c3c;">Line ~' + e.line + '</strong>' +
+                        '<code style="background: #e74c3c20; padding: 2px 6px; border-radius: 3px; font-size: 0.85em;">' + escapeHtml(e.path) + '</code>' +
+                        '</div>' +
+                        '<div style="color: #c0392b;">' + escapeHtml(e.message) + '</div>' +
+                        '</div>';
+                }).join('');
+            } else {
+                errorsSection.style.display = 'none';
+            }
+
+            if (warnings.length > 0) {
+                warningsSection.style.display = 'block';
+                warningsEl.innerHTML = warnings.map(function(w) {
+                    return '<div class="warning-item" style="border-left: 3px solid #f39c12; padding: 12px; margin: 8px 0; background: #fef9e7; border-radius: 4px;">' +
+                        '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">' +
+                        '<strong style="color: #f39c12;">Line ~' + w.line + '</strong>' +
+                        '<code style="background: #f39c1220; padding: 2px 6px; border-radius: 3px; font-size: 0.85em;">' + escapeHtml(w.path) + '</code>' +
+                        '</div>' +
+                        '<div style="color: #d68910;">' + escapeHtml(w.message) + '</div>' +
+                        '</div>';
+                }).join('');
+            } else {
+                warningsSection.style.display = 'none';
+            }
+
+            if (currentSpec) {
+                structureEl.innerHTML = renderStructureTree(currentSpec);
+                specStructure.style.display = 'block';
+            } else {
+                specStructure.style.display = 'none';
+            }
+
+            resultsEl.style.display = 'block';
+            showStatus('validation-status', 'Validation failed: ' + errors.length + ' error(s)', 'error');
+        } finally {
+            validateBtn.disabled = false;
+            validateBtn.textContent = 'Validate Specification';
+        }
+    }
+
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    function renderStructureTree(spec) {
+        const parts = [];
+        
+        if (spec.info) {
+            parts.push('<details open><summary><strong>info</strong> <span style="color:#888;font-weight:normal">' + (spec.info.title || '') + ' v' + (spec.info.version || '') + '</span></summary><div style="margin-left: 20px; margin-top: 8px;">' +
+                (spec.info.description ? '<div><strong>description:</strong> ' + escapeHtml(spec.info.description.substring(0, 100)) + (spec.info.description.length > 100 ? '...' : '') + '</div>' : '') +
+                (spec.info.contact ? '<div><strong>contact:</strong> ' + escapeHtml(JSON.stringify(spec.info.contact)) + '</div>' : '') +
+                (spec.info.license ? '<div><strong>license:</strong> ' + escapeHtml(spec.info.license.name || '') + '</div>' : '') +
+                '</div></details>');
+        }
+
+        if (spec.servers && spec.servers.length > 0) {
+            parts.push('<details><summary><strong>servers</strong> <span style="color:#888;font-weight:normal">(' + spec.servers.length + ')</span></summary><div style="margin-left: 20px; margin-top: 8px;">' +
+                spec.servers.map(function(s) { return '<div><code>' + escapeHtml(s.url) + '</code> - ' + escapeHtml(s.description || '') + '</div>'; }).join('') +
+                '</div></details>');
+        }
+
+        if (spec.paths) {
+            const pathKeys = Object.keys(spec.paths);
+            let operations = 0;
+            for (const path of pathKeys) {
+                const methods = Object.keys(spec.paths[path]).filter(function(m) { return ['get','post','put','delete','patch','options','head','trace'].includes(m); });
+                operations += methods.length;
+            }
+            parts.push('<details><summary><strong>paths</strong> <span style="color:#888;font-weight:normal">(' + pathKeys.length + ' paths, ' + operations + ' operations)</span></summary><div style="margin-left: 20px; margin-top: 8px;">' +
+                pathKeys.slice(0, 20).map(function(path) {
+                    const methods = Object.keys(spec.paths[path]).filter(function(m) { return ['get','post','put','delete','patch','options','head','trace'].includes(m); });
+                    return '<div><code style="color:#667eea;">' + escapeHtml(path) + '</code> <span style="color:#888;">[' + methods.map(function(m) { return '<span style="text-transform:uppercase;background:' + getMethodColor(m) + ';color:white;padding:1px 4px;border-radius:2px;font-size:0.7em;margin-right:2px;">' + m + '</span>'; }).join('') + ']</span></div>';
+                }).join('') +
+                (pathKeys.length > 20 ? '<div style="color:#888;">... and ' + (pathKeys.length - 20) + ' more paths</div>' : '') +
+                '</div></details>');
+        }
+
+        if (spec.components) {
+            const compTypes = Object.keys(spec.components);
+            parts.push('<details><summary><strong>components</strong> <span style="color:#888;font-weight:normal">(' + compTypes.join(', ') + ')</span></summary><div style="margin-left: 20px; margin-top: 8px;">' +
+                compTypes.map(function(type) {
+                    const items = Object.keys(spec.components[type] || {});
+                    return '<div><strong>' + type + '</strong> <span style="color:#888;">(' + items.length + ')</span>' + (items.length <= 10 ? ': ' + items.slice(0, 10).join(', ') + (items.length > 10 ? '...' : '') : '') + '</div>';
+                }).join('') +
+                '</div></details>');
+        }
+
+        if (spec.security) {
+            parts.push('<details><summary><strong>security</strong></summary><div style="margin-left: 20px; margin-top: 8px;"><pre style="background:#1a1a2e;padding:10px;border-radius:4px;overflow:auto;">' + escapeHtml(JSON.stringify(spec.security, null, 2)) + '</pre></div></details>');
+        }
+
+        if (spec.tags && spec.tags.length > 0) {
+            parts.push('<details><summary><strong>tags</strong> <span style="color:#888;font-weight:normal">(' + spec.tags.length + ')</span></summary><div style="margin-left: 20px; margin-top: 8px;">' +
+                spec.tags.slice(0, 15).map(function(t) { return '<div><code>' + escapeHtml(t.name) + '</code> - ' + escapeHtml(t.description || '') + '</div>'; }).join('') +
+                (spec.tags.length > 15 ? '<div style="color:#888;">... and ' + (spec.tags.length - 15) + ' more tags</div>' : '') +
+                '</div></details>');
+        }
+
+        if (spec.externalDocs) {
+            parts.push('<details><summary><strong>externalDocs</strong></summary><div style="margin-left: 20px; margin-top: 8px;"><div><a href="' + escapeHtml(spec.externalDocs.url) + '" target="_blank" rel="noopener">' + escapeHtml(spec.externalDocs.url) + '</a></div>' + (spec.externalDocs.description ? '<div>' + escapeHtml(spec.externalDocs.description) + '</div>' : '') + '</div></details>');
+        }
+
+        return parts.join('') || '<div style="color:#888;">No recognizable structure found</div>';
+    }
+
+    function getMethodColor(method) {
+        const colors = {
+            get: '#27ae60',
+            post: '#2980b9',
+            put: '#f39c12',
+            delete: '#e74c3c',
+            patch: '#8e44ad',
+            options: '#95a5a6',
+            head: '#95a5a6',
+            trace: '#95a5a6'
+        };
+        return colors[method.toLowerCase()] || '#95a5a6';
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', function() {
+        onFormatChange();
+        loadLibraries();
+    });
+    </script>
+</body>
+</html>

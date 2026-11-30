@@ -3,7 +3,7 @@
   "description": "Free collection of browser-based developer tools. No signup, no tracking, all client-side.",
   "version": "1.0.0",
   "homepage": "https://tools.scoreroute.com/",
-  "tool_count": 402,
+  "tool_count": 403,
   "categories": [
     "ai-language",
     "calculators",
@@ -2834,6 +2834,13 @@
       "category": "generators",
       "markdown_url": "https://tools.scoreroute.com/tools/regex-generator/.md",
       "description": "Free AI Regex Generator. Describe needs in plain English, get working regex with explanation. Test and copy instantly..."
+    },
+    {
+      "name": "OpenAPI Validator - Validate Swagger/OpenAPI Specs Online",
+      "url": "https://tools.scoreroute.com/tools/openapi-validator/",
+      "category": "formatters",
+      "markdown_url": "https://tools.scoreroute.com/tools/openapi-validator/.md",
+      "description": "Free OpenAPI/Swagger validator. Validate OpenAPI 3.0/3.1 and Swagger 2.0 specs with detailed errors and line numbers...."
     }
   ],
   "skills": [
@@ -5650,6 +5657,13 @@
       "category": "generators",
       "markdown_url": "https://tools.scoreroute.com/tools/regex-generator/.md",
       "description": "Free AI Regex Generator. Describe needs in plain English, get working regex with explanation. Test and copy instantly..."
+    },
+    {
+      "name": "OpenAPI Validator - Validate Swagger/OpenAPI Specs Online",
+      "url": "https://tools.scoreroute.com/tools/openapi-validator/",
+      "category": "formatters",
+      "markdown_url": "https://tools.scoreroute.com/tools/openapi-validator/.md",
+      "description": "Free OpenAPI/Swagger validator. Validate OpenAPI 3.0/3.1 and Swagger 2.0 specs with detailed errors and line numbers...."
     }
   ]
 }
