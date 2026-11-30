@@ -76,7 +76,7 @@ TEMPLATE_LEAK=$(find . -path ./node_modules -prune -o -path ./.git -prune -o -pa
         # does not implement interval expressions, so the name check silently
         # never matched there and the whole template-secret rule was vacuous.
         # [A-Z][A-Z0-9_][A-Z0-9_]+ is the same shape (a name of 3+ chars).
-        if (line !~ /^[A-Z][A-Z0-9_][A-Z0-9_]+[[:space:]]*=/) next
+        if (line !~ /^[A-Z][A-Z0_9_][A-Z0-9_]+[[:space:]]*=/) next
         sub(/^[^=]*=[[:space:]]*/, "", line)
         gsub(/[[:space:]"'"'"']+$/, "", line)
         if (line == "") next
@@ -94,9 +94,9 @@ fi
 echo "[build] no template file carries a live value"
 
 # manifest.txt is the tool source of truth; HTML entities in it ship literally.
-if grep -qE '&amp;|&lt;|&gt;|&quot;' manifest.txt; then
+if grep -qE '&[a-zA-Z]+;|#[0-9]+;|#x[0-9a-fA-F]+;' manifest.txt; then
   echo "[build] ERROR: refusing to build, manifest.txt contains HTML entities."
-  grep -nE '&amp;|&lt;|&gt;|&quot;' manifest.txt | sed 's/^/    /'
+  grep -nE '&[a-zA-Z]+;|#[0-9]+;|#x[0-9a-fA-F]+;' manifest.txt | sed 's/^/    /'
   exit 1
 fi
 echo "[build] manifest.txt entity check OK"
@@ -141,6 +141,8 @@ tar -cf - \
   --exclude=./.env --exclude=./.dev.vars \
   . | tar -xf - -C dist
 
+date +"%H:%M:%S after tar"
+
 # The harness (BUG-309 / BUG-482 / BUG-484 / BUG-487): 68+ root-level test
 # scripts, the tracked test-scripts/ directory and the test-results/ artifacts
 # were all published with HTTP 200. Crawl-budget waste, and /api/test was an
@@ -153,27 +155,28 @@ rm -f dist/test-*.js dist/test-*.html dist/test-*.txt \
 
 # The autonomous-signup helpers are operator tooling (mailbox IMAP/SMTP, Playwright
 # signup). They live under tools/ but are not tools: they are not in manifest.txt,
-# they carry the mailbox address, and they read the local credential store. They
+# they carry the box address, and they read the local credential store. They
 # stayed in the repo because the operator still uses them; they must not ship.
 rm -rf dist/tools/_autonomous-resources
 
 # The IndexNow submitter is an operator script (the GitHub workflow runs it from the repo) and
 # _autonomous-resources/ holds deai staging output (rewritten copy that no page reads). Neither
 # is site content, and both were served publicly (HTTP 200) because the upload set is the whole
-# working tree. The IndexNow KEY file next to it (f0ed603a….txt) stays public on purpose.
+# working tree. The IndexNow KEY file next to it (f0ed603a....txt) stays public on purpose.
 rm -f dist/indexnow-submit.sh
 rm -rf dist/_autonomous-resources
 
 # src/ is the source of a SEPARATE Worker (devtools-hub-api-proxy) that is deployed
 # on its own; it is not a page of this site. squirrel.toml is the crawler's local
 # config, README.md is the repository readme. None of them is site content — they
-# shipped only because the upload set is the working tree.
+# shipped only because the upload set is the whole working tree.
 rm -rf dist/src
 rm -f dist/squirrel.toml dist/README.md dist/wrangler.worker.toml
 
 # ------------------------------------------------------------- assertions ----
 # The build succeeded but the site is broken is the failure mode that hurts, so
 # the shapes that matter are asserted here instead of being noticed by a visitor.
+date +"%H:%M:%S before final assertions"
 for f in index.html sitemap.xml llms.txt llms-full.txt tool-dates.json robots.txt manifest.txt \
          .well-known/agent-skills/index.json .well-known/mcp/server-card.json; do
   if [ ! -s "dist/$f" ]; then
