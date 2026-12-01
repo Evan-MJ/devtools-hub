@@ -60,7 +60,7 @@
                 </div>
                 <textarea id="json-output" readonly placeholder="Output..." aria-label="Output"></textarea>
                 <div id="json-status" class="status"></div>
-                <button onclick="copyToClipboard('json-output')" class="copy-btn">Copy Output</button>
+                <button onclick="copyToClipboard('json-output', this)" class="copy-btn">Copy Output</button>
             </div>
 
             <div class="info-section">
@@ -202,12 +202,14 @@
             document.getElementById('json-status').textContent = '';
             document.getElementById('json-status').className = 'status';
         }
-        function copyToClipboard(id) {
+        function copyToClipboard(id, btn) {
             const e = document.getElementById(id);
-            if (e && e.value) navigator.clipboard.writeText(e.value).then(function() {
-                const b = document.activeElement;
-                if (b && b.tagName === 'BUTTON') { const t = b.textContent; b.textContent = 'Copied!'; setTimeout(function() { b.textContent = t; }, 1200); }
-            }).catch(function(){});
+            if (e && e.value) {
+                const button = btn || document.activeElement;
+                navigator.clipboard.writeText(e.value).then(function() {
+                    if (button && button.tagName === 'BUTTON') { const t = button.textContent; button.textContent = 'Copied!'; setTimeout(function() { button.textContent = t; }, 1200); }
+                }).catch(function(){});
+            }
         }
         function loadJSONExample() {
             const example = '{\n  "name": "John Doe",\n  "age": 30,\n  "city": "New York",\n  "skills": ["JavaScript", "Python", "TypeScript"],\n  "address": {\n    "street": "123 Main St",\n    "zipcode": "10001"\n  },\n  "isActive": true,\n  "lastLogin": "2026-01-15T10:30:00Z"\n}';

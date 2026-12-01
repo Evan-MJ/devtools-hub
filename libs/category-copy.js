@@ -86,6 +86,23 @@ export const CAT_NOUNS = {
     'ai-language': 'AI language tools'
 };
 
+// Category order — single source of truth for the 11 categories' display order.
+// Used by index.js (homepage), [[catchall]].js (tools index & category pages),
+// llms.txt.js, and any other surface that lists categories.
+export const CAT_ORDER = [
+  ['formatters', 'Code Formatters'],
+  ['calculators', 'Calculators'],
+  ['generators', 'Generators'],
+  ['converters', 'Converters'],
+  ['media', 'Media Tools'],
+  ['network', 'Network Tools'],
+  ['code-testing', 'Code Testing'],
+  ['pdf-tools', 'PDF Tools'],
+  ['life', 'Daily Life'],
+  ['finance', 'Money & Markets'],
+  ['ai-language', 'AI Language']
+];
+
 // Differentiated meta descriptions for each category page (120-155 chars).
 // Each includes the category's top 3 core tools + primary use case to improve CTR.
 // Used by [[catchall]].js for category page meta/og/twitter description.
@@ -96,13 +113,13 @@ export const CAT_META_DESCRIPTIONS = {
   'calculators': 'Calculate loans, BMI, dates, percentages. Scientific, unit converter, loan payments — no signup, instant. Browse all 42 free online calculators.',
   'generators': 'Generate passwords, QR codes, UUIDs, hashes, cron, citations, barcodes. 55 free generators, secure, browser-only. Browse all 55 free online generators.',
   'converters': 'Convert units, currencies, time zones, colors, cases, file formats. 47 converters, JSON-CSV, Base64, color picker. Browse all 47 free online converters.',
-  'media': 'Compress, convert, crop, resize, edit images, video, audio. Image Compressor, Video Merger, Audio Joiner. 74 tools, browser-based, private. Browse all 74 free online media tools.',
+  'media': 'Compress, convert, crop, resize images, video, audio. Image Compressor, Video Merger, Audio Joiner. 74 tools. Browse all 74 free online media tools.',
   'network': 'DNS lookup, WHOIS, SSL check, IP lookup, email verify, speed test. 27 tools, client-side, live endpoints. Browse all 27 free online network tools.',
-  'code-testing': 'Test regex, JWT tokens, grammar, text diffs, math, typing speed. 20 tools for debugging, validation, no upload. Browse all 20 free online code testing tools.',
-  'pdf-tools': 'Merge, split, compress, sign, redact, convert, watermark PDFs. PDF Merger, Splitter, Compressor — 25 tools, browser-only. Browse all 25 free online PDF tools.',
-  'life': 'Weather, world clock, stopwatch, timer, holidays, astronomy, age, BMI, baby percentile. 37 utilities, real planetary data. Browse all 37 free online everyday utilities.',
-  'finance': 'Live stock, crypto, gold, currency prices plus loan, mortgage, APR calculators. Real-time market data, 24 tools, no signup. Browse all 24 free online finance tools.',
-  'ai-language': 'Translate, paraphrase, detect AI text, generate citations, build resumes, chat with LLMs. 38 AI tools, multi-model fallback, browser privacy. Browse all 38 free online AI language tools.'
+  'code-testing': 'Test regex, JWT, grammar, text diffs, math, typing. 20 tools for debugging, validation, no upload. Browse all 20 free online code testing tools.',
+  'pdf-tools': 'Merge, split, compress, sign, redact, convert PDFs. PDF Merger, Splitter, Compressor — 25 browser-only tools. Browse all 25 free online PDF tools.',
+  'life': 'Weather, world clock, stopwatch, timer, holidays, astronomy. 37 utilities, real planetary data. Browse all 37 free online everyday utilities.',
+  'finance': 'Live stock, crypto, gold, currency prices plus loan, mortgage, APR calculators. Real-time data, 24 tools. Browse all 24 free online finance tools.',
+  'ai-language': 'Translate, paraphrase, detect AI text, cite sources, build resumes, chat LLMs. 38 AI tools, private. Browse all 38 free online AI language tools.'
 };
 
 // BUG-359: cut at the last SENTENCE boundary inside `max`, not the last word.

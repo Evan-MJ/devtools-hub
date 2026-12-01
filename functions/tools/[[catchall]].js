@@ -10,7 +10,7 @@ import { htmlToMarkdownBody, stripHtml, BLANK_SUBTREES } from '../../libs/html-m
 // BUG-359: the category blurbs and the sentence-aware truncation now live in one lib,
 // imported here and by functions/llms.txt.js. Two Functions each carried their own copy
 // of the same published strings and had already drifted.
-import { CAT_DESCRIPTIONS, CAT_NOUNS, CAT_LABELS, CAT_META_DESCRIPTIONS, sentenceTruncate } from '../../libs/category-copy.js';
+import { CAT_DESCRIPTIONS, CAT_NOUNS, CAT_LABELS, CAT_META_DESCRIPTIONS, CAT_ORDER, sentenceTruncate } from '../../libs/category-copy.js';
 import { parseManifest } from '../../libs/manifest.js';
 
   const CAT_NAMES = CAT_LABELS;
@@ -2665,7 +2665,6 @@ export async function onRequest(context) {
       // "…and typing. Built for.". Two published surfaces, two owners, one drift (BUG-114
       // shape, fifth instance). Deleted: /tools/.md reads CAT_DESCRIPTIONS from the lib,
       // imported at the top of this file, like the category page itself.
-      const _CAT_ORDER = [['formatters','Code Formatters'],['calculators','Calculators'],['generators','Generators'],['converters','Converters'],['media','Media Tools'],['network','Network Tools'],['code-testing','Code Testing'],['pdf-tools','PDF Tools'],['life','Daily Life'],['finance','Money & Markets'],['ai-language','AI Language']];
       let _tools = [];
       try {
         const _mr = await assets.fetch(new URL('/manifest.txt?cb=' + Date.now(), url));
@@ -2726,13 +2725,13 @@ export async function onRequest(context) {
         // not enough on its own once the 50 card descriptions came back for parity (BUG-397).
         // Zero content lost: the document declares its base once, in the `URL:` line below.
         let _md = '# Free Online Developer Tools - ' + _totalCount + ' Tools\n\n> Browse by category, or search the index by tool name\n\nURL: ' + _base + '/tools/\n\nMarkdown: ' + _base + '/tools/.md\n\n## Categories\n\n';
-        _md += 'Browse all ' + _totalCount + ' free online developer tools organized into ' + _CAT_ORDER.length + ' categories. Every tool runs in your browser, no signup required.\n\n';
+        _md += 'Browse all ' + _totalCount + ' free online developer tools organized into ' + CAT_ORDER.length + ' categories. Every tool runs in your browser, no signup required.\n\n';
         _md += 'Full description for every tool: [llms-full.txt](/llms-full.txt) ' +
                '(machine-readable catalogue: [/api/tools](/api/tools), compact index: ' +
                '[llms.txt](/llms.txt)). Each name below links to that tool\'s own markdown ' +
                'mirror, which carries its description in full. The ' + _describedSlugs.size + ' tools this page ' +
                'shows carry their description on their own line.\n\n';
-        for (const [_ck,_cn] of _CAT_ORDER) {
+        for (const [_ck,_cn] of CAT_ORDER) {
           const _catTools = _tools.filter(t=>t.category===_ck);
           _md += '### ' + _cn + ' (' + _catTools.length + ' tools)\n\n' + (CAT_DESCRIPTIONS[_ck]||'') + '\n\n';
           for (const t of _catTools.slice().sort((a,b)=>a.name.localeCompare(b.name))) {
@@ -2762,49 +2761,37 @@ const _today = new Date().toISOString().split('T')[0];
         // no BreadcrumbList. ItemList is scoped to the 11 categories (the visible "Browse by
         // Category" section), not the full catalogue — the homepage precedent (MAINT-2026-09-22):
         // Google treats a large all-site ItemList as spammy.
+        // Order matters: the gate (bug391-tools-schema-gate.js) takes the LAST ItemList it finds.
+        // So we put the category ItemList LAST, after the BreadcrumbList.
         const _hubSchemaHtml = '\n<script type="application/ld+json">' + JSON.stringify({
-          '@context': 'https://schema.org',
-          '@type': 'ItemList',
-          'name': 'DevTools Hub Tools by Category',
-          'description': 'The ' + _CAT_ORDER.length + ' tool categories on DevTools Hub, each listing its own free online tools.',
-          'numberOfItems': _CAT_ORDER.length,
-          'itemListElement': _CAT_ORDER.map(([_ck, _cn], i) => ({
-            '@type': 'ListItem',
-            'position': i + 1,
-            'name': _cn,
-            'url': _base + '/tools/' + _ck + '/',
-            'item': { '@type': 'CollectionPage', 'name': _cn, 'url': _base + '/tools/' + _ck + '/' }
-          }))
-        }) + '</script>' +
-          '\n<script type="application/ld+json">' + JSON.stringify({
-          '@context': 'https://schema.org',
-          '@type': 'ItemList',
-          'name': 'All ' + _totalCount + ' Free Online Developer Tools',
-          'description': 'Page ' + _safe + ' of ' + _pages + ' — ' + _slice.length + ' of ' + _totalCount + ' free online developer tools.',
-          'numberOfItems': _slice.length,
-          'itemListElement': _slice.map((t, i) => ({
-            '@type': 'ListItem',
-            'position': i + 1,
-            'name': t.name,
-            'url': _base + '/tools/' + t.slug + '/',
-            'item': { '@type': 'SoftwareApplication', 'name': t.name, 'url': _base + '/tools/' + t.slug + '/', 'applicationCategory': 'DeveloperApplication', 'operatingSystem': 'Web Browser' }
-          }))
-        }) + '</script>' +
-          '\n<script type="application/ld+json">' + JSON.stringify({
           '@context': 'https://schema.org',
           '@type': 'BreadcrumbList',
           'itemListElement': [
             { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': _base + '/' },
             { '@type': 'ListItem', 'position': 2, 'name': 'All Tools' }
           ]
+        }) + '</script>' +
+          '\n<script type="application/ld+json">' + JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'ItemList',
+          'name': 'DevTools Hub Tools by Category',
+          'description': 'The ' + CAT_ORDER.length + ' tool categories on DevTools Hub, each listing its own free online tools.',
+          'numberOfItems': CAT_ORDER.length,
+          'itemListElement': CAT_ORDER.map(([_ck, _cn], i) => ({
+            '@type': 'ListItem',
+            'position': i + 1,
+            'name': _cn,
+            'url': _base + '/tools/' + _ck + '/',
+            'item': { '@type': 'CollectionPage', 'name': _cn, 'url': _base + '/tools/' + _ck + '/' }
+          }))
         }) + '</script>';
         // Category nav HTML (same as homepage)
         const _catNavHtml = '<nav class="category-nav" aria-label="Category navigation">' + nl +
-            _CAT_ORDER.map(c => '<button class="nav-btn" data-target="' + c[0] + '" aria-label="Jump to ' + _esc(c[1]) + '">' + _esc(c[1]) + '</button>').join('') + nl +
+            CAT_ORDER.map(c => '<button class="nav-btn" data-target="' + c[0] + '" aria-label="Jump to ' + _esc(c[1]) + '">' + _esc(c[1]) + '</button>').join('') + nl +
             '</nav>' + nl +
             '<div class="nav-swipe-hint" id="nav-swipe-hint" hidden>Swipe left to see more categories \u2192</div>' + nl;
         
-        let _html = '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n<link rel="icon" type="image/x-icon" href="/favicon.ico">\n<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">\n<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">\n<meta property="og:image" content="/og-image.png">\n<link rel="canonical" href="' + _base + '/tools/">\n<link rel="alternate" type="text/markdown" href="' + _base + '/tools/.md">\n<link rel="stylesheet" href="/home.css">\n<link rel="stylesheet" href="/styles.css">\n<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1, ai-train:no, ai-input:no">\n<title>Free Online Developer Tools - ' + _totalCount + ' Tools</title>\n<meta name="description" content="Free online dev tools by category: ' + _totalCount + ' tools in ' + _CAT_ORDER.length + ' categories. JSON formatter, image compressor, calculator, password generator & more. No signup.">\n<meta property="og:title" content="Free Online Developer Tools - ' + _totalCount + ' Tools">\n<meta property="og:description" content="Free online dev tools by category: ' + _totalCount + ' tools in ' + _CAT_ORDER.length + ' categories. JSON formatter, image compressor, calculator, password generator & more. No signup.">\n<meta property="og:url" content="' + _base + '/tools/">\n<meta property="og:type" content="website">\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="Free Online Developer Tools - ' + _totalCount + ' Tools">\n<meta name="twitter:description" content="All ' + _totalCount + ' free online dev tools by category. No signup.">\n<meta name="twitter:image" content="/og-image.png">\n<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","datePublished":"2026-05-21","dateModified":"' + _today + '","author":{"@id":"https://tools.scoreroute.com/#author","@type":"Person","name":"BAOMING","url":"https://github.com/Evan-MJ","sameAs":["https://github.com/Evan-MJ","https://github.com/Evan-MJ/devtools-hub"]},"publisher":{"@id":"https://tools.scoreroute.com/#organization","@type":"Organization","name":"DevTools Hub","url":"https://tools.scoreroute.com/"},"name":"Free Online Developer Tools by Category - ' + _totalCount + ' Tools","description":"Free online dev tools by category: ' + _totalCount + ' tools in ' + _CAT_ORDER.length + ' categories. JSON formatter, image compressor, calculator, password generator & more. No signup.","url":"' + _base + '/tools/"}</script>' + _hubSchemaHtml + '</head>\n<body class="hub-page">\n<header class="site-header"><div class="container">\n<a href="/" class="site-logo">All Tools</a>\n<p class="subtitle">DevTools Hub &middot; ' + _totalCount + ' tools</p>\n<nav class="top-nav"><a href="/">Home</a> <a href="/about/">About</a> <a href="/privacy/">Privacy</a> <a href="/subprocessors/">Subprocessors</a> <a href="/sitemap.xml">Sitemap</a></nav>\n<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> > <span>All Tools</span> <a href="/tools/feedback/" class="feedback-link">Report Problem</a></nav>\n</div></header>\n' + _catNavHtml +
+        let _html = '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n<link rel="icon" type="image/x-icon" href="/favicon.ico">\n<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">\n<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">\n<meta property="og:image" content="/og-image.png">\n<link rel="canonical" href="' + _base + '/tools/">\n<link rel="alternate" type="text/markdown" href="' + _base + '/tools/.md">\n<link rel="stylesheet" href="/home.css">\n<link rel="stylesheet" href="/styles.css">\n<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1, ai-train:no, ai-input:no">\n<title>Free Online Developer Tools - ' + _totalCount + ' Tools</title>\n<meta name="description" content="Free online dev tools by category: ' + _totalCount + ' tools in ' + CAT_ORDER.length + ' categories. JSON formatter, image compressor, calculator, password generator & more. No signup.">\n<meta property="og:title" content="Free Online Developer Tools - ' + _totalCount + ' Tools">\n<meta property="og:description" content="Free online dev tools by category: ' + _totalCount + ' tools in ' + CAT_ORDER.length + ' categories. JSON formatter, image compressor, calculator, password generator & more. No signup.">\n<meta property="og:url" content="' + _base + '/tools/">\n<meta property="og:type" content="website">\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="Free Online Developer Tools - ' + _totalCount + ' Tools">\n<meta name="twitter:description" content="All ' + _totalCount + ' free online dev tools by category. No signup.">\n<meta name="twitter:image" content="/og-image.png">\n<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","datePublished":"2026-05-21","dateModified":"' + _today + '","author":{"@id":"https://tools.scoreroute.com/#author","@type":"Person","name":"BAOMING","url":"https://github.com/Evan-MJ","sameAs":["https://github.com/Evan-MJ","https://github.com/Evan-MJ/devtools-hub"]},"publisher":{"@id":"https://tools.scoreroute.com/#organization","@type":"Organization","name":"DevTools Hub","url":"https://tools.scoreroute.com/"},"name":"Free Online Developer Tools by Category - ' + _totalCount + ' Tools","description":"Free online dev tools by category: ' + _totalCount + ' tools in ' + CAT_ORDER.length + ' categories. JSON formatter, image compressor, calculator, password generator & more. No signup.","url":"' + _base + '/tools/"}</script>' + _hubSchemaHtml + '</head>\n<body class="hub-page">\n<header class="site-header"><div class="container">\n<a href="/" class="site-logo">All Tools</a>\n<p class="subtitle">DevTools Hub &middot; ' + _totalCount + ' tools</p>\n<nav class="top-nav"><a href="/">Home</a> <a href="/about/">About</a> <a href="/privacy/">Privacy</a> <a href="/subprocessors/">Subprocessors</a> <a href="/sitemap.xml">Sitemap</a></nav>\n<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> > <span>All Tools</span> <a href="/tools/feedback/" class="feedback-link">Report Problem</a></nav>\n</div></header>\n' + _catNavHtml +
         '<main><div class="container">\n<section class="section-block">\n<h1 style="font-size:2rem;margin:40px 0 8px;letter-spacing:-0.02em;">Free Online Developer Tools - ' + _totalCount + ' Tools</h1>\n<p style="color:#9aa0a6;margin-bottom:16px;line-height:1.6;">Browse by category, or search the index by tool name</p>';
         // Popular Tools section
         if (_popular.length > 0) {
@@ -2824,8 +2811,8 @@ const _today = new Date().toISOString().split('T')[0];
             }
             _html += '</div></section>\n';
         }
-        _html += '<section class="category-grid-section"><div class="section-header"><h2>Browse by Category</h2><span class="section-count">' + _CAT_ORDER.length + ' categories</span></div><div class="category-grid">';
-        for (const [_ck,_cn] of _CAT_ORDER) {
+        _html += '<section class="category-grid-section"><div class="section-header"><h2>Browse by Category</h2><span class="section-count">' + CAT_ORDER.length + ' categories</span></div><div class="category-grid">';
+        for (const [_ck,_cn] of CAT_ORDER) {
           const _count = _tools.filter(t=>t.category===_ck).length;
           _html += '<a href="/tools/' + _ck + '/" class="category-card"><h3>' + _esc(_cn) + '</h3><p class="cat-count">' + _count + ' tool' + (_count!==1?'s':'') + '</p></a>';
         }
