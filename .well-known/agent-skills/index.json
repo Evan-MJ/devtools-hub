@@ -3,7 +3,7 @@
   "description": "Free collection of browser-based developer tools. No signup, no tracking, all client-side.",
   "version": "1.0.0",
   "homepage": "https://tools.scoreroute.com/",
-  "tool_count": 403,
+  "tool_count": 404,
   "categories": [
     "ai-language",
     "calculators",
@@ -2841,6 +2841,13 @@
       "category": "formatters",
       "markdown_url": "https://tools.scoreroute.com/tools/openapi-validator/.md",
       "description": "Free OpenAPI/Swagger validator. Validate OpenAPI 3.0/3.1 and Swagger 2.0 specs with detailed errors and line numbers...."
+    },
+    {
+      "name": "EXIF Remover - Strip Photo Metadata & GPS Location Free",
+      "url": "https://tools.scoreroute.com/tools/exif-remover/",
+      "category": "media",
+      "markdown_url": "https://tools.scoreroute.com/tools/exif-remover/.md",
+      "description": "Free online EXIF remover. Strip all metadata or just GPS location from photos before sharing. 100% client-side, no up..."
     }
   ],
   "skills": [
@@ -5664,6 +5671,13 @@
       "category": "formatters",
       "markdown_url": "https://tools.scoreroute.com/tools/openapi-validator/.md",
       "description": "Free OpenAPI/Swagger validator. Validate OpenAPI 3.0/3.1 and Swagger 2.0 specs with detailed errors and line numbers...."
+    },
+    {
+      "name": "EXIF Remover - Strip Photo Metadata & GPS Location Free",
+      "url": "https://tools.scoreroute.com/tools/exif-remover/",
+      "category": "media",
+      "markdown_url": "https://tools.scoreroute.com/tools/exif-remover/.md",
+      "description": "Free online EXIF remover. Strip all metadata or just GPS location from photos before sharing. 100% client-side, no up..."
     }
   ]
 }

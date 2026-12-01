@@ -11,6 +11,7 @@ const PAGE_SIZE = 50;
 const nl = '\n';
 
 import { parseManifest } from '../libs/manifest.js';
+import { CAT_LABELS, CAT_ORDER } from '../libs/category-copy.js';
 
 function mdEscape(s) {
   return String(s == null ? '' : s).replace(/\|/g, '\\|').replace(/\n/g, ' ').trim();
@@ -472,6 +473,40 @@ export async function onRequest(context) {
     '</script>' + nl +
     '<script type="application/ld+json">' + nl +
     JSON.stringify(faqSchema) + nl +
+    '</script>' + nl +
+    // BUG-391: ItemList schema for all 11 categories (matching visible "Browse by Category" section).
+    // Each ListItem has a nested CollectionPage item so the category page's schema is resolvable
+    // from the index. Google accepts large ItemList when it mirrors visible page structure.
+    '<script type="application/ld+json">' + nl +
+    JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      'name': 'DevTools Hub Categories',
+      'description': 'All ' + CAT_ORDER.length + ' categories of free online developer tools on DevTools Hub.',
+      'numberOfItems': CAT_ORDER.length,
+      'itemListOrder': 'https://schema.org/ItemListOrderAscending',
+      'itemListElement': CAT_ORDER.map((cat, i) => ({
+        '@type': 'ListItem',
+        'position': i + 1,
+        'name': CAT_LABELS[cat] || cat,
+        'url': 'https://tools.scoreroute.com/tools/' + cat + '/',
+        'item': {
+          '@type': 'CollectionPage',
+          'url': 'https://tools.scoreroute.com/tools/' + cat + '/'
+        }
+      }))
+    }) + nl +
+    '</script>' + nl +
+    // BUG-391: BreadcrumbList for the tools index (Home > All Tools).
+    '<script type="application/ld+json">' + nl +
+    JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      'itemListElement': [
+        { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': 'https://tools.scoreroute.com/' },
+        { '@type': 'ListItem', 'position': 2, 'name': 'All Tools' }
+      ]
+    }) + nl +
     '</script>' + nl +
     // MAINT-2026-09-22: ItemList schema for "Popular Tools" (rich result eligibility + GEO citation).
     // Scoped to the curated Popular section only (≤ 8 items) — Google flags large ItemList with all
