@@ -585,6 +585,9 @@ section p, section li { color: #ccc; line-height: 1.6; }
           setStatus('Transcription complete! ' + (resp.segments ? resp.segments.length : 0) + ' segments detected.', 'success');
         } else {
           var errMsg = resp.error || ('HTTP ' + xhr.status);
+          if (errMsg.indexOf('could not be processed') !== -1 || errMsg.indexOf('valid audio') !== -1) {
+            errMsg = 'The file could not be processed. Please ensure it is a valid audio/video file (not empty or corrupted).';
+          }
           setStatus('Transcription failed: ' + errMsg, 'error');
         }
       } catch (e) {

@@ -102,6 +102,12 @@ async function callGroqWhisper(env, fileBlob, filename, mime, model, language, r
   }
   if (resp.status === 400) {
     var body = await resp.text().catch(function() { return ''; });
+    if (body.indexOf('could not process file') !== -1 || body.indexOf('valid media file') !== -1) {
+      throw new Error('The uploaded file could not be processed. Please ensure it is a valid audio/video file (not empty or corrupted) and try again.');
+    }
+    if (body.indexOf('Invalid file format') !== -1 || body.indexOf('Unsupported format') !== -1) {
+      throw new Error('Unsupported file format. Please use MP3, WAV, M4A, OGG, FLAC, AAC, WEBM, MP4, MOV, or AVI.');
+    }
     throw new Error('Groq validation error: ' + body.substring(0, 300));
   }
   if (!resp.ok) {
