@@ -1,6 +1,6 @@
 # DevTools Hub
 
-> 404 free developer tools across 11 categories. No signup, no tracking.
+> 405 free developer tools across 11 categories. No signup, no tracking.
 
 > Each tool has a markdown version at /tools/<slug>/.md for AI agents.
 
@@ -8,7 +8,7 @@
 
 ## Site
 
-- [Homepage](https://tools.scoreroute.com/): Browse all 404 free developer tools
+- [Homepage](https://tools.scoreroute.com/): Browse all 405 free developer tools
 - [Tools index](https://tools.scoreroute.com/tools/): All tools grouped by category
 - [Feedback & Bug Reports](https://tools.scoreroute.com/tools/feedback/): Submit feedback, report bugs, request features
 
@@ -346,6 +346,7 @@
 - [PDF Accessibility Checker - PDF/UA & WCAG](https://tools.scoreroute.com/tools/pdf-accessibility-checker/.md) [HTML](https://tools.scoreroute.com/tools/pdf-accessibility-checker/)
 - [PowerPoint to PDF Converter - Free PPTX to PDF Online](https://tools.scoreroute.com/tools/ppt-to-pdf/.md) [HTML](https://tools.scoreroute.com/tools/ppt-to-pdf/)
 - [PDF to Text Extractor - Free Online PDF Text Reader](https://tools.scoreroute.com/tools/pdf-to-text/.md) [HTML](https://tools.scoreroute.com/tools/pdf-to-text/)
+- [PDF to CSV Converter - Free Online PDF Tables to CSV](https://tools.scoreroute.com/tools/pdf-to-csv/.md) [HTML](https://tools.scoreroute.com/tools/pdf-to-csv/)
 
 ## Daily Life
 - [Astronomy Calendar - Moon Phases & Meteor Showers](https://tools.scoreroute.com/tools/astronomy-calendar/.md) [HTML](https://tools.scoreroute.com/tools/astronomy-calendar/)
@@ -464,4 +465,4 @@
 - [Sitemap](https://tools.scoreroute.com/sitemap.xml): full URL list for search engines
 - [Agent Skills Index](https://tools.scoreroute.com/.well-known/agent-skills/index.json): machine-readable tool catalog
 - [Agent instructions](https://tools.scoreroute.com/AGENTS.md): how to discover, cite and use these tools (closes `ax/agents-md`)
-- Last updated: 2026-12-01
+- Last updated: 2026-12-02

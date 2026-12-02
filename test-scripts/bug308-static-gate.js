@@ -254,6 +254,7 @@ const LEDGER = {
   "tools/pdf-signer/index.html": 1,
   "tools/pdf-splitter/index.html": 1,
   "tools/pdf-to-excel/index.html": 2,
+  "tools/pdf-to-csv/index.html": 1,
   "tools/pdf-to-image/index.html": 1,
   "tools/pdf-to-word/index.html": 1,
   "tools/pdf-unlocker/index.html": 1,
