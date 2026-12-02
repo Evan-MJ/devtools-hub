@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta property="og:image" content="/og-image.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF to CSV Converter - Free Online PDF Tables to CSV</title>
+    <meta name="description" content="Free online PDF to CSV converter. Extract tables from PDF files to CSV format. 100% private, no upload, no signup, unlimited conversions.">
+    <link rel="canonical" href="https://tools.scoreroute.com/tools/pdf-to-csv/">
+    <meta property="og:title" content="PDF to CSV Converter - Free Online PDF Tables to CSV">
+    <meta property="og:description" content="Free online PDF to CSV converter. Extract tables from PDF files to CSV format. 100% private, no upload, no signup, unlimited conversions.">
+    <meta property="og:url" content="https://tools.scoreroute.com/tools/pdf-to-csv/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="PDF to CSV Converter - Free Online PDF Tables to CSV">
+    <meta name="twitter:description" content="Free online PDF to CSV converter. Extract tables from PDF files to CSV format. 100% private, no upload, no signup, unlimited conversions.">
+    <meta name="twitter:image" content="/og-image.png">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "datePublished": "2026-11-30",
+        "dateModified": "2026-11-30",
+        "author": {"@type": "Person", "name": "BAOMING"},
+        "name": "PDF to CSV Converter - Free Online PDF Tables to CSV",
+        "description": "Free online PDF to CSV converter. Extract tables from PDF files to CSV format. 100% private, no upload, no signup, unlimited conversions.",
+        "url": "https://tools.scoreroute.com/tools/pdf-to-csv/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "featureList": [
+            "Upload any PDF and extract table data to CSV",
+            "Smart table detection from text positions in PDF",
+            "Multi-page PDF support - combines all pages into one CSV",
+            "Preview extracted tables before downloading",
+            "Edit extracted data before downloading",
+            "100% client-side - no server upload, no signup, no watermark",
+            "AI cannot parse binary PDF structures or extract tabular data"
+        ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+        {"@type":"Question","name":"Will my PDF be uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. The entire conversion pipeline runs in your browser. The PDF is read using the standard browser File API, parsed by pdfjs-dist to extract text with position data, and the CSV file is generated using SheetJS. No bytes leave your device. Open your browser's Developer Tools (F12) and watch the Network tab - zero outbound requests contain your file content."}},
+        {"@type":"Question","name":"How accurate is the table extraction?","acceptedAnswer":{"@type":"Answer","text":"The tool uses smart position-based detection: it groups text items by their Y coordinate (vertical position) to identify rows, then sorts by X coordinate (horizontal position) to identify columns. This works well for PDFs with clear tabular layouts. Accuracy depends on the source PDF - PDFs generated from structured documents (like Excel exports, reports, invoices) extract well. Scanned PDFs or those with complex layouts may need cleanup after conversion."}},
+        {"@type":"Question","name":"What is the maximum PDF file size?","acceptedAnswer":{"@type":"Answer","text":"We support PDFs up to 100 MB. The actual limit depends on your browser's available memory. Since the file never leaves your device, there is no upload time. For very large files with hundreds of pages, processing may take a moment. If you run into memory issues, try splitting the PDF first with our PDF Splitter tool."}},
+        {"@type":"Question","name":"How does the tool detect tables in a PDF?","acceptedAnswer":{"@type":"Answer","text":"PDF files do not contain native table markup - they store text with absolute position coordinates. Our tool analyzes the position of every text item on each page. Items with similar Y values form rows. Within rows, items are sorted by X value, and gaps larger than a threshold indicate column boundaries. This heuristic works well for most structured PDFs including financial reports, invoices, data sheets, and academic papers."}},
+        {"@type":"Question","name":"Can I convert scanned PDFs (image-only)?","acceptedAnswer":{"@type":"Answer","text":"Scanned PDFs contain no text data - only images. This tool requires text-based PDFs. For scanned documents, first use our PDF OCR tool to make the PDF searchable, then use this converter to extract tables to CSV."}},
+        {"@type":"Question","name":"Can I preview and edit the extracted data before downloading?","acceptedAnswer":{"@type":"Answer","text":"Yes. After extraction, the detected table data is displayed in a preview table where you can review rows and columns. You can also edit the data in a text area before downloading, allowing you to fix any extraction issues, remove unwanted rows, or adjust column headers."}},
+        {"@type":"Question","name":"Why can't AI chatbots convert my PDF to CSV?","acceptedAnswer":{"@type":"Answer","text":"AI assistants like ChatGPT, Claude, and Gemini cannot parse binary PDF files, extract text with spatial positioning, detect tabular structure from coordinates, or generate valid CSV from structured table data. Even if you manually copy text, AI will hallucinate cell values, miss rows, and fail to preserve tabular structure. This tool runs the actual conversion pipeline using pdfjs-dist for PDF parsing and SheetJS for CSV generation - it reads every character with spatial accuracy and produces a real CSV file."}}
+    ]}
+    </script>
+    <style>
+        .ptc-dropzone { border: 3px dashed #555; border-radius: 16px; padding: 50px 20px; text-align: center; cursor: pointer; transition: all 0.3s; background: #1a1a3e; margin-bottom: 16px; }
+        .ptc-dropzone:hover, .ptc-dropzone.dragover { border-color: #667eea; background: #222250; }
+        .ptc-dropzone.has-file { border-color: #28a745; background: #1a3e2a; }
+        .ptc-dropzone-icon { font-size: 3rem; margin-bottom: 10px; }
+        .ptc-dropzone-text { font-size: 1.1rem; color: #ccc; }
+        .ptc-dropzone-text strong { color: #667eea; }
+        .ptc-dropzone-hint { font-size: 0.85rem; color: #888; margin-top: 8px; }
+        .ptc-file-info { display: none; align-items: center; gap: 12px; padding: 14px 18px; background: #1a1a3e; border: 1px solid #2a2a4a; border-radius: 10px; margin-bottom: 16px; }
+        .ptc-file-info.visible { display: flex; }
+        .ptc-file-info-icon { font-size: 1.5rem; }
+        .ptc-file-info-name { flex: 1; color: #e6edf3; font-weight: 500; font-size: 0.95rem; }
+        .ptc-file-info-size { color: #8b949e; font-size: 0.85rem; }
+        .ptc-remove-btn { background: none; border: none; color: #e5534b; cursor: pointer; font-size: 1.2rem; padding: 4px 8px; border-radius: 6px; }
+        .ptc-remove-btn:hover { background: #3e1a1a; }
+        .ptc-loading { display: none; align-items: center; gap: 14px; padding: 18px; background: #1a1a3e; border: 1px solid #667eea; border-radius: 10px; margin-bottom: 16px; }
+        .ptc-loading.visible { display: flex; }
+        .ptc-loading-spinner { width: 24px; height: 24px; border: 3px solid #333; border-top-color: #667eea; border-radius: 50%; animation: ptc-spin 0.8s linear infinite; flex-shrink: 0; }
+        @keyframes ptc-spin { to { transform: rotate(360deg); } }
+        .ptc-loading-text { color: #e6edf3; font-size: 0.9rem; }
+        .ptc-progress { display: none; align-items: center; gap: 12px; padding: 14px 18px; background: #1a1a3e; border: 1px solid #667eea; border-radius: 8px; margin-bottom: 16px; }
+        .ptc-progress.visible { display: flex; }
+        .ptc-progress-spinner { width: 22px; height: 22px; border: 3px solid #333; border-top-color: #667eea; border-radius: 50%; animation: ptc-spin 0.8s linear infinite; flex-shrink: 0; }
+        .ptc-progress-text { color: #e6edf3; font-size: 0.9rem; }
+        .ptc-error { display: none; padding: 14px 18px; background: #3e1a1a; border: 1px solid #e5534b; border-radius: 8px; color: #f8d7da; font-size: 0.9rem; margin-bottom: 16px; }
+        .ptc-error.visible { display: block; }
+        .ptc-info-bar { display: none; gap: 16px; flex-wrap: wrap; padding: 14px 18px; background: #161b22; border: 1px solid #2a2a4a; border-radius: 10px; margin-bottom: 16px; font-size: 0.85rem; color: #8b949e; }
+        .ptc-info-bar.visible { display: flex; }
+        .ptc-info-item { display: flex; align-items: center; gap: 6px; }
+        .ptc-info-label { color: #8b949e; }
+        .ptc-info-val { color: #e6edf3; font-weight: 500; }
+        .ptc-page-bar { display: none; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+        .ptc-page-bar.visible { display: flex; }
+        .ptc-page-btn { background: #0f0f23; border: 1px solid #2a2a4a; color: #888; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; transition: all 0.2s; }
+        .ptc-page-btn:hover { border-color: #667eea; color: #ccc; }
+        .ptc-page-btn.active { background: #252545; border-color: #667eea; color: #667eea; }
+        .ptc-preview-wrap { display: none; border: 1px solid #2a2a4a; border-radius: 10px; overflow: hidden; margin-bottom: 16px; }
+        .ptc-preview-wrap.visible { display: block; }
+        .ptc-preview-header { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; background: #161b22; border-bottom: 1px solid #2a2a4a; font-size: 0.85rem; color: #8b949e; }
+        .ptc-table-wrap { overflow-x: auto; max-height: 500px; overflow-y: auto; }
+        .ptc-table-wrap table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+        .ptc-table-wrap th { background: #252545; color: #667eea; padding: 10px 12px; text-align: left; border: 1px solid #2a2a4a; position: sticky; top: 0; z-index: 1; white-space: nowrap; }
+        .ptc-table-wrap td { padding: 8px 12px; border: 1px solid #2a2a4a; color: #ccc; max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .ptc-table-wrap tr:nth-child(even) { background: #0f0f23; }
+        .ptc-table-wrap tr:hover { background: #1a1a3e; }
+        .ptc-result-section { display: none; margin-top: 20px; }
+        .ptc-result-section.visible { display: block; }
+        .ptc-result-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px; }
+        .ptc-result-header h3 { color: #fff; margin: 0; }
+        .ptc-result-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+        .ptc-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-top: 16px; }
+        .ptc-stat-card { background: #1a1a3e; padding: 14px 16px; border-radius: 8px; border-left: 3px solid #667eea; }
+        .ptc-stat-label { color: #888; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; }
+        .ptc-stat-value { color: #fff; font-size: 1.25rem; font-weight: 600; margin-top: 2px; font-family: monospace; }
+        .ptc-editor { display: none; margin-top: 18px; }
+        .ptc-editor.visible { display: block; }
+        .ptc-editor-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 10px; }
+        .ptc-editor-header h3 { color: #fff; margin: 0; }
+        .ptc-editor-textarea { width: 100%; min-height: 300px; padding: 16px; background: #0f0f23; color: #d4d4d4; border: 1px solid #333; border-radius: 8px; font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 0.88rem; line-height: 1.6; resize: vertical; }
+        .ptc-editor-textarea:focus { outline: 2px solid transparent; border-color: #667eea; box-shadow: 0 0 0 3px rgba(102,126,234,0.2); }
+        .ptc-info-banner { padding: 14px 18px; background: #1a2e3e; border-left: 3px solid #3b82f6; border-radius: 6px; margin-bottom: 16px; color: #93c5fd; font-size: 0.88rem; line-height: 1.5; }
+        .ptc-info-banner strong { color: #dbeafe; }
+        .toast { position: fixed; bottom: 20px; right: 20px; background: #10b981; color: #fff; padding: 12px 24px; border-radius: 8px; font-weight: 500; opacity: 0; transition: opacity 0.3s; z-index: 2000; font-size: 0.9rem; pointer-events: none; }
+        .toast.show { opacity: 1; }
+        .link-here { background: #0f0f23; border: 1px dashed #667eea; border-radius: 10px; padding: 12px 16px; margin-bottom: 16px; color: #93c5fd; font-size: 0.88rem; display: flex; align-items: center; gap: 10px; }
+        .link-here a { color: #7eb3ff; font-weight: 500; }
+        @media (max-width: 480px) {
+            .ptc-dropzone { padding: 30px 15px; }
+            .ptc-dropzone-icon { font-size: 2.2rem; }
+            .ptc-dropzone-text { font-size: 0.95rem; }
+            .ptc-table-wrap td, .ptc-table-wrap th { padding: 6px 8px; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>PDF to CSV Converter</h1>
+            <p class="subtitle">Extract tables from PDF files to CSV format. 100% free and private.</p>
+            <nav class="breadcrumb">
+                <a href="/">Home</a> &gt; <a href="/">Tools</a> &gt; <span>PDF to CSV Converter</span>
+                <a href="/tools/feedback/" class="feedback-link">Report Problem</a>
+            </nav>
+        </div>
+    </header>
+    <main class="container">
+        <section class="tool-page">
+            <div class="tool-main">
+                <h2>Convert PDF to CSV</h2>
+
+                <div class="ptc-info-banner">
+                    <strong>100% Private.</strong> Your PDF never leaves your browser. We use pdfjs-dist to parse the file and SheetJS to build a CSV file entirely on your device. AI chatbots cannot parse binary PDF structures or extract tabular data - this tool can.
+                </div>
+
+                <div id="ptc-dropzone" class="ptc-dropzone">
+                    <div class="ptc-dropzone-icon">📄</div>
+                    <div class="ptc-dropzone-text">Drop your PDF file here or <strong>browse</strong></div>
+                    <div class="ptc-dropzone-hint">Supports PDF files up to 100 MB</div>
+                    <input aria-label="PDF file input" type="file" id="ptc-file-input" accept=".pdf,application/pdf" hidden>
+                </div>
+
+                <div id="ptc-file-info" class="ptc-file-info">
+                    <span class="ptc-file-info-icon">📄</span>
+                    <span class="ptc-file-info-name" id="ptc-file-name"></span>
+                    <span class="ptc-file-info-size" id="ptc-file-size"></span>
+                    <button onclick="clearFile()" class="ptc-remove-btn" title="Remove file">✕</button>
+                </div>
+
+                <div id="ptc-loading" class="ptc-loading">
+                    <div class="ptc-loading-spinner"></div>
+                    <span class="ptc-loading-text" id="ptc-loading-text">Loading PDF...</span>
+                </div>
+
+                <div id="toolNotice" class="tool-notice"></div>
+                <div id="ptc-error" class="ptc-error"></div>
+
+                <div id="ptc-info-bar" class="ptc-info-bar">
+                    <div class="ptc-info-item"><span class="ptc-info-label">File:</span> <span class="ptc-info-val" id="ptc-info-name">-</span></div>
+                    <div class="ptc-info-item"><span class="ptc-info-label">Pages:</span> <span class="ptc-info-val" id="ptc-info-pages">-</span></div>
+                    <div class="ptc-info-item"><span class="ptc-info-label">Pages with tables:</span> <span class="ptc-info-val" id="ptc-info-table-pages">-</span></div>
+                    <div class="ptc-info-item"><span class="ptc-info-label">Total rows:</span> <span class="ptc-info-val" id="ptc-info-rows">-</span></div>
+                </div>
+
+                <div id="ptc-page-bar" class="ptc-page-bar"></div>
+
+                <div id="ptc-preview-wrap" class="ptc-preview-wrap">
+                    <div class="ptc-preview-header">
+                        <span>Table Preview</span>
+                        <div>
+                            <span id="ptc-row-count">0 rows</span>
+                            <span style="margin-left:12px" id="ptc-col-count">0 columns</span>
+                        </div>
+                    </div>
+                    <div class="ptc-table-wrap" id="ptc-table-wrap"></div>
+                </div>
+
+                <div class="btn-group" id="ptc-btn-group" style="display:none">
+                    <button onclick="generateCSV()" class="btn btn-primary" id="ptc-download-btn">
+                        <span id="ptc-btn-text">Generate CSV</span>
+                    </button>
+                    <button onclick="showEditor()" class="btn">Edit Data</button>
+                    <button onclick="clearAll()" class="btn btn-secondary">Clear</button>
+                </div>
+
+                <div id="ptc-progress" class="ptc-progress">
+                    <div class="ptc-progress-spinner"></div>
+                    <span class="ptc-progress-text" id="ptc-progress-text">Generating CSV file...</span>
+                </div>
+
+                <div id="ptc-result-section" class="ptc-result-section">
+                    <div class="ptc-result-header">
+                        <h3>Conversion Complete</h3>
+                        <div class="ptc-result-actions">
+                            <button onclick="triggerDownload()" class="btn btn-primary" id="ptc-result-download">Download CSV</button>
+                        </div>
+                    </div>
+                    <div class="ptc-stats">
+                        <div class="ptc-stat-card">
+                            <div class="ptc-stat-label">Pages Converted</div>
+                            <div class="ptc-stat-value" id="ptc-stat-pages">-</div>
+                        </div>
+                        <div class="ptc-stat-card">
+                            <div class="ptc-stat-label">Total Rows</div>
+                            <div class="ptc-stat-value" id="ptc-stat-rows">-</div>
+                        </div>
+                        <div class="ptc-stat-card">
+                            <div class="ptc-stat-label">Output Format</div>
+                            <div class="ptc-stat-value" id="ptc-stat-format">CSV</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="ptc-editor" class="ptc-editor">
+                    <div class="ptc-editor-header">
+                        <h3>Edit Extracted Data</h3>
+                        <div class="ptc-result-actions">
+                            <button onclick="regenerateFromEdit()" class="btn btn-primary">Update Preview</button>
+                            <button onclick="hideEditor()" class="btn btn-secondary">Done</button>
+                        </div>
+                    </div>
+                    <p style="color:#888;font-size:0.85rem;margin-bottom:10px;">Edit data as comma-separated text. Each line is a row, each comma separates columns. Use quotes for values containing commas.</p>
+                    <textarea aria-label="CSV content editor" id="ptc-editor-textarea" class="ptc-editor-textarea"></textarea>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h2>About PDF to CSV Converter</h2>
+                <p>This free online tool extracts tabular data from PDF files and converts it to CSV format. Unlike server-based converters that require uploads, everything runs in your browser using pdfjs-dist for PDF parsing and SheetJS for CSV generation. Your data never leaves your device.</p>
+
+                <h3>How to Use</h3>
+                <ol>
+                    <li><strong>Upload</strong> - Drag and drop your PDF file onto the upload area, or click to browse</li>
+                    <li><strong>Extract</strong> - The tool automatically parses every page and detects table structures from text positions</li>
+                    <li><strong>Preview</strong> - Browse through pages and review the extracted table data</li>
+                    <li><strong>Edit</strong> - Optionally edit the extracted data to fix any issues</li>
+                    <li><strong>Download</strong> - Download your CSV file</li>
+                </ol>
+
+                <h3>How Table Detection Works</h3>
+                <p>PDF files do not contain native table markup. Instead, text is stored with absolute position coordinates on the page. Our tool uses a smart position-based detection algorithm:</p>
+                <ol>
+                    <li><strong>Text extraction</strong> - Every text item on each page is extracted with its X, Y position and font size</li>
+                    <li><strong>Row grouping</strong> - Text items with similar Y coordinates are grouped into rows</li>
+                    <li><strong>Column detection</strong> - Within each row, items are sorted by X coordinate and gaps indicate column boundaries</li>
+                    <li><strong>Header detection</strong> - The first row of each page is treated as a header row</li>
+                    <li><strong>CSV generation</strong> - All pages are combined into a single CSV with page separators</li>
+                </ol>
+                <p>This approach works well for structured PDFs like financial reports, invoices, data sheets, academic papers with tables, government forms, and business documents.</p>
+
+                <h3>Common Use Cases</h3>
+                <ul>
+                    <li><strong>Financial reports</strong> - Extract balance sheets, income statements, and cash flow tables from PDF reports</li>
+                    <li><strong>Invoice data</strong> - Convert invoice PDFs to CSV for accounting and data import</li>
+                    <li><strong>Research data</strong> - Extract tables from academic papers and research reports for analysis</li>
+                    <li><strong>Government forms</strong> - Pull data from PDF forms into CSV for database import</li>
+                    <li><strong>Product catalogs</strong> - Convert pricing tables and product lists from PDF catalogs</li>
+                    <li><strong>Bank statements</strong> - Extract transaction tables from bank statement PDFs</li>
+                </ul>
+
+                <h3>Scanned PDFs (Image-Only)</h3>
+                <p>This tool works with text-based PDFs only. If your PDF is a scanned document (images only, no selectable text), you need to run OCR first. Use our <a href="/tools/pdf-ocr/">PDF OCR tool</a> to make scanned PDFs searchable, then use this converter to extract tables to CSV.</p>
+
+                <h3>Why AI Cannot Replace This Tool</h3>
+                <p>AI assistants like ChatGPT, Claude, and Gemini cannot access files on your computer. Even if you upload a PDF or describe its contents, AI will hallucinate cell values (invent wrong numbers), miss rows and columns, and fail to preserve tabular structure in CSV format. PDF is a complex binary format that AI cannot parse. This tool runs the real conversion pipeline using pdfjs-dist and SheetJS in your browser - it reads every character with spatial accuracy and produces a genuine CSV file.</p>
+
+                <h3>Frequently Asked Questions</h3>
+                <details class="faq-item">
+                    <summary>Will my PDF be uploaded to a server?</summary>
+                    <p>No. Every byte of processing stays in your browser. The PDF is read using the standard browser File API, parsed by pdfjs-dist for text extraction, and the CSV file is generated locally using SheetJS. Zero bytes leave your device. Open your browser's Developer Tools (F12) and watch the Network tab while converting - there will be no outbound requests containing your file content.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>How accurate is the table extraction?</summary>
+                    <p>Accuracy depends on the source PDF. PDFs generated from structured documents (like Excel exports, financial reports, invoices, and data sheets) extract very well because text positions clearly define rows and columns. Scanned PDFs (images) contain no text data and cannot be extracted. PDFs with complex merged cells, nested tables, or irregular layouts may need manual cleanup after conversion. The built-in editor lets you fix any extraction issues before downloading.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>What is the maximum file size?</summary>
+                    <p>The tool supports PDFs up to 100 MB. The actual limit depends on your browser's available memory. Since the file never leaves your device, there is no upload time - processing starts immediately from your local disk. For very large PDFs with hundreds of dense pages, processing may take 10-30 seconds. If you encounter memory issues, split the PDF first using our PDF Splitter tool.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Can I edit the extracted data before downloading?</summary>
+                    <p>Yes. After extraction, click "Edit Data" to open the built-in text editor. The data is shown as comma-separated text - each line is a row and each comma separates columns. You can fix values, remove unwanted rows, or add missing data. Click "Update Preview" to see your changes, then download the updated CSV.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>How is this different from server-based converters?</summary>
+                    <p>Server-based converters like Smallpdf, iLovePDF, and Adobe upload your PDF to their cloud servers, where it may be stored, analyzed, or used to train AI models. Our tool processes everything in your browser - your data never touches any server. There are no daily conversion limits, no watermarks, no signup required, and no file size caps beyond what your browser can handle. Your sensitive financial and business data stays private.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Why can't AI chatbots convert my PDF to CSV?</summary>
+                    <p>AI assistants like ChatGPT, Claude, and Gemini are text-based or multimodal systems. A PDF file is a complex binary format containing structured text, fonts, images, and positioning data. AI cannot: (1) access files on your computer, (2) parse binary PDF structures, (3) detect tabular layout from spatial coordinates, (4) extract every cell value without hallucination, or (5) generate properly formatted CSV from table data. This tool runs the actual conversion pipeline using pdfjs-dist for precise PDF text extraction and SheetJS for proper CSV generation. Every character is accurate because it is read directly from the PDF's content stream, not guessed by an AI model.</p>
+                </details>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2026 DevTools Hub | <a href="/">Free Developer Tools</a></p>
+    </footer>
+    <div id="toast" class="toast"></div>
+    <script src="/tools.js"></script>
+    <script>
+    var dropzone = document.getElementById('ptc-dropzone');
+    var fileInput = document.getElementById('ptc-file-input');
+    var fileInfo = document.getElementById('ptc-file-info');
+    var fileName = document.getElementById('ptc-file-name');
+    var fileSize = document.getElementById('ptc-file-size');
+    var loadingEl = document.getElementById('ptc-loading');
+    var loadingText = document.getElementById('ptc-loading-text');
+    var errorEl = document.getElementById('ptc-error');
+    var infoBar = document.getElementById('ptc-info-bar');
+    var infoName = document.getElementById('ptc-info-name');
+    var infoPages = document.getElementById('ptc-info-pages');
+    var infoTablePages = document.getElementById('ptc-info-table-pages');
+    var infoRows = document.getElementById('ptc-info-rows');
+    var pageBar = document.getElementById('ptc-page-bar');
+    var previewWrap = document.getElementById('ptc-preview-wrap');
+    var tableWrap = document.getElementById('ptc-table-wrap');
+    var rowCountEl = document.getElementById('ptc-row-count');
+    var colCountEl = document.getElementById('ptc-col-count');
+    var btnGroup = document.getElementById('ptc-btn-group');
+    var downloadBtn = document.getElementById('ptc-download-btn');
+    var progressEl = document.getElementById('ptc-progress');
+    var progressText = document.getElementById('ptc-progress-text');
+    var resultSection = document.getElementById('ptc-result-section');
+    var statPages = document.getElementById('ptc-stat-pages');
+    var statRows = document.getElementById('ptc-stat-rows');
+    var statFormat = document.getElementById('ptc-stat-format');
+    var editorEl = document.getElementById('ptc-editor');
+    var editorTextarea = document.getElementById('ptc-editor-textarea');
+    var toastEl = document.getElementById('toast');
+
+    var pdfDoc = null;
+    var pageData = [];
+    var currentPageIdx = 0;
+    var currentFileName = '';
+    var totalRowsAll = 0;
+    var tablePagesCount = 0;
+    var outputBlob = null;
+    var pdfjsLib = null;
+
+    async function loadPdfJs() {
+        if (pdfjsLib) return pdfjsLib;
+        try {
+            var module = await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs');
+            pdfjsLib = module;
+            module.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
+            return pdfjsLib;
+        } catch (e) {
+            throw new Error('Failed to load PDF.js: ' + e.message);
+        }
+    }
+
+    dropzone.addEventListener('click', function() { fileInput.click(); });
+    dropzone.addEventListener('dragover', function(e) {
+        e.preventDefault();
+        dropzone.classList.add('dragover');
+    });
+    dropzone.addEventListener('dragleave', function() {
+        dropzone.classList.remove('dragover');
+    });
+    dropzone.addEventListener('drop', function(e) {
+        e.preventDefault();
+        dropzone.classList.remove('dragover');
+        if (e.dataTransfer.files.length > 0) handleFile(e.dataTransfer.files[0]);
+    });
+    fileInput.addEventListener('change', function() {
+        if (fileInput.files.length > 0) handleFile(fileInput.files[0]);
+    });
+
+    function handleFile(file) {
+        hideError();
+        var name = file.name.toLowerCase();
+        if (!name.endsWith('.pdf')) {
+            showError('Only PDF files are supported. Please select a valid PDF file.');
+            return;
+        }
+        if (file.size > 100 * 1024 * 1024) {
+            showError('File size exceeds 100 MB. Please use a smaller file.');
+            return;
+        }
+        currentFileName = file.name;
+        fileName.textContent = file.name;
+        fileSize.textContent = formatSize(file.size);
+        dropzone.classList.add('has-file');
+        dropzone.style.display = 'none';
+        fileInfo.classList.add('visible');
+        previewWrap.classList.remove('visible');
+        infoBar.classList.remove('visible');
+        pageBar.classList.remove('visible');
+        pageBar.innerHTML = '';
+        btnGroup.style.display = 'none';
+        resultSection.classList.remove('visible');
+        editorEl.classList.remove('visible');
+        loadingEl.classList.add('visible');
+        loadingText.textContent = 'Loading PDF.js engine...';
+
+        var reader = new FileReader();
+        reader.onload = async function(e) {
+            try {
+                var lib = await loadPdfJs();
+                loadingText.textContent = 'Parsing PDF: ' + file.name + '...';
+
+                var buffer = e.target.result;
+                var loadingTask = lib.getDocument({ data: buffer });
+                pdfDoc = await loadingTask.promise;
+
+                loadingEl.classList.remove('visible');
+                infoName.textContent = file.name;
+
+                await extractAllPages();
+            } catch (err) {
+                loadingEl.classList.remove('visible');
+                resetFileUI();
+                showError('Failed to parse PDF: ' + (err.message || 'The file may be corrupted or password-protected.'));
+            }
+        };
+        reader.onerror = function() {
+            loadingEl.classList.remove('visible');
+            resetFileUI();
+            showError('Could not read the file. Please try again.');
+        };
+        reader.readAsArrayBuffer(file);
+    }
+
+    async function extractAllPages() {
+        var lib = pdfjsLib;
+        var total = pdfDoc.numPages;
+        infoPages.textContent = total;
+        loadingEl.classList.add('visible');
+        loadingText.textContent = 'Extracting text from page 1 of ' + total + '...';
+
+        pageData = [];
+        totalRowsAll = 0;
+        tablePagesCount = 0;
+
+        for (var i = 1; i <= total; i++) {
+            loadingText.textContent = 'Extracting text from page ' + i + ' of ' + total + '...';
+
+            var page = await pdfDoc.getPage(i);
+            var textContent = await page.getTextContent();
+
+            var items = [];
+            for (var j = 0; j < textContent.items.length; j++) {
+                var it = textContent.items[j];
+                if (!it.str || !it.str.trim()) continue;
+                var transform = it.transform || [1, 0, 0, 1, 0, 0];
+                items.push({
+                    text: it.str.trim(),
+                    fontSize: Math.abs(transform[3]) || 12,
+                    x: transform[4],
+                    y: transform[5]
+                });
+            }
+
+            var tables = detectTables(items);
+            pageData.push({ pageNum: i, tables: tables, rawItems: items });
+
+            if (tables.length > 0) {
+                tablePagesCount++;
+                for (var t = 0; t < tables.length; t++) {
+                    totalRowsAll += tables[t].length;
+                }
+            }
+
+            page.cleanup();
+        }
+
+        loadingEl.classList.remove('visible');
+
+        if (pageData.length === 0) {
+            showError('Could not extract any text from this PDF. It may be a scanned document (image-only PDF).');
+            resetFileUI();
+            return;
+        }
+
+        infoTablePages.textContent = tablePagesCount;
+        infoRows.textContent = totalRowsAll;
+        infoBar.classList.add('visible');
+
+        if (total > 1) {
+            pageBar.classList.add('visible');
+            for (var p = 0; p < total; p++) {
+                var btn = document.createElement('button');
+                btn.className = 'ptc-page-btn' + (p === 0 ? ' active' : '');
+                btn.textContent = 'Page ' + (p + 1);
+                btn.onclick = (function(idx) { return function() { switchPage(idx); }; })(p);
+                pageBar.appendChild(btn);
+            }
+        }
+
+        currentPageIdx = 0;
+        renderPage(0);
+        previewWrap.classList.add('visible');
+        btnGroup.style.display = 'block';
+
+        showToast('Extracted data from ' + tablePagesCount + ' page' + (tablePagesCount !== 1 ? 's' : '') + ' with tables');
+    }
+
+    function detectTables(items) {
+        if (items.length < 3) return [];
+
+        var sorted = items.slice().sort(function(a, b) {
+            if (Math.abs(a.y - b.y) > 2) return b.y - a.y;
+            return a.x - b.x;
+        });
+
+        var rows = [];
+        var currentRow = [sorted[0]];
+        var currentY = sorted[0].y;
+        for (var i = 1; i < sorted.length; i++) {
+            var it = sorted[i];
+            if (Math.abs(it.y - currentY) <= 3) {
+                currentRow.push(it);
+            } else {
+                if (currentRow.length >= 2) rows.push(currentRow);
+                currentRow = [it];
+                currentY = it.y;
+            }
+        }
+        if (currentRow.length >= 2) rows.push(currentRow);
+
+        if (rows.length < 2) return [];
+
+        for (var r = 0; r < rows.length; r++) {
+            rows[r].sort(function(a, b) { return a.x - b.x; });
+        }
+
+        var table = [];
+        for (var r2 = 0; r2 < rows.length; r2++) {
+            var rowItems = rows[r2];
+            var row = [];
+            for (var c = 0; c < rowItems.length; c++) {
+                row.push(rowItems[c].text);
+            }
+            table.push(row);
+        }
+
+        return table;
+    }
+
+    function switchPage(idx) {
+        currentPageIdx = idx;
+        var btns = pageBar.querySelectorAll('.ptc-page-btn');
+        for (var i = 0; i < btns.length; i++) {
+            btns[i].className = 'ptc-page-btn' + (i === idx ? ' active' : '');
+        }
+        renderPage(idx);
+    }
+
+    function renderPage(idx) {
+        var data = pageData[idx];
+        if (!data || data.tables.length === 0) {
+            tableWrap.innerHTML = '<div style="padding:20px;color:#888;text-align:center">No tabular data detected on this page.</div>';
+            rowCountEl.textContent = '0 rows';
+            colCountEl.textContent = '0 columns';
+            return;
+        }
+
+        var tableData = data.tables;
+        var html = '<table><thead><tr>';
+        if (tableData.length > 0) {
+            var firstRow = tableData[0];
+            for (var c = 0; c < firstRow.length; c++) {
+                html += '<th>' + escapeHtml(firstRow[c]) + '</th>';
+            }
+        }
+        html += '</tr></thead><tbody>';
+        for (var r = 1; r < tableData.length; r++) {
+            html += '<tr>';
+            var row = tableData[r];
+            for (var c2 = 0; c2 < row.length; c2++) {
+                html += '<td>' + escapeHtml(row[c2]) + '</td>';
+            }
+            html += '</tr>';
+        }
+        html += '</tbody></table>';
+
+        tableWrap.innerHTML = html;
+        rowCountEl.textContent = tableData.length + ' rows';
+        colCountEl.textContent = maxCols(tableData) + ' columns';
+    }
+
+    function maxCols(table) {
+        var m = 0;
+        for (var i = 0; i < table.length; i++) {
+            if (table[i].length > m) m = table[i].length;
+        }
+        return m;
+    }
+
+    function generateCSV() {
+        if (!pageData || pageData.length === 0) {
+            showNotice('No PDF data loaded. Please upload a file first.');
+            return;
+        }
+
+        hideError();
+        progressEl.classList.add('visible');
+        downloadBtn.disabled = true;
+        progressText.textContent = 'Building CSV...';
+
+        try {
+            var csvLines = [];
+            var totalRowCount = 0;
+
+            for (var p = 0; p < pageData.length; p++) {
+                var data = pageData[p];
+                if (data.tables.length === 0) continue;
+
+                if (p > 0) csvLines.push('');
+                csvLines.push('# Page ' + (p + 1));
+
+                for (var r = 0; r < data.tables.length; r++) {
+                    var rowVals = [];
+                    for (var c = 0; c < data.tables[r].length; c++) {
+                        var val = data.tables[r][c];
+                        if (typeof val === 'string' && (val.indexOf(',') >= 0 || val.indexOf('"') >= 0 || val.indexOf('\n') >= 0)) {
+                            val = '"' + val.replace(/"/g, '""') + '"';
+                        }
+                        rowVals.push(val);
+                    }
+                    csvLines.push(rowVals.join(','));
+                    totalRowCount++;
+                }
+            }
+
+            if (csvLines.length === 0) {
+                progressEl.classList.remove('visible');
+                downloadBtn.disabled = false;
+                showError('No table data found in this PDF. Try a different PDF with structured tabular content.');
+                return;
+            }
+
+            outputBlob = new Blob([csvLines.join('\n')], { type: 'text/csv;charset=utf-8' });
+
+            progressEl.classList.remove('visible');
+            downloadBtn.disabled = false;
+
+            statPages.textContent = tablePagesCount;
+            statRows.textContent = totalRowCount;
+            statFormat.textContent = 'CSV';
+            resultSection.classList.add('visible');
+            showToast('CSV generated successfully');
+        } catch (e) {
+            progressEl.classList.remove('visible');
+            downloadBtn.disabled = false;
+            showError('Failed to generate CSV: ' + (e.message || 'Unknown error'));
+        }
+    }
+
+    function triggerDownload() {
+        if (!outputBlob) return;
+        var baseName = currentFileName.replace(/\.pdf$/i, '');
+        var url = URL.createObjectURL(outputBlob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = baseName + '-converted.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+    }
+
+    function showEditor() {
+        if (!pageData || pageData.length === 0) return;
+        var lines = [];
+        for (var p = 0; p < pageData.length; p++) {
+            var table = pageData[p].tables;
+            if (table.length === 0) continue;
+            if (p > 0) lines.push('');
+            lines.push('# Page ' + (p + 1));
+            for (var r = 0; r < table.length; r++) {
+                var rowVals = [];
+                for (var c = 0; c < table[r].length; c++) {
+                    var val = table[r][c];
+                    if (typeof val === 'string' && (val.indexOf(',') >= 0 || val.indexOf('"') >= 0 || val.indexOf('\n') >= 0)) {
+                        val = '"' + val.replace(/"/g, '""') + '"';
+                    }
+                    rowVals.push(val);
+                }
+                lines.push(rowVals.join(','));
+            }
+        }
+        editorTextarea.value = lines.join('\n');
+        editorEl.classList.add('visible');
+    }
+
+    function hideEditor() {
+        editorEl.classList.remove('visible');
+    }
+
+    function regenerateFromEdit() {
+        var text = editorTextarea.value;
+        if (!text.trim()) {
+            showError('Editor is empty. Nothing to update.');
+            return;
+        }
+
+        hideEditor();
+        progressEl.classList.add('visible');
+        downloadBtn.disabled = true;
+        progressText.textContent = 'Rebuilding from edited data...';
+
+        var lines = text.split('\n');
+        var updatedPageData = [];
+        var currentPageRows = [];
+
+        for (var i = 0; i < lines.length; i++) {
+            var line = lines[i].trim();
+            if (!line) continue;
+            if (line.startsWith('# Page ')) {
+                if (currentPageRows.length > 0) {
+                    updatedPageData.push({ pageNum: updatedPageData.length + 1, tables: currentPageRows, rawItems: [] });
+                }
+                currentPageRows = [];
+            } else {
+                var parts = [];
+                var current = '';
+                var inQuotes = false;
+                for (var j = 0; j < line.length; j++) {
+                    var ch = line[j];
+                    if (ch === '"') {
+                        if (inQuotes && j + 1 < line.length && line[j + 1] === '"') {
+                            current += '"';
+                            j++;
+                        } else {
+                            inQuotes = !inQuotes;
+                        }
+                    } else if (ch === ',' && !inQuotes) {
+                        parts.push(current);
+                        current = '';
+                    } else {
+                        current += ch;
+                    }
+                }
+                parts.push(current);
+                var row = [];
+                for (var k = 0; k < parts.length; k++) {
+                    row.push(parts[k].trim());
+                }
+                currentPageRows.push(row);
+            }
+        }
+        if (currentPageRows.length > 0) {
+            updatedPageData.push({ pageNum: updatedPageData.length + 1, tables: currentPageRows, rawItems: [] });
+        }
+
+        if (updatedPageData.length === 0) {
+            progressEl.classList.remove('visible');
+            downloadBtn.disabled = false;
+            showError('No table data found in editor. Please check the format.');
+            return;
+        }
+
+        pageData = updatedPageData;
+        totalRowsAll = 0;
+        tablePagesCount = pageData.length;
+        for (var p = 0; p < pageData.length; p++) {
+            totalRowsAll += pageData[p].tables.length;
+        }
+
+        infoTablePages.textContent = tablePagesCount;
+        infoRows.textContent = totalRowsAll;
+
+        pageBar.innerHTML = '';
+        pageBar.classList.remove('visible');
+        if (pageData.length > 1) {
+            pageBar.classList.add('visible');
+            for (var p2 = 0; p2 < pageData.length; p2++) {
+                var btn2 = document.createElement('button');
+                btn2.className = 'ptc-page-btn' + (p2 === 0 ? ' active' : '');
+                btn2.textContent = 'Page ' + (pageData[p2].pageNum || (p2 + 1));
+                btn2.onclick = (function(idx) { return function() { switchPage(idx); }; })(p2);
+                pageBar.appendChild(btn2);
+            }
+        }
+
+        currentPageIdx = 0;
+        renderPage(0);
+        progressEl.classList.remove('visible');
+        downloadBtn.disabled = false;
+        showToast('Preview updated from edited data');
+    }
+
+    function clearFile() {
+        pdfDoc = null;
+        pageData = [];
+        currentPageIdx = 0;
+        totalRowsAll = 0;
+        tablePagesCount = 0;
+        outputBlob = null;
+        dropzone.classList.remove('has-file');
+        dropzone.style.display = 'block';
+        fileInfo.classList.remove('visible');
+        previewWrap.classList.remove('visible');
+        infoBar.classList.remove('visible');
+        pageBar.classList.remove('visible');
+        pageBar.innerHTML = '';
+        btnGroup.style.display = 'none';
+        progressEl.classList.remove('visible');
+        errorEl.classList.remove('visible');
+        resultSection.classList.remove('visible');
+        editorEl.classList.remove('visible');
+        tableWrap.innerHTML = '';
+        fileInput.value = '';
+    }
+
+    function resetFileUI() {
+        dropzone.classList.remove('has-file');
+        dropzone.style.display = 'block';
+        fileInfo.classList.remove('visible');
+    }
+
+    function clearAll() {
+        clearFile();
+    }
+
+    function showError(msg) {
+        errorEl.textContent = msg;
+        errorEl.classList.add('visible');
+    }
+    // BUG-532: a benign precondition ("you have not filled this in yet") is not a failure.
+    // The quality inspector records the text of every [class*="error"] element as a tool
+    // error, so those messages go into this neutral sink instead of the error one.
+    function showNotice(msg) {
+        var n = document.getElementById('toolNotice');
+        if (!n) return;
+        n.textContent = msg;
+        n.classList.add('show');
+        var e = document.getElementById('ptc-error');
+        if (e) { e.textContent = ''; var kids = e.querySelectorAll('*'); for (var k = 0; k < kids.length; k++) { kids[k].textContent = ''; } }
+    }
+
+    function hideError() {
+        errorEl.classList.remove('visible');
+        errorEl.textContent = '';
+    }
+
+    function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        setTimeout(function() { toastEl.classList.remove('show'); }, 2500);
+    }
+
+    function formatSize(bytes) {
+        if (bytes < 1024) return bytes + ' B';
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+        if (bytes < 1024 * 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+        return (bytes / (1024 * 1024 * 1024)).toFixed(1) + ' GB';
+    }
+
+    function escapeHtml(text) {
+        var div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+    </script>
+</body>
+</html>

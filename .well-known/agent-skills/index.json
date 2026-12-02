@@ -3,7 +3,7 @@
   "description": "Free collection of browser-based developer tools. No signup, no tracking, all client-side.",
   "version": "1.0.0",
   "homepage": "https://tools.scoreroute.com/",
-  "tool_count": 404,
+  "tool_count": 405,
   "categories": [
     "ai-language",
     "calculators",
@@ -2848,6 +2848,13 @@
       "category": "media",
       "markdown_url": "https://tools.scoreroute.com/tools/exif-remover/.md",
       "description": "Free online EXIF remover. Strip all metadata or just GPS location from photos before sharing. 100% client-side, no up..."
+    },
+    {
+      "name": "PDF to CSV Converter - Free Online PDF Tables to CSV",
+      "url": "https://tools.scoreroute.com/tools/pdf-to-csv/",
+      "category": "pdf-tools",
+      "markdown_url": "https://tools.scoreroute.com/tools/pdf-to-csv/.md",
+      "description": "Free online PDF to CSV converter. Extract tables from PDF files to CSV format. 100% private, no upload, no signup, un..."
     }
   ],
   "skills": [
@@ -5678,6 +5685,13 @@
       "category": "media",
       "markdown_url": "https://tools.scoreroute.com/tools/exif-remover/.md",
       "description": "Free online EXIF remover. Strip all metadata or just GPS location from photos before sharing. 100% client-side, no up..."
+    },
+    {
+      "name": "PDF to CSV Converter - Free Online PDF Tables to CSV",
+      "url": "https://tools.scoreroute.com/tools/pdf-to-csv/",
+      "category": "pdf-tools",
+      "markdown_url": "https://tools.scoreroute.com/tools/pdf-to-csv/.md",
+      "description": "Free online PDF to CSV converter. Extract tables from PDF files to CSV format. 100% private, no upload, no signup, un..."
     }
   ]
 }

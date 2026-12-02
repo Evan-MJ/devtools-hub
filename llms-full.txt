@@ -1,6 +1,6 @@
 # DevTools Hub - Full Catalog
 
-> Complete catalog of 404 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
+> Complete catalog of 405 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
 
 ## Site Information
 
@@ -8,9 +8,9 @@
 - URL: https://tools.scoreroute.com/
 - Owner: BAOMING
 - Host: Cloudflare Pages
-- Total tools: 404
+- Total tools: 405
 - Categories: 11
-- Last updated: 2026-12-01
+- Last updated: 2026-12-02
 - License: Free to use, no signup, no tracking, 100% client-side
 
 ## Code Formatters (14 tools)
@@ -2561,7 +2561,7 @@ Free online SQL playground. Run SQLite queries in browser with Chinook, Northwin
 
 Free system design interview simulator. Practice with realistic questions, timed sessions, and AI-powered feedback. No signup required.
 
-## PDF Tools (25 tools)
+## PDF Tools (26 tools)
 
 Browse all: [PDF Tools](https://tools.scoreroute.com/tools/pdf-tools/.md)
 
@@ -2789,6 +2789,15 @@ Convert PPTX slides to PDF right in your browser. Text stays selectable and sear
 - Tags: pdf, to, text, extractor, extract, plain, reader, online, free, no, upload, private, browser, pdfjs
 
 Free PDF to text extractor. Extract plain text from any PDF in your browser. No upload, no signup, 100% private. Copy or download results.
+
+### PDF to CSV Converter - Free Online PDF Tables to CSV
+
+- URL: https://tools.scoreroute.com/tools/pdf-to-csv/
+- Markdown: https://tools.scoreroute.com/tools/pdf-to-csv/.md
+- Category: PDF Tools
+- Tags: pdf, csv, converter, table, extract, financial, invoice, data
+
+Free online PDF to CSV converter. Extract tables from PDF files to CSV format. 100% private, no upload, no signup, unlimited conversions.
 
 ## Daily Life (37 tools)
 
@@ -3695,7 +3704,7 @@ Free AI code generator and assistant. Generate, explain, debug, convert code in 
 
 ## Pages
 
-- [Homepage](https://tools.scoreroute.com/): Browse all 404 tools
+- [Homepage](https://tools.scoreroute.com/): Browse all 405 tools
 - [About](https://tools.scoreroute.com/about/): Mission, technology stack, contact
 - [Privacy Policy](https://tools.scoreroute.com/privacy/): No tracking, no personal data collection
 - [Contact](https://tools.scoreroute.com/contact/): Report a bug, request a tool, or send feedback

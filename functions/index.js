@@ -52,7 +52,7 @@ const CATALOGUE_POINTER = () =>
 
 export function homepageFaqs(totalCount) {
   return [
-    { q: 'Are all ' + totalCount + ' developer tools really free?',
+    { q: 'Are all ' + totalCount + '+ developer tools really free?',
       a: 'Yes — every tool on DevTools Hub is 100% free with no signup, no trial, no daily limit, and no watermark. The site is supported by optional cloud functions and ad-free by design.' },
     { q: 'Do you upload my data to a server?',
       a: 'Most tools process everything in your browser. Only AI-backed tools (AI Chat, AI Detector, Image Generator, Story Animator, Translator, Paraphrasing Tool, Plagiarism Checker, Resume Builder, Cover Letter Generator, Citation Generator, ATS Resume Checker, AI Humanizer, Text-to-Speech, Text-to-Video, Text Summarizer, Math Solver, Grammar Checker, Subtitle Generator, and a few others) call a server API for GPU compute. Uploads are transient and never logged. Each tool page documents exactly what leaves your device.' },
@@ -61,7 +61,7 @@ export function homepageFaqs(totalCount) {
     { q: 'Do I need to create an account?',
       a: 'No account, no email, no tracking cookies. Open any tool, use it, close the tab. Your inputs never leave your browser unless you explicitly call a cloud-backed AI tool.' },
     { q: 'How often are new tools added?',
-      a: 'New tools ship 2-3 times per week. The homepage shows a ' + totalCount + ' tool count that updates automatically as new entries are added to the public manifest. See the sitemap.xml for the complete list.' },
+      a: 'New tools ship 2-3 times per week. The homepage shows a ' + totalCount + '+ tool count that updates automatically as new entries are added to the public manifest. See the sitemap.xml for the complete list.' },
     { q: 'Can I use these tools commercially?',
       a: 'Yes. The outputs you generate belong to you — use them in client work, internal tools, or commercial products without attribution. The tool code itself is MIT-licensed on GitHub.' }
   ];
@@ -98,8 +98,8 @@ export function buildHomepageMarkdown(tools, HOMEPAGE_FAQS) {
     if (!knownCats.has(c)) CAT_ORDER.push([c, c]);
   }
   let md = '';
-  md += '# DevTools Hub — ' + totalCount + ' Free Online Developer Tools' + nl + nl;
-  md += '> Free collection of ' + totalCount + ' browser-based developer tools across ' + CAT_ORDER.length + ' categories. No signup, no tracking, all processing happens in your browser.' + nl + nl;
+  md += '# DevTools Hub — ' + totalCount + '+ Free Online Developer Tools' + nl + nl;
+  md += '> Free collection of ' + totalCount + '+ browser-based developer tools across ' + CAT_ORDER.length + ' categories. No signup, no tracking, all processing happens in your browser.' + nl + nl;
   // BUG-397: `agentimization/markdown-content-parity` — "Markdown versions are missing ~20% of
   // HTML content on average" (Error 1/2 of the 2026-10-25 review). Measured over that review's own
   // 48-page sample, the class is exactly the two catalogue pages: / lost 26% of the page's
@@ -118,11 +118,11 @@ export function buildHomepageMarkdown(tools, HOMEPAGE_FAQS) {
   // markdown-content-parity gate runs on / with zero carve-outs. BUG-466: links went
   // root-relative, which is what brought the mirror back under the 50 KiB budget with all 50
   // card descriptions still inline (see MD_BUDGET above).
-  md += totalCount + ' free developer tools · no signup · runs in your browser' + nl + nl;
+  md += totalCount + '+ free developer tools · no signup · runs in your browser' + nl + nl;
   md += 'URL: ' + base + '/' + nl + nl;
   md += 'Markdown: ' + base + '/.md' + nl + nl;
   md += '## Developer tools that work.' + nl + nl;
-  md += totalCount + ' free utilities for code formatting, file conversion, online calculators, AI assistance, and more. No signup, no upload, no tracking.' + nl + nl;
+  md += totalCount + '+ free utilities for code formatting, file conversion, online calculators, AI assistance, and more. No signup, no upload, no tracking.' + nl + nl;
   md += 'Popular: ' + popular.map(t => '[' + mdEscape(t.name) + '](/tools/' + t.slug + '/.md)').join(' · ') + nl + nl;
   md += '## Popular Tools' + nl + nl;
   for (const t of popular) {
@@ -149,7 +149,7 @@ export function buildHomepageMarkdown(tools, HOMEPAGE_FAQS) {
   // was — `/?_md=1&page=2` answered with the same 346 rows and the same "page 2" label. Dropping
   // the page number and the inline descriptions is one edit for both: the mirror is now the whole
   // index, honestly labelled, and sized for a context window.
-  md += '## View all ' + totalCount + ' tools (alphabetical)' + nl + nl;
+  md += '## View all ' + totalCount + '+ tools (alphabetical)' + nl + nl;
   md += CATALOGUE_POINTER();
   const sorted = tools.slice().sort((a, b) => a.name.localeCompare(b.name));
   // Same expression and same PAGE_SIZE as the page's all-tools grid (`pagedTools` in the HTML
@@ -375,19 +375,20 @@ export async function onRequest(context) {
     '<link rel="stylesheet" href="/home.css">' + nl +
     '<link rel="stylesheet" href="/styles.css">' + nl +
     '<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1, ai-train:no, ai-input:no">' + nl +
-    '<title>DevTools Hub - ' + totalCount + ' Free Online Developer Tools</title>' + nl +
+    '<title>DevTools Hub - ' + totalCount + '+ Free Online Developer Tools</title>' + nl +
     // BUG-172: trimmed to ≤155 chars while preserving 3 probe phrases ("free online developer tools", "JSON formatter online", "image compressor free") for SquirrelScan AI-citability (was 174/158 — Warning 1/17 `core/meta-description`)
     // BUG-571: stronger CTA in meta description per content quality feedback
     // BUG-579: meta description ≤160 chars (was 166)
-    '<meta name="description" content="' + totalCount + ' free browser tools: JSON formatter, image compressor, QR generator, AI chat, PDF merger & ' + (totalCount - 5) + ' more. No signup, no upload, no tracking.">' + nl +
+    // BUG-618: use 400+ instead of 404 to avoid confusion with HTTP 404 error code
+    '<meta name="description" content="' + totalCount + '+ free browser tools: JSON formatter, image compressor, QR generator, AI chat, PDF merger & more. No signup, no upload, no tracking.">' + nl +
     '<link rel="canonical" href="https://tools.scoreroute.com/">' + nl +
-    '<meta property="og:title" content="DevTools Hub - ' + totalCount + ' Free Online Developer Tools">' + nl +
-    '<meta property="og:description" content="' + totalCount + ' free browser tools: JSON formatter, image compressor, QR generator, AI chat, PDF merger & ' + (totalCount - 5) + ' more. No signup, no upload, no tracking.">' + nl +
+    '<meta property="og:title" content="DevTools Hub - ' + totalCount + '+ Free Online Developer Tools">' + nl +
+    '<meta property="og:description" content="' + totalCount + '+ free browser tools: JSON formatter, image compressor, QR generator, AI chat, PDF merger & more. No signup, no upload, no tracking.">' + nl +
     '<meta property="og:url" content="https://tools.scoreroute.com/">' + nl +
     '<meta property="og:type" content="website">' + nl +
     '<meta name="twitter:card" content="summary_large_image">' + nl +
-    '<meta name="twitter:title" content="DevTools Hub - ' + totalCount + ' Free Online Developer Tools">' + nl +
-    '<meta name="twitter:description" content="' + totalCount + ' free browser tools: JSON formatter, image compressor, QR generator, AI chat, PDF merger & ' + (totalCount - 5) + ' more. No signup, no upload, no tracking.">' + nl +
+    '<meta name="twitter:title" content="DevTools Hub - ' + totalCount + '+ Free Online Developer Tools">' + nl +
+    '<meta name="twitter:description" content="' + totalCount + '+ free browser tools: JSON formatter, image compressor, QR generator, AI chat, PDF merger & more. No signup, no upload, no tracking.">' + nl +
     '<meta name="twitter:image" content="/og-image.png">' + nl +
     '<meta name="twitter:url" content="https://tools.scoreroute.com/">' + nl +
     '<script type="application/ld+json">' + nl +
@@ -422,7 +423,7 @@ export async function onRequest(context) {
       '@id': 'https://tools.scoreroute.com/#webapp',
       'name': 'DevTools Hub',
       'url': 'https://tools.scoreroute.com/',
-      'description': 'Free browser-based developer tools: JSON formatter, image compressor, QR generator, PDF merger and ' + totalCount + ' more. No signup, no upload, runs entirely in your browser.',
+      'description': 'Free browser-based developer tools: JSON formatter, image compressor, QR generator, PDF merger and ' + (totalCount - 4) + ' more. No signup, no upload, runs entirely in your browser.',
       'applicationCategory': 'DeveloperApplication',
       'operatingSystem': 'Any',
       'browserRequirements': 'Requires JavaScript',
@@ -453,8 +454,8 @@ export async function onRequest(context) {
       '@type': 'CollectionPage',
       'datePublished': '2026-05-21',
       'dateModified': today,
-      'name': totalCount + ' Free Online Developer Tools',
-      'description': 'A curated collection of ' + totalCount + ' free browser-based developer tools: JSON formatter, image compressor, QR generator, PDF merger, AI chat and more. No signup, no upload, runs in your browser.',
+      'name': totalCount + '+ Free Online Developer Tools',
+      'description': 'A curated collection of ' + totalCount + '+ free browser-based developer tools: JSON formatter, image compressor, QR generator, PDF merger, AI chat and more. No signup, no upload, runs in your browser.',
       'url': 'https://tools.scoreroute.com/',
       'isPartOf': { '@id': 'https://tools.scoreroute.com/#website' },
       'author': { '@id': 'https://tools.scoreroute.com/#author', '@type': 'Person', 'name': 'BAOMING', 'url': 'https://github.com/Evan-MJ', 'sameAs': ['https://github.com/Evan-MJ', 'https://github.com/Evan-MJ/devtools-hub'] },
@@ -537,15 +538,15 @@ export async function onRequest(context) {
     '<div class="nav-swipe-hint" id="nav-swipe-hint" hidden>Swipe left to see more categories →</div>' + nl;
 
   const main = nl +     '<header class="site-header"><div class="container">' + nl +
-    '<h1><a href="/">DevTools Hub - ' + totalCount + ' Free Online Developer Tools</a></h1>' + nl +
-    '<p class="subtitle">' + totalCount + ' free developer tools &middot; no signup &middot; runs in your browser</p>' + nl +
+    '<h1><a href="/">DevTools Hub - ' + totalCount + '+ Free Online Developer Tools</a></h1>' + nl +
+    '<p class="subtitle">' + totalCount + '+ free developer tools &middot; no signup &middot; runs in your browser</p>' + nl +
     '<nav class="top-nav"><a href="/about/">About</a> <a href="/privacy/">Privacy</a> <a href="/subprocessors/">Subprocessors</a> <a href="/sitemap.xml">Sitemap</a> <a href="/tools/feedback/">Feedback</a></nav>' + nl +
     '</div></header>' + nl +
     catNavHtml +
     '<main><div class="container">' + nl +
     '<section class="hero">' + nl +
     '<h2>Developer tools that work.</h2>' + nl +
-    '<p>' + totalCount + ' free utilities for code formatting, file conversion, online calculators, AI assistance, and more. No signup, no upload, no tracking.</p>' + nl +
+    '<p>' + totalCount + '+ free utilities for code formatting, file conversion, online calculators, AI assistance, and more. No signup, no upload, no tracking.</p>' + nl +
     '<div class="hero-search"><input type="search" id="tool-search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="tool-search-results" aria-label="Search all ' + totalCount + ' developer tools" placeholder="Search ' + totalCount + ' tools..." autocomplete="off" autofocus><div id="tool-search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div></div>' + nl +
     '<p class="hero-meta">Popular: ' + popular.map(t => '<a href="/tools/' + t.slug + '/">' + esc(t.name) + '</a>').join(' &middot; ') + '</p>' + nl +
     '</section>' + nl +
@@ -557,10 +558,10 @@ export async function onRequest(context) {
     // so it cannot honestly claim a page number (BUG-353 removed that lie), and the
     // markdown-content-parity gate requires the page's visible summary to appear in
     // the mirror verbatim. The page number is shown by the pagination bar below.
-    '<section class="all-tools-section"><details' + (safePage > 1 ? ' open' : '') + '><summary>View all ' + totalCount + ' tools (alphabetical)</summary><div class="tools-grid">' + allHtml + '</div>' + paginationHtml + '</details></section>' + nl +
+    '<section class="all-tools-section"><details' + (safePage > 1 ? ' open' : '') + '><summary>View all ' + totalCount + '+ tools (alphabetical)</summary><div class="tools-grid">' + allHtml + '</div>' + paginationHtml + '</details></section>' + nl +
     faqHtml +
     '</div></main>' + nl +
-    '<footer class="footer-min"><div class="container"><div>&copy; 2026 DevTools Hub &middot; ' + totalCount + ' free tools &middot; no signup</div><div><a href="/about/">About</a> <a href="/privacy/">Privacy</a> <a href="/contact/">Contact</a> <a href="/tools/feedback/">Feedback</a> <a href="/sitemap.xml">Sitemap</a> <a href="/llms.txt">llms.txt</a> <a href="/llms-full.txt">llms-full.txt</a> <a href="https://developer.mozilla.org/" target="_blank" rel="noopener">MDN</a> <a href="https://llmstxt.org/" target="_blank" rel="noopener">llms.txt spec</a></div></div></footer>' + nl +
+    '<footer class="footer-min"><div class="container"><div>&copy; 2026 DevTools Hub &middot; ' + totalCount + '+ free tools &middot; no signup</div><div><a href="/about/">About</a> <a href="/privacy/">Privacy</a> <a href="/contact/">Contact</a> <a href="/tools/feedback/">Feedback</a> <a href="/sitemap.xml">Sitemap</a> <a href="/llms.txt">llms.txt</a> <a href="/llms-full.txt">llms-full.txt</a> <a href="https://developer.mozilla.org/" target="_blank" rel="noopener">MDN</a> <a href="https://llmstxt.org/" target="_blank" rel="noopener">llms.txt spec</a></div></div></footer>' + nl +
     '<script>' + nl +
     // BUG-287: the homepage only renders PAGE_SIZE (50) cards, so the old input handler could
     // only ever match 60 of ' + totalCount + ' tools — searching "pdf-ocr" returned
