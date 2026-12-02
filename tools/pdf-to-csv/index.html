@@ -483,7 +483,7 @@
         loadingEl.classList.remove('visible');
 
         if (pageData.length === 0) {
-            showError('Could not extract any text from this PDF. It may be a scanned document (image-only PDF).');
+            showError('Could not extract any text from this PDF. It may be a scanned document (image-only PDF). Use the <a href=/tools/pdf-ocr/ style=color:#7eb3ff>PDF OCR tool</a> first to make it searchable.');
             resetFileUI();
             return;
         }
@@ -491,6 +491,15 @@
         infoTablePages.textContent = tablePagesCount;
         infoRows.textContent = totalRowsAll;
         infoBar.classList.add('visible');
+
+        if (tablePagesCount === 0) {
+            showNotice('No tables detected in this PDF. The document contains text but no tabular structure was found. This tool works best with PDFs that have clear table layouts (financial reports, invoices, data sheets, etc.). For scanned PDFs, use the <a href=/tools/pdf-ocr/ style=color:#7eb3ff>PDF OCR tool</a> first.');
+            previewWrap.classList.remove('visible');
+            btnGroup.style.display = 'none';
+            pageBar.classList.remove('visible');
+            pageBar.innerHTML = '';
+            return;
+        }
 
         if (total > 1) {
             pageBar.classList.add('visible');
@@ -642,7 +651,7 @@
             if (csvLines.length === 0) {
                 progressEl.classList.remove('visible');
                 downloadBtn.disabled = false;
-                showError('No table data found in this PDF. Try a different PDF with structured tabular content.');
+                showError('No table data found in this PDF. The document may not contain structured tables. This tool works best with PDFs that have clear table layouts (financial reports, invoices, data sheets). For scanned PDFs, use the <a href=/tools/pdf-ocr/ style=color:#7eb3ff>PDF OCR tool</a> first.');
                 return;
             }
 
@@ -831,7 +840,7 @@
     }
 
     function showError(msg) {
-        errorEl.textContent = msg;
+        errorEl.innerHTML = msg;
         errorEl.classList.add('visible');
     }
     // BUG-532: a benign precondition ("you have not filled this in yet") is not a failure.
@@ -840,15 +849,15 @@
     function showNotice(msg) {
         var n = document.getElementById('toolNotice');
         if (!n) return;
-        n.textContent = msg;
+        n.innerHTML = msg;
         n.classList.add('show');
         var e = document.getElementById('ptc-error');
-        if (e) { e.textContent = ''; var kids = e.querySelectorAll('*'); for (var k = 0; k < kids.length; k++) { kids[k].textContent = ''; } }
+        if (e) { e.textContent = ''; e.innerHTML = ''; var kids = e.querySelectorAll('*'); for (var k = 0; k < kids.length; k++) { kids[k].textContent = ''; } }
     }
 
     function hideError() {
         errorEl.classList.remove('visible');
-        errorEl.textContent = '';
+        errorEl.innerHTML = '';
     }
 
     function showToast(msg) {
