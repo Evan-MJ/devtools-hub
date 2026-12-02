@@ -96,6 +96,7 @@ GATES = [
     'bug350-broken-internal-links-gate.js',
     'bug352-manifest-desc-gate.js',
     'bug358-tab-labels-in-md-gate.js',
+    'bug359-category-desc-gate.js',
     'bug362-admin-secret-gate.js',
     'bug367-group-pressed-gate.js',
     'bug368-div-control-gate.js',
