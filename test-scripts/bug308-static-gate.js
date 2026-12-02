@@ -291,6 +291,7 @@ const LEDGER = {
   "tools/ssl-checker/index.html": 1,
   "tools/system-design-interview/index.html": 1,
   "tools/mouse-sensitivity-converter/index.html": 1,
+  "tools/exif-remover/index.html": 0,
   "tools/statistics-calculator/index.html": 1,
   "tools/stock-tracker/index.html": 1,
   "tools/study-planner/index.html": 1,

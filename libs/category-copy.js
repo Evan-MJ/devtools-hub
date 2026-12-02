@@ -108,18 +108,26 @@ export const CAT_ORDER = [
 // Used by [[catchall]].js for category page meta/og/twitter description.
 // Each ends with "Browse all N free online <noun>." to satisfy bug359-category-desc-gate.js.
 // Note: must be <=155 chars AFTER HTML entity encoding (esc). & -> & adds 4 chars.
+//
+// BUG-617: the tool count is `{count}`, NOT a literal. It used to be typed in, and the page's own
+// title/H1 (derived from manifest.txt) drifted away from it the moment a tool was added to a
+// category: /tools/media/ published "75 Free Online Tools" in its <title> and "74 tools" twice in
+// its description. That is the BUG-114/352/359 "second implementation" shape — the count was
+// derived on one surface and hand-copied on another. `{count}` is resolved from the manifest at
+// render time, exactly like the FAQ strings' `{count}`/`{names}` in [[catchall]].js (BUG-288), so
+// it cannot drift again. Do NOT type a number back in here.
 export const CAT_META_DESCRIPTIONS = {
-  'formatters': 'Format, validate HTML, SQL, CSS, YAML, XML. Formatter, SQL Formatter, HTML Validator. Exact errors, no upload. Browse all 14 free online code formatters.',
-  'calculators': 'Calculate loans, BMI, dates, percentages. Scientific, unit converter, loan payments — no signup, instant. Browse all 42 free online calculators.',
-  'generators': 'Generate passwords, QR codes, UUIDs, hashes, cron, citations, barcodes. 55 free generators, secure, browser-only. Browse all 55 free online generators.',
-  'converters': 'Convert units, currencies, time zones, colors, cases, file formats. 47 converters, JSON-CSV, Base64, color picker. Browse all 47 free online converters.',
-  'media': 'Compress, convert, crop, resize images, video, audio. Image Compressor, Video Merger, Audio Joiner. 74 tools. Browse all 74 free online media tools.',
-  'network': 'DNS lookup, WHOIS, SSL check, IP lookup, email verify, speed test. 27 tools, client-side, live endpoints. Browse all 27 free online network tools.',
-  'code-testing': 'Test regex, JWT, grammar, text diffs, math, typing. 20 tools for debugging, validation, no upload. Browse all 20 free online code testing tools.',
-  'pdf-tools': 'Merge, split, compress, sign, redact, convert PDFs. PDF Merger, Splitter, Compressor — 25 browser-only tools. Browse all 25 free online PDF tools.',
-  'life': 'Weather, world clock, stopwatch, timer, holidays, astronomy. 37 utilities, real planetary data. Browse all 37 free online everyday utilities.',
-  'finance': 'Live stock, crypto, gold, currency prices plus loan, mortgage, APR calculators. Real-time data, 24 tools. Browse all 24 free online finance tools.',
-  'ai-language': 'Translate, paraphrase, detect AI text, cite sources, build resumes, chat LLMs. 38 AI tools, private. Browse all 38 free online AI language tools.'
+  'formatters': 'Format, validate HTML, SQL, CSS, YAML, XML. Formatter, SQL Formatter, HTML Validator. Exact errors, no upload. Browse all {count} free online code formatters.',
+  'calculators': 'Calculate loans, BMI, dates, percentages. Scientific, unit converter, loan payments — no signup, instant. Browse all {count} free online calculators.',
+  'generators': 'Generate passwords, QR codes, UUIDs, hashes, cron, citations, barcodes. {count} free generators, secure, browser-only. Browse all {count} free online generators.',
+  'converters': 'Convert units, currencies, time zones, colors, cases, file formats. {count} converters, JSON-CSV, Base64, color picker. Browse all {count} free online converters.',
+  'media': 'Compress, convert, crop, resize images, video, audio. Image Compressor, Video Merger, Audio Joiner. {count} tools. Browse all {count} free online media tools.',
+  'network': 'DNS lookup, WHOIS, SSL check, IP lookup, email verify, speed test. {count} tools, client-side, live endpoints. Browse all {count} free online network tools.',
+  'code-testing': 'Test regex, JWT, grammar, text diffs, math, typing. {count} tools for debugging, validation, no upload. Browse all {count} free online code testing tools.',
+  'pdf-tools': 'Merge, split, compress, sign, redact, convert PDFs. PDF Merger, Splitter, Compressor — {count} browser-only tools. Browse all {count} free online PDF tools.',
+  'life': 'Weather, world clock, stopwatch, timer, holidays, astronomy. {count} utilities, real planetary data. Browse all {count} free online everyday utilities.',
+  'finance': 'Live stock, crypto, gold, currency prices plus loan, mortgage, APR calculators. Real-time data, {count} tools. Browse all {count} free online finance tools.',
+  'ai-language': 'Translate, paraphrase, detect AI text, cite sources, build resumes, chat LLMs. {count} AI tools, private. Browse all {count} free online AI language tools.'
 };
 
 // BUG-359: cut at the last SENTENCE boundary inside `max`, not the last word.

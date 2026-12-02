@@ -150,10 +150,19 @@
         const pdfContainer = document.getElementById('pdf-container');
         const pageGrid = document.getElementById('page-grid');
 
+        updateToolbarButtons();
+
         dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('drag-over'); });
         dropZone.addEventListener('dragleave', () => { dropZone.classList.remove('drag-over'); });
         dropZone.addEventListener('drop', (e) => { e.preventDefault(); dropZone.classList.remove('drag-over'); handleFile(e.dataTransfer.files[0]); });
         fileInput.addEventListener('change', (e) => { handleFile(e.target.files[0]); });
+        pageGrid.addEventListener('click', (e) => {
+            if (e.target === pageGrid) {
+                selectedPages.clear();
+                updateSelectedStates();
+                updateToolbarButtons();
+            }
+        });
 
         async function handleFile(file) {
             if (!file || file.type !== 'application/pdf') { alert('Please select a PDF file.'); return; }
@@ -227,20 +236,18 @@
         }
 
         function updateToolbarButtons() {
-            if (pages.length === 0) {
-                document.getElementById('select-all-btn').textContent = 'Select All';
-                return;
-            }
+            if (pages.length === 0) return;
             const hasSelection = selectedPages.size > 0;
             const multiSelect = selectedPages.size > 1;
+            const hasPages = pages.length > 0;
             document.getElementById('rotate-left-btn').setAttribute('aria-disabled', String(!hasSelection));
             document.getElementById('rotate-right-btn').setAttribute('aria-disabled', String(!hasSelection));
             document.getElementById('delete-btn').setAttribute('aria-disabled', String(!hasSelection));
             document.getElementById('extract-btn').setAttribute('aria-disabled', String(!multiSelect));
-            document.getElementById('download-btn').setAttribute('aria-disabled', String(pages.length === 0));
-            document.getElementById('clear-btn').setAttribute('aria-disabled', String(pages.length === 0));
+            document.getElementById('download-btn').setAttribute('aria-disabled', String(!hasPages));
+            document.getElementById('clear-btn').setAttribute('aria-disabled', String(!hasPages));
             const selectAllBtn = document.getElementById('select-all-btn');
-            selectAllBtn.textContent = (selectedPages.size === pageCount) ? 'Deselect All' : 'Select All';
+            selectAllBtn.textContent = (hasPages && selectedPages.size === pageCount) ? 'Deselect All' : 'Select All';
         }
 
         function toggleSelectAll() {

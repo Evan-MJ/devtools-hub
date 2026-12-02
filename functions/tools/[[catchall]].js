@@ -3432,7 +3432,11 @@ const _today = new Date().toISOString().split('T')[0];
   const catDescSuffix = ' Browse all ' + total + ' free online ' + (CAT_NOUNS[category] || displayName.toLowerCase()) + '.';
   const catDescLong = sentenceTruncate(catDescription, 155 - catDescSuffix.length - 1) + catDescSuffix;
   // OPT-005: Use differentiated meta descriptions for better CTR
-  const catMetaDesc = CAT_META_DESCRIPTIONS[category] || catDescLong;
+  // BUG-617: `{count}` is resolved from the manifest here, so the count this description publishes
+  // is the same number the title and the H1 publish. It used to be typed into
+  // CAT_META_DESCRIPTIONS, which is how /tools/media/ ended up saying "75" in its <title> and
+  // "74" twice in its description after exif-remover was added to the category.
+  const catMetaDesc = (CAT_META_DESCRIPTIONS[category] || catDescLong).replace(/\{count\}/g, String(total));
   const collectionPage = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
