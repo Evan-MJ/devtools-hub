@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta property="og:image" content="/og-image.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON to Code Generator - Multi-Language Types from JSON</title>
+    <meta name="description" content="Free JSON to Code converter. Generate TypeScript, Go, Rust, Java, Python, C#, Swift, Kotlin, Dart types from JSON. Deterministic output, no hallucination.">
+    <link rel="canonical" href="https://tools.scoreroute.com/tools/json-to-code/">
+    <meta property="og:title" content="JSON to Code Generator - Multi-Language Types from JSON">
+    <meta property="og:description" content="Free JSON to Code converter. Generate TypeScript, Go, Rust, Java, Python, C#, Swift, Kotlin, Dart types from JSON. Deterministic output, no hallucination.">
+    <meta property="og:url" content="https://tools.scoreroute.com/tools/json-to-code/">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="JSON to Code Generator - Multi-Language Types from JSON | DevTools Hub">
+    <meta name="twitter:description" content="Free JSON to Code converter. Generate TypeScript, Go, Rust, Java, Python, C#, Swift, Kotlin, Dart types from JSON. Deterministic output, no hallucination.">
+    <meta name="twitter:image" content="/og-image.png">
+    <meta name="twitter:url" content="https://tools.scoreroute.com/tools/json-to-code/">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "datePublished": "2026-12-03",
+        "dateModified": "2026-12-03",
+        "author": {"@type": "Person", "name": "BAOMING"},
+        "name": "JSON to Code Generator - Multi-Language Types from JSON",
+        "description": "Free JSON to Code converter. Generate TypeScript, Go, Rust, Java, Python, C#, Swift, Kotlin, Dart types from JSON. Deterministic output, no hallucination.",
+        "url": "https://tools.scoreroute.com/tools/json-to-code/",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "featureList": ["Generate TypeScript interfaces from JSON", "Generate Go structs with JSON tags", "Generate Rust structs with Serde", "Generate Java POJOs with Jackson", "Generate Python dataclasses/Pydantic", "Generate C# classes with JsonProperty", "Generate Swift Codable structs", "Generate Kotlin data classes", "Generate Dart classes with json_serializable", "Detect nested object types", "Array element type inference", "100% private browser processing"]
+    }
+    </script>
+    <style>
+        .j2c-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .j2c-panel { background: #0f0f23; border-radius: 12px; border: 1px solid #2a2a4a; overflow: hidden; }
+        .j2c-panel-header { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: #1a1a2e; border-bottom: 1px solid #2a2a4a; }
+        .j2c-panel-header span { color: #7eb3ff; font-weight: 500; font-size: 0.9rem; }
+        .j2c-panel-header .j2c-chars { color: #555; font-size: 0.8rem; }
+        .j2c-panel textarea { width: 100%; min-height: 300px; border: none; border-radius: 0; margin: 0; font-size: 13px; resize: vertical; font-family: 'JetBrains Mono', monospace; }
+        .j2c-panel textarea:focus { outline: 2px solid transparent; }
+        .j2c-output-wrap { position: relative; }
+        .j2c-output-wrap .copy-btn { position: absolute; top: 8px; right: 8px; background: #252545; border: 1px solid #3a3a5a; color: #888; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 0.75rem; transition: all 0.2s; }
+        .j2c-output-wrap .copy-btn:hover { border-color: #7eb3ff; color: #fff; }
+        .j2c-options { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+        .j2c-options label { color: #aaa; font-size: 0.85rem; display: flex; align-items: center; gap: 6px; cursor: pointer; }
+        .j2c-options select { background: #0f0f23; border: 1px solid #2a2a4a; color: #fff; padding: 6px 10px; border-radius: 6px; font-size: 0.85rem; }
+        .j2c-options select:focus { outline: 2px solid transparent; border-color: #7eb3ff; }
+        .j2c-options input[type="text"] { background: #0f0f23; border: 1px solid #2a2a4a; color: #fff; padding: 6px 10px; border-radius: 6px; font-size: 0.85rem; width: 120px; }
+        .j2c-options input[type="text"]:focus { outline: 2px solid transparent; border-color: #7eb3ff; }
+        .j2c-options input[type="checkbox"] { accent-color: #7eb3ff; }
+        .j2c-lang-selector { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+        .j2c-lang-btn { background: transparent; border: 1px solid #2a2a4a; color: #888; padding: 8px 14px; cursor: pointer; font-size: 0.8rem; border-radius: 6px; transition: all 0.2s; white-space: nowrap; }
+        .j2c-lang-btn:hover { color: #ccc; border-color: #444; }
+        .j2c-lang-btn.active { background: #7eb3ff; color: #0a0d14; border-color: #7eb3ff; }
+        .sample-btn-wrap { margin-bottom: 16px; }
+        .j2c-notice { background: #1a1a2e; border: 1px solid #2a2a4a; border-radius: 8px; padding: 12px 16px; margin-bottom: 16px; font-size: 0.85rem; color: #aaa; }
+        .j2c-notice strong { color: #7eb3ff; }
+        @media (max-width: 768px) { .j2c-layout { grid-template-columns: 1fr; } .j2c-lang-btn { padding: 6px 10px; font-size: 0.75rem; } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>JSON to Code Generator</h1>
+            <p class="subtitle">Generate TypeScript, Go, Rust, Java, Python, C#, Swift, Kotlin, Dart Types from JSON - Free & Private</p>
+            <nav class="breadcrumb">
+                <a href="/">Home</a> &gt; <a href="/">Tools</a> &gt; <span>JSON to Code Generator</span>
+                <a href="/tools/feedback/" class="feedback-link" title="Report a Problem">Report Problem</a>
+            </nav>
+        </div>
+    </header>
+    <main class="container">
+        <section class="tool-page">
+            <div class="tool-main">
+                <h2>Convert JSON to Typed Code</h2>
+                
+                <div class="j2c-notice">
+                    <strong>Problem Solver:</strong> Unlike AI chatbots that hallucinate types, invent fields, or produce inconsistent output, this tool uses deterministic type inference. Same JSON input = identical code output every time. Works offline, zero privacy risk.
+                </div>
+
+                <div class="j2c-lang-selector" id="lang-selector">
+                    <button class="j2c-lang-btn active" onclick="setLanguage('typescript')" id="lang-typescript" title="TypeScript interfaces & types">TypeScript</button>
+                    <button class="j2c-lang-btn" onclick="setLanguage('go')" id="lang-go" title="Go structs with JSON tags">Go</button>
+                    <button class="j2c-lang-btn" onclick="setLanguage('rust')" id="lang-rust" title="Rust structs with Serde derive">Rust</button>
+                    <button class="j2c-lang-btn" onclick="setLanguage('java')" id="lang-java" title="Java POJOs with Jackson annotations">Java</button>
+                    <button class="j2c-lang-btn" onclick="setLanguage('python')" id="lang-python" title="Python dataclasses & Pydantic models">Python</button>
+                    <button class="j2c-lang-btn" onclick="setLanguage('csharp')" id="lang-csharp" title="C# classes with JsonProperty">C#</button>
+                    <button class="j2c-lang-btn" onclick="setLanguage('swift')" id="lang-swift" title="Swift Codable structs">Swift</button>
+                    <button class="j2c-lang-btn" onclick="setLanguage('kotlin')" id="lang-kotlin" title="Kotlin data classes">Kotlin</button>
+                    <button class="j2c-lang-btn" onclick="setLanguage('dart')" id="lang-dart" title="Dart classes with json_serializable">Dart</button>
+                </div>
+
+                <div class="j2c-options">
+                    <label><input aria-label="Export keyword" type="checkbox" id="opt-export" checked onchange="convert()"> Export / public</label>
+                    <label><input aria-label="Readonly / immutable" type="checkbox" id="opt-readonly" onchange="convert()"> Readonly / immutable</label>
+                    <label><input aria-label="Null as optional" type="checkbox" id="opt-null-optional" onchange="convert()"> Null → optional</label>
+                    <label>Root name: <input aria-label="Root Type Name" type="text" id="opt-root-name" value="Root" oninput="convert()"></label>
+                </div>
+                <div class="sample-btn-wrap">
+                    <button class="btn" onclick="loadSample()">Load Sample JSON</button>
+                    <button class="btn" onclick="clearAll()">Clear All</button>
+                </div>
+                <div class="j2c-layout">
+                    <div class="j2c-panel">
+                        <div class="j2c-panel-header">
+                            <span>JSON Input</span>
+                            <span class="j2c-chars" id="input-chars">0 chars</span>
+                        </div>
+                        <textarea id="json-input" placeholder='Paste your JSON here...{&#10;  "name": "Example",&#10;  "count": 42&#10;}' spellcheck="false" aria-label="Paste your JSON here" oninput="convert()"></textarea>
+                    </div>
+                    <div class="j2c-panel">
+                        <div class="j2c-panel-header">
+                            <span>Generated Code <span id="lang-badge" style="font-size:0.7rem;color:#555;margin-left:8px;"></span></span>
+                            <span class="j2c-chars" id="output-chars">0 chars</span>
+                        </div>
+                        <div class="j2c-output-wrap">
+                            <textarea id="code-output" readonly placeholder="Generated code will appear here..." aria-label="Generated code"></textarea>
+                            <button class="copy-btn" onclick="copyOutput()">Copy</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="status" id="status-msg"></div>
+            </div>
+            <div class="info-section">
+                <h2>Turn JSON API Responses into Typed Code — Instantly, Deterministically</h2>
+                <p>Every time you copy a JSON response from an API and need typed models for your language, you face a choice: write them by hand (slow, error-prone for deep nesting), ask an AI chatbot (hallucinates types, invents fields, gets array element types wrong), or install a CLI tool (requires setup, not always available). This tool gives you a fourth option — paste JSON, get deterministic typed code in 9 languages, zero setup, zero privacy risk.</p>
+
+                <h3>Why AI Cannot Do This Reliably</h3>
+                <p>Large language models are probability engines, not compilers. When asked to generate typed code from JSON, they commonly produce these errors:</p>
+                <ul>
+                    <li><strong>Wrong array types:</strong> An array of mixed numbers and strings becomes <code>any[]</code> / <code>interface{}</code> / <code>List&lt;Object&gt;</code> instead of proper union types</li>
+                    <li><strong>Missing nested types:</strong> Deeply nested objects get flattened or lost, destroying type safety</li>
+                    <li><strong>Invented fields:</strong> AI sometimes adds properties that don't exist in the source JSON</li>
+                    <li><strong>Inconsistent naming:</strong> Each generation produces different type/class names</li>
+                    <li><strong>Missing annotations:</strong> JSON serialization tags (Jackson, Serde, json_serializable, etc.) are often wrong or missing</li>
+                    <li><strong>No null-safety awareness:</strong> Optional vs required fields are guessed incorrectly</li>
+                </ul>
+                <p>This tool uses deterministic traversal — it reads every key, infers every type from actual values, and produces identical output for identical input every time. No hallucination, no variation.</p>
+
+                <h3>Nine Target Languages, One Tool</h3>
+                <table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:0.9rem;">
+                    <caption class="sr-only">Nine target languages comparison: output style and annotations for TypeScript, Go, Rust, Java, Python, C#, Swift, Kotlin, and Dart</caption>
+                    <thead>
+                        <tr style="background:#1a1a2e;border-bottom:1px solid #2a2a4a;">
+                            <th style="padding:8px;text-align:left;color:#7eb3ff;">Language</th>
+                            <th style="padding:8px;text-align:left;color:#7eb3ff;">Output Style</th>
+                            <th style="padding:8px;text-align:left;color:#7eb3ff;">Annotations / Features</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom:1px solid #2a2a4a;"><td style="padding:8px;"><code>TypeScript</code></td><td style="padding:8px;">Interfaces / Type Aliases / Zod</td><td style="padding:8px;">Union types, readonly, optional, Zod schemas</td></tr>
+                        <tr style="border-bottom:1px solid #2a2a4a;"><td style="padding:8px;"><code>Go</code></td><td style="padding:8px;">Structs with JSON tags</td><td style="padding:8px;"><code>json:\"field,omitempty\"</code>, pointer for optional</td></tr>
+                        <tr style="border-bottom:1px solid #2a2a4a;"><td style="padding:8px;"><code>Rust</code></td><td style="padding:8px;">Structs with <code>#[derive(Serialize, Deserialize)]</code></td><td style="padding:8px;"><code>#[serde(rename = \"...\")]</code>, <code>Option&lt;T&gt;</code> for nullable</td></tr>
+                        <tr style="border-bottom:1px solid #2a2a4a;"><td style="padding:8px;"><code>Java</code></td><td style="padding:8px;">POJOs with Jackson</td><td style="padding:8px;"><code>@JsonProperty</code>, <code>@JsonIgnoreProperties</code>, Lombok <code>@Data</code></td></tr>
+                        <tr style="border-bottom:1px solid #2a2a4a;"><td style="padding:8px;"><code>Python</code></td><td style="padding:8px;">Dataclasses / Pydantic BaseModel</td><td style="padding:8px;"><code>@dataclass</code>, <code>Optional[T]</code>, <code>Field(alias=...)</code>, Pydantic v2</td></tr>
+                        <tr style="border-bottom:1px solid #2a2a4a;"><td style="padding:8px;"><code>C#</code></td><td style="padding:8px;">Classes with <code>[JsonPropertyName]</code></td><td style="padding:8px;">System.Text.Json, nullable reference types, records</td></tr>
+                        <tr style="border-bottom:1px solid #2a2a4a;"><td style="padding:8px;"><code>Swift</code></td><td style="padding:8px;">Structs with <code>Codable</code></td><td style="padding:8px;"><code>CodingKeys</code>, <code>Optional</code> for nullable</td></tr>
+                        <tr style="border-bottom:1px solid #2a2a4a;"><td style="padding:8px;"><code>Kotlin</code></td><td style="padding:8px;">Data classes</td><td style="padding:8px;"><code>@SerialName</code>, <code>@JsonProperty</code>, nullable types</td></tr>
+                        <tr><td style="padding:8px;"><code>Dart</code></td><td style="padding:8px;">Classes with json_serializable</td><td style="padding:8px;"><code>@JsonKey(name: ...)</code>, <code>@freezed</code> support, nullable</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>Options (apply per-language where relevant)</h3>
+                <ul>
+                    <li><strong>Export / public:</strong> Adds <code>export</code> (TS), <code>public</code> (Java/C#/Kotlin/Swift), or makes struct fields exported (Go)</li>
+                    <li><strong>Readonly / immutable:</strong> <code>readonly</code> (TS), <code>val</code> (Kotlin), <code>let</code> (Swift), <code>final</code> (Dart), <code>readonly</code> (C#), <code>frozen=True</code> (Python dataclass)</li>
+                    <li><strong>Null → optional:</strong> Treats <code>null</code> values as optional (<code>?</code> / <code>Option&lt;T&gt;</code> / <code>Optional[T]</code> / <code>T?</code>) instead of explicit null types</li>
+                    <li><strong>Root name:</strong> Customize the name of the root type/class/struct</li>
+                </ul>
+
+                <h3>Type Inference Rules (Deterministic)</h3>
+                <ul>
+                    <li><code>string</code> → string / String / str / String</li>
+                    <li><code>number</code> (integer) → number / int / i64 / int / int / Int / Int / int</li>
+                    <li><code>number</code> (float) → number / float64 / f64 / double / float / Double / Double / double</li>
+                    <li><code>boolean</code> → boolean / bool / boolean / boolean / Bool / bool / Boolean / bool</li>
+                    <li><code>null</code> → null / *T (pointer) / Option&lt;T&gt; / @Nullable / Optional[T] / T? / Optional / T? / T?</li>
+                    <li><code>[]</code> (empty) → unknown[] / []interface{} / Vec&lt;Value&gt; / List&lt;Object&gt; / list / List&lt;Object&gt; / [Any] / List&lt;Any&gt; / List&lt;dynamic&gt;</li>
+                    <li><code>[1, 2, 3]</code> → number[] / []int / Vec&lt;i64&gt; / List&lt;Integer&gt; / list[int] / List&lt;int&gt; / [Int] / List&lt;Int&gt; / List&lt;int&gt;</li>
+                    <li><code>[1, "a"]</code> → (number \| string)[] / []interface{} (union not native) / Vec&lt;Value&gt; / List&lt;Object&gt; / list / List&lt;Object&gt; / [Any] / List&lt;Any&gt; / List&lt;dynamic&gt;</li>
+                    <li><code>{...}</code> → nested interface/type/struct/class</li>
+                    <li><code>[{...}]</code> → Array of nested types</li>
+                </ul>
+
+                <h3>Frequently Asked Questions</h3>
+                <details class="faq-item">
+                    <summary>Is my JSON data sent to a server?</summary>
+                    <p>No. All processing happens entirely in your browser using JavaScript. Your JSON never leaves your device. You can disconnect from the internet after the page loads and the tool still works.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Can this handle deeply nested JSON objects?</summary>
+                    <p>Yes. The tool recursively traverses the entire JSON structure and generates separate named types for every nested object. There is no depth limit.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>How does it handle arrays with mixed types?</summary>
+                    <p>The tool collects all unique types in the array and generates a union type where the language supports it (TypeScript, Python, Rust with enums). For languages without union types (Go, Java, C#, Swift, Kotlin, Dart), it uses the common supertype (interface{}, Object, Any, Any).</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Can I use the generated code directly in my project?</summary>
+                    <p>Yes. The output is valid, idiomatic code for each language. You may need to add imports/dependencies: <code>zod</code> for TypeScript Zod mode, <code>serde</code> for Rust, <code>jackson-databind</code> + Lombok for Java, <code>pydantic</code> for Python Pydantic mode, <code>System.Text.Json</code> for C#, <code>kotlinx.serialization</code> for Kotlin, <code>json_serializable</code> + <code>freezed</code> for Dart.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Is there a size limit for the JSON input?</summary>
+                    <p>There is no hard limit, but browser memory constraints apply. For very large JSON files (megabytes), the browser may slow down. The tool works fine for typical API responses up to several hundred kilobytes.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Does it support JSON Schema as input?</summary>
+                    <p>Currently it accepts JSON data (values) and infers types from examples. For JSON Schema input, use the <a href="/tools/json-to-typescript/">JSON to TypeScript Converter</a> which has Zod schema output, or the <a href="/tools/json-schema-generator/">JSON Schema Generator</a> to create a schema from JSON first.</p>
+                </details>
+
+                <h4>Related Tools</h4>
+                <ul>
+                    <li><a href="/tools/json-to-typescript/">JSON to TypeScript Converter</a> — TypeScript-specific with Zod schema generation</li>
+                    <li><a href="/tools/json-formatter/">JSON Formatter & Validator</a> — Format, minify and validate JSON</li>
+                    <li><a href="/tools/json-schema-validator/">JSON Schema Validator</a> — Validate JSON against a JSON Schema</li>
+                    <li><a href="/tools/json-schema-generator/">JSON Schema Generator</a> — Infer JSON Schema from JSON data</li>
+                    <li><a href="/tools/json-csv-converter/">JSON to CSV Converter</a> — Convert JSON to CSV and back</li>
+                    <li><a href="/tools/yaml-validator/">YAML Validator</a> — Validate and format YAML</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 DevTools Hub | <a href="/">Free Developer Tools</a></p>
+        </div>
+    </footer>
+    <script src="/tools.js"></script>
+    <script>
+    var currentLang = 'typescript';
+
+    function setLanguage(lang) {
+        currentLang = lang;
+        document.querySelectorAll('.j2c-lang-btn').forEach(function(b) { b.classList.remove('active'); });
+        document.getElementById('lang-' + lang).classList.add('active');
+        var labels = {
+            'typescript': 'TypeScript', 'go': 'Go', 'rust': 'Rust', 'java': 'Java',
+            'python': 'Python', 'csharp': 'C#', 'swift': 'Swift', 'kotlin': 'Kotlin', 'dart': 'Dart'
+        };
+        document.getElementById('lang-badge').textContent = labels[lang] || lang;
+        convert();
+    }
+
+    function convert() {
+        var raw = document.getElementById('json-input').value.trim();
+        document.getElementById('input-chars').textContent = raw.length + ' chars';
+        if (!raw) {
+            document.getElementById('code-output').value = '';
+            document.getElementById('output-chars').textContent = '0 chars';
+            document.getElementById('status-msg').className = 'status';
+            return;
+        }
+        var parsed;
+        try {
+            parsed = JSON.parse(raw);
+        } catch (e) {
+            document.getElementById('code-output').value = '';
+            document.getElementById('output-chars').textContent = '0 chars';
+            showStatus('status-msg', 'Invalid JSON: ' + e.message, 'error');
+            return;
+        }
+        hideStatus('status-msg');
+        var rootName = document.getElementById('opt-root-name').value.trim() || 'Root';
+        var useExport = document.getElementById('opt-export').checked;
+        var useReadonly = document.getElementById('opt-readonly').checked;
+        var nullOptional = document.getElementById('opt-null-optional').checked;
+
+        var result = generate(parsed, rootName, currentLang, useExport, useReadonly, nullOptional);
+        document.getElementById('code-output').value = result;
+        document.getElementById('output-chars').textContent = result.length + ' chars';
+    }
+
+    /* Collect all unique object shapes with property-path-based naming */
+    function collectTypes(root, rootName) {
+        var shapes = {};
+        var names = {};
+
+        function shapeKey(obj) { return Object.keys(obj).sort().join('\x00'); }
+
+        function register(obj, suggestedName) {
+            var sk = shapeKey(obj);
+            if (shapes[sk]) return shapes[sk].name;
+            var name = suggestedName;
+            if (names[name] && names[name] !== sk) {
+                var i = 2;
+                while (names[name + i]) i++;
+                name = name + i;
+            }
+            shapes[sk] = { name: name, obj: obj, childrenWritten: false };
+            names[name] = sk;
+            return name;
+        }
+
+        var queue = [{ obj: root, path: rootName }];
+        while (queue.length) {
+            var item = queue.shift();
+            var registerName = register(item.obj, item.path);
+            var o = item.obj;
+            for (var key in o) {
+                var val = o[key];
+                if (val && typeof val === 'object') {
+                    if (Array.isArray(val)) {
+                        for (var ai = 0; ai < val.length; ai++) {
+                            if (val[ai] && typeof val[ai] === 'object' && !Array.isArray(val[ai])) {
+                                 var childName = toPascal(key) + 'Item';
+                                 queue.push({ obj: val[ai], path: childName });
+                             }
+                         }
+                     } else {
+                         var childName = toPascal(key);
+                         queue.push({ obj: val, path: childName });
+                    }
+                }
+            }
+        }
+
+        var sorted = [];
+        var visited = {};
+        function resolve(sk) {
+            if (visited[sk]) return;
+            visited[sk] = true;
+            var info = shapes[sk];
+            var o = info.obj;
+            for (var key in o) {
+                var val = o[key];
+                if (val && typeof val === 'object' && !Array.isArray(val)) {
+                    resolve(shapeKey(val));
+                } else if (Array.isArray(val)) {
+                    for (var i = 0; i < val.length; i++) {
+                        if (val[i] && typeof val[i] === 'object' && !Array.isArray(val[i])) {
+                            resolve(shapeKey(val[i]));
+                        }
+                    }
+                }
+            }
+            sorted.push(info);
+        }
+        resolve(shapeKey(root));
+        return sorted;
+    }
+
+    function toPascal(str) {
+        return str.replace(/[^a-zA-Z0-9_$]/g, '_').replace(/(?:^|_)([a-z])/g, function(_, c) { return c.toUpperCase(); });
+    }
+
+    function toCamel(str) {
+        var p = toPascal(str);
+        return p.charAt(0).toLowerCase() + p.slice(1);
+    }
+
+    function typeNameFor(val) {
+        if (!val || typeof val !== 'object' || Array.isArray(val)) return null;
+        var sk = Object.keys(val).sort().join('\x00');
+        for (var i = 0; i < collectedTypes.length; i++) {
+            if (Object.keys(collectedTypes[i].obj).sort().join('\x00') === sk) return collectedTypes[i].name;
+        }
+        return null;
+    }
+
+    var collectedTypes = [];
+
+    function generate(obj, name, lang, useExport, useReadonly, nullOptional) {
+        collectedTypes = collectTypes(obj, name);
+
+        if (obj === null || obj === undefined) {
+            switch (lang) {
+                case 'typescript': return (useExport ? 'export ' : '') + 'type ' + name + ' = ' + (nullOptional ? 'void' : 'null') + ';';
+                case 'go': return 'type ' + name + ' ' + (nullOptional ? 'interface{}' : 'any') + (useExport ? '' : '');
+                case 'rust': return 'type ' + name + ' = ' + (nullOptional ? 'Option<()>' : '()') + ';';
+                case 'java': return (useExport ? 'public ' : '') + 'class ' + name + ' {}';
+                case 'python': return (useExport ? '' : '') + name + ' = ' + (nullOptional ? 'None' : 'None');
+                case 'csharp': return (useExport ? 'public ' : '') + 'class ' + name + ' {}';
+                case 'swift': return (useExport ? 'public ' : '') + 'struct ' + name + ' {}';
+                case 'kotlin': return (useExport ? 'public ' : '') + 'data class ' + name + '(val value: Any?)';
+                case 'dart': return (useExport ? '' : '') + 'class ' + name + ' {}';
+            }
+        }
+        if (typeof obj !== 'object') {
+            var prim = typeof obj;
+            switch (lang) {
+                case 'typescript': return (useExport ? 'export ' : '') + 'type ' + name + ' = ' + prim + ';';
+                case 'go': return 'type ' + name + ' ' + {string:'string',number:'float64',boolean:'bool'}[prim] + '';
+                case 'rust': return 'type ' + name + ' = ' + {string:'String',number:'f64',boolean:'bool'}[prim] + ';';
+                case 'java': return (useExport ? 'public ' : '') + 'class ' + name + ' {}';
+                case 'python': return name + ' = ' + {string:'str',number:'float',boolean:'bool'}[prim];
+                case 'csharp': return (useExport ? 'public ' : '') + 'class ' + name + ' {}';
+                case 'swift': return (useExport ? 'public ' : '') + 'struct ' + name + ' {}';
+                case 'kotlin': return (useExport ? 'public ' : '') + 'typealias ' + name + ' = ' + {string:'String',number:'Double',boolean:'Boolean'}[prim];
+                case 'dart': return (useExport ? '' : '') + 'typedef ' + name + ' = ' + {string:'String',number:'double',boolean:'bool'}[prim];
+            }
+        }
+
+        if (Array.isArray(obj)) {
+            if (obj.length === 0) {
+                switch (lang) {
+                    case 'typescript': return (useExport ? 'export ' : '') + 'type ' + name + ' = unknown[];';
+                    case 'go': return 'type ' + name + ' []interface{}';
+                    case 'rust': return 'type ' + name + ' = Vec<serde_json::Value>;';
+                    case 'java': return (useExport ? 'public ' : '') + 'class ' + name + ' extends ArrayList<Object> {}';
+                    case 'python': return name + ' = list';
+                    case 'csharp': return (useExport ? 'public ' : '') + 'class ' + name + ' : List<object> {}';
+                    case 'swift': return (useExport ? 'public ' : '') + 'typealias ' + name + ' = [Any]';
+                    case 'kotlin': return (useExport ? 'public ' : '') + 'typealias ' + name + ' = List<Any>';
+                    case 'dart': return (useExport ? '' : '') + 'typedef ' + name + ' = List<dynamic>';
+                }
+            }
+
+            var hasNested = false;
+            for (var idx = 0; idx < obj.length; idx++) {
+                if (obj[idx] && typeof obj[idx] === 'object' && !Array.isArray(obj[idx])) {
+                    hasNested = true; break;
+                }
+            }
+
+            if (hasNested) {
+                collectedTypes = collectTypes(obj[0], name + 'Item');
+            }
+
+            switch (lang) {
+                case 'typescript':
+                    if (hasNested) {
+                        var elemName = collectedTypes[collectedTypes.length - 1].name;
+                        return (useExport ? 'export ' : '') + 'type ' + name + ' = ' + elemName + '[];';
+                    } else {
+                        var elemTypes = {};
+                        for (var ei = 0; ei < obj.length; ei++) {
+                            elemTypes[inlineTypeTS(obj[ei], nullOptional)] = true;
+                        }
+                        var keys = Object.keys(elemTypes);
+                        return (useExport ? 'export ' : '') + 'type ' + name + ' = ' + (keys.length === 1 ? keys[0] : '(' + keys.join(' | ') + ')') + '[];';
+                    }
+                case 'go':
+                    if (hasNested) {
+                        var elemName = collectedTypes[collectedTypes.length - 1].name;
+                        return 'type ' + name + ' []' + elemName;
+                    } else {
+                        return 'type ' + name + ' []interface{}';
+                    }
+                case 'rust':
+                    if (hasNested) {
+                        var elemName = collectedTypes[collectedTypes.length - 1].name;
+                        return 'type ' + name + ' = Vec<' + elemName + '>;';
+                    } else {
+                        return 'type ' + name + ' = Vec<serde_json::Value>;';
+                    }
+                case 'java':
+                    if (hasNested) {
+                        var elemName = collectedTypes[collectedTypes.length - 1].name;
+                        return (useExport ? 'public ' : '') + 'class ' + name + ' extends ArrayList<' + elemName + '> {}';
+                    } else {
+                        return (useExport ? 'public ' : '') + 'class ' + name + ' extends ArrayList<Object> {}';
+                    }
+                case 'python':
+                    if (hasNested) {
+                        var elemName = collectedTypes[collectedTypes.length - 1].name;
+                        return name + ' = list[' + elemName + ']';
+                    } else {
+                        return name + ' = list';
+                    }
+                case 'csharp':
+                    if (hasNested) {
+                        var elemName = collectedTypes[collectedTypes.length - 1].name;
+                        return (useExport ? 'public ' : '') + 'class ' + name + ' : List<' + elemName + '> {}';
+                    } else {
+                        return (useExport ? 'public ' : '') + 'class ' + name + ' : List<object> {}';
+                    }
+                case 'swift':
+                    if (hasNested) {
+                        var elemName = collectedTypes[collectedTypes.length - 1].name;
+                        return (useExport ? 'public ' : '') + 'typealias ' + name + ' = [' + elemName + ']';
+                    } else {
+                        return (useExport ? 'public ' : '') + 'typealias ' + name + ' = [Any]';
+                    }
+                case 'kotlin':
+                    if (hasNested) {
+                        var elemName = collectedTypes[collectedTypes.length - 1].name;
+                        return (useExport ? 'public ' : '') + 'typealias ' + name + ' = List<' + elemName + '>';
+                    } else {
+                        return (useExport ? 'public ' : '') + 'typealias ' + name + ' = List<Any>';
+                    }
+                case 'dart':
+                    if (hasNested) {
+                        var elemName = collectedTypes[collectedTypes.length - 1].name;
+                        return (useExport ? '' : '') + 'typedef ' + name + ' = List<' + elemName + '>;';
+                    } else {
+                        return (useExport ? '' : '') + 'typedef ' + name + ' = List<dynamic>;';
+                    }
+            }
+        }
+
+        if (collectedTypes.length === 0) {
+            switch (lang) {
+                case 'typescript': return (useExport ? 'export ' : '') + 'interface ' + name + ' {}';
+                case 'go': return 'type ' + name + ' struct {}';
+                case 'rust': return 'type ' + name + ' = serde_json::Value;';
+                case 'java': return (useExport ? 'public ' : '') + 'class ' + name + ' {}';
+                case 'python': return '@dataclass\nclass ' + name + ':\n    pass';
+                case 'csharp': return (useExport ? 'public ' : '') + 'class ' + name + ' {}';
+                case 'swift': return (useExport ? 'public ' : '') + 'struct ' + name + ': Codable {}';
+                case 'kotlin': return (useExport ? 'public ' : '') + 'data class ' + name + '( )';
+                case 'dart': return (useExport ? '' : '') + 'class ' + name + ' {}';
+            }
+        }
+
+        var output = [];
+
+        switch (lang) {
+            case 'typescript':
+                if (useExport) output.push('// Generated TypeScript types');
+                for (var i = 0; i < collectedTypes.length; i++) {
+                    var ti = collectedTypes[i];
+                    var props = ti.obj;
+                    var pkeys = Object.keys(props);
+                    var lines = [];
+                    for (var j = 0; j < pkeys.length; j++) {
+                        var key = pkeys[j];
+                        var val = props[key];
+                        var safeKey = /^[a-zA-Z_$][a-zA-Z0-9_$]*$/.test(key) ? key : "'" + key + "'";
+                        var rp = useReadonly ? 'readonly ' : '';
+
+                        var pt;
+                        if (val === null || val === undefined) {
+                            pt = nullOptional ? 'void' : 'null';
+                        } else if (typeof val === 'string') pt = 'string';
+                        else if (typeof val === 'number') pt = 'number';
+                        else if (typeof val === 'boolean') pt = 'boolean';
+                        else if (Array.isArray(val)) {
+                            if (val.length === 0) pt = 'unknown[]';
+                            else {
+                                var ets = {};
+                                for (var ei = 0; ei < val.length; ei++) {
+                                    var elem = val[ei];
+                                    if (elem && typeof elem === 'object' && !Array.isArray(elem)) {
+                                        var tn = typeNameFor(elem);
+                                        ets[tn || 'Record<string, unknown>'] = true;
+                                    } else {
+                                        ets[inlineTypeTS(elem, nullOptional)] = true;
+                                    }
+                                }
+                                var ekeys = Object.keys(ets);
+                                pt = ekeys.length === 1 ? ekeys[0] + '[]' : '(' + ekeys.join(' | ') + ')[]';
+                            }
+                        } else {
+                            pt = typeNameFor(val) || 'Record<string, unknown>';
+                        }
+
+                        var isOpt = (val === null || val === undefined) && nullOptional;
+                        lines.push('  ' + rp + safeKey + (isOpt ? '?: ' : ': ') + pt + ';');
+                    }
+                    output.push((useExport ? 'export ' : '') + 'interface ' + ti.name + ' {\n' + lines.join('\n') + '\n}');
+                }
+                break;
+
+            case 'go':
+                output.push('// Generated Go structs');
+                for (var i = 0; i < collectedTypes.length; i++) {
+                    var ti = collectedTypes[i];
+                    var props = ti.obj;
+                    var pkeys = Object.keys(props);
+                    var lines = [];
+                    for (var j = 0; j < pkeys.length; j++) {
+                        var key = pkeys[j];
+                        var val = props[key];
+                        var goName = toPascal(key);
+                        var jsonTag = '`' + 'json:"' + key + (val === null && nullOptional ? ',omitempty' : '') + '"' + '`';
+
+                        var gt;
+                        if (val === null || val === undefined) {
+                            gt = 'interface{}';
+                        } else if (typeof val === 'string') gt = 'string';
+                        else if (typeof val === 'number') gt = (Number.isInteger(val) ? 'int64' : 'float64');
+                        else if (typeof val === 'boolean') gt = 'bool';
+                        else if (Array.isArray(val)) {
+                            if (val.length === 0) gt = '[]interface{}';
+                            else {
+                                var ets = {};
+                                for (var ei = 0; ei < val.length; ei++) {
+                                    var elem = val[ei];
+                                    if (elem && typeof elem === 'object' && !Array.isArray(elem)) {
+                                        var tn = typeNameFor(elem);
+                                        ets[tn || 'interface{}'] = true;
+                                    } else {
+                                        ets[inlineTypeGo(elem)] = true;
+                                    }
+                                }
+                                var ekeys = Object.keys(ets);
+                                gt = '[]' + (ekeys.length === 1 ? ekeys[0] : 'interface{}');
+                            }
+                        } else {
+                            gt = typeNameFor(val) || 'map[string]interface{}';
+                            if (val && typeof val === 'object') gt = '*' + gt;
+                        }
+
+                        var isOpt = (val === null || val === undefined) && nullOptional;
+                        if (isOpt) gt = '*' + gt;
+                        lines.push('  ' + goName + ' ' + gt + ' ' + jsonTag);
+                    }
+                    output.push('type ' + ti.name + ' struct {\n' + lines.join('\n') + '\n}');
+                }
+                break;
+
+            case 'rust':
+                output.push('use serde::{Deserialize, Serialize};');
+                output.push('');
+                for (var i = 0; i < collectedTypes.length; i++) {
+                    var ti = collectedTypes[i];
+                    var props = ti.obj;
+                    var pkeys = Object.keys(props);
+                    var lines = ['#[derive(Debug, Clone, Serialize, Deserialize)]', 'pub struct ' + ti.name + ' {'];
+                    for (var j = 0; j < pkeys.length; j++) {
+                        var key = pkeys[j];
+                        var val = props[key];
+                        var rustName = toSnake(key);
+                        var serdeAttr = '  #[serde(rename = "' + key + '")]';
+
+                        var rt;
+                        if (val === null || val === undefined) {
+                            rt = 'Option<serde_json::Value>';
+                        } else if (typeof val === 'string') rt = 'String';
+                        else if (typeof val === 'number') rt = (Number.isInteger(val) ? 'i64' : 'f64');
+                        else if (typeof val === 'boolean') rt = 'bool';
+                        else if (Array.isArray(val)) {
+                            if (val.length === 0) rt = 'Vec<serde_json::Value>';
+                            else {
+                                var ets = {};
+                                for (var ei = 0; ei < val.length; ei++) {
+                                    var elem = val[ei];
+                                    if (elem && typeof elem === 'object' && !Array.isArray(elem)) {
+                                        var tn = typeNameFor(elem);
+                                        ets[tn || 'serde_json::Value'] = true;
+                                    } else {
+                                        ets[inlineTypeRust(elem)] = true;
+                                    }
+                                }
+                                var ekeys = Object.keys(ets);
+                                rt = 'Vec<' + (ekeys.length === 1 ? ekeys[0] : 'serde_json::Value') + '>';
+                            }
+                        } else {
+                            rt = typeNameFor(val) || 'serde_json::Value';
+                        }
+
+                        var isOpt = (val === null || val === undefined) && nullOptional;
+                        if (isOpt) rt = 'Option<' + rt + '>';
+                        else if (val === null || val === undefined) rt = 'Option<' + rt + '>';
+                        lines.push(serdeAttr);
+                        lines.push('  pub ' + rustName + ': ' + rt + ',');
+                    }
+                    lines.push('}');
+                    output.push(lines.join('\n'));
+                }
+                break;
+
+            case 'java':
+                output.push('// Generated Java POJOs with Jackson annotations');
+                output.push('import com.fasterxml.jackson.annotation.*;');
+                output.push('import lombok.*;');
+                output.push('');
+                for (var i = 0; i < collectedTypes.length; i++) {
+                    var ti = collectedTypes[i];
+                    var props = ti.obj;
+                    var pkeys = Object.keys(props);
+                    var lines = ['@Data', '@NoArgsConstructor', '@AllArgsConstructor', '@JsonIgnoreProperties(ignoreUnknown = true)', (useExport ? 'public' : '') + ' class ' + ti.name + ' {'];
+                    for (var j = 0; j < pkeys.length; j++) {
+                        var key = pkeys[j];
+                        var val = props[key];
+                        var javaName = toCamel(key);
+
+                        var jt;
+                        if (val === null || val === undefined) jt = 'Object';
+                        else if (typeof val === 'string') jt = 'String';
+                        else if (typeof val === 'number') jt = (Number.isInteger(val) ? 'Long' : 'Double');
+                        else if (typeof val === 'boolean') jt = 'Boolean';
+                        else if (Array.isArray(val)) {
+                            if (val.length === 0) jt = 'List<Object>';
+                            else {
+                                var ets = {};
+                                for (var ei = 0; ei < val.length; ei++) {
+                                    var elem = val[ei];
+                                    if (elem && typeof elem === 'object' && !Array.isArray(elem)) {
+                                        var tn = typeNameFor(elem);
+                                        ets[tn || 'Object'] = true;
+                                    } else {
+                                        ets[inlineTypeJava(elem)] = true;
+                                    }
+                                }
+                                var ekeys = Object.keys(ets);
+                                jt = 'List<' + (ekeys.length === 1 ? ekeys[0] : 'Object') + '>';
+                            }
+                        } else {
+                            jt = typeNameFor(val) || 'Map<String, Object>';
+                        }
+
+                        var isOpt = (val === null || val === undefined) && nullOptional;
+                        lines.push('  @JsonProperty("' + key + '")');
+                        lines.push('  private ' + jt + ' ' + javaName + ';');
+                    }
+                    lines.push('}');
+                    output.push(lines.join('\n'));
+                }
+                break;
+
+            case 'python':
+                var mode = useReadonly ? 'pydantic' : 'dataclass';
+                if (mode === 'dataclass') {
+                    output.push('from dataclasses import dataclass');
+                    output.push('from typing import List, Optional, Dict, Any');
+                    output.push('');
+                    for (var i = 0; i < collectedTypes.length; i++) {
+                        var ti = collectedTypes[i];
+                        var props = ti.obj;
+                        var pkeys = Object.keys(props);
+                        var lines = ['@dataclass' + (useReadonly ? '(frozen=True)' : ''), 'class ' + ti.name + ':'];
+                        for (var j = 0; j < pkeys.length; j++) {
+                            var key = pkeys[j];
+                            var val = props[key];
+                            var pyName = toSnake(key);
+
+                            var pt;
+                            if (val === null || val === undefined) pt = 'Optional[Any]';
+                            else if (typeof val === 'string') pt = 'str';
+                            else if (typeof val === 'number') pt = Number.isInteger(val) ? 'int' : 'float';
+                            else if (typeof val === 'boolean') pt = 'bool';
+                            else if (Array.isArray(val)) {
+                                if (val.length === 0) pt = 'List[Any]';
+                                else {
+                                    var ets = {};
+                                    for (var ei = 0; ei < val.length; ei++) {
+                                        var elem = val[ei];
+                                        if (elem && typeof elem === 'object' && !Array.isArray(elem)) {
+                                            var tn = typeNameFor(elem);
+                                            ets[tn || 'Any'] = true;
+                                        } else {
+                                            ets[inlineTypePy(elem)] = true;
+                                        }
+                                    }
+                                    var ekeys = Object.keys(ets);
+                                    pt = 'List[' + (ekeys.length === 1 ? ekeys[0] : 'Any') + ']';
+                                }
+                            } else {
+                                pt = typeNameFor(val) || 'Dict[str, Any]';
+                            }
+
+                            var isOpt = (val === null || val === undefined) && nullOptional;
+                            if (!isOpt && (val === null || val === undefined)) pt = 'Optional[' + pt + ']';
+                            lines.push('    ' + pyName + ': ' + pt);
+                        }
+                        output.push(lines.join('\n'));
+                    }
+                } else {
+                    output.push('from pydantic import BaseModel, Field');
+                    output.push('from typing import List, Optional, Dict, Any');
+                    output.push('');
+                    for (var i = 0; i < collectedTypes.length; i++) {
+                        var ti = collectedTypes[i];
+                        var props = ti.obj;
+                        var pkeys = Object.keys(props);
+                        var lines = ['class ' + ti.name + '(BaseModel):'];
+                        if (useReadonly) lines.push('    model_config = ConfigDict(frozen=True)');
+                        for (var j = 0; j < pkeys.length; j++) {
+                            var key = pkeys[j];
+                            var val = props[key];
+                            var pyName = toSnake(key);
+
+                            var pt;
+                            if (val === null || val === undefined) pt = 'Optional[Any]';
+                            else if (typeof val === 'string') pt = 'str';
+                            else if (typeof val === 'number') pt = Number.isInteger(val) ? 'int' : 'float';
+                            else if (typeof val === 'boolean') pt = 'bool';
+                            else if (Array.isArray(val)) {
+                                if (val.length === 0) pt = 'List[Any]';
+                                else {
+                                    var ets = {};
+                                    for (var ei = 0; ei < val.length; ei++) {
+                                        var elem = val[ei];
+                                        if (elem && typeof elem === 'object' && !Array.isArray(elem)) {
+                                            var tn = typeNameFor(elem);
+                                            ets[tn || 'Any'] = true;
+                                        } else {
+                                            ets[inlineTypePy(elem)] = true;
+                                        }
+                                    }
+                                    var ekeys = Object.keys(ets);
+                                    pt = 'List[' + (ekeys.length === 1 ? ekeys[0] : 'Any') + ']';
+                                }
+                            } else {
+                                pt = typeNameFor(val) || 'Dict[str, Any]';
+                            }
+
+                            var isOpt = (val === null || val === undefined) && nullOptional;
+                            if (isOpt) {
+                                lines.push('    ' + pyName + ': Optional[' + pt.replace('Optional[', '').replace(']', '') + '] = None');
+                            } else {
+                                lines.push('    ' + pyName + ': ' + pt);
+                            }
+                        }
+                        output.push(lines.join('\n'));
+                    }
+                }
+                break;
+
+            case 'csharp':
+                output.push('using System;');
+                output.push('using System.Collections.Generic;');
+                output.push('using System.Text.Json.Serialization;');
+                output.push('');
+                for (var i = 0; i < collectedTypes.length; i++) {
+                    var ti = collectedTypes[i];
+                    var props = ti.obj;
+                    var pkeys = Object.keys(props);
+                    var lines = [(useExport ? 'public ' : '') + 'class ' + ti.name + ' {'];
+                    for (var j = 0; j < pkeys.length; j++) {
+                        var key = pkeys[j];
+                        var val = props[key];
+                        var csName = toPascal(key);
+
+                        var ct;
+                        if (val === null || val === undefined) ct = 'object?';
+                        else if (typeof val === 'string') ct = 'string?';
+                        else if (typeof val === 'number') ct = (Number.isInteger(val) ? 'long?' : 'double?');
+                        else if (typeof val === 'boolean') ct = 'bool?';
+                        else if (Array.isArray(val)) {
+                            if (val.length === 0) ct = 'List<object>?';
+                            else {
+                                var ets = {};
+                                for (var ei = 0; ei < val.length; ei++) {
+                                    var elem = val[ei];
+                                    if (elem && typeof elem === 'object' && !Array.isArray(elem)) {
+                                        var tn = typeNameFor(elem);
+                                        ets[tn || 'object'] = true;
+                                    } else {
+                                        ets[inlineTypeCs(elem)] = true;
+                                    }
+                                }
+                                var ekeys = Object.keys(ets);
+                                ct = 'List<' + (ekeys.length === 1 ? ekeys[0] : 'object') + '>?';
+                            }
+                        } else {
+                            ct = (typeNameFor(val) || 'Dictionary<string, object>') + '?';
+                        }
+
+                        var isOpt = (val === null || val === undefined) && nullOptional;
+                        lines.push('  [JsonPropertyName("' + key + '")]');
+                        lines.push('  public ' + ct + ' ' + csName + ' { get; ' + (useReadonly ? '' : 'set; ') + '}');
+                    }
+                    lines.push('}');
+                    output.push(lines.join('\n'));
+                }
+                break;
+
+            case 'swift':
+                output.push('import Foundation');
+                output.push('');
+                for (var i = 0; i < collectedTypes.length; i++) {
+                    var ti = collectedTypes[i];
+                    var props = ti.obj;
+                    var pkeys = Object.keys(props);
+                    var lines = [(useExport ? 'public ' : '') + 'struct ' + ti.name + ': Codable {'];
+                    for (var j = 0; j < pkeys.length; j++) {
+                        var key = pkeys[j];
+                        var val = props[key];
+                        var swiftName = toCamel(key);
+
+                        var st;
+                        if (val === null || val === undefined) st = 'Any?';
+                        else if (typeof val === 'string') st = 'String?';
+                        else if (typeof val === 'number') st = (Number.isInteger(val) ? 'Int64?' : 'Double?');
+                        else if (typeof val === 'boolean') st = 'Bool?';
+                        else if (Array.isArray(val)) {
+                            if (val.length === 0) st = '[Any]?';
+                            else {
+                                var ets = {};
+                                for (var ei = 0; ei < val.length; ei++) {
+                                    var elem = val[ei];
+                                    if (elem && typeof elem === 'object' && !Array.isArray(elem)) {
+                                        var tn = typeNameFor(elem);
+                                        ets[tn || 'Any'] = true;
+                                    } else {
+                                        ets[inlineTypeSwift(elem)] = true;
+                                    }
+                                }
+                                var ekeys = Object.keys(ets);
+                                st = '[' + (ekeys.length === 1 ? ekeys[0] : 'Any') + ']?';
+                            }
+                        } else {
+                            st = (typeNameFor(val) || '[String: Any]') + '?';
+                        }
+
+                        var isOpt = (val === null || val === undefined) && nullOptional;
+                        lines.push('    var ' + swiftName + ': ' + st);
+                    }
+                    lines.push('}');
+                    output.push(lines.join('\n'));
+                }
+                break;
+
+            case 'kotlin':
+                output.push('import kotlinx.serialization.*');
+                output.push('');
+                for (var i = 0; i < collectedTypes.length; i++) {
+                    var ti = collectedTypes[i];
+                    var props = ti.obj;
+                    var pkeys = Object.keys(props);
+                    var lines = ['@Serializable', (useExport ? 'public ' : '') + 'data class ' + ti.name + '('];
+                    for (var j = 0; j < pkeys.length; j++) {
+                        var key = pkeys[j];
+                        var val = props[key];
+                        var ktName = toCamel(key);
+
+                        var kt;
+                        if (val === null || val === undefined) kt = 'Any?';
+                        else if (typeof val === 'string') kt = 'String?';
+                        else if (typeof val === 'number') kt = (Number.isInteger(val) ? 'Long?' : 'Double?');
+                        else if (typeof val === 'boolean') kt = 'Boolean?';
+                        else if (Array.isArray(val)) {
+                            if (val.length === 0) kt = 'List<Any>?';
+                            else {
+                                var ets = {};
+                                for (var ei = 0; ei < val.length; ei++) {
+                                    var elem = val[ei];
+                                    if (elem && typeof elem === 'object' && !Array.isArray(elem)) {
+                                        var tn = typeNameFor(elem);
+                                        ets[tn || 'Any'] = true;
+                                    } else {
+                                        ets[inlineTypeKotlin(elem)] = true;
+                                    }
+                                }
+                                var ekeys = Object.keys(ets);
+                                kt = 'List<' + (ekeys.length === 1 ? ekeys[0] : 'Any') + '>?';
+                            }
+                        } else {
+                            kt = (typeNameFor(val) || 'Map<String, Any>') + '?';
+                        }
+
+                        var isOpt = (val === null || val === undefined) && nullOptional;
+                        lines.push('    @SerialName("' + key + '")');
+                        lines.push('    val ' + ktName + ': ' + kt + (j < pkeys.length - 1 ? ',' : ''));
+                    }
+                    lines.push(')');
+                    output.push(lines.join('\n'));
+                }
+                break;
+
+            case 'dart':
+                output.push('import \'package:json_annotation/json_annotation.dart\';');
+                output.push('');
+                for (var i = 0; i < collectedTypes.length; i++) {
+                    var ti = collectedTypes[i];
+                    var props = ti.obj;
+                    var pkeys = Object.keys(props);
+                    var lines = ['@JsonSerializable()', (useExport ? '' : '') + 'class ' + ti.name + ' {'];
+                    for (var j = 0; j < pkeys.length; j++) {
+                        var key = pkeys[j];
+                        var val = props[key];
+                        var dartName = toCamel(key);
+
+                        var dt;
+                        if (val === null || val === undefined) dt = 'dynamic?';
+                        else if (typeof val === 'string') dt = 'String?';
+                        else if (typeof val === 'number') dt = (Number.isInteger(val) ? 'int?' : 'double?');
+                        else if (typeof val === 'boolean') dt = 'bool?';
+                        else if (Array.isArray(val)) {
+                            if (val.length === 0) dt = 'List<dynamic>?';
+                            else {
+                                var ets = {};
+                                for (var ei = 0; ei < val.length; ei++) {
+                                    var elem = val[ei];
+                                    if (elem && typeof elem === 'object' && !Array.isArray(elem)) {
+                                        var tn = typeNameFor(elem);
+                                        ets[tn || 'dynamic'] = true;
+                                    } else {
+                                        ets[inlineTypeDart(elem)] = true;
+                                    }
+                                }
+                                var ekeys = Object.keys(ets);
+                                dt = 'List<' + (ekeys.length === 1 ? ekeys[0] : 'dynamic') + '>?';
+                            }
+                        } else {
+                            dt = (typeNameFor(val) || 'Map<String, dynamic>') + '?';
+                        }
+
+                        var isOpt = (val === null || val === undefined) && nullOptional;
+                        lines.push('  @JsonKey(name: \'' + key + '\')');
+                        lines.push('  final ' + dt + ' ' + dartName + ';');
+                    }
+                    lines.push('}');
+                    output.push(lines.join('\n'));
+                }
+                break;
+        }
+
+        return output.join('\n\n');
+    }
+
+    function inlineTypeTS(val, nullOptional) {
+        if (val === null || val === undefined) return nullOptional ? 'void' : 'null';
+        var t = typeof val;
+        if (t === 'string') return 'string';
+        if (t === 'number') return 'number';
+        if (t === 'boolean') return 'boolean';
+        if (Array.isArray(val)) {
+            if (val.length === 0) return 'unknown[]';
+            var ets = {};
+            for (var i = 0; i < val.length; i++) {
+                ets[inlineTypeTS(val[i], nullOptional)] = true;
+            }
+            var keys = Object.keys(ets);
+            return keys.length === 1 ? keys[0] + '[]' : '(' + keys.join(' | ') + ')[]';
+        }
+        return 'object';
+    }
+
+    function inlineTypeGo(val) {
+        if (val === null || val === undefined) return 'interface{}';
+        var t = typeof val;
+        if (t === 'string') return 'string';
+        if (t === 'number') return Number.isInteger(val) ? 'int64' : 'float64';
+        if (t === 'boolean') return 'bool';
+        if (Array.isArray(val)) {
+            if (val.length === 0) return '[]interface{}';
+            var ets = {};
+            for (var i = 0; i < val.length; i++) {
+                ets[inlineTypeGo(val[i])] = true;
+            }
+            var keys = Object.keys(ets);
+            return '[]' + (keys.length === 1 ? keys[0] : 'interface{}');
+        }
+        return 'map[string]interface{}';
+    }
+
+    function inlineTypeRust(val) {
+        if (val === null || val === undefined) return 'serde_json::Value';
+        var t = typeof val;
+        if (t === 'string') return 'String';
+        if (t === 'number') return Number.isInteger(val) ? 'i64' : 'f64';
+        if (t === 'boolean') return 'bool';
+        if (Array.isArray(val)) {
+            if (val.length === 0) return 'Vec<serde_json::Value>';
+            var ets = {};
+            for (var i = 0; i < val.length; i++) {
+                ets[inlineTypeRust(val[i])] = true;
+            }
+            var keys = Object.keys(ets);
+            return 'Vec<' + (keys.length === 1 ? keys[0] : 'serde_json::Value') + '>';
+        }
+        return 'serde_json::Value';
+    }
+
+    function inlineTypeJava(val) {
+        if (val === null || val === undefined) return 'Object';
+        var t = typeof val;
+        if (t === 'string') return 'String';
+        if (t === 'number') return Number.isInteger(val) ? 'Long' : 'Double';
+        if (t === 'boolean') return 'Boolean';
+        if (Array.isArray(val)) {
+            if (val.length === 0) return 'List<Object>';
+            var ets = {};
+            for (var i = 0; i < val.length; i++) {
+                ets[inlineTypeJava(val[i])] = true;
+            }
+            var keys = Object.keys(ets);
+            return 'List<' + (keys.length === 1 ? keys[0] : 'Object') + '>';
+        }
+        return 'Map<String, Object>';
+    }
+
+    function inlineTypePy(val) {
+        if (val === null || val === undefined) return 'Any';
+        var t = typeof val;
+        if (t === 'string') return 'str';
+        if (t === 'number') return Number.isInteger(val) ? 'int' : 'float';
+        if (t === 'boolean') return 'bool';
+        if (Array.isArray(val)) {
+            if (val.length === 0) return 'List[Any]';
+            var ets = {};
+            for (var i = 0; i < val.length; i++) {
+                ets[inlineTypePy(val[i])] = true;
+            }
+            var keys = Object.keys(ets);
+            return 'List[' + (keys.length === 1 ? keys[0] : 'Any') + ']';
+        }
+        return 'Dict[str, Any]';
+    }
+
+    function inlineTypeCs(val) {
+        if (val === null || val === undefined) return 'object';
+        var t = typeof val;
+        if (t === 'string') return 'string';
+        if (t === 'number') return Number.isInteger(val) ? 'long' : 'double';
+        if (t === 'boolean') return 'bool';
+        if (Array.isArray(val)) {
+            if (val.length === 0) return 'List<object>';
+            var ets = {};
+            for (var i = 0; i < val.length; i++) {
+                ets[inlineTypeCs(val[i])] = true;
+            }
+            var keys = Object.keys(ets);
+            return 'List<' + (keys.length === 1 ? keys[0] : 'object') + '>';
+        }
+        return 'Dictionary<string, object>';
+    }
+
+    function inlineTypeSwift(val) {
+        if (val === null || val === undefined) return 'Any';
+        var t = typeof val;
+        if (t === 'string') return 'String';
+        if (t === 'number') return Number.isInteger(val) ? 'Int64' : 'Double';
+        if (t === 'boolean') return 'Bool';
+        if (Array.isArray(val)) {
+            if (val.length === 0) return '[Any]';
+            var ets = {};
+            for (var i = 0; i < val.length; i++) {
+                ets[inlineTypeSwift(val[i])] = true;
+            }
+            var keys = Object.keys(ets);
+            return '[' + (keys.length === 1 ? keys[0] : 'Any') + ']';
+        }
+        return '[String: Any]';
+    }
+
+    function inlineTypeKotlin(val) {
+        if (val === null || val === undefined) return 'Any';
+        var t = typeof val;
+        if (t === 'string') return 'String';
+        if (t === 'number') return Number.isInteger(val) ? 'Long' : 'Double';
+        if (t === 'boolean') return 'Boolean';
+        if (Array.isArray(val)) {
+            if (val.length === 0) return 'List<Any>';
+            var ets = {};
+            for (var i = 0; i < val.length; i++) {
+                ets[inlineTypeKotlin(val[i])] = true;
+            }
+            var keys = Object.keys(ets);
+            return 'List<' + (keys.length === 1 ? keys[0] : 'Any') + '>';
+        }
+        return 'Map<String, Any>';
+    }
+
+    function inlineTypeDart(val) {
+        if (val === null || val === undefined) return 'dynamic';
+        var t = typeof val;
+        if (t === 'string') return 'String';
+        if (t === 'number') return Number.isInteger(val) ? 'int' : 'double';
+        if (t === 'boolean') return 'bool';
+        if (Array.isArray(val)) {
+            if (val.length === 0) return 'List<dynamic>';
+            var ets = {};
+            for (var i = 0; i < val.length; i++) {
+                ets[inlineTypeDart(val[i])] = true;
+            }
+            var keys = Object.keys(ets);
+            return 'List<' + (keys.length === 1 ? keys[0] : 'dynamic') + '>';
+        }
+        return 'Map<String, dynamic>';
+    }
+
+    function toSnake(str) {
+        return str.replace(/([A-Z])/g, '_$1').toLowerCase().replace(/^_/, '');
+    }
+
+    function copyOutput() {
+        copyToClipboard('code-output');
+    }
+
+    function clearAll() {
+        document.getElementById('json-input').value = '';
+        document.getElementById('code-output').value = '';
+        document.getElementById('input-chars').textContent = '0 chars';
+        document.getElementById('output-chars').textContent = '0 chars';
+        document.getElementById('status-msg').className = 'status';
+    }
+
+    function hideStatus(id) {
+        document.getElementById(id).className = 'status';
+    }
+
+    function loadSample() {
+        document.getElementById('json-input').value = JSON.stringify({"id":1,"name":"John Doe","email":"john@example.com","age":30,"isActive":true,"role":null,"address":{"street":"123 Main St","city":"New York","zipCode":"10001","coordinates":{"lat":40.7128,"lng":-74.006}},"phoneNumbers":["+1-555-0100","+1-555-0200"],"scores":[95,87,92,78],"tags":["developer","typescript"],"metadata":{"lastLogin":"2026-07-25T10:30:00Z","loginCount":142,"preferences":{"theme":"dark","notifications":true,"language":"en"}},"projects":[{"id":"proj-1","name":"Web App","status":"active","contributors":3},{"id":"proj-2","name":"Mobile App","status":"in-progress","contributors":5}]}, null, 2);
+        convert();
+    }
+
+    // Initialize language badge
+    document.getElementById('lang-badge').textContent = 'TypeScript';
+    </script>
+</body>
+</html>

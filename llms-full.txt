@@ -1,6 +1,6 @@
 # DevTools Hub - Full Catalog
 
-> Complete catalog of 406 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
+> Complete catalog of 407 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
 
 ## Site Information
 
@@ -8,7 +8,7 @@
 - URL: https://tools.scoreroute.com/
 - Owner: BAOMING
 - Host: Cloudflare Pages
-- Total tools: 406
+- Total tools: 407
 - Categories: 11
 - Last updated: 2026-12-03
 - License: Free to use, no signup, no tracking, 100% client-side
@@ -1024,7 +1024,7 @@ Free online flowchart maker. Drag nodes, connect arrows, edit labels, export SVG
 
 Free AI Regex Generator. Describe needs in plain English, get working regex with explanation. Test and copy instantly. No signup.
 
-## Converters (47 tools)
+## Converters (48 tools)
 
 Browse all: [Converters](https://tools.scoreroute.com/tools/converters/.md)
 
@@ -1450,6 +1450,15 @@ Free docker run to docker-compose converter. Convert complex docker run commands
 - Tags: date, format, converter, convert, iso, unix, timestamp, timezone, batch, custom
 
 Free online date format converter. Convert between ISO, US, EU, Chinese, RFC2822, Unix timestamp and custom formats. Auto-detect, batch, timezone-aware.
+
+### JSON to Code Generator - Multi-Language Types from JSON
+
+- URL: https://tools.scoreroute.com/tools/json-to-code/
+- Markdown: https://tools.scoreroute.com/tools/json-to-code/.md
+- Category: Converters
+- Tags: json, code, generator, typescript, go, rust, java, python, csharp, swift, kotlin, dart, convert, types
+
+Free JSON to Code converter. Generate TypeScript, Go, Rust, Java, Python, C#, Swift, Kotlin, Dart types from JSON. Deterministic output, no hallucination.
 
 ## Media Tools (75 tools)
 
@@ -3713,7 +3722,7 @@ Free AI text checker with real detector scores. Humanize text to bypass GPTZero,
 
 ## Pages
 
-- [Homepage](https://tools.scoreroute.com/): Browse all 406 tools
+- [Homepage](https://tools.scoreroute.com/): Browse all 407 tools
 - [About](https://tools.scoreroute.com/about/): Mission, technology stack, contact
 - [Privacy Policy](https://tools.scoreroute.com/privacy/): No tracking, no personal data collection
 - [Contact](https://tools.scoreroute.com/contact/): Report a bug, request a tool, or send feedback

@@ -165,6 +165,7 @@ const LEDGER = {
   "tools/days-until-calculator/index.html": 1,
   "tools/dictionary/index.html": 1,
   "tools/dns-lookup/index.html": 1,
+  "tools/json-to-code/index.html": 3,
   "tools/dog-age-calculator/index.html": 1,
   "tools/domain-age-checker/index.html": 1,
   "tools/docker-run-to-compose/index.html": 1,
