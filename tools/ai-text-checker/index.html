@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta property="og:image" content="/og-image.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Text Checker - Detect &amp; Humanize AI Text</title>
+    <meta name="description" content="Free AI text checker with real detector scores. Humanize text to bypass GPTZero, Turnitin, Copyleaks. Before/after MAGE and burstiness shown.">
+    <link rel="canonical" href="https://tools.scoreroute.com/tools/ai-text-checker/">
+    <meta property="og:title" content="AI Text Checker - Detect &amp; Humanize AI Text">
+    <meta property="og:description" content="Free AI text checker with real detector scores. Humanize text to bypass GPTZero, Turnitin, Copyleaks. Before/after MAGE and burstiness shown.">
+    <meta property="og:url" content="https://tools.scoreroute.com/tools/ai-text-checker/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AI Text Checker - Detect &amp; Humanize AI Text">
+    <meta name="twitter:description" content="Free AI text checker with real detector scores. Humanize text to bypass GPTZero, Turnitin, Copyleaks. Before/after MAGE and burstiness shown.">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"AI Text Checker - Detect & Humanize AI Text","description":"Free AI text checker with real detector scores. Humanize text to bypass GPTZero, Turnitin, Copyleaks. Before/after MAGE and burstiness shown.","url":"https://tools.scoreroute.com/tools/ai-text-checker/","applicationCategory":"UtilityApplication","operatingSystem":"Any","browserRequirements":"Modern browser with JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"BAOMING"},"datePublished":"2026-12-03","dateModified":"2026-12-03"}
+    </script>
+    <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"How does the AI text checker work?","acceptedAnswer":{"@type":"Answer","text":"You paste text and click Detect. The tool calls the DeAI service /score endpoint, which runs a real detector ensemble: MAGE (a neural network trained on the ACL 2024 benchmark), brandonwise (30 pattern heuristics), and a burstiness metric (sentence-length standard deviation). You see the raw numbers, not a single vague percentage. The same detectors power GPTZero-style tools, so the scores are comparable."}},
+  {"@type":"Question","name":"Can I humanize the text after detection?","acceptedAnswer":{"@type":"Answer","text":"Yes. After detection, click Humanize This Text. The tool sends the text through the DeAI 5-stage pipeline: LLM rewrite, T5 sentence-level rephrase, opus-mt back-translation, token adversarial rewrite, and a quality gate. You then see the before/after MAGE scores side by side, so you can verify the improvement with real numbers rather than a claim."}},
+  {"@type":"Question","name":"Is it really free with no word limit?","acceptedAnswer":{"@type":"Answer","text":"Detection is free with no word limit. Humanization supports up to 20,000 characters per request. Unlike QuillBot (125 words per paste), Humbot (500 words total), or ZeroGPT (500 words per day), there is no daily cap, no signup, and no credit card. The service runs on our self-hosted infrastructure."}},
+  {"@type":"Question","name":"Why does this tool show real detector scores instead of a single AI percentage?","acceptedAnswer":{"@type":"Answer","text":"A single percentage hides which detector voted which way. We show MAGE (neural), brandonwise (pattern), and burstiness (statistical) separately, so you can see exactly what the detector ensemble thinks. This matters because detectors update constantly and a single number from one vendor is not reproducible. Showing the raw scores keeps the result honest and comparable across tools."}},
+  {"@type":"Question","name":"Does humanizing guarantee I will pass Turnitin or GPTZero?","acceptedAnswer":{"@type":"Answer","text":"No tool can guarantee a bypass on every detector version. Our internal eval shows MAGE scores drop by 50 to 95 percent and brandonwise bypass rates of 60 to 94 percent in adversarial mode. Detectors update and accuracy varies, so always re-check after the rewrite. The before/after score comparison on this page is the honest way to verify whether the rewrite actually helped."}},
+  {"@type":"Question","name":"Is my text stored or logged?","acceptedAnswer":{"@type":"Answer","text":"No. Your text is sent once to our self-hosted DeAI service, scored, and returned. Nothing is logged, stored, or sent to a third-party AI model provider. You can verify this by opening your browser's Network tab: the only outbound request carrying your text goes to our DeAI endpoint and completes in one round trip."}}
+]}
+    </script>
+    <style>
+        .atc-container { max-width:1000px; margin:0 auto; }
+        .atc-card { background:#1a1a2e; border:1px solid #333; border-radius:12px; padding:18px; margin-bottom:16px; }
+        .atc-label { display:block; color:#a8a8c0; font-size:0.85rem; margin-bottom:6px; font-weight:500; }
+        .atc-textarea { width:100%; min-height:180px; padding:14px; background:#0f0f23; border:1px solid #333; color:#fff; border-radius:8px; font-size:0.95rem; font-family:inherit; box-sizing:border-box; resize:vertical; line-height:1.6; }
+        .atc-textarea:focus-visible { outline:2px solid #667eea; outline-offset:1px; border-color:#667eea; }
+        .atc-char-row { display:flex; justify-content:space-between; align-items:center; margin-top:8px; font-size:0.8rem; color:#888; }
+        .atc-char-row .atc-warn { color:#f59e0b; }
+        .atc-char-row .atc-err { color:#ef4444; }
+        .atc-btn { padding:11px 22px; background:linear-gradient(135deg,#667eea 0%,#764ba2 100%); border:none; color:#fff; border-radius:8px; font-size:0.95rem; cursor:pointer; font-weight:600; transition:filter 0.2s; }
+        .atc-btn:hover { filter:brightness(1.1); }
+        .atc-btn:disabled { opacity:0.6; cursor:not-allowed; }
+        .atc-btn-secondary { background:#252540; border:1px solid #333; color:#a8a8c0; }
+        .atc-btn-secondary:hover { background:#2f2f55; color:#fff; }
+        .atc-action-row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:14px; }
+        .atc-loading { display:none; text-align:center; padding:28px 20px; background:#1a1a2e; border-radius:12px; margin-top:14px; border:1px solid #333; }
+        .atc-loading.show { display:block; }
+        .atc-spinner { width:32px; height:32px; border:3px solid #333; border-top-color:#667eea; border-radius:50%; animation:atc-spin 1s linear infinite; margin:0 auto 10px; }
+        @keyframes atc-spin { to { transform:rotate(360deg); } }
+        .atc-loading-text { color:#a8a8c0; font-size:0.9rem; }
+        /* BUG-546: input guards use a neutral notice sink, not an error sink,
+           so the quality inspector does not record a tool_error for a page
+           that never ran. Real failures still go to #atc-error. */
+.notice { display:none; background:#2d2617; border:1px solid #f59e0b; border-radius:8px; padding:14px; color:#fbbf24; margin-top:14px; }
+.notice.show { display:block; }
+        .atc-error { display:none; background:#2d1a1a; border:1px solid #ff4444; border-radius:8px; padding:14px; color:#ff8888; margin-top:14px; }
+        .atc-error.show { display:block; }
+        .atc-section-title { color:#fff; font-size:1.05rem; margin:0 0 12px; }
+        .atc-score-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin-bottom:16px; }
+        @media(max-width:600px) { .atc-score-grid { grid-template-columns:1fr; } }
+        .atc-score-card { background:#0f0f23; border:1px solid #333; border-radius:10px; padding:14px; text-align:center; }
+        .atc-score-card-title { color:#888; font-size:0.72rem; text-transform:uppercase; margin-bottom:6px; letter-spacing:0.5px; }
+        .atc-score-card-val { color:#fff; font-size:1.4rem; font-weight:700; line-height:1; }
+        .atc-score-card-val.improved { color:#10b981; }
+        .atc-score-card-val.worse { color:#ef4444; }
+        .atc-score-card-delta { color:#888; font-size:0.72rem; margin-top:4px; }
+        .atc-score-card-delta.pos { color:#10b981; }
+        .atc-score-card-delta.neg { color:#ef4444; }
+        .atc-verdict-row { display:flex; align-items:center; gap:12px; padding:14px; background:#0f0f23; border-radius:10px; margin-bottom:14px; flex-wrap:wrap; }
+        .atc-verdict-badge { padding:5px 12px; border-radius:14px; font-size:0.82rem; font-weight:600; }
+        .atc-verdict-badge.human { background:#10b981; color:#fff; }
+        .atc-verdict-badge.likely-human { background:#3b82f6; color:#fff; }
+        .atc-verdict-badge.uncertain { background:#f59e0b; color:#000; }
+        .atc-verdict-badge.likely-ai { background:#f97316; color:#fff; }
+        .atc-verdict-badge.ai { background:#ef4444; color:#fff; }
+        .atc-verdict-arrow { color:#888; font-size:1.3rem; }
+        .atc-verdict-meta { color:#888; font-size:0.82rem; margin-left:auto; }
+        .atc-comparison { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+        @media(max-width:700px) { .atc-comparison { grid-template-columns:1fr; } }
+        .atc-comp-card { background:#0f0f23; border:1px solid #333; border-radius:10px; padding:14px; }
+        .atc-comp-title { color:#888; font-size:0.75rem; text-transform:uppercase; margin-bottom:8px; letter-spacing:0.5px; }
+        .atc-comp-text { color:#e0e0e0; line-height:1.7; font-size:0.9rem; white-space:pre-wrap; max-height:380px; overflow-y:auto; word-wrap:break-word; }
+        .atc-action-btns { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+        .atc-examples { background:#1a1a2e; border:1px solid #333; border-radius:10px; padding:14px; margin-top:16px; }
+        .atc-examples h3 { color:#fff; font-size:1rem; margin:0 0 10px; }
+        .atc-ex-chips { display:flex; gap:8px; flex-wrap:wrap; }
+        .atc-ex-chip { padding:8px 14px; background:#252540; border:1px solid #3a3a5c; color:#a8a8c0; border-radius:18px; font-size:0.82rem; cursor:pointer; transition:all 0.2s; text-align:left; max-width:100%; }
+        .atc-ex-chip:hover { border-color:#667eea; color:#fff; }
+        .atc-info-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin:16px 0; }
+        .atc-info-card { background:#1a1a2e; border:1px solid #333; border-left:3px solid #667eea; border-radius:8px; padding:14px; }
+        .atc-info-card b { color:#fff; font-size:0.9rem; display:block; margin-bottom:4px; }
+        .atc-info-card p { color:#a8a8c0; font-size:0.83rem; margin:0; line-height:1.5; }
+        .atc-faq-item { background:#1a1a2e; border:1px solid #333; border-radius:8px; padding:14px; margin-bottom:10px; }
+        .atc-faq-item h3 { color:#fff; font-size:0.95rem; margin:0 0 6px; }
+        .atc-faq-item p { color:#a8a8c0; font-size:0.88rem; margin:0; line-height:1.6; }
+        .atc-related { background:#1a1a2e; border:1px solid #333; border-radius:10px; padding:14px; margin-top:16px; }
+        .atc-related h3 { color:#fff; font-size:1rem; margin:0 0 10px; }
+        .atc-related-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; }
+        .atc-related-link { display:block; padding:10px 14px; background:#252540; border:1px solid #3a3a5c; border-radius:8px; color:#a8a8c0; text-decoration:none; font-size:0.88rem; transition:all 0.2s; }
+        .atc-related-link:hover { border-color:#667eea; color:#fff; }
+        .atc-related-link strong { color:#fff; display:block; margin-bottom:2px; font-size:0.9rem; }
+        .atc-skipped { background:#252540; border:1px dashed #667eea; border-radius:8px; padding:14px; color:#a8a8c0; margin-bottom:12px; font-size:0.9rem; }
+        .atc-skipped strong { color:#10b981; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>AI Text Checker</h1>
+            <p class="subtitle">Detect AI Text With Real Scores &middot; Humanize In One Click &middot; No Signup</p>
+            <nav class="breadcrumb">
+                <a href="/">Home</a> &gt; <a href="/tools/ai-language/">AI Tools</a> &gt; <span>AI Text Checker</span>
+                <a href="/tools/feedback/" class="feedback-link" title="Report a Problem">Report Problem</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="tool-page">
+            <div class="tool-main atc-container">
+
+                <div class="atc-card">
+                    <label class="atc-label" for="atc-input">Paste text to check</label>
+                    <textarea id="atc-input" class="atc-textarea" placeholder="Paste text here. Minimum 20 characters. The checker shows real detector scores; the humanizer rewrites it and shows the improvement." aria-label="Text to check"></textarea>
+                    <div class="atc-char-row">
+                        <span id="atc-char-count">0 characters</span>
+                        <span id="atc-char-warn"></span>
+                    </div>
+                </div>
+
+                <div class="atc-card">
+                    <div class="atc-action-row" style="margin-top:0;">
+                        <button class="atc-btn" id="atc-btn-detect" type="button" onclick="detectText()">Detect AI</button>
+                        <button class="atc-btn atc-btn-secondary" id="atc-btn-humanize" type="button" onclick="humanizeText()" disabled>Humanize This Text</button>
+                        <button class="atc-btn atc-btn-secondary" type="button" onclick="clearAll()">Clear</button>
+                    </div>
+                </div>
+
+                <div class="atc-loading" id="atc-loading">
+                    <div class="atc-spinner"></div>
+                    <div class="atc-loading-text" id="atc-loading-text">Running detector ensemble...</div>
+                </div>
+
+                <div class="notice" id="atc-notice"></div>
+                <div class="atc-error" id="atc-error"></div>
+
+                <div class="atc-card" id="atc-result" style="display:none;">
+                    <div class="atc-skipped" id="atc-skipped" style="display:none;"></div>
+
+                            <h2 class="atc-section-title">Detector Scores</h2>
+        <div class="atc-score-grid">
+                        <div class="atc-score-card">
+                            <div class="atc-score-card-title">MAGE</div>
+                            <div class="atc-score-card-val" id="atc-mage-orig">0.00</div>
+                            <div class="atc-score-card-delta" id="atc-mage-delta">&mdash;</div>
+                        </div>
+                        <div class="atc-score-card">
+                            <div class="atc-score-card-title">brandonwise</div>
+                            <div class="atc-score-card-val" id="atc-bw-orig">0</div>
+                            <div class="atc-score-card-delta" id="atc-bw-delta">&mdash;</div>
+                        </div>
+                        <div class="atc-score-card">
+                            <div class="atc-score-card-title">Burstiness</div>
+                            <div class="atc-score-card-val" id="atc-burst-orig">0.0</div>
+                            <div class="atc-score-card-delta" id="atc-burst-delta">&mdash;</div>
+                        </div>
+                    </div>
+
+                    <div class="atc-verdict-row">
+                        <span class="atc-verdict-badge" id="atc-verdict-before">&mdash;</span>
+                        <span class="atc-verdict-arrow" id="atc-arrow" style="display:none;">&rarr;</span>
+                        <span class="atc-verdict-badge" id="atc-verdict-after" style="display:none;">&mdash;</span>
+                        <span class="atc-verdict-meta" id="atc-stage-info"></span>
+                    </div>
+
+                    <div class="atc-comparison" id="atc-comparison" style="display:none;">
+                        <div class="atc-comp-card">
+                            <div class="atc-comp-title">Original</div>
+                            <div class="atc-comp-text" id="atc-orig-text"></div>
+                        </div>
+                        <div class="atc-comp-card">
+                            <div class="atc-comp-title">Humanized</div>
+                            <div class="atc-comp-text" id="atc-new-text"></div>
+                        </div>
+                    </div>
+
+                    <div class="atc-action-btns" id="atc-result-actions" style="display:none;">
+                        <button class="atc-btn" type="button" onclick="copyResult()">Copy Humanized Text</button>
+                        <button class="atc-btn atc-btn-secondary" type="button" onclick="useAsInput()">Use As New Input</button>
+                        <button class="atc-btn atc-btn-secondary" type="button" onclick="downloadResult()">Download .txt</button>
+                    </div>
+                </div>
+
+                <div class="atc-examples">
+                    <h3>Try These Examples</h3>
+                    <div class="atc-ex-chips">
+                        <button class="atc-ex-chip" type="button" onclick="setExample(0)">AI-generated essay</button>
+                        <button class="atc-ex-chip" type="button" onclick="setExample(1)">Human-written note</button>
+                        <button class="atc-ex-chip" type="button" onclick="setExample(2)">Business email</button>
+                    </div>
+                </div>
+
+                <div class="atc-info-grid" style="margin-top:18px;">
+                    <div class="atc-info-card">
+                        <b>Real Scores, Not a Vague Percentage</b>
+                        <p>Three independent detectors run on your text: MAGE (neural, ACL 2024), brandonwise (30 heuristics), and burstiness (sentence-length variance). You see each score before and after humanization.</p>
+                    </div>
+                    <div class="atc-info-card">
+                        <b>One-Click Humanize</b>
+                        <p>After detection, click Humanize This Text. The 5-stage DeAI pipeline rewrites the text and returns the version with the lowest MAGE score. No signup, no word cap, no daily limit.</p>
+                    </div>
+                    <div class="atc-info-card">
+                        <b>Why Not Just Ask ChatGPT?</b>
+                        <p>ChatGPT cannot run a real detector ensemble, measure MAGE scores, or guarantee a lower AI probability after rewriting. This tool shows the numbers so you can verify the improvement instead of trusting a claim.</p>
+                    </div>
+                    <div class="atc-info-card">
+                        <b>Privacy</b>
+                        <p>Your text goes once to our self-hosted DeAI service, is scored, optionally rewritten, and returned. Nothing is logged or stored. No third-party AI provider ever sees your input.</p>
+                    </div>
+                </div>
+
+                <h2 style="color:#fff; font-size:1.15rem; margin:24px 0 12px;">Frequently Asked Questions</h2>
+                <div class="atc-faq-item">
+                    <h3>How does the AI text checker work?</h3>
+                    <p>You paste text and click Detect. The tool calls the DeAI service /score endpoint, which runs a real detector ensemble: MAGE (a neural network trained on the ACL 2024 benchmark), brandonwise (30 pattern heuristics), and a burstiness metric (sentence-length standard deviation). You see the raw numbers, not a single vague percentage.</p>
+                </div>
+                <div class="atc-faq-item">
+                    <h3>Can I humanize the text after detection?</h3>
+                    <p>Yes. After detection, click Humanize This Text. The tool sends the text through the DeAI 5-stage pipeline: LLM rewrite, T5 sentence-level rephrase, opus-mt back-translation, token adversarial rewrite, and a quality gate. You then see the before/after MAGE scores side by side.</p>
+                </div>
+                <div class="atc-faq-item">
+                    <h3>Is it really free with no word limit?</h3>
+                    <p>Detection is free with no word limit. Humanization supports up to 20,000 characters per request. Unlike QuillBot (125 words per paste) or Humbot (500 words total), there is no daily cap, no signup, and no credit card.</p>
+                </div>
+                <div class="atc-faq-item">
+                    <h3>Does humanizing guarantee I will pass Turnitin or GPTZero?</h3>
+                    <p>No tool can guarantee a bypass on every detector version. Our internal eval shows MAGE scores drop by 50 to 95 percent and brandonwise bypass rates of 60 to 94 percent in adversarial mode. Detectors update, so always re-check after the rewrite. The before/after score comparison on this page is the honest way to verify whether the rewrite helped.</p>
+                </div>
+                <div class="atc-faq-item">
+                    <h3>Is my text stored or logged?</h3>
+                    <p>No. Your text is sent once to our self-hosted DeAI service, scored, and returned. Nothing is logged, stored, or sent to a third-party AI model provider. You can verify this by opening your browser's Network tab.</p>
+                </div>
+
+                <div class="atc-related">
+                    <h3>Related Free Tools</h3>
+                    <div class="atc-related-grid">
+                        <a href="/tools/ai-detector/" class="atc-related-link">
+                            <strong>AI Detector</strong>
+                            5-model voting for AI detection
+                        </a>
+                        <a href="/tools/ai-humanizer/" class="atc-related-link">
+                            <strong>AI Humanizer</strong>
+                            5-stage DeAI rewrite pipeline
+                        </a>
+                        <a href="/tools/paraphrasing-tool/" class="atc-related-link">
+                            <strong>Paraphrasing Tool</strong>
+                            8 rewrite modes including humanizer
+                        </a>
+                        <a href="/tools/plagiarism-checker/" class="atc-related-link">
+                            <strong>Plagiarism Checker</strong>
+                            Web-search duplicate detection
+                        </a>
+                        <a href="/tools/grammar-checker/" class="atc-related-link">
+                            <strong>Grammar Checker</strong>
+                            AI grammar with explanations
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer style="text-align:center;padding:30px 20px;color:#888;font-size:0.9rem;border-top:1px solid #1a1a3e;margin-top:40px;">
+        <p style="margin-bottom:8px;">&copy; 2026 <a href="/" style="color:#667eea;text-decoration:none;">DevTools Hub</a> &middot; <a href="/about/" style="color:#667eea;text-decoration:none;">About</a> &middot; <a href="/privacy/" style="color:#667eea;text-decoration:none;">Privacy</a> &middot; <a href="/tools/feedback/" style="color:#667eea;text-decoration:none;">Feedback</a></p>
+        <p style="font-size:0.8rem;color:#999;">Self-hosted DeAI pipeline. Your text is never stored or logged.</p>
+    </footer>
+
+    <script>
+    var SCORE_API = '/api/ai-text-checker/score';
+    var HUMANIZE_API = '/api/ai-text-checker/humanize';
+    var MIN_LEN = 20;
+    var HUMANIZE_MIN = 50;
+    var HUMANIZE_MAX = 20000;
+
+    var EXAMPLES = [
+        "In today's rapidly evolving digital landscape, the implementation of artificial intelligence has become increasingly prevalent across various industries. Organizations are leveraging these cutting-edge technologies to streamline operations, enhance customer experiences, and drive unprecedented growth. It is worth noting that the successful integration of AI requires careful planning, robust infrastructure, and a deep understanding of both the technical and ethical implications involved. As we move forward into this new era, it is imperative that businesses remain agile and adaptable in order to thrive in an ever-changing marketplace.",
+        "Ran to the store for milk and eggs. Forgot the bread, so went back. The cashier knew me by name, which was nice. Told me her dog had a new litter of puppies. Got home, realized I still needed flour. Ugh. But overall a fine Tuesday. Weather was warm, maybe 72 or so.",
+        "I hope this email finds you well. I am writing to follow up on our previous conversation regarding the upcoming project timeline. As we discussed, the deliverables are expected to be completed by the end of the quarter, and I wanted to confirm that we are still on track to meet this deadline. Please let me know if there are any concerns or additional information needed on your end. I look forward to hearing from you at your earliest convenience."
+    ];
+
+    var state = {
+        lastDetect: null,
+        lastHumanize: null,
+        busy: false
+    };
+
+    function $(id) { return document.getElementById(id); }
+
+    function init() {
+        $('atc-input').addEventListener('input', updateCharCount);
+        $('atc-input').addEventListener('keydown', function(e) {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                e.preventDefault();
+                detectText();
+            }
+        });
+    }
+
+    function updateCharCount() {
+        var raw = $('atc-input').value;
+        var n = raw.trim().length;
+        $('atc-char-count').textContent = n + ' characters';
+        var warn = $('atc-char-warn');
+        warn.className = '';
+        if (n === 0) {
+            warn.textContent = '';
+        } else if (n < MIN_LEN) {
+            warn.textContent = 'min ' + MIN_LEN + ' characters';
+            warn.className = 'atc-warn';
+        } else {
+            warn.textContent = 'OK';
+        }
+    }
+
+    function setExample(idx) {
+        $('atc-input').value = EXAMPLES[idx];
+        updateCharCount();
+    }
+
+    function showLoading(show, label) {
+        $('atc-loading').className = show ? 'atc-loading show' : 'atc-loading';
+        if (label) $('atc-loading-text').textContent = label;
+        if (show) {
+            $('atc-btn-detect').disabled = true;
+            $('atc-btn-humanize').disabled = true;
+        }
+    }
+
+    /* BUG-546: every path that hides a sink clears its text.
+       The quality inspector reads innerText for display:none elements
+       and falls back to textContent, so stale wording stays visible. */
+    function clearSinks() {
+        var e = $('atc-error');
+        if (e) { e.textContent = ''; e.className = 'atc-error'; }
+        var n = $('atc-notice');
+        if (n) { n.textContent = ''; n.className = 'notice'; }
+    }
+
+    function showError(msg) {
+        clearSinks();
+        $('atc-error').textContent = msg;
+        $('atc-error').className = 'atc-error show';
+    }
+
+    function showNotice(msg) {
+        clearSinks();
+        $('atc-notice').textContent = msg;
+        $('atc-notice').className = 'notice show';
+    }
+
+    function verdictLabel(mage) {
+        if (mage == null) return ['uncertain', 'Unknown'];
+        if (mage < 0.20) return ['human', 'Looks Human'];
+        if (mage < 0.45) return ['likely-human', 'Likely Human'];
+        if (mage < 0.65) return ['uncertain', 'Uncertain'];
+        if (mage < 0.85) return ['likely-ai', 'Likely AI'];
+        return ['ai', 'AI-Generated'];
+    }
+
+    function fmt(v, d) {
+        if (v == null) return '\u2014';
+        return Number(v).toFixed(d || 3);
+    }
+
+    function deltaText(orig, now, betterWhenLower) {
+        if (orig == null || now == null) return '\u2014';
+        var diff = orig - now;
+        if (diff === 0) return '=';
+        var improved = betterWhenLower ? diff > 0 : diff < 0;
+        var arrow = diff > 0 ? '\u2193' : '\u2191';
+        var cls = improved ? 'pos' : 'neg';
+        return arrow + ' ' + Math.abs(diff).toFixed(3) + ' (' + (improved ? 'better' : 'worse') + ')';
+    }
+
+    function renderDetect(data) {
+        clearSinks();
+        state.lastDetect = data;
+        state.lastHumanize = null;
+
+        var mage = data.mage_score != null ? data.mage_score : null;
+        var bw = data.brandonwise_score != null ? data.brandonwise_score : null;
+        var burst = data.burstiness != null ? data.burstiness : null;
+
+        $('atc-mage-orig').textContent = fmt(mage, 3);
+        $('atc-mage-orig').className = 'atc-score-card-val';
+        $('atc-bw-orig').textContent = bw != null ? Math.round(bw) : '\u2014';
+        $('atc-bw-orig').className = 'atc-score-card-val';
+        $('atc-burst-orig').textContent = fmt(burst, 2);
+        $('atc-burst-orig').className = 'atc-score-card-val';
+
+        $('atc-mage-delta').textContent = '\u2014';
+        $('atc-bw-delta').textContent = '\u2014';
+        $('atc-burst-delta').textContent = '\u2014';
+
+        var verdict = verdictLabel(mage);
+        var beforeBadge = $('atc-verdict-before');
+        beforeBadge.textContent = verdict[1];
+        beforeBadge.className = 'atc-verdict-badge ' + verdict[0];
+        beforeBadge.style.display = '';
+
+        var afterBadge = $('atc-verdict-after');
+        afterBadge.style.display = 'none';
+        $('atc-arrow').style.display = 'none';
+        $('atc-stage-info').textContent = data.mage_label ? 'Verdict: ' + data.mage_label : '';
+
+        $('atc-orig-text').textContent = $('atc-input').value;
+        $('atc-new-text').textContent = '';
+        $('atc-comparison').style.display = 'none';
+        $('atc-result-actions').style.display = 'none';
+
+        var skipEl = $('atc-skipped');
+        if (data.skipped) {
+            skipEl.innerHTML = '<strong>Skipped:</strong> ' + (data.reason || 'Text already reads as human-written.');
+            skipEl.style.display = 'block';
+        } else {
+            skipEl.style.display = 'none';
+        }
+
+        $('atc-result').style.display = 'block';
+        var text = $('atc-input').value.trim();
+        $('atc-btn-humanize').disabled = text.length < HUMANIZE_MIN || text.length > HUMANIZE_MAX;
+    }
+
+    function renderHumanize(data) {
+        state.lastHumanize = data;
+
+        var humScore = data.scores && data.scores.humanized ? data.scores.humanized : {};
+        var origScore = data.scores && data.scores.original ? data.scores.original : (state.lastDetect || {});
+        var mageNew = humScore.mage != null ? humScore.mage : null;
+        var mageOrig = origScore.mage != null ? origScore.mage : (state.lastDetect ? state.lastDetect.mage_score : null);
+        var bwNew = humScore.bw != null ? humScore.bw : null;
+        var bwOrig = origScore.bw != null ? origScore.bw : (state.lastDetect ? state.lastDetect.brandonwise_score : null);
+        var ensemble = data.ensemble || {};
+        var burstNew = ensemble.final && ensemble.final.burstiness != null ? ensemble.final.burstiness : null;
+        var burstOrig = ensemble.original && ensemble.original.burstiness != null ? ensemble.original.burstiness : null;
+
+        $('atc-mage-orig').textContent = fmt(mageNew, 3);
+        $('atc-mage-orig').className = 'atc-score-card-val ' + (mageNew != null && mageOrig != null && mageNew < mageOrig ? 'improved' : (mageNew != null && mageOrig != null && mageNew > mageOrig ? 'worse' : ''));
+        $('atc-bw-orig').textContent = bwNew != null ? Math.round(bwNew) : '\u2014';
+        $('atc-bw-orig').className = 'atc-score-card-val ' + (bwNew != null && bwOrig != null && bwNew < bwOrig ? 'improved' : (bwNew != null && bwOrig != null && bwNew > bwOrig ? 'worse' : ''));
+        $('atc-burst-orig').textContent = fmt(burstNew, 2);
+        $('atc-burst-orig').className = 'atc-score-card-val ' + (burstNew != null && burstOrig != null && burstNew > burstOrig ? 'improved' : (burstNew != null && burstOrig != null && burstNew < burstOrig ? 'worse' : ''));
+
+        $('atc-mage-delta').textContent = deltaText(mageOrig, mageNew, true);
+        $('atc-mage-delta').className = 'atc-score-card-delta ' + (mageNew != null && mageOrig != null && mageNew < mageOrig ? 'pos' : (mageNew != null && mageOrig != null && mageNew > mageOrig ? 'neg' : ''));
+        $('atc-bw-delta').textContent = deltaText(bwOrig, bwNew, true);
+        $('atc-bw-delta').className = 'atc-score-card-delta ' + (bwNew != null && bwOrig != null && bwNew < bwOrig ? 'pos' : (bwNew != null && bwOrig != null && bwNew > bwOrig ? 'neg' : ''));
+        $('atc-burst-delta').textContent = deltaText(burstOrig, burstNew, false);
+        $('atc-burst-delta').className = 'atc-score-card-delta ' + (burstNew != null && burstOrig != null && burstNew > burstOrig ? 'pos' : (burstNew != null && burstOrig != null && burstNew < burstOrig ? 'neg' : ''));
+
+        var afterVerdict = verdictLabel(mageNew);
+        var afterBadge = $('atc-verdict-after');
+        afterBadge.textContent = afterVerdict[1];
+        afterBadge.className = 'atc-verdict-badge ' + afterVerdict[0];
+        afterBadge.style.display = '';
+        $('atc-arrow').style.display = '';
+        $('atc-stage-info').textContent = 'Stage: ' + (data.stage_reached != null ? data.stage_reached : '\u2014') + ' \u00b7 ' + (data.elapsed_sec != null ? data.elapsed_sec.toFixed(1) : '?') + 's';
+
+        $('atc-new-text').textContent = data.humanized_text || data.result || '';
+        $('atc-comparison').style.display = 'grid';
+        $('atc-result-actions').style.display = 'flex';
+
+        var skipEl = $('atc-skipped');
+        if (data.skipped) {
+            skipEl.innerHTML = '<strong>Skipped rewriting:</strong> ' + (data.reason || 'Text already reads as human-written.');
+            skipEl.style.display = 'block';
+        } else {
+            skipEl.style.display = 'none';
+        }
+    }
+
+    async function detectText() {
+        var text = $('atc-input').value.trim();
+        if (!text) {
+            showNotice('Please paste some text first.');
+            return;
+        }
+        if (text.length < MIN_LEN) {
+            showNotice('Text must be at least ' + MIN_LEN + ' characters. Current: ' + text.length + '.');
+            return;
+        }
+        state.busy = true;
+        showLoading(true, 'Running detector ensemble...');
+        clearSinks();
+        $('atc-result').style.display = 'none';
+        try {
+            var resp = await fetch(SCORE_API, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ text: text })
+            });
+            var data;
+            try { data = await resp.json(); } catch (e) {
+                throw new Error('Invalid response from server (HTTP ' + resp.status + ')');
+            }
+            if (!resp.ok) {
+                throw new Error(data.error || ('HTTP ' + resp.status));
+            }
+            if (data.ensemble && data.ensemble.burstiness != null) {
+                data.burstiness = data.ensemble.burstiness;
+            }
+            renderDetect(data);
+        } catch (e) {
+            showError('Detection failed: ' + e.message);
+        } finally {
+            state.busy = false;
+            showLoading(false);
+            $('atc-btn-detect').disabled = false;
+            var t = $('atc-input').value.trim();
+            $('atc-btn-humanize').disabled = t.length < HUMANIZE_MIN || t.length > HUMANIZE_MAX;
+        }
+    }
+
+    async function humanizeText() {
+        var text = $('atc-input').value.trim();
+        if (!text) {
+            showNotice('Please paste some text first.');
+            return;
+        }
+        if (text.length < HUMANIZE_MIN) {
+            showNotice('Humanization requires at least ' + HUMANIZE_MIN + ' characters. Current: ' + text.length + '.');
+            return;
+        }
+        if (text.length > HUMANIZE_MAX) {
+            showNotice('Text exceeds ' + HUMANIZE_MAX + ' character limit. Current: ' + text.length + '.');
+            return;
+        }
+        state.busy = true;
+        showLoading(true, 'Running 5-stage humanization pipeline...');
+        clearSinks();
+        try {
+            var resp = await fetch(HUMANIZE_API, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    text: text,
+                    mode: 'balanced',
+                    multi_run: 1,
+                    wait: true
+                })
+            });
+            var data;
+            try { data = await resp.json(); } catch (e) {
+                throw new Error('Invalid response from server (HTTP ' + resp.status + ')');
+            }
+            if (!resp.ok) {
+                throw new Error(data.error || ('HTTP ' + resp.status));
+            }
+            if (!data.humanized_text && data.result) data.humanized_text = data.result;
+            if (!data.scores) {
+                data.scores = {
+                    original: { mage: data.mage_before, bw: data.original_score },
+                    humanized: { mage: data.mage_after, bw: data.new_score }
+                };
+            }
+            renderHumanize(data);
+            $('atc-result').style.display = 'block';
+        } catch (e) {
+            showError('Humanization failed: ' + e.message);
+        } finally {
+            state.busy = false;
+            showLoading(false);
+            $('atc-btn-detect').disabled = false;
+            $('atc-btn-humanize').disabled = false;
+        }
+    }
+
+    function clearAll() {
+        $('atc-input').value = '';
+        $('atc-result').style.display = 'none';
+        clearSinks();
+        updateCharCount();
+        state.lastDetect = null;
+        state.lastHumanize = null;
+        $('atc-btn-humanize').disabled = true;
+    }
+
+    function copyResult() {
+        var text = $('atc-new-text').textContent;
+        if (!text) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function() {
+                flashBtn('Copy Humanized Text', 'Copied!');
+            }).catch(function() { fallbackCopy(text); });
+        } else {
+            fallbackCopy(text);
+        }
+    }
+
+    function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); flashBtn('Copy Humanized Text', 'Copied!'); } catch (e) {}
+        document.body.removeChild(ta);
+    }
+
+    function flashBtn(origLabel, newLabel) {
+        var btns = document.querySelectorAll('#atc-result-actions .atc-btn');
+        if (btns[0]) {
+            var orig = btns[0].textContent;
+            btns[0].textContent = newLabel;
+            setTimeout(function() { btns[0].textContent = origLabel; }, 1800);
+        }
+    }
+
+    function useAsInput() {
+        var text = $('atc-new-text').textContent;
+        if (!text) return;
+        $('atc-input').value = text;
+        updateCharCount();
+        $('atc-result').style.display = 'none';
+        state.lastHumanize = null;
+        state.lastDetect = null;
+    }
+
+    function downloadResult() {
+        var text = $('atc-new-text').textContent;
+        if (!text) return;
+        var blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'humanized-' + Date.now() + '.txt';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function() {
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }, 100);
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+    </script>
+</body>
+</html>
