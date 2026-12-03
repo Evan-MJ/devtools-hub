@@ -67,6 +67,10 @@ export async function onRequest(context) {
     return new Response(null, { status: 204, headers: CORS });
   }
 
+  var url = new URL(context.request.url);
+  var endpoint = url.pathname.replace('/api/ai-text-checker/', '');
+  if (endpoint === '') endpoint = 'score';
+
   if (context.request.method === 'GET') {
     return json({
       tool: 'ai-text-checker',
@@ -87,9 +91,6 @@ export async function onRequest(context) {
   if (context.request.method !== 'POST') {
     return json({ error: 'Method not allowed. Use POST /score or POST /humanize.' }, 405);
   }
-
-  var url = new URL(context.request.url);
-  var endpoint = url.pathname.replace('/api/ai-text-checker/', '');
 
   if (endpoint === 'score') {
     return handleScore(context);
