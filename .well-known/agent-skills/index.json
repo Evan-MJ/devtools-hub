@@ -3,7 +3,7 @@
   "description": "Free collection of browser-based developer tools. No signup, no tracking, all client-side.",
   "version": "1.0.0",
   "homepage": "https://tools.scoreroute.com/",
-  "tool_count": 405,
+  "tool_count": 406,
   "categories": [
     "ai-language",
     "calculators",
@@ -2855,6 +2855,13 @@
       "category": "pdf-tools",
       "markdown_url": "https://tools.scoreroute.com/tools/pdf-to-csv/.md",
       "description": "Free online PDF to CSV converter. Extract tables from PDF files to CSV format. 100% private, no upload, no signup, un..."
+    },
+    {
+      "name": "AI Text Checker - Detect & Humanize AI Text",
+      "url": "https://tools.scoreroute.com/tools/ai-text-checker/",
+      "category": "ai-language",
+      "markdown_url": "https://tools.scoreroute.com/tools/ai-text-checker/.md",
+      "description": "Free AI text checker with real detector scores. Humanize text to bypass GPTZero, Turnitin, Copyleaks. Before/after MA..."
     }
   ],
   "skills": [
@@ -5692,6 +5699,13 @@
       "category": "pdf-tools",
       "markdown_url": "https://tools.scoreroute.com/tools/pdf-to-csv/.md",
       "description": "Free online PDF to CSV converter. Extract tables from PDF files to CSV format. 100% private, no upload, no signup, un..."
+    },
+    {
+      "name": "AI Text Checker - Detect & Humanize AI Text",
+      "url": "https://tools.scoreroute.com/tools/ai-text-checker/",
+      "category": "ai-language",
+      "markdown_url": "https://tools.scoreroute.com/tools/ai-text-checker/.md",
+      "description": "Free AI text checker with real detector scores. Humanize text to bypass GPTZero, Turnitin, Copyleaks. Before/after MA..."
     }
   ]
 }

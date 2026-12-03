@@ -1,6 +1,6 @@
 # DevTools Hub
 
-> 405 free developer tools across 11 categories. No signup, no tracking.
+> 406 free developer tools across 11 categories. No signup, no tracking.
 
 > Each tool has a markdown version at /tools/<slug>/.md for AI agents.
 
@@ -8,7 +8,7 @@
 
 ## Site
 
-- [Homepage](https://tools.scoreroute.com/): Browse all 405 free developer tools
+- [Homepage](https://tools.scoreroute.com/): Browse all 406 free developer tools
 - [Tools index](https://tools.scoreroute.com/tools/): All tools grouped by category
 - [Feedback & Bug Reports](https://tools.scoreroute.com/tools/feedback/): Submit feedback, report bugs, request features
 
@@ -452,6 +452,7 @@
 - [AI Deep Research Tool - Deep Research Reports](https://tools.scoreroute.com/tools/ai-deep-research/.md) [HTML](https://tools.scoreroute.com/tools/ai-deep-research/)
 - [Keyword Research Tool - Free SEO Keyword Finder](https://tools.scoreroute.com/tools/keyword-research/.md) [HTML](https://tools.scoreroute.com/tools/keyword-research/)
 - [AI Code Generator](https://tools.scoreroute.com/tools/ai-code-generator/.md) [HTML](https://tools.scoreroute.com/tools/ai-code-generator/)
+- [AI Text Checker - Detect & Humanize AI Text](https://tools.scoreroute.com/tools/ai-text-checker/.md) [HTML](https://tools.scoreroute.com/tools/ai-text-checker/)
 
 ## About
 - [About DevTools Hub](https://tools.scoreroute.com/about/.md): Mission, technology, and team [HTML](https://tools.scoreroute.com/about/)
@@ -465,4 +466,4 @@
 - [Sitemap](https://tools.scoreroute.com/sitemap.xml): full URL list for search engines
 - [Agent Skills Index](https://tools.scoreroute.com/.well-known/agent-skills/index.json): machine-readable tool catalog
 - [Agent instructions](https://tools.scoreroute.com/AGENTS.md): how to discover, cite and use these tools (closes `ax/agents-md`)
-- Last updated: 2026-12-02
+- Last updated: 2026-12-03
