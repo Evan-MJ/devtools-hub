@@ -382,6 +382,16 @@ export async function onRequest(context) {
     // BUG-618: use 400+ instead of 404 to avoid confusion with HTTP 404 error code
     '<meta name="description" content="' + totalCount + '+ free browser tools: JSON formatter, image compressor, QR generator, AI chat, PDF merger & more. No signup, no upload, no tracking.">' + nl +
     '<link rel="canonical" href="https://tools.scoreroute.com/">' + nl +
+    // BUG-623: the homepage advertises its markdown mirror like every other URL does.
+    // The injection for tool/category/tools-index pages lives in patchToolHtml()
+    // (functions/tools/[[catchall]].js) — a DIFFERENT Function — so the homepage, which is
+    // built here, never got one. That made the homepage the only URL of the 427 in
+    // sitemap.xml without a markdown alternate link, and it is why the review bot kept
+    // reporting `agentimization/markdown-url-support 9/10 (90%)` after BUG-581 claimed the
+    // rule was closed at 100%. The mirror itself exists and works (/.md and
+    // `Accept: text/markdown` both return the same 200 text/markdown body) — it was only
+    // undiscoverable from the HTML.
+    '<link rel="alternate" type="text/markdown" href="https://tools.scoreroute.com/.md">' + nl +
     '<meta property="og:title" content="DevTools Hub - ' + totalCount + '+ Free Online Developer Tools">' + nl +
     '<meta property="og:description" content="' + totalCount + '+ free browser tools: JSON formatter, image compressor, QR generator, AI chat, PDF merger & more. No signup, no upload, no tracking.">' + nl +
     '<meta property="og:url" content="https://tools.scoreroute.com/">' + nl +
