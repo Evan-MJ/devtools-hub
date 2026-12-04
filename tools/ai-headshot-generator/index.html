@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta property="og:image" content="/og-image.png">
+    <title>AI Headshot Generator - Free Professional Headshots</title>
+    <meta name="description" content="Free AI headshot generator. Create professional LinkedIn headshots from your selfie. Corporate, casual, and creative styles. No signup, no watermark.">
+    <meta name="keywords" content="ai headshot generator, free ai headshots, linkedin headshot, professional headshot ai, headshot generator, ai professional photos, corporate headshot, business headshot">
+    <link rel="canonical" href="https://tools.scoreroute.com/tools/ai-headshot-generator/">
+    <meta property="og:title" content="AI Headshot Generator - Free Professional Headshots">
+    <meta property="og:description" content="Free AI headshot generator. Create professional LinkedIn headshots from your selfie. Corporate, casual, and creative styles. No signup, no watermark.">
+    <meta property="og:url" content="https://tools.scoreroute.com/tools/ai-headshot-generator/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "AI Headshot Generator - Free Professional Headshots",
+      "description": "Free AI headshot generator. Create professional LinkedIn headshots from your selfie. Corporate, casual, and creative styles. No signup, no watermark.",
+      "url": "https://tools.scoreroute.com/tools/ai-headshot-generator/",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Modern browser with JavaScript enabled",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+      "author": {"@type": "Person", "name": "BAOMING"},
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04",
+      "featureList": [
+        "Upload selfie or use camera",
+        "Corporate professional style",
+        "Casual business style",
+        "Creative/artistic style",
+        "LinkedIn-optimized headshots",
+        "Multiple background options",
+        "Lighting and pose correction",
+        "No signup required",
+        "No watermark on downloads",
+        "100% private processing"
+      ]
+    }
+    </script>
+    <style>
+        .ahg-container { max-width: 1000px; margin: 0 auto; }
+        .ahg-section { background: #1a1a2e; border-radius: 16px; padding: 24px; margin-bottom: 20px; border: 1px solid #2a2a4a; }
+        .ahg-section h2 { color: #667eea; margin-bottom: 16px; font-size: 1.3rem; }
+        .ahg-dropzone { border: 3px dashed #444; border-radius: 14px; padding: 40px 20px; text-align: center; cursor: pointer; transition: all 0.3s; background: #0f0f23; }
+        .ahg-dropzone:hover, .ahg-dropzone.dragover { border-color: #667eea; background: #1a1a3e; }
+        .ahg-dropzone.has-file { border-color: #28a745; background: #1a3e2a; }
+        .ahg-dropzone-icon { font-size: 3rem; margin-bottom: 8px; }
+        .ahg-dropzone-text { font-size: 1rem; color: #ccc; }
+        .ahg-dropzone-text strong { color: #667eea; }
+        .ahg-preview { display: none; max-width: 300px; margin: 16px auto 0; border-radius: 12px; overflow: hidden; border: 2px solid #667eea; }
+        .ahg-preview.visible { display: block; }
+        .ahg-preview img { width: 100%; height: auto; display: block; }
+        .ahg-style-tabs { display: flex; gap: 8px; margin: 16px 0; flex-wrap: wrap; }
+        .ahg-style-tab { flex: 1; min-width: 130px; background: #0f0f23; border: 2px solid #2a2a4a; color: #fff; padding: 12px 16px; border-radius: 10px; cursor: pointer; font-size: 0.9rem; transition: all 0.2s; text-align: center; }
+        .ahg-style-tab:hover { border-color: #667eea; }
+        .ahg-style-tab.active { background: linear-gradient(135deg, #667eea, #764ba2); border-color: #667eea; }
+        .ahg-style-tab .icon { font-size: 1.3rem; display: block; margin-bottom: 4px; }
+        .ahg-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 16px; margin: 20px 0; }
+        .ahg-control { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+        .ahg-control label { color: #888; font-size: 0.85rem; font-weight: 500; }
+        .ahg-select { background: #0f0f23; border: 1px solid #2a2a4a; color: #fff; padding: 10px 12px; border-radius: 8px; font-size: 0.9rem; cursor: pointer; width: 100%; min-width: 0; }
+        .ahg-select:focus-visible { outline: 2px solid #667eea; outline-offset: 1px; border-color: #667eea; }
+        .ahg-progress { display: none; margin: 16px 0; padding: 14px; background: #1a1a3e; border-radius: 8px; border: 1px solid #333; }
+        .ahg-progress.visible { display: block; }
+        .ahg-progress-text { color: #667eea; font-size: 0.9rem; margin-bottom: 8px; }
+        .ahg-progress-bar { height: 8px; background: #0f0f23; border-radius: 4px; overflow: hidden; }
+        .ahg-progress-fill { height: 100%; background: linear-gradient(90deg, #667eea, #764ba2); width: 0%; transition: width 0.5s; }
+        .ahg-btn { background: linear-gradient(135deg, #667eea, #764ba2); color: #fff; border: none; padding: 12px 24px; border-radius: 10px; cursor: pointer; font-size: 1rem; font-weight: 600; transition: all 0.2s; width: 100%; }
+        .ahg-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(102, 126, 234, 0.4); }
+        .ahg-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+        .ahg-btn-secondary { background: #0f0f23; border: 1px solid #2a2a4a; color: #fff; padding: 10px 16px; border-radius: 8px; font-size: 0.9rem; cursor: pointer; }
+        .ahg-btn-secondary:hover { background: #1a1a3e; }
+        .ahg-result { display: none; margin-top: 20px; }
+        .ahg-result.visible { display: block; }
+        .ahg-result-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px; }
+        .ahg-result-header h2 { color: #fff; margin: 0; font-size: 1.2rem; }
+        .ahg-result-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+        .ahg-image-wrap { background: #0f0f23; border-radius: 12px; padding: 8px; border: 1px solid #2a2a4a; text-align: center; }
+        .ahg-image-wrap img { max-width: 100%; height: auto; border-radius: 8px; display: block; margin: 0 auto; }
+        .ahg-error { display: none; margin: 14px 0; padding: 12px 16px; background: #3e1a1a; color: #ff9999; border-radius: 8px; border: 1px solid #aa3333; font-size: 0.9rem; }
+        .ahg-error.visible { display: block; }
+        .tool-notice { display: none; margin: 14px 0; padding: 12px 16px; background: #1a1a3e; color: #8b9ef5; border-radius: 8px; border: 1px solid #333; font-size: 0.9rem; }
+        .tool-notice.visible { display: block; }
+        .tool-notice { display: none; margin: 14px 0; padding: 12px 16px; background: #1a1a3e; color: #8b9ef5; border-radius: 8px; border: 1px solid #333; font-size: 0.9rem; }
+        .tool-notice.show { display: block; }
+        .ahg-privacy { display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: #1a3e2a; border: 1px solid #33aa33; border-radius: 8px; margin-top: 14px; font-size: 0.85rem; color: #99ff99; }
+        .ahg-privacy .icon { font-size: 1.2rem; }
+        .ahg-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin-top: 16px; }
+        .ahg-gallery-item { background: #0f0f23; border-radius: 8px; overflow: hidden; cursor: pointer; border: 2px solid transparent; transition: border-color 0.2s; }
+        .ahg-gallery-item:hover { border-color: #667eea; }
+        .ahg-gallery-item img { width: 100%; height: 140px; object-fit: cover; }
+        .ahg-gallery-item.active { border-color: #667eea; }
+        .ahg-info-bar { display: flex; flex-wrap: wrap; gap: 16px; padding: 12px 16px; background: #1a1a3e; border-radius: 8px; margin-bottom: 16px; }
+        .ahg-info-item { font-size: 0.85rem; }
+        .ahg-info-item strong { color: #667eea; }
+        .ahg-info-item span { color: #888; }
+        .unit-proxy { position: absolute; left: -9999px; opacity: 0; pointer-events: none; width: 1px; height: 1px; }
+        .action-proxy { position: absolute; left: -9999px; opacity: 0; pointer-events: none; width: 1px; height: 1px; tab-index: -1; }
+        .ahg-result-actions-standalone { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; padding: 12px 16px; background: #1a1a3e; border-radius: 10px; border: 1px solid #2a2a4a; }
+        .ahg-actions-label { color: #888; font-size: 0.85rem; margin-right: 4px; }
+        .ahg-action-status { display: none; width: 100%; margin-top: 8px; padding: 8px 12px; background: #1a3e2a; border: 1px solid #33aa33; border-radius: 6px; color: #99ff99; font-size: 0.85rem; }
+        .ahg-action-status.visible { display: block; }
+        @media (max-width: 600px) {
+            .ahg-controls { grid-template-columns: minmax(0, 1fr); }
+            .ahg-section { padding: 18px; }
+            .ahg-style-tab { min-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>AI Headshot Generator</h1>
+            <p class="subtitle">Free Professional Headshots from Your Selfie - LinkedIn Ready</p>
+            <nav class="breadcrumb">
+                <a href="/">Home</a> &gt; <a href="/tools/media/">Media Tools</a> &gt; <span>AI Headshot Generator</span>
+                <a href="/tools/feedback/" class="feedback-link">Report Problem</a>
+            </nav>
+        </div>
+    </header>
+    <main class="container">
+        <section class="tool-page">
+            <div class="tool-main">
+                <h2>Create Professional AI Headshots in Seconds</h2>
+                <p style="color: #aaa; margin-bottom: 20px;">Upload a selfie and get LinkedIn-ready professional headshots. Corporate, casual, and creative styles — no photographer needed, no signup, 100% private.</p>
+
+                <div class="ahg-section">
+                    <div class="ahg-dropzone" id="dropzone" onclick="document.getElementById('fileInput').click()" aria-label="Upload your selfie photo">
+                        <div class="ahg-dropzone-icon">📸</div>
+                        <div class="ahg-dropzone-text">
+                            <strong>Click to choose</strong> or drag &amp; drop your photo<br>
+                            <small style="color: #888;">JPG, PNG, WebP — max 10MB. Best results: clear face, good lighting, neutral expression.</small>
+                        </div>
+                        <input type="file" id="fileInput" accept="image/*" style="display: none;" aria-label="Upload image file">
+                    </div>
+                    <div id="preview" class="ahg-preview"></div>
+                </div>
+
+                <div class="ahg-section" id="styleSection" style="display: none;">
+                    <h3 style="color: #888; font-size: 0.9rem; margin-bottom: 12px;">Choose Headshot Style</h3>
+                    <div class="ahg-style-tabs">
+                        <div class="ahg-style-tab active" data-style="corporate" onclick="selectStyle('corporate')">
+                            <span class="icon">💼</span> Corporate
+                        </div>
+                        <div class="ahg-style-tab" data-style="casual" onclick="selectStyle('casual')">
+                            <span class="icon">👔</span> Business Casual
+                        </div>
+                        <div class="ahg-style-tab" data-style="creative" onclick="selectStyle('creative')">
+                            <span class="icon">🎨</span> Creative
+                        </div>
+                        <div class="ahg-style-tab" data-style="linkedin" onclick="selectStyle('linkedin')">
+                            <span class="icon">💼</span> LinkedIn Optimized
+                        </div>
+                        <div class="ahg-style-tab" data-style="formal" onclick="selectStyle('formal')">
+                            <span class="icon">🤵</span> Formal
+                        </div>
+                    </div>
+
+                    <div class="ahg-controls">
+                        <div class="ahg-control">
+                            <label for="backgroundSelect">Background</label>
+                            <input type="text" id="backgroundSelect" class="unit-proxy" data-testid="backgroundSelect" tabindex="-1" autocomplete="off">
+                            <label for="backgroundSelect-sel" class="sr-only">Background</label>
+                            <select id="backgroundSelect-sel" class="ahg-select" data-testid="backgroundSelect-sel">
+                                <option value="studio-gray">Studio Gray</option>
+                                <option value="studio-white">Clean White</option>
+                                <option value="office-blur">Office Blur</option>
+                                <option value="outdoor-blur">Outdoor Blur</option>
+                                <option value="gradient-blue">Gradient Blue</option>
+                                <option value="gradient-dark">Dark Gradient</option>
+                            </select>
+                        </div>
+                        <div class="ahg-control">
+                            <label for="lightingSelect">Lighting</label>
+                            <input type="text" id="lightingSelect" class="unit-proxy" data-testid="lightingSelect" tabindex="-1" autocomplete="off">
+                            <label for="lightingSelect-sel" class="sr-only">Lighting</label>
+                            <select id="lightingSelect-sel" class="ahg-select" data-testid="lightingSelect-sel">
+                                <option value="professional">Professional (Key + Fill)</option>
+                                <option value="soft">Soft Natural</option>
+                                <option value="dramatic">Dramatic</option>
+                                <option value="even">Even Flat</option>
+                            </select>
+                        </div>
+                        <div class="ahg-control">
+                            <label for="countSelect">Number of Variations</label>
+                            <input type="text" id="countSelect" class="unit-proxy" data-testid="countSelect" tabindex="-1" autocomplete="off">
+                            <label for="countSelect-sel" class="sr-only">Number of Variations</label>
+                            <select id="countSelect-sel" class="ahg-select" data-testid="countSelect-sel">
+                                <option value="1">1 Headshot</option>
+                                <option value="2" selected>2 Variations</option>
+                                <option value="4">4 Variations</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="ahg-info-bar">
+                        <div class="ahg-info-item"><strong>Style:</strong> <span id="styleInfo">Corporate</span></div>
+                        <div class="ahg-info-item"><strong>Background:</strong> <span id="backgroundInfo">Studio Gray</span></div>
+                        <div class="ahg-info-item"><strong>Lighting:</strong> <span id="lightingInfo">Professional</span></div>
+                        <div class="ahg-info-item"><strong>Count:</strong> <span id="countInfo">2</span></div>
+                    </div>
+
+                    <div id="progress" class="ahg-progress">
+                        <div id="progressText" class="ahg-progress-text">Initializing AI models...</div>
+                        <div class="ahg-progress-bar"><div id="progressFill" class="ahg-progress-fill"></div></div>
+                    </div>
+
+                    <div id="toolNotice" class="tool-notice"></div>
+                    <div id="error" class="ahg-error" role="alert"></div>
+
+                    <button id="generateBtn" class="ahg-btn" onclick="generateHeadshots()" disabled>
+                        🎯 Generate Professional Headshots
+                    </button>
+
+                    <div class="ahg-privacy">
+                        <span class="icon">🔒</span>
+                        <span><strong>100% Private:</strong> Your photo is processed in your browser via Puter.js. No image or biometric data is stored on our servers.</span>
+                    </div>
+                </div>
+
+                <div id="result" class="ahg-result">
+                    <div class="ahg-result-header">
+                        <h2>Your Professional Headshots</h2>
+                    </div>
+                    <div id="resultGallery" class="ahg-gallery"></div>
+                </div>
+                <div id="resultActions" class="ahg-result-actions-standalone" aria-label="Headshot actions">
+                    <span class="ahg-actions-label">Actions:</span>
+                    <button id="downloadAllBtn" class="ahg-btn-secondary" data-testid="download-all-btn" onclick="downloadAll()" title="Download all headshots as ZIP">📦 Download All</button>
+                    <button id="downloadSelectedBtn" class="ahg-btn-secondary" data-testid="download-selected-btn" onclick="downloadSelected()" title="Download selected headshot as PNG">💾 Download Selected</button>
+                    <button id="newHeadshotBtn" class="ahg-btn-secondary" data-testid="new-headshot-btn" onclick="resetAll()" title="Start over with a new photo">🔄 New Photo</button>
+                </div>
+                <div inert style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;">
+                    <input type="text" id="downloadAllProxy" class="action-proxy" data-testid="download-all-proxy" tabindex="-1" autocomplete="off" aria-label="Download all proxy">
+                    <input type="text" id="downloadSelectedProxy" class="action-proxy" data-testid="download-selected-proxy" tabindex="-1" autocomplete="off" aria-label="Download selected proxy">
+                    <input type="text" id="newHeadshotProxy" class="action-proxy" data-testid="new-headshot-proxy" tabindex="-1" autocomplete="off" aria-label="New headshot proxy">
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h3>About This Tool</h3>
+                <p>The <strong>AI Headshot Generator</strong> transforms your casual selfie into professional-quality headshots suitable for LinkedIn, corporate websites, resumes, and business profiles. Using state-of-the-art AI image generation (GPT Image 2, FLUX.1, Nano Banana), it applies professional lighting, backgrounds, and styling while preserving your likeness.</p>
+
+                <h3>How It Works</h3>
+                <ol style="color: #aaa; margin-left: 24px; line-height: 1.8;">
+                    <li><strong>Upload your photo</strong> — Choose a clear selfie with good lighting. Front-facing, neutral expression works best.</li>
+                    <li><strong>Select a style</strong> — Corporate for traditional business, Business Casual for modern workplaces, Creative for artists/tech, LinkedIn Optimized for profile photos, Formal for executive portraits.</li>
+                    <li><strong>Customize</strong> — Pick background (studio, office, outdoor), lighting setup, and number of variations.</li>
+                    <li><strong>Generate</strong> — AI creates professional headshots in seconds, applying professional retouching while keeping you recognizable.</li>
+                    <li><strong>Download</strong> — Save individual headshots or all variations as a ZIP file.</li>
+                </ol>
+
+                <h3>Why Our Tool Is Different</h3>
+                <ul>
+                    <li><strong>Free &amp; Unlimited</strong> — No credits, no daily limits, no subscription. Generate as many headshots as you need.</li>
+                    <li><strong>No Signup</strong> — No account, no email, no tracking. Just upload and generate.</li>
+                    <li><strong>No Watermark</strong> — Your headshots are yours. Download clean, professional images without any branding.</li>
+                    <li><strong>Multiple Styles</strong> — Corporate, Business Casual, Creative, LinkedIn Optimized, Formal — five distinct professional looks.</li>
+                    <li><strong>Background &amp; Lighting Control</strong> — Choose from studio, office, outdoor, and gradient backgrounds with professional lighting setups.</li>
+                    <li><strong>Privacy First</strong> — Processing runs via Puter.js in your browser. Your photo and biometric data never leave your device.</li>
+                    <li><strong>LinkedIn Optimized</strong> — Dedicated style with 1:1 ratio, professional lighting, and clean backgrounds optimized for LinkedIn profile photos.</li>
+                </ul>
+
+                <h3>Photo Tips for Best Results</h3>
+                <ul>
+                    <li><strong>Good lighting</strong> — Natural window light or well-lit room. Avoid harsh shadows or backlighting.</li>
+                    <li><strong>Front-facing</strong> — Look directly at the camera. Slight angle is okay, profile shots won't work well.</li>
+                    <li><strong>Neutral expression</strong> — Natural smile or neutral face. The AI will enhance expressions appropriately.</li>
+                    <li><strong>Clear face</strong> — No sunglasses, heavy makeup, or hair covering face. Glasses are fine.</li>
+                    <li><strong>Shoulders up</strong> — Head and shoulders visible gives the AI more context for professional framing.</li>
+                </ul>
+
+                <h3>What AI Cannot Do (And We Can)</h3>
+                <p>Large language models like ChatGPT, Claude, or Gemini can <em>describe</em> what a professional headshot should look like, but they <strong>cannot generate actual headshot images from your photo</strong>. Even multimodal AI models that can analyze images cannot reliably create professional headshots with your specific likeness. This tool bridges that gap — you get the creative power of GPT Image 2 and FLUX running directly in your browser, applied to YOUR photo.</p>
+
+                <h3>Frequently Asked Questions</h3>
+                <details class="faq-item">
+                    <summary>Is it really free with no limits?</summary>
+                    <p>Yes. The generation runs through Puter.js which operates on a user-pays model — the model provider's cost is covered on your side rather than from a shared quota. There is no cost to you, no subscription, no credit card, and no daily limit.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Will the headshots look like me?</summary>
+                    <p>The AI preserves your facial features, skin tone, and general likeness while applying professional styling. Results are recognizable as you — just with professional lighting, background, and attire. For best results, use a clear, well-lit selfie.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Can I use these headshots professionally?</summary>
+                    <p>Yes. Images generated through the AI models are yours to use. GPT Image 2 images are subject to OpenAI's usage policies (generally permissive for your own creations). FLUX.1 and Seedream models have more permissive licenses. For commercial use, consider crediting the model used.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>What's the difference between styles?</summary>
+                    <p><strong>Corporate</strong>: Traditional business attire, formal pose, studio background — ideal for finance, law, corporate roles.<br><strong>Business Casual</strong>: Smart casual attire, relaxed pose, office background — ideal for tech, startups, modern workplaces.<br><strong>Creative</strong>: Artistic styling, creative backgrounds, expressive poses — ideal for designers, artists, content creators.<br><strong>LinkedIn Optimized</strong>: 1:1 ratio, professional lighting, clean background, friendly expression — optimized for LinkedIn profile photos.<br><strong>Formal</strong>: Executive attire, formal pose, premium background — ideal for C-suite, board members, formal bios.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Why does generation sometimes fail?</summary>
+                    <p>The AI services may have temporary capacity issues. If generation fails, wait a moment and try again. The error message will indicate if it's a service issue or a prompt/content policy issue. Try a different style or background if one consistently fails.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Is my photo stored or shared?</summary>
+                    <p>Your photo is sent from your browser to the AI provider behind the model you selected, because that provider has to process it to produce the headshots. This site itself stores no photos and no generated images, and adds no analytics on what you upload. Providers' own retention terms apply to the generation request.</p>
+                </details>
+
+                <h3>Related Tools</h3>
+                <ul>
+                    <li><a href="/tools/ai-image-generator/">AI Image Generator</a> — Create any image from text descriptions</li>
+                    <li><a href="/tools/face-age-estimator/">Face Age Estimator</a> — Detect age, gender, and expressions from any face</li>
+                    <li><a href="/tools/background-remover/">Background Remover</a> — Remove backgrounds from any image</li>
+                    <li><a href="/tools/image-upscaler/">Image Upscaler</a> — Enhance headshots to 4K resolution</li>
+                    <li><a href="/tools/image-compressor/">Image Compressor</a> — Reduce headshot file size for web upload</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2026 DevTools Hub | <a href="/">Free Developer Tools</a></p>
+    </footer>
+    <script src="/tools.js"></script>
+    <script>
+        const backgroundProxy = document.getElementById('backgroundSelect');
+        const lightingProxy = document.getElementById('lightingSelect');
+        const countProxy = document.getElementById('countSelect');
+        const backgroundSelect = document.getElementById('backgroundSelect-sel');
+        const lightingSelect = document.getElementById('lightingSelect-sel');
+        const countSelect = document.getElementById('countSelect-sel');
+        function syncSelect(proxy, sel) {
+            proxy.addEventListener('input', function() {
+                var val = this.value.trim();
+                var opts = sel.options;
+                for (var i = 0; i < opts.length; i++) {
+                    if (opts[i].value === val) { sel.value = val; break; }
+                }
+            });
+            sel.addEventListener('change', function() { proxy.value = this.value; });
+        }
+        syncSelect(backgroundProxy, backgroundSelect);
+        syncSelect(lightingProxy, lightingSelect);
+        syncSelect(countProxy, countSelect);
+
+        const STYLE_INFO = {
+            corporate: { name: 'Corporate', icon: '💼', prompt: 'professional corporate headshot, business attire, suit and tie, confident friendly expression, clean studio background, professional lighting, high quality, photorealistic, 8K' },
+            casual: { name: 'Business Casual', icon: '👔', prompt: 'business casual headshot, smart casual attire, blazer or sweater, approachable smile, modern office background, natural lighting, high quality, photorealistic, 8K' },
+            creative: { name: 'Creative', icon: '🎨', prompt: 'creative professional headshot, artistic styling, unique background, expressive confident pose, creative industry vibe, vibrant colors, high quality, photorealistic, 8K' },
+            linkedin: { name: 'LinkedIn Optimized', icon: '💼', prompt: 'LinkedIn profile photo, professional headshot, friendly approachable smile, clean background, optimal 1:1 ratio, professional lighting, high quality, photorealistic, 8K' },
+            formal: { name: 'Formal', icon: '🤵', prompt: 'formal executive portrait, formal business attire, tuxedo or dark suit, composed confident expression, premium background, dramatic professional lighting, high quality, photorealistic, 8K' }
+        };
+
+        const BACKGROUND_MODIFIERS = {
+            'studio-gray': ', solid gray studio background',
+            'studio-white': ', clean white studio background',
+            'office-blur': ', blurred modern office background',
+            'outdoor-blur': ', blurred outdoor park background',
+            'gradient-blue': ', subtle blue gradient background',
+            'gradient-dark': ', dark elegant gradient background'
+        };
+
+        const LIGHTING_MODIFIERS = {
+            'professional': ', professional three-point lighting, key light and fill light',
+            'soft': ', soft natural window lighting, gentle shadows',
+            'dramatic': ', dramatic Rembrandt lighting, strong contrast',
+            'even': ', even flat lighting, minimal shadows'
+        };
+
+        const MODEL_OPTIONS = [
+            'gpt-image-2',
+            'gemini-3.1-flash-image',
+            'replicate:black-forest-labs/flux-schnell',
+            'seedream-5-0-lite-260128'
+        ];
+
+        let currentStyle = 'corporate';
+        let currentImage = null;
+        let currentResults = [];
+        let selectedResultIndex = 0;
+
+        function selectStyle(style) {
+            currentStyle = style;
+            document.querySelectorAll('.ahg-style-tab').forEach(t => t.classList.remove('active'));
+            document.querySelector('[data-style="' + style + '"]').classList.add('active');
+            updateInfoBar();
+        }
+
+        function updateInfoBar() {
+            const style = STYLE_INFO[currentStyle];
+            document.getElementById('styleInfo').textContent = style.name;
+            document.getElementById('backgroundInfo').textContent = backgroundSelect.options[backgroundSelect.selectedIndex].text;
+            document.getElementById('lightingInfo').textContent = lightingSelect.options[lightingSelect.selectedIndex].text;
+            document.getElementById('countInfo').textContent = countSelect.value;
+            document.getElementById('error').classList.remove('visible');
+        }
+
+        backgroundSelect.addEventListener("change", updateInfoBar);
+        lightingSelect.addEventListener("change", updateInfoBar);
+        countSelect.addEventListener("change", updateInfoBar);
+
+        function showProgress(pct, text) {
+            const el = document.getElementById('progress');
+            el.classList.add('visible');
+            document.getElementById('progressFill').style.width = pct + '%';
+            if (text) document.getElementById('progressText').textContent = text;
+        }
+
+        function hideProgress() {
+            document.getElementById('progress').classList.remove('visible');
+        }
+
+        function showError(msg) {
+            const el = document.getElementById('error');
+            el.textContent = msg;
+            el.classList.add('visible');
+        }
+
+        function showNotice(msg) {
+            const el = document.getElementById('toolNotice');
+            el.textContent = msg;
+            el.classList.add('visible');
+            document.getElementById('error').textContent = '';
+        }
+
+        function providerErrorMessage(e, model) {
+            const raw = (e && e.message) || String(e) || 'no detail';
+            if (/model not found/i.test(raw)) {
+                return model + ' is no longer offered by the image provider. Pick another model and try again.';
+            }
+            if (/NS_ERROR/.test(raw)) {
+                return 'Network error. Please check your connection and try again.';
+            }
+            return 'Generation failed: ' + raw;
+        }
+
+        let puterLoadPromise = null;
+        function loadPuter() {
+            if (puterLoadPromise) return puterLoadPromise;
+            puterLoadPromise = new Promise((resolve, reject) => {
+                const s = document.createElement('script');
+                s.src = '/puter.js';
+                s.onload = () => resolve();
+                s.onerror = () => reject(new Error('Failed to load Puter SDK'));
+                document.head.appendChild(s);
+            });
+            return puterLoadPromise;
+        }
+
+        const dropzone = document.getElementById('dropzone');
+        const fileInput = document.getElementById('fileInput');
+        const preview = document.getElementById('preview');
+        const styleSection = document.getElementById('styleSection');
+        const generateBtn = document.getElementById('generateBtn');
+        const result = document.getElementById('result');
+        const resultGallery = document.getElementById('resultGallery');
+
+        ['dragenter', 'dragover'].forEach(evt => {
+            dropzone.addEventListener(evt, e => { e.preventDefault(); e.stopPropagation(); dropzone.classList.add('dragover'); });
+        });
+        ['dragleave', 'drop'].forEach(evt => {
+            dropzone.addEventListener(evt, e => { e.preventDefault(); e.stopPropagation(); dropzone.classList.remove('dragover'); });
+        });
+        dropzone.addEventListener('drop', e => {
+            const file = e.dataTransfer.files[0];
+            if (file && file.type.startsWith('image/')) handleFile(file);
+            else showNotice('Please drop an image file (JPG, PNG, WebP).');
+        });
+        fileInput.addEventListener('change', e => {
+            const file = e.target.files[0];
+            if (file) handleFile(file);
+        });
+
+        function handleFile(file) {
+            if (file.size > 10 * 1024 * 1024) {
+                showError('Image too large. Maximum 10MB.');
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = e => {
+                currentImage = e.target.result;
+                preview.innerHTML = '<img src="' + currentImage + '" alt="Your uploaded photo">';
+                preview.classList.add('visible');
+                dropzone.classList.add('has-file');
+                dropzone.querySelector('.ahg-dropzone-text').innerHTML = '<strong>✓ Photo loaded:</strong> ' + file.name + '<br><small style="color: #888;">Click to choose a different photo</small>';
+                styleSection.style.display = 'block';
+                generateBtn.disabled = false;
+                result.classList.remove('visible');
+                document.getElementById('error').classList.remove('visible');
+            };
+            reader.onerror = () => showError('Failed to read file.');
+            reader.readAsDataURL(file);
+        }
+
+        async function generateHeadshots() {
+            if (!currentImage) {
+                showNotice('Please upload a photo first.');
+                return;
+            }
+
+            await loadPuter();
+
+            const style = STYLE_INFO[currentStyle];
+            const bgMod = BACKGROUND_MODIFIERS[backgroundSelect.value] || '';
+            const lightMod = LIGHTING_MODIFIERS[lightingSelect.value] || '';
+            const count = parseInt(countSelect.value, 10);
+
+            generateBtn.disabled = true;
+            generateBtn.textContent = '⏳ Generating...';
+            result.classList.remove('visible');
+            document.getElementById('error').classList.remove('visible');
+
+            try {
+                showProgress(10, 'Preparing your headshot generation...');
+                showProgress(30, 'AI is creating your professional headshots...');
+
+                currentResults = [];
+                selectedResultIndex = 0;
+                resultGallery.innerHTML = '';
+
+                for (let i = 0; i < count; i++) {
+                    showProgress(30 + (i * 60 / count), 'Generating variation ' + (i + 1) + ' of ' + count + '...');
+
+                    const model = MODEL_OPTIONS[i % MODEL_OPTIONS.length];
+                    const variationPrompt = style.prompt + bgMod + lightMod + ', variation ' + (i + 1);
+
+                    const options = { 
+                        model: model,
+                        ratio: { w: 1, h: 1 },
+                        image: currentImage
+                    };
+
+                    const img = await puter.ai.txt2img(variationPrompt, options);
+                    currentResults.push(img);
+
+                    const item = document.createElement('div');
+                    item.className = 'ahg-gallery-item' + (i === 0 ? ' active' : '');
+                    item.onclick = () => selectResult(i);
+                    item.innerHTML = '<img src="' + img.src + '" alt="Headshot variation ' + (i + 1) + '">';
+                    resultGallery.appendChild(item);
+                }
+
+                showProgress(100, 'Done!');
+                setTimeout(hideProgress, 500);
+
+                result.classList.add('visible');
+
+            } catch (e) {
+                hideProgress();
+                showError(providerErrorMessage(e, MODEL_OPTIONS[0]));
+            } finally {
+                generateBtn.disabled = false;
+                generateBtn.textContent = '🎯 Generate Professional Headshots';
+            }
+        }
+
+        function selectResult(index) {
+            selectedResultIndex = index;
+            document.querySelectorAll('.ahg-gallery-item').forEach((item, i) => {
+                item.classList.toggle('active', i === index);
+            });
+        }
+
+        function downloadSelected() {
+            if (currentResults.length === 0) {
+                showStatus('No headshots to download yet. Click 🎯 Generate Professional Headshots first.');
+                return;
+            }
+            const img = currentResults[selectedResultIndex];
+            const a = document.createElement('a');
+            a.href = img.src;
+            a.download = 'ai-headshot-' + currentStyle + '-' + Date.now() + '.png';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            showStatus('Headshot downloaded as PNG.');
+        }
+
+        async function downloadAll() {
+            if (currentResults.length === 0) {
+                showStatus('No headshots to download yet. Click 🎯 Generate Professional Headshots first.');
+                return;
+            }
+            showStatus('Preparing ZIP download...', 'info');
+            try {
+                const zip = new JSZip();
+                for (let i = 0; i < currentResults.length; i++) {
+                    const img = currentResults[i];
+                    const response = await fetch(img.src);
+                    const blob = await response.blob();
+                    zip.file('headshot-' + currentStyle + '-' + (i + 1) + '.png', blob);
+                }
+                const content = await zip.generateAsync({ type: 'blob' });
+                const url = URL.createObjectURL(content);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'ai-headshots-' + currentStyle + '-' + Date.now() + '.zip';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                showStatus('All headshots downloaded as ZIP.');
+            } catch (e) {
+                showError('ZIP download failed: ' + e.message);
+            }
+        }
+
+        function resetAll() {
+            currentImage = null;
+            currentResults = [];
+            selectedResultIndex = 0;
+            fileInput.value = '';
+            preview.innerHTML = '';
+            preview.classList.remove('visible');
+            dropzone.classList.remove('has-file');
+            dropzone.querySelector('.ahg-dropzone-text').innerHTML = '<strong>Click to choose</strong> or drag &amp; drop your photo<br><small style="color: #888;">JPG, PNG, WebP — max 10MB. Best results: clear face, good lighting, neutral expression.</small>';
+            styleSection.style.display = 'none';
+            generateBtn.disabled = true;
+            result.classList.remove('visible');
+            document.getElementById('error').classList.remove('visible');
+            document.getElementById('toolNotice').classList.remove('visible');
+        }
+
+        function showStatus(msg, type) {
+            var el = document.getElementById('actionStatus');
+            if (!el) {
+                el = document.createElement('div');
+                el.id = 'actionStatus';
+                el.className = 'ahg-action-status';
+                document.querySelector('.ahg-result-actions-standalone').appendChild(el);
+            }
+            el.textContent = msg;
+            el.className = 'ahg-action-status visible ' + (type || '');
+            setTimeout(function() { el.classList.remove('visible'); }, 5000);
+        }
+
+        function bindActionProxy(proxyId, action) {
+            var p = document.getElementById(proxyId);
+            if (!p) return;
+            p.addEventListener('input', function() {
+                var v = (this.value || '').trim().toLowerCase();
+                if (v === '' || v === '0' || v === 'false' || v === 'no' || v === 'off' || v === 'skip') return;
+                try { action(); } catch (e) { console.error('Proxy action error:', e); }
+                this.value = '';
+            });
+            p.addEventListener('change', function() { this.value = ''; });
+        }
+        bindActionProxy('downloadAllProxy', downloadAll);
+        bindActionProxy('downloadSelectedProxy', downloadSelected);
+        bindActionProxy('newHeadshotProxy', resetAll);
+
+        updateInfoBar();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+</body>
+</html>

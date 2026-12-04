@@ -1,6 +1,6 @@
 # DevTools Hub - Full Catalog
 
-> Complete catalog of 407 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
+> Complete catalog of 408 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
 
 ## Site Information
 
@@ -8,9 +8,9 @@
 - URL: https://tools.scoreroute.com/
 - Owner: BAOMING
 - Host: Cloudflare Pages
-- Total tools: 407
+- Total tools: 408
 - Categories: 11
-- Last updated: 2026-12-03
+- Last updated: 2026-12-04
 - License: Free to use, no signup, no tracking, 100% client-side
 
 ## Code Formatters (14 tools)
@@ -1460,7 +1460,7 @@ Free online date format converter. Convert between ISO, US, EU, Chinese, RFC2822
 
 Free JSON to Code converter. Generate TypeScript, Go, Rust, Java, Python, C#, Swift, Kotlin, Dart types from JSON. Deterministic output, no hallucination.
 
-## Media Tools (75 tools)
+## Media Tools (76 tools)
 
 Browse all: [Media Tools](https://tools.scoreroute.com/tools/media/.md)
 
@@ -2138,6 +2138,15 @@ Free online video merger. Combine multiple MP4, WebM, MOV clips into one. Drag t
 - Tags: exif, remover, strip, metadata, gps, location, privacy, photo, image
 
 Free online EXIF remover. Strip all metadata or just GPS location from photos before sharing. 100% client-side, no upload, no signup. Protect your privacy.
+
+### AI Headshot Generator - Free Professional Headshots
+
+- URL: https://tools.scoreroute.com/tools/ai-headshot-generator/
+- Markdown: https://tools.scoreroute.com/tools/ai-headshot-generator/.md
+- Category: Media Tools
+- Tags: ai, headshot, generator, linkedin, professional, photos, corporate, business, casual, creative, free
+
+Free AI headshot generator. Create professional LinkedIn headshots from your selfie. Corporate, casual, and creative styles. No signup, no watermark.
 
 ## Network Tools (27 tools)
 
@@ -3722,7 +3731,7 @@ Free AI text checker with real detector scores. Humanize text to bypass GPTZero,
 
 ## Pages
 
-- [Homepage](https://tools.scoreroute.com/): Browse all 407 tools
+- [Homepage](https://tools.scoreroute.com/): Browse all 408 tools
 - [About](https://tools.scoreroute.com/about/): Mission, technology stack, contact
 - [Privacy Policy](https://tools.scoreroute.com/privacy/): No tracking, no personal data collection
 - [Contact](https://tools.scoreroute.com/contact/): Report a bug, request a tool, or send feedback

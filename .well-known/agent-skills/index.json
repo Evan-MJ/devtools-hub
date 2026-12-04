@@ -3,7 +3,7 @@
   "description": "Free collection of browser-based developer tools. No signup, no tracking, all client-side.",
   "version": "1.0.0",
   "homepage": "https://tools.scoreroute.com/",
-  "tool_count": 407,
+  "tool_count": 408,
   "categories": [
     "ai-language",
     "calculators",
@@ -2869,6 +2869,13 @@
       "category": "converters",
       "markdown_url": "https://tools.scoreroute.com/tools/json-to-code/.md",
       "description": "Free JSON to Code converter. Generate TypeScript, Go, Rust, Java, Python, C#, Swift, Kotlin, Dart types from JSON. De..."
+    },
+    {
+      "name": "AI Headshot Generator - Free Professional Headshots",
+      "url": "https://tools.scoreroute.com/tools/ai-headshot-generator/",
+      "category": "media",
+      "markdown_url": "https://tools.scoreroute.com/tools/ai-headshot-generator/.md",
+      "description": "Free AI headshot generator. Create professional LinkedIn headshots from your selfie. Corporate, casual, and creative ..."
     }
   ],
   "skills": [
@@ -5720,6 +5727,13 @@
       "category": "converters",
       "markdown_url": "https://tools.scoreroute.com/tools/json-to-code/.md",
       "description": "Free JSON to Code converter. Generate TypeScript, Go, Rust, Java, Python, C#, Swift, Kotlin, Dart types from JSON. De..."
+    },
+    {
+      "name": "AI Headshot Generator - Free Professional Headshots",
+      "url": "https://tools.scoreroute.com/tools/ai-headshot-generator/",
+      "category": "media",
+      "markdown_url": "https://tools.scoreroute.com/tools/ai-headshot-generator/.md",
+      "description": "Free AI headshot generator. Create professional LinkedIn headshots from your selfie. Corporate, casual, and creative ..."
     }
   ]
 }
