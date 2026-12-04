@@ -74,7 +74,7 @@ function sleep(ms) { return new Promise(function(r) { setTimeout(r, ms); }); }
 async function callGroqWhisper(env, fileBlob, filename, mime, model, language, responseFormat) {
   var key = env.DEVTOOLS_GROQ_API_KEY;
   if (!key || key === 'GROQ_API_KEY_NOT_SET') {
-    throw new Error('Groq API key not configured (DEVTOOLS_GROQ_API_KEY)');
+    throw new Error('Transcription service is not configured. Please try again later.');
   }
 
   var form = new FormData();
@@ -95,24 +95,23 @@ async function callGroqWhisper(env, fileBlob, filename, mime, model, language, r
   });
 
   if (resp.status === 429) {
-    throw new Error('Groq rate limit exceeded (60 req/min). Please wait a moment.');
+    throw new Error('Transcription rate limit exceeded. Please wait a moment and try again.');
   }
   if (resp.status === 413) {
-    throw new Error('File too large for Groq Whisper API (max 25MB).');
+    throw new Error('File too large. The maximum supported size is 25MB.');
   }
   if (resp.status === 400) {
     var body = await resp.text().catch(function() { return ''; });
-    if (body.indexOf('could not process file') !== -1 || body.indexOf('valid media file') !== -1) {
+    if (body.indexOf('could not process file') !== -1 || body.indexOf('valid media file') !== -1 || body.indexOf('empty') !== -1 || body.indexOf('zero byte') !== -1 || body.indexOf('no audio') !== -1 || body.indexOf('invalid audio') !== -1 || body.indexOf('corrupt') !== -1) {
       throw new Error('The uploaded file could not be processed. Please ensure it is a valid audio/video file (not empty or corrupted) and try again.');
     }
-    if (body.indexOf('Invalid file format') !== -1 || body.indexOf('Unsupported format') !== -1) {
+    if (body.indexOf('Invalid file format') !== -1 || body.indexOf('Unsupported format') !== -1 || body.indexOf('format') !== -1) {
       throw new Error('Unsupported file format. Please use MP3, WAV, M4A, OGG, FLAC, AAC, WEBM, MP4, MOV, or AVI.');
     }
-    throw new Error('Groq validation error: ' + body.substring(0, 300));
+    throw new Error('The uploaded file could not be transcribed. Please check the file format and try again.');
   }
   if (!resp.ok) {
-    var body2 = await resp.text().catch(function() { return ''; });
-    throw new Error('Groq HTTP ' + resp.status + ': ' + body2.substring(0, 300));
+    throw new Error('Transcription service temporarily unavailable. Please try again later.');
   }
 
   var ct = resp.headers.get('content-type') || '';
@@ -289,7 +288,22 @@ export async function onRequest(context) {
 
     return json(payload, 200);
   } catch (e) {
-    var msg = (e && e.message) ? e.message : 'Unknown transcription error';
+    var msg = (e && e.message) ? e.message : '';
+    // BUG-618: the upstream error body must never reach the visitor. Only these curated,
+    // vendor-neutral strings are allowed through; anything else (including a raw Groq
+    // message, a status code or an env-var name) becomes the generic service message.
+    var allowedMessages = [
+      'The uploaded file could not be processed. Please ensure it is a valid audio/video file (not empty or corrupted) and try again.',
+      'Unsupported file format. Please use MP3, WAV, M4A, OGG, FLAC, AAC, WEBM, MP4, MOV, or AVI.',
+      'The uploaded file could not be transcribed. Please check the file format and try again.',
+      'Transcription service temporarily unavailable. Please try again later.',
+      'Transcription rate limit exceeded. Please wait a moment and try again.',
+      'File too large. The maximum supported size is 25MB.',
+      'Transcription service is not configured. Please try again later.'
+    ];
+    if (allowedMessages.indexOf(msg) === -1) {
+      msg = 'Transcription service temporarily unavailable. Please try again later.';
+    }
     return err(msg, e.status || 500);
   }
 }
