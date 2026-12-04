@@ -1027,6 +1027,16 @@ import { parseManifest } from '../../libs/manifest.js';
       { name: 'Google Search Central — Introduction to Structured Data', url: 'https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data' },
       { name: 'Google Search Central — Structured Data Policies', url: 'https://developers.google.com/search/docs/appearance/structured-data/sd-policies' },
       { name: 'RFC 9309 — Robots Exclusion Protocol', url: 'https://datatracker.ietf.org/doc/html/rfc9309' }
+    ],
+    // 2026-12-04. Every URL curl-verified 200 before adding (GS1's own GTIN and Company Prefix
+    // pages plus the three Wikipedia articles the GS1 prefix ranges and the UPC-E expansion
+    // table come from).
+    'gtin-check-digit-calculator': [
+      { name: 'GS1 — GTIN (Global Trade Item Number)', url: 'https://www.gs1.org/standards/id-keys/gtin' },
+      { name: 'GS1 — Company Prefix', url: 'https://www.gs1.org/standards/id-keys/company-prefix' },
+      { name: 'Wikipedia — Universal Product Code', url: 'https://en.wikipedia.org/wiki/Universal_Product_Code' },
+      { name: 'Wikipedia — International Standard Book Number', url: 'https://en.wikipedia.org/wiki/International_Standard_Book_Number' },
+      { name: 'Wikipedia — List of GS1 country codes', url: 'https://en.wikipedia.org/wiki/List_of_GS1_country_codes' }
     ]
   };
 

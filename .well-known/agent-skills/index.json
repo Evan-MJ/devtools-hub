@@ -3,7 +3,7 @@
   "description": "Free collection of browser-based developer tools. No signup, no tracking, all client-side.",
   "version": "1.0.0",
   "homepage": "https://tools.scoreroute.com/",
-  "tool_count": 408,
+  "tool_count": 409,
   "categories": [
     "ai-language",
     "calculators",
@@ -2876,6 +2876,13 @@
       "category": "media",
       "markdown_url": "https://tools.scoreroute.com/tools/ai-headshot-generator/.md",
       "description": "Free AI headshot generator. Create professional LinkedIn headshots from your selfie. Corporate, casual, and creative ..."
+    },
+    {
+      "name": "GTIN Check Digit Calculator - UPC, EAN & ISBN Validator",
+      "url": "https://tools.scoreroute.com/tools/gtin-check-digit-calculator/",
+      "category": "calculators",
+      "markdown_url": "https://tools.scoreroute.com/tools/gtin-check-digit-calculator/.md",
+      "description": "Free GTIN check digit calculator for UPC, EAN, GTIN-14, ITF-14 and ISBN. Validate a code, work out the missing check ..."
     }
   ],
   "skills": [
@@ -5734,6 +5741,13 @@
       "category": "media",
       "markdown_url": "https://tools.scoreroute.com/tools/ai-headshot-generator/.md",
       "description": "Free AI headshot generator. Create professional LinkedIn headshots from your selfie. Corporate, casual, and creative ..."
+    },
+    {
+      "name": "GTIN Check Digit Calculator - UPC, EAN & ISBN Validator",
+      "url": "https://tools.scoreroute.com/tools/gtin-check-digit-calculator/",
+      "category": "calculators",
+      "markdown_url": "https://tools.scoreroute.com/tools/gtin-check-digit-calculator/.md",
+      "description": "Free GTIN check digit calculator for UPC, EAN, GTIN-14, ITF-14 and ISBN. Validate a code, work out the missing check ..."
     }
   ]
 }

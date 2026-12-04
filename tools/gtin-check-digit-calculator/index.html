@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GTIN Check Digit Calculator - UPC, EAN &amp; ISBN Validator</title>
+    <meta name="description" content="Free GTIN check digit calculator for UPC, EAN, GTIN-14, ITF-14 and ISBN. Validate a code, work out the missing check digit and see the full weighted sum.">
+    <meta name="keywords" content="gtin check digit calculator, gtin calculator, gtin 14 check digit calculator, upc check digit calculator, ean 13 check digit calculator, isbn check digit calculator, upc-e converter, gtin validator, barcode check digit">
+    <link rel="canonical" href="https://tools.scoreroute.com/tools/gtin-check-digit-calculator/">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta property="og:title" content="GTIN Check Digit Calculator - UPC, EAN &amp; ISBN Validator">
+    <meta property="og:description" content="Free GTIN check digit calculator for UPC, EAN, GTIN-14, ITF-14 and ISBN. Validate a code, work out the missing check digit and see the full weighted sum.">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "datePublished": "2026-12-04",
+        "dateModified": "2026-12-04",
+        "author": {"@type": "Person", "name": "BAOMING"},
+        "name": "GTIN Check Digit Calculator - UPC, EAN & ISBN Validator",
+        "description": "Free GTIN check digit calculator for UPC, EAN, GTIN-14, ITF-14 and ISBN. Validate a code, work out the missing check digit and see the full weighted sum.",
+        "url": "https://tools.scoreroute.com/tools/gtin-check-digit-calculator/",
+        "applicationCategory": "UtilityApplication",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "operatingSystem": "Any",
+        "permissions": "none",
+        "softwareVersion": "1.0"
+    }
+    </script>
+    <style>
+        :root {
+            --gtin-bg: #0f0f23;
+            --gtin-card: #1a1a2e;
+            --gtin-border: #2a2a4a;
+            --gtin-primary: #667eea;
+            --gtin-text: #fff;
+            --gtin-muted: #888;
+            --gtin-ok: #10b981;
+            --gtin-bad: #ef4444;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .gtin-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-bottom: 24px;
+            background: var(--gtin-bg);
+            border: 1px solid var(--gtin-border);
+            border-radius: 12px;
+            padding: 4px;
+        }
+
+        .gtin-tab {
+            flex: 1 1 140px;
+            padding: 12px 14px;
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--gtin-muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .gtin-tab:hover { color: var(--gtin-text); background: rgba(102, 126, 234, 0.12); }
+
+        .gtin-tab[aria-pressed="true"] {
+            background: var(--gtin-primary);
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .gtin-panel { display: none; }
+
+        .gtin-panel.gtin-active { display: block; }
+
+        .gtin-field {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .gtin-field label {
+            color: var(--gtin-muted);
+            font-size: 0.9rem;
+            min-width: 150px;
+        }
+
+        .gtin-input, .gtin-select, .gtin-textarea {
+            padding: 12px 14px;
+            background: var(--gtin-bg);
+            border: 1px solid var(--gtin-border);
+            border-radius: 8px;
+            color: var(--gtin-text);
+            font-size: 1rem;
+            font-family: inherit;
+            width: 100%;
+            max-width: 320px;
+        }
+
+        .gtin-textarea { max-width: 100%; min-height: 130px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+        .gtin-input:focus, .gtin-select:focus, .gtin-textarea:focus { border-color: var(--gtin-primary); }
+
+        .gtin-examples { margin: 4px 0 18px; font-size: 0.85rem; color: var(--gtin-muted); }
+
+        .gtin-examples button {
+            margin: 4px 6px 4px 0;
+            padding: 8px 12px;
+            background: var(--gtin-card);
+            border: 1px solid var(--gtin-border);
+            border-radius: 999px;
+            color: var(--gtin-text);
+            font-size: 0.8rem;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            cursor: pointer;
+        }
+
+        .gtin-examples button:hover { border-color: var(--gtin-primary); }
+
+        .gtin-card {
+            background: var(--gtin-card);
+            border: 1px solid var(--gtin-border);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 18px;
+        }
+
+        .gtin-status { font-size: 1.1rem; font-weight: 600; margin-bottom: 10px; }
+        .gtin-status.gtin-ok { color: var(--gtin-ok); }
+        .gtin-status.gtin-bad { color: var(--gtin-bad); }
+        .gtin-status.gtin-warn { color: #fbbf24; }
+
+        .gtin-facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 0 0 6px; font-size: 0.92rem; }
+        .gtin-facts dt { color: var(--gtin-muted); }
+        .gtin-facts dd { margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-word; }
+
+        .gtin-notes { margin: 12px 0 0; padding-left: 20px; color: #bbb; font-size: 0.9rem; line-height: 1.7; }
+
+        .gtin-table { width: 100%; border-collapse: collapse; margin: 14px 0 6px; font-size: 0.9rem; }
+        .gtin-table caption { text-align: left; color: var(--gtin-muted); padding-bottom: 8px; }
+        .gtin-table th, .gtin-table td { border: 1px solid var(--gtin-border); padding: 8px 10px; text-align: left; }
+        .gtin-table thead th { background: rgba(102, 126, 234, 0.16); }
+        .gtin-table td { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+        .gtin-table .gtin-sum td { font-weight: 600; background: rgba(255, 255, 255, 0.03); }
+
+        .gtin-summary {
+            background: var(--gtin-bg);
+            border: 1px solid var(--gtin-border);
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 14px;
+            font-size: 0.85rem;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        }
+
+        .gtin-feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 14px;
+            margin: 16px 0 8px;
+        }
+
+        .gtin-feature {
+            background: var(--gtin-card);
+            border: 1px solid var(--gtin-border);
+            border-radius: 10px;
+            padding: 16px;
+        }
+
+        .gtin-feature h4 { margin: 0 0 8px; font-size: 1rem; color: #7eb3ff; }
+        .gtin-feature p { margin: 0; color: #bbb; font-size: 0.9rem; line-height: 1.7; }
+
+        .gtin-howto { color: #aaa; margin: 12px 0 20px 24px; line-height: 1.9; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>GTIN Check Digit Calculator</h1>
+            <p class="subtitle">Validate UPC, EAN, GTIN-14, ITF-14, UPC-E and ISBN codes</p>
+            <nav class="breadcrumb">
+                <a href="/">Home</a> > <span>GTIN Check Digit Calculator</span>
+                <a href="/tools/feedback/" class="feedback-link" title="Report a Problem">Report Problem</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="tool-page">
+            <div class="tool-main">
+                <h2>Check, Fix and Decode Any Product Code</h2>
+                <p>Every barcode number ends in a check digit that proves the rest of the number was typed or scanned correctly. This page works that digit out for you, shows every step of the arithmetic, and tells you which GS1 organisation issued the prefix. Nothing is uploaded: the whole calculation runs in your browser.</p>
+
+                <div class="gtin-tabs" role="group" aria-label="Calculator mode">
+                    <button type="button" class="gtin-tab" id="gtin-tab-check" data-mode="check" aria-pressed="true">Check a code</button>
+                    <button type="button" class="gtin-tab" id="gtin-tab-build" data-mode="build" aria-pressed="false">Build a GTIN</button>
+                    <button type="button" class="gtin-tab" id="gtin-tab-batch" data-mode="batch" aria-pressed="false">Batch check</button>
+                </div>
+
+                <div class="gtin-panel gtin-active" id="gtin-panel-check">
+                    <h3>Check a product code</h3>
+                    <div class="gtin-field">
+                        <label for="gtin-code">Product code</label>
+                        <input type="text" id="gtin-code" class="gtin-input" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="4006381333931">
+                        <button type="button" class="btn btn-primary" id="gtin-check-btn">Check code</button>
+                    </div>
+                    <div class="gtin-field">
+                        <label for="gtin-format">Format</label>
+                        <select id="gtin-format" class="gtin-select">
+                            <option value="auto">Detect automatically</option>
+                            <option value="gtin8">EAN-8 / GTIN-8</option>
+                            <option value="upce">UPC-E</option>
+                            <option value="gtin12">UPC-A / GTIN-12</option>
+                            <option value="gtin13">EAN-13 / GTIN-13</option>
+                            <option value="gtin14">GTIN-14 / ITF-14</option>
+                            <option value="sscc">SSCC-18</option>
+                            <option value="isbn10">ISBN-10</option>
+                            <option value="isbn13">ISBN-13</option>
+                        </select>
+                    </div>
+                    <p class="gtin-examples">Try an example:
+                        <button type="button" data-sample="036000291452">036000291452</button>
+                        <button type="button" data-sample="4006381333931">4006381333931</button>
+                        <button type="button" data-sample="04006381333931">04006381333931</button>
+                        <button type="button" data-sample="04252614">04252614</button>
+                        <button type="button" data-sample="0306406152">0306406152</button>
+                        <button type="button" data-sample="03600029145">03600029145</button>
+                    </p>
+
+                    <div id="gtin-result" class="gtin-card" aria-live="polite">
+                        <p class="gtin-status gtin-warn">Waiting for a code</p>
+                        <p>Type or paste a barcode number above, then press Check code.</p>
+                    </div>
+
+                    <h4>Weighted sum for the code above</h4>
+                    <table class="gtin-table" id="gtin-work-table">
+                        <caption class="sr-only">Each data digit multiplied by its weight, with the total that produces the check digit</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Position</th>
+                                <th scope="col">Digit</th>
+                                <th scope="col">Weight</th>
+                                <th scope="col">Product</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td colspan="4">Enter a code to see the weighted sum.</td></tr>
+                        </tbody>
+                    </table>
+
+                    <div class="gtin-summary" id="gtin-summary">No code checked yet.</div>
+                    <button type="button" class="btn" id="gtin-copy-btn">Copy result as text</button>
+                </div>
+
+                <div class="gtin-panel" id="gtin-panel-build">
+                    <h3>Build a GTIN-14</h3>
+                    <p>A GTIN-14 is made up of an indicator digit, a GS1 company prefix, an item reference that identifies the product, and a check digit. Put your prefix and reference in the boxes and the page assembles the number and calculates the final digit.</p>
+                    <div class="gtin-field">
+                        <label for="gtin-indicator">Indicator digit</label>
+                        <select id="gtin-indicator" class="gtin-select">
+                            <option value="0">0 - a single trade item</option>
+                            <option value="1">1 - packaging level 1</option>
+                            <option value="2">2 - packaging level 2</option>
+                            <option value="3">3 - packaging level 3</option>
+                            <option value="4">4 - packaging level 4</option>
+                            <option value="5">5 - packaging level 5</option>
+                            <option value="6">6 - packaging level 6</option>
+                            <option value="7">7 - packaging level 7</option>
+                            <option value="8">8 - packaging level 8</option>
+                            <option value="9">9 - variable measure item</option>
+                        </select>
+                    </div>
+                    <div class="gtin-field">
+                        <label for="gtin-prefix">GS1 company prefix</label>
+                        <input type="text" id="gtin-prefix" class="gtin-input" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="4006381">
+                    </div>
+                    <div class="gtin-field">
+                        <label for="gtin-reference">Item reference</label>
+                        <input type="text" id="gtin-reference" class="gtin-input" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="33393">
+                    </div>
+                    <div class="gtin-field">
+                        <button type="button" class="btn btn-primary" id="gtin-build-btn">Build GTIN</button>
+                    </div>
+
+                    <div id="gtin-build-result" class="gtin-card" aria-live="polite">
+                        <p class="gtin-status gtin-warn">Waiting for a prefix</p>
+                        <p>Company prefixes are 3 to 12 digits long. The item reference fills the remaining space in the 14 digit number.</p>
+                    </div>
+                </div>
+
+                <div class="gtin-panel" id="gtin-panel-batch">
+                    <h3>Check a batch of codes</h3>
+                    <p>Paste one code per line, or separate them with spaces or commas. Every line is checked, the check digit is written next to it, and the valid and invalid totals are counted so you can spot the odd one out.</p>
+                    <div class="gtin-field">
+                        <label for="gtin-batch">Codes to check</label>
+                        <textarea id="gtin-batch" class="gtin-textarea" spellcheck="false" placeholder="036000291452&#10;4006381333931&#10;04006381333931"></textarea>
+                    </div>
+                    <div class="gtin-field">
+                        <button type="button" class="btn btn-primary" id="gtin-batch-btn">Check all codes</button>
+                        <button type="button" class="btn" id="gtin-batch-copy-btn">Copy table</button>
+                    </div>
+
+                    <div id="gtin-batch-result" class="gtin-card" aria-live="polite">
+                        <p class="gtin-status gtin-warn">No codes yet</p>
+                        <p>Paste a list of codes and press Check all codes.</p>
+                    </div>
+
+                    <table class="gtin-table" id="gtin-batch-table">
+                        <caption class="sr-only">Result of every code in the batch, with the check digit and validity</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Code</th>
+                                <th scope="col">Format</th>
+                                <th scope="col">Check digit</th>
+                                <th scope="col">Result</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td colspan="4">No batch has been checked yet.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h3>Why Use This GTIN Calculator?</h3>
+                <div class="gtin-feature-grid">
+                    <div class="gtin-feature">
+                        <h4>Every barcode format in one place</h4>
+                        <p>EAN-8, UPC-A, EAN-13, GTIN-14, ITF-14, SSCC-18, UPC-E, ISBN-10 and ISBN-13, each with its own rule and its own weighting.</p>
+                    </div>
+                    <div class="gtin-feature">
+                        <h4>Check digit and the full working</h4>
+                        <p>Most calculators only print the answer. This one shows every digit, its weight and its product, then the total that produces the check digit.</p>
+                    </div>
+                    <div class="gtin-feature">
+                        <h4>Prefix decoding</h4>
+                        <p>The first three digits are looked up in the GS1 range table, so you can see which member organisation issues that block of numbers.</p>
+                    </div>
+                    <div class="gtin-feature">
+                        <h4>UPC-E expansion</h4>
+                        <p>Paste a UPC-E and the page expands it to the full UPC-A, because the check digit only works on the expanded form.</p>
+                    </div>
+                    <div class="gtin-feature">
+                        <h4>Build a GTIN-14</h4>
+                        <p>Turn an indicator digit, a company prefix and an item reference into a complete GTIN-14 with the check digit already in place.</p>
+                    </div>
+                    <div class="gtin-feature">
+                        <h4>Batch checking</h4>
+                        <p>Check a whole list at once and copy the results as a table for a spreadsheet or a stock file.</p>
+                    </div>
+                </div>
+
+                <h3>Common Use Cases</h3>
+                <ul>
+                    <li><strong>Retail:</strong> confirm a supplier's UPC or EAN before loading a product into your till</li>
+                    <li><strong>Logistics:</strong> build or verify a GTIN-14 for a case or pallet</li>
+                    <li><strong>Printing:</strong> work out the check digit for a number you already have</li>
+                    <li><strong>Catalogues:</strong> clean a spreadsheet of mistyped barcodes before an import</li>
+                    <li><strong>Books:</strong> validate an ISBN-10 or ISBN-13 and convert between the two</li>
+                    <li><strong>Data work:</strong> check a column of codes in one pass and copy the result</li>
+                </ul>
+
+                <h3>How the Check Digit Works</h3>
+                <p>GS1 codes use a modulo 10 check digit. Every data digit is multiplied by 3 or 1 in turn, starting with 3 on the digit closest to the check digit. The products are added together, and the check digit is whatever number takes that total up to the next multiple of ten. A single mistyped digit changes the total, so the check digit no longer matches and the error is caught.</p>
+                <p>ISBN-10 uses a different rule. It divides by 11 instead of 10 and gives the digits weights from 10 down to 2, which catches every single digit error and every transposition of two neighbouring digits. When the result is 10 the check digit is printed as X.</p>
+
+                <h3>How to Use</h3>
+                <ol class="gtin-howto">
+                    <li>Pick the mode you need: check a single code, build a GTIN-14, or run a batch</li>
+                    <li>Enter the digits. Spaces and dashes are ignored, so pasted codes work as they are</li>
+                    <li>Leave the format on automatic unless you know which type the code is</li>
+                    <li>Read the result: valid or not, the check digit, the prefix owner and the weighted sum</li>
+                    <li>Copy the plain text result if you are pasting it into a ticket, a catalogue or an email</li>
+                </ol>
+
+                <h3>Frequently Asked Questions</h3>
+
+                <details class="faq-item">
+                    <summary>What is a GTIN?</summary>
+                    <p>A GTIN is a Global Trade Item Number: the digits under a barcode that identify a product. GTIN-8, GTIN-12, GTIN-13 and GTIN-14 are the same idea at different lengths, and UPC-A, EAN-13 and ITF-14 are the barcode symbologies that carry them.</p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>What does the check digit do?</summary>
+                    <p>It is a single extra digit that proves the other digits were copied correctly. The reader recalculates it from the data and compares the two. If they differ, the number was mistyped or damaged, so the scanner rejects it instead of selling the wrong product.</p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>How do I calculate a check digit?</summary>
+                    <p>Leave out the last digit, multiply the remaining digits by 3 and 1 alternately starting from the right, add the products, then subtract the total from the next multiple of ten. The page does exactly that and prints the working line by line.</p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Why does a UPC-A and an EAN-13 with the same product look different?</summary>
+                    <p>A UPC-A is a twelve digit number and an EAN-13 is thirteen. They hold the same information because the EAN-13 just adds a leading zero to the UPC-A. The check digit does not change when that zero is added, so 036000291452 and 0036000291452 are the same product.</p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>What is the difference between a GTIN-12, a UPC-A and an EAN-13?</summary>
+                    <p>They are three names for numbers of different lengths. A GTIN-12 is a UPC-A used in North America, and a GTIN-13 is an EAN-13 used almost everywhere else. The GS1 prefix tells you which organisation issues the numbers in that range.</p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Why does my UPC-E not match its UPC-A?</summary>
+                    <p>A UPC-E is a compressed UPC-A with the zeros removed, and its last digit is the check digit of the full UPC-A. If you run the modulo 10 sum over the compressed digits you get a different answer, so the page always expands a UPC-E first and works on the eleven digit form.</p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Can I convert an ISBN-10 to an ISBN-13?</summary>
+                    <p>Yes. Drop the old check digit, put 978 in front of the first nine digits, and the page calculates the new check digit. The number is the same book either way.</p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Is my code sent anywhere?</summary>
+                    <p>No. Every check, expansion and conversion happens in your browser with JavaScript. No code is uploaded, no account is needed and there is no usage limit.</p>
+                </details>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 DevTools Hub | <a href="/">Free Online Developer Tools</a></p>
+        </div>
+    </footer>
+
+    <script src="/tools.js"></script>
+    <script>
+    (function () {
+        'use strict';
+
+        function $(id) { return document.getElementById(id); }
+
+        var AMP = String.fromCharCode(38);
+
+        function esc(s) {
+            return String(s)
+                .split(AMP).join(AMP + 'amp;')
+                .split('<').join(AMP + 'lt;')
+                .split('>').join(AMP + 'gt;')
+                .split('"').join(AMP + 'quot;');
+        }
+
+        // GS1 country / organisation ranges, keyed on the first three digits.
+        var GS1_PREFIXES = [[1,19,"United States (UPC-A compatible)"],[20,29,"GS1 restricted circulation (region)"],[30,39,"United States (drugs / NDC)"],[40,49,"GS1 restricted circulation (company)"],[50,59,"GS1 US reserved"],[60,99,"United States (UPC-A compatible)"],[100,139,"United States"],[200,299,"GS1 restricted circulation (region)"],[300,379,"France & Monaco"],[380,380,"Bulgaria"],[381,381,"Kosovo"],[383,383,"Slovenia"],[385,385,"Croatia"],[387,387,"Bosnia and Herzegovina"],[389,389,"Montenegro"],[400,440,"Germany"],[450,459,"Japan"],[460,469,"Russia"],[470,470,"Kyrgyzstan"],[471,471,"Taiwan"],[474,474,"Estonia"],[475,475,"Latvia"],[476,476,"Azerbaijan"],[477,477,"Lithuania"],[478,478,"Uzbekistan"],[479,479,"Sri Lanka"],[480,480,"Philippines"],[481,481,"Belarus"],[482,482,"Ukraine"],[483,483,"Turkmenistan"],[484,484,"Moldova"],[485,485,"Armenia"],[486,486,"Georgia"],[487,487,"Kazakhstan"],[488,488,"Tajikistan"],[489,489,"Hong Kong"],[490,499,"Japan"],[500,509,"United Kingdom"],[520,521,"Greece"],[528,528,"Lebanon"],[529,529,"Cyprus"],[530,530,"Albania"],[531,531,"North Macedonia"],[535,535,"Malta"],[539,539,"Ireland"],[540,549,"Belgium & Luxembourg"],[560,560,"Portugal"],[569,569,"Iceland"],[570,579,"Denmark, Faroe Islands & Greenland"],[590,590,"Poland"],[594,594,"Romania"],[599,599,"Hungary"],[600,601,"South Africa"],[603,603,"Ghana"],[604,604,"Senegal"],[605,605,"Uganda"],[606,606,"Angola"],[607,607,"Oman"],[608,608,"Bahrain"],[609,609,"Mauritius"],[611,611,"Morocco"],[612,612,"Somalia"],[613,613,"Algeria"],[615,615,"Nigeria"],[616,616,"Kenya"],[617,617,"Cameroon"],[618,618,"Ivory Coast"],[619,619,"Tunisia"],[620,620,"Tanzania"],[621,621,"Syria"],[622,622,"Egypt"],[623,623,"GS1 Global Office"],[624,624,"Libya"],[625,625,"Jordan"],[626,626,"Iran"],[627,627,"Kuwait"],[628,628,"Saudi Arabia"],[629,629,"United Arab Emirates"],[630,630,"Qatar"],[631,631,"Namibia"],[632,632,"Rwanda"],[640,649,"Finland"],[680,681,"China"],[690,699,"China"],[700,709,"Norway"],[729,729,"Israel"],[730,739,"Sweden"],[740,740,"Guatemala"],[741,741,"El Salvador"],[742,742,"Honduras"],[743,743,"Nicaragua"],[744,744,"Costa Rica"],[745,745,"Panama"],[746,746,"Dominican Republic"],[750,750,"Mexico"],[754,755,"Canada"],[759,759,"Venezuela"],[760,769,"Switzerland & Liechtenstein"],[770,771,"Colombia"],[773,773,"Uruguay"],[775,775,"Peru"],[777,777,"Bolivia"],[778,779,"Argentina"],[780,780,"Chile"],[784,784,"Paraguay"],[786,786,"Ecuador"],[789,790,"Brazil"],[800,839,"Italy, San Marino & Vatican City"],[840,849,"Spain & Andorra"],[850,850,"Cuba"],[858,858,"Slovakia"],[859,859,"Czech Republic"],[860,860,"Serbia"],[865,865,"Mongolia"],[867,867,"North Korea"],[868,869,"Turkey"],[870,879,"Netherlands"],[880,881,"South Korea"],[883,883,"Myanmar"],[884,884,"Cambodia"],[885,885,"Thailand"],[887,887,"Laos"],[888,888,"Singapore"],[890,890,"India"],[893,893,"Vietnam"],[894,894,"Bangladesh"],[896,896,"Pakistan"],[899,899,"Indonesia"],[900,919,"Austria"],[930,939,"Australia"],[940,949,"New Zealand"],[950,950,"GS1 Global Office"],[951,951,"EPC General Identifier numbers"],[952,952,"GS1 demonstration codes"],[955,955,"Malaysia"],[958,958,"Macau"],[977,977,"Serial publications (ISSN)"],[978,979,"Bookland (ISBN-13)"],[980,980,"Refund receipts"],[981,983,"Coupons (currency areas)"],[990,999,"Coupons"]];
+
+        var FORMATS = {
+            gtin8:  { name: 'EAN-8 / GTIN-8',   full: 8,  data: 7,  mod: 'gs1' },
+            upce:   { name: 'UPC-E',             full: 8,  data: 7,  mod: 'upce' },
+            gtin12: { name: 'UPC-A / GTIN-12',   full: 12, data: 11, mod: 'gs1' },
+            gtin13: { name: 'EAN-13 / GTIN-13',  full: 13, data: 12, mod: 'gs1' },
+            gtin14: { name: 'GTIN-14 / ITF-14',  full: 14, data: 13, mod: 'gs1' },
+            sscc:   { name: 'SSCC-18',           full: 18, data: 17, mod: 'gs1' },
+            isbn10: { name: 'ISBN-10',           full: 10, data: 9,  mod: 'isbn' },
+            isbn13: { name: 'ISBN-13',           full: 13, data: 12, mod: 'gs1' }
+        };
+
+        var LENGTH_CANDIDATES = {
+            7: ['gtin8'],
+            8: ['gtin8', 'upce'],
+            9: ['isbn10'],
+            10: ['isbn10'],
+            11: ['gtin12'],
+            12: ['gtin12', 'gtin13'],
+            13: ['gtin13', 'gtin14', 'isbn13'],
+            14: ['gtin14'],
+            17: ['sscc'],
+            18: ['sscc']
+        };
+
+        function gs1Check(data) {
+            var sum = 0, weight = 3, i;
+            for (i = data.length - 1; i >= 0; i--) {
+                sum += (+data[i]) * weight;
+                weight = weight === 3 ? 1 : 3;
+            }
+            return { sum: sum, check: String((10 - (sum % 10)) % 10) };
+        }
+
+        function isbn10Check(data) {
+            var sum = 0, i;
+            for (i = 0; i < 9; i++) sum += (+data[i]) * (10 - i);
+            var rest = (11 - (sum % 11)) % 11;
+            return { sum: sum, check: rest === 10 ? 'X' : String(rest) };
+        }
+
+        // A UPC-E carries no check digit of its own: its last digit is the check digit of the
+        // UPC-A it stands for, so the six compressed digits have to be expanded before the
+        // modulo 10 sum is applied.
+        function upcEExpand(code) {
+            var numberSystem = code.charAt(0);
+            var d = code.substring(1, 7);
+            var last = d.charAt(5);
+            var upcA;
+            if (last <= '2') {
+                upcA = numberSystem + d.charAt(0) + d.charAt(1) + last + '0000' + d.substring(2, 5);
+            } else if (last === '3') {
+                upcA = numberSystem + d.substring(0, 3) + '00000' + d.substring(3, 5);
+            } else if (last === '4') {
+                upcA = numberSystem + d.substring(0, 4) + '00000' + d.charAt(4);
+            } else {
+                upcA = numberSystem + d.substring(0, 5) + '0000' + last;
+            }
+            return upcA;
+        }
+
+        function prefixOwner(digits) {
+            if (!digits || digits.length < 3) return null;
+            var p = parseInt(digits.substring(0, 3), 10);
+            for (var i = 0; i < GS1_PREFIXES.length; i++) {
+                if (p >= GS1_PREFIXES[i][0] && p <= GS1_PREFIXES[i][1]) {
+                    return { code: digits.substring(0, 3), owner: GS1_PREFIXES[i][2] };
+                }
+            }
+            return null;
+        }
+
+        function clean(raw) {
+            return String(raw || '').replace(/[^0-9Xx]/g, '').toUpperCase();
+        }
+
+        // Working out one interpretation of the digits.
+        function readFormat(key, code) {
+            var fmt = FORMATS[key];
+            var res = { key: key, name: fmt.name, code: code, missing: false, valid: false };
+            if (key === 'upce') {
+                var upcAData = upcEExpand(code.substring(0, 7));
+                var calc = gs1Check(upcAData);
+                res.upcAData = upcAData;
+                res.check = calc.check;
+                res.sum = calc.sum;
+                res.weights = gs1Weights(upcAData);
+                res.full = upcAData + calc.check;
+                res.missing = code.length === 7;
+                res.valid = res.missing ? null : (code.charAt(7) === calc.check);
+                res.upcA = upcAData + calc.check;
+                return res;
+            }
+            if (code.length === fmt.data) {
+                res.missing = true;
+                res.data = code;
+                if (fmt.mod === 'isbn') {
+                    var ib = isbn10Check(code);
+                    res.check = ib.check;
+                    res.sum = ib.sum;
+                    res.weights = isbnWeights(code);
+                } else {
+                    var g = gs1Check(code);
+                    res.check = g.check;
+                    res.sum = g.sum;
+                    res.weights = gs1Weights(code);
+                }
+                res.full = code + res.check;
+                res.valid = null;
+                return res;
+            }
+            var data = code.substring(0, code.length - 1);
+            res.data = data;
+            if (fmt.mod === 'isbn') {
+                var ib2 = isbn10Check(data);
+                res.check = ib2.check;
+                res.sum = ib2.sum;
+                res.weights = isbnWeights(data);
+            } else {
+                var g2 = gs1Check(data);
+                res.check = g2.check;
+                res.sum = g2.sum;
+                res.weights = gs1Weights(data);
+            }
+            res.full = data + res.check;
+            res.valid = res.check === code.charAt(code.length - 1);
+            return res;
+        }
+
+        function gs1Weights(data) {
+            var rows = [], weight = 3, i;
+            for (i = data.length - 1; i >= 0; i--) {
+                rows.push({ position: i + 1, digit: data.charAt(i), weight: weight, product: (+data.charAt(i)) * weight });
+                weight = weight === 3 ? 1 : 3;
+            }
+            rows.reverse();
+            return rows;
+        }
+
+        function isbnWeights(data) {
+            var rows = [], i;
+            for (i = 0; i < 9; i++) {
+                rows.push({ position: i + 1, digit: data.charAt(i), weight: 10 - i, product: (+data.charAt(i)) * (10 - i) });
+            }
+            return rows;
+        }
+
+        function analyse(raw, forced) {
+            var code = clean(raw);
+            if (!code) return null;
+            var keys = forced && forced !== 'auto' ? [forced] : (LENGTH_CANDIDATES[code.length] || []);
+            var results = [];
+            for (var i = 0; i < keys.length; i++) {
+                var key = keys[i];
+                if (key === 'isbn13' && code.substring(0, 3) !== '978' && code.substring(0, 3) !== '979') continue;
+                var fmt = FORMATS[key];
+                if (code.length !== fmt.full && code.length !== fmt.data) continue;
+                var res = readFormat(key, code);
+                results.push(res);
+            }
+            if (!results.length) return null;
+            for (var j = 0; j < results.length; j++) {
+                if (results[j].valid === true) return results[j];
+            }
+            return results[0];
+        }
+
+        function notesFor(res) {
+            var notes = [];
+            var data = res.data || res.code;
+            if (res.key === 'gtin12') {
+                notes.push('The same product can be written as EAN-13 ' + '0' + res.full + '.');
+            }
+            if (res.key === 'gtin13' && res.full.charAt(0) === '0') {
+                notes.push('The same product can be written as UPC-A ' + res.full.substring(1) + '.');
+            }
+            if (res.key === 'gtin13' && (res.full.substring(0, 3) === '978' || res.full.substring(0, 3) === '979')) {
+                notes.push('978 and 979 are the Bookland ranges, so this is an ISBN-13.');
+            }
+            if (res.key === 'isbn10') {
+                var base = res.full.substring(0, 9);
+                var isbn13 = '978' + base + gs1Check('978' + base).check;
+                notes.push('The ISBN-13 form of this book is ' + isbn13 + '.');
+            }
+            if (res.key === 'isbn13') {
+                notes.push('The first nine digits are the book number, and 978 or 979 marks it as a Bookland code.');
+            }
+            if (res.key === 'upce') {
+                notes.push('Expanded to the full UPC-A ' + res.upcA + '. The check digit of a UPC-E is the check digit of that UPC-A.');
+            }
+            if (res.key === 'gtin14') {
+                notes.push('The first digit of a GTIN-14 is an indicator digit: 0 usually means a single item, 1 to 8 a packaging level such as a case, and 9 a variable measure item.');
+            }
+            if (res.key === 'sscc') {
+                notes.push('An SSCC-18 identifies a logistics unit, so it follows the same weighting as a GTIN.');
+            }
+            if (res.key === 'gtin8') {
+                notes.push('EAN-8 is the short form used on small retail items.');
+            }
+            var owner = prefixOwner(res.key === 'upce' ? res.upcAData : data);
+            if (owner) notes.push('Prefix ' + owner.code + ' belongs to ' + owner.owner + '.');
+            return { notes: notes, owner: owner };
+        }
+
+        function renderWeights(tableId, res) {
+            var tbody = document.querySelector('#' + tableId + ' tbody');
+            if (!tbody) return;
+            var html = '';
+            for (var i = 0; i < res.weights.length; i++) {
+                var r = res.weights[i];
+                html += '<tr><td>' + r.position + '</td><td>' + r.digit + '</td><td>' + r.weight + '</td><td>' + r.digit + ' x ' + r.weight + ' = ' + r.product + '</td></tr>';
+            }
+            html += '<tr class="gtin-sum"><td colspan="3">Total</td><td>' + res.sum + '</td></tr>';
+            if (res.key === 'isbn10') {
+                html += '<tr class="gtin-sum"><td colspan="3">Check digit</td><td>(11 - (' + res.sum + ' mod 11)) mod 11 = ' + res.check + '</td></tr>';
+            } else {
+                html += '<tr class="gtin-sum"><td colspan="3">Check digit</td><td>(10 - (' + res.sum + ' mod 10)) mod 10 = ' + res.check + '</td></tr>';
+            }
+            tbody.innerHTML = html;
+        }
+
+        function resultText(res, extra) {
+            var lines = [];
+            lines.push(res.name + ' ' + (res.missing ? res.full : res.code));
+            lines.push('Status: ' + (res.missing ? 'check digit added' : (res.valid ? 'valid' : 'invalid')));
+            if (!res.missing) lines.push('Check digit: ' + res.check + (res.valid ? '' : ' (the code carries ' + res.code.charAt(res.code.length - 1) + ')'));
+            if (extra) lines.push(extra);
+            return lines.join('\n');
+        }
+
+        function renderResult(res) {
+            var box = $('gtin-result');
+            if (!res) {
+                box.innerHTML = '<p class="gtin-status gtin-bad">That number was not recognised</p><p>Supported lengths are 7 to 18 digits for EAN, UPC, GTIN and SSCC codes, and 9 or 10 characters for an ISBN-10. Check for a stray letter or a missing digit.</p>';
+                $('gtin-summary').textContent = 'No code checked.';
+                renderWeights('gtin-work-table', { weights: [], sum: 0, check: '-' });
+                return;
+            }
+            var info = notesFor(res);
+            var status, statusClass;
+            if (res.missing) {
+                status = 'Check digit added: ' + res.full;
+                statusClass = 'gtin-ok';
+            } else if (res.valid) {
+                status = 'Valid ' + res.name;
+                statusClass = 'gtin-ok';
+            } else {
+                status = 'Invalid ' + res.name + ' - the check digit should be ' + res.check;
+                statusClass = 'gtin-bad';
+            }
+            var html = '<p class="gtin-status ' + statusClass + '">' + esc(status) + '</p>';
+            html += '<dl class="gtin-facts">';
+            html += '<dt>Format</dt><dd>' + esc(res.name) + '</dd>';
+            html += '<dt>Code</dt><dd>' + esc(res.code) + '</dd>';
+            if (res.missing) html += '<dt>Full code</dt><dd>' + esc(res.full) + '</dd>';
+            html += '<dt>Check digit</dt><dd>' + esc(res.check) + '</dd>';
+            if (res.key === 'upce') html += '<dt>UPC-A</dt><dd>' + esc(res.upcA) + '</dd>';
+            if (info.owner) html += '<dt>GS1 prefix</dt><dd>' + esc(info.owner.code + ' - ' + info.owner.owner) + '</dd>';
+            html += '</dl>';
+            if (info.notes.length) {
+                html += '<ul class="gtin-notes">';
+                for (var i = 0; i < info.notes.length; i++) html += '<li>' + esc(info.notes[i]) + '</li>';
+                html += '</ul>';
+            }
+            box.innerHTML = html;
+            renderWeights('gtin-work-table', res);
+            $('gtin-summary').textContent = resultText(res, info.owner ? 'GS1 prefix: ' + info.owner.code + ' - ' + info.owner.owner : '');
+            $('gtin-summary').setAttribute('data-copy', $('gtin-summary').textContent);
+        }
+
+        function checkOne() {
+            var code = clean($('gtin-code').value);
+            var forced = $('gtin-format').value;
+            if (!code) {
+                renderResult(null);
+                return;
+            }
+            renderResult(analyse(code, forced));
+        }
+
+        function buildGtin() {
+            var indicator = $('gtin-indicator').value;
+            var prefix = clean($('gtin-prefix').value);
+            var reference = clean($('gtin-reference').value);
+            var box = $('gtin-build-result');
+            if (!prefix || !reference) {
+                box.innerHTML = '<p class="gtin-status gtin-warn">Waiting for a prefix</p><p>Company prefixes are 3 to 12 digits long. The item reference fills the remaining space in the 14 digit number.</p>';
+                return;
+            }
+            if (prefix.length < 3 || prefix.length > 12) {
+                box.innerHTML = '<p class="gtin-status gtin-bad">The company prefix must be 3 to 12 digits</p><p>You entered ' + prefix.length + ' digits.</p>';
+                return;
+            }
+            if (reference.length < 1 || reference.length > 9) {
+                box.innerHTML = '<p class="gtin-status gtin-bad">The item reference must be 1 to 9 digits</p><p>You entered ' + reference.length + ' digits.</p>';
+                return;
+            }
+            var data = indicator + prefix + reference;
+            if (data.length > 13) {
+                box.innerHTML = '<p class="gtin-status gtin-bad">Indicator, prefix and reference are too long</p><p>Together they must fit in 13 digits, and yours came to ' + data.length + '.</p>';
+                return;
+            }
+            while (data.length < 13) data += '0';
+            var calc = gs1Check(data);
+            var gtin = data + calc.check;
+            var owner = prefixOwner(prefix);
+            var html = '<p class="gtin-status gtin-ok">GTIN-14 ' + esc(gtin) + '</p>';
+            html += '<dl class="gtin-facts">';
+            html += '<dt>Indicator digit</dt><dd>' + esc(indicator) + '</dd>';
+            html += '<dt>Company prefix</dt><dd>' + esc(prefix) + '</dd>';
+            html += '<dt>Item reference</dt><dd>' + esc(reference) + '</dd>';
+            html += '<dt>Data digits</dt><dd>' + esc(data) + '</dd>';
+            html += '<dt>Check digit</dt><dd>' + esc(calc.check) + '</dd>';
+            html += '<dt>Weighted sum</dt><dd>' + calc.sum + '</dd>';
+            if (owner) html += '<dt>GS1 prefix</dt><dd>' + esc(owner.code + ' - ' + owner.owner) + '</dd>';
+            html += '</dl>';
+            html += '<ul class="gtin-notes"><li>The check digit is (10 - (' + calc.sum + ' mod 10)) mod 10 = ' + calc.check + '.</li>';
+            if (owner) html += '<li>Prefix ' + esc(owner.code) + ' belongs to ' + esc(owner.owner) + '.</li>';
+            html += '<li>The item reference is padded with zeros so the data part always fills 13 digits.</li>';
+            html += '<li>Drop the indicator digit and you are left with the GTIN-13 form of the same number.</li></ul>';
+            box.innerHTML = html;
+        }
+
+        function batchCheck() {
+            var raw = $('gtin-batch').value;
+            var parts = raw.split(/[\s,;]+/);
+            var rows = [], valid = 0, invalid = 0, added = 0, unknown = 0;
+            for (var i = 0; i < parts.length; i++) {
+                var code = clean(parts[i]);
+                if (!code) continue;
+                var res = analyse(code, 'auto');
+                if (!res) {
+                    unknown++;
+                    rows.push({ code: code, format: 'not recognised', check: '-', result: 'unknown' });
+                    continue;
+                }
+                if (res.missing) {
+                    added++;
+                    rows.push({ code: res.code, format: res.name, check: res.check, result: 'check digit ' + res.check + ' added (' + res.full + ')' });
+                } else if (res.valid) {
+                    valid++;
+                    rows.push({ code: res.code, format: res.name, check: res.check, result: 'valid' });
+                } else {
+                    invalid++;
+                    rows.push({ code: res.code, format: res.name, check: res.check, result: 'invalid, should be ' + res.check });
+                }
+            }
+            var tbody = document.querySelector('#gtin-batch-table tbody');
+            var html = '';
+            for (var j = 0; j < rows.length; j++) {
+                html += '<tr><td>' + esc(rows[j].code) + '</td><td>' + esc(rows[j].format) + '</td><td>' + esc(rows[j].check) + '</td><td>' + esc(rows[j].result) + '</td></tr>';
+            }
+            if (!rows.length) html = '<tr><td colspan="4">No codes to check.</td></tr>';
+            tbody.innerHTML = html;
+            var box = $('gtin-batch-result');
+            if (!rows.length) {
+                box.innerHTML = '<p class="gtin-status gtin-warn">No codes yet</p><p>Paste a list of codes and press Check all codes.</p>';
+                return;
+            }
+            var status = rows.length + ' codes checked: ' + valid + ' valid, ' + invalid + ' invalid, ' + added + ' missing a check digit';
+            if (unknown) status += ', ' + unknown + ' not recognised';
+            box.innerHTML = '<p class="gtin-status ' + (invalid || unknown ? 'gtin-warn' : 'gtin-ok') + '">' + esc(status) + '</p>';
+        }
+
+        function copyText(text) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text);
+                return;
+            }
+            var area = document.createElement('textarea');
+            area.value = text;
+            document.body.appendChild(area);
+            area.select();
+            document.execCommand('copy');
+            document.body.removeChild(area);
+        }
+
+        function switchMode(mode) {
+            var tabs = document.querySelectorAll('.gtin-tab');
+            for (var i = 0; i < tabs.length; i++) {
+                var on = tabs[i].getAttribute('data-mode') === mode;
+                tabs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+            }
+            var panels = document.querySelectorAll('.gtin-panel');
+            for (var j = 0; j < panels.length; j++) {
+                panels[j].className = panels[j].className.replace(/\s*gtin-active/g, '');
+                if (panels[j].id === 'gtin-panel-' + mode) panels[j].className += ' gtin-active';
+            }
+        }
+
+        function init() {
+            var tabs = document.querySelectorAll('.gtin-tab');
+            for (var i = 0; i < tabs.length; i++) {
+                tabs[i].addEventListener('click', function (e) {
+                    switchMode(e.currentTarget.getAttribute('data-mode'));
+                });
+            }
+            var samples = document.querySelectorAll('.gtin-examples button');
+            for (var j = 0; j < samples.length; j++) {
+                samples[j].addEventListener('click', function (e) {
+                    $('gtin-code').value = e.currentTarget.getAttribute('data-sample');
+                    checkOne();
+                });
+            }
+            $('gtin-check-btn').addEventListener('click', checkOne);
+            $('gtin-code').addEventListener('keydown', function (e) {
+                if (e.key === 'Enter') checkOne();
+            });
+            $('gtin-format').addEventListener('change', checkOne);
+            $('gtin-build-btn').addEventListener('click', buildGtin);
+            $('gtin-batch-btn').addEventListener('click', batchCheck);
+            $('gtin-copy-btn').addEventListener('click', function () {
+                var text = $('gtin-summary').getAttribute('data-copy') || $('gtin-summary').textContent;
+                copyText(text);
+                $('gtin-copy-btn').textContent = 'Copied';
+                setTimeout(function () { $('gtin-copy-btn').textContent = 'Copy result as text'; }, 1500);
+            });
+            $('gtin-batch-copy-btn').addEventListener('click', function () {
+                var rows = [];
+                var trs = document.querySelectorAll('#gtin-batch-table tbody tr');
+                for (var i = 0; i < trs.length; i++) {
+                    var cells = trs[i].querySelectorAll('td');
+                    if (cells.length === 4) rows.push([cells[0].textContent, cells[1].textContent, cells[2].textContent, cells[3].textContent].join('\t'));
+                }
+                copyText(['Code\tFormat\tCheck digit\tResult'].concat(rows).join('\n'));
+                $('gtin-batch-copy-btn').textContent = 'Copied';
+                setTimeout(function () { $('gtin-batch-copy-btn').textContent = 'Copy table'; }, 1500);
+            });
+        }
+
+        init();
+    })();
+    </script>
+</body>
+</html>

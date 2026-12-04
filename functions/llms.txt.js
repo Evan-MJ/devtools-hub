@@ -84,9 +84,8 @@ export async function onRequest(context) {
   const base = 'https://tools.scoreroute.com';
 
   let out = '# DevTools Hub\n\n';
-  out += '> ' + total + ' free developer tools across ' + CAT_ORDER.length + ' categories. No signup, no tracking.\n\n';
-  out += '> Each tool has a markdown version at /tools/<slug>/.md for AI agents.\n\n';
-  out += '> For complete descriptions and details see [/llms-full.txt](' + base + '/llms-full.txt).\n\n';
+  out += '> ' + total + ' free browser-based developer tools across ' + CAT_ORDER.length + ' categories. No signup, no tracking.\n\n';
+  out += '> Each tool has a markdown mirror at /tools/<slug>/.md. Full catalog at [/llms-full.txt](/llms-full.txt).\n\n';
 
   // BUG-114: Site-level entry points (homepage, tools index, feedback)
   out += '## Site\n\n';
@@ -148,15 +147,7 @@ export async function onRequest(context) {
   out += '- [Privacy Policy](' + base + '/privacy/.md): No tracking, no data collection, browser-only [HTML](' + base + '/privacy/)\n';
   out += '- [Contact DevTools Hub](' + base + '/contact/.md): Report bugs, request tools, send feedback [HTML](' + base + '/contact/)\n';
   out += '- [What\'s New](' + base + '/whats-new/.md): Newest tools, weekly updates [HTML](' + base + '/whats-new/)\n';
-  out += '- [Subprocessors & Third-Party Services](' + base + '/subprocessors/.md): Every service that touches user data, and which ones do not [HTML](' + base + '/subprocessors/)\n\n';
-
-  out += '## Optional\n';
-  out += '- [Full catalog](' + base + '/llms-full.txt): complete descriptions and metadata\n';
-  out += '- [Sitemap](' + base + '/sitemap.xml): full URL list for search engines\n';
-  out += '- [Agent Skills Index](' + base + '/.well-known/agent-skills/index.json): machine-readable tool catalog\n';
-  // BUG-325: an agent that only ever reads llms.txt would otherwise never find /AGENTS.md.
-  out += '- [Agent instructions](' + base + '/AGENTS.md): how to discover, cite and use these tools (closes `ax/agents-md`)\n';
-  out += '- Last updated: ' + today + '\n';
+  out += '- [Subprocessors & Third-Party Services](' + base + '/subprocessors/.md): Every service that touches user data, and which ones do not [HTML](' + base + '/subprocessors/)\n';
 
   const response = new Response(out, {
     headers: {

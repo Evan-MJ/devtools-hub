@@ -1,6 +1,6 @@
 # DevTools Hub - Full Catalog
 
-> Complete catalog of 408 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
+> Complete catalog of 409 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
 
 ## Site Information
 
@@ -8,7 +8,7 @@
 - URL: https://tools.scoreroute.com/
 - Owner: BAOMING
 - Host: Cloudflare Pages
-- Total tools: 408
+- Total tools: 409
 - Categories: 11
 - Last updated: 2026-12-04
 - License: Free to use, no signup, no tracking, 100% client-side
@@ -143,7 +143,7 @@ Free online HTML5 validator. Checks syntax, unclosed tags, invalid nesting, depr
 
 Free OpenAPI/Swagger validator. Validate OpenAPI 3.0/3.1 and Swagger 2.0 specs with detailed errors and line numbers. JSON/YAML conversion. 100% private.
 
-## Calculators (42 tools)
+## Calculators (43 tools)
 
 Browse all: [Calculators](https://tools.scoreroute.com/tools/calculators/.md)
 
@@ -524,6 +524,15 @@ Free treadmill pace calculator. Convert MPH to minutes per mile, km/h to min/km.
 - Tags: mouse, sensitivity, converter, edpi, cm360, valorant, cs2, overwatch, apex, fortnite, gaming, fps
 
 Free mouse sensitivity converter for FPS games. Convert sens between Valorant, CS2, Overwatch 2, Apex and 100+ games. Calculate eDPI and cm/360.
+
+### GTIN Check Digit Calculator - UPC, EAN & ISBN Validator
+
+- URL: https://tools.scoreroute.com/tools/gtin-check-digit-calculator/
+- Markdown: https://tools.scoreroute.com/tools/gtin-check-digit-calculator/.md
+- Category: Calculators
+- Tags: gtin, gtin-14, gtin-13, gtin-12, upc, upc-a, upc-e, ean, ean-8, ean-13, itf-14, sscc, isbn, isbn-10, isbn-13, check digit, barcode, validator, gs1
+
+Free GTIN check digit calculator for UPC, EAN, GTIN-14, ITF-14 and ISBN. Validate a code, work out the missing check digit and see the full weighted sum.
 
 ## Generators (55 tools)
 
@@ -3731,7 +3740,7 @@ Free AI text checker with real detector scores. Humanize text to bypass GPTZero,
 
 ## Pages
 
-- [Homepage](https://tools.scoreroute.com/): Browse all 408 tools
+- [Homepage](https://tools.scoreroute.com/): Browse all 409 tools
 - [About](https://tools.scoreroute.com/about/): Mission, technology stack, contact
 - [Privacy Policy](https://tools.scoreroute.com/privacy/): No tracking, no personal data collection
 - [Contact](https://tools.scoreroute.com/contact/): Report a bug, request a tool, or send feedback
