@@ -1,12 +1,12 @@
 # DevTools Hub
 
-> 410 free browser-based developer tools across 11 categories. No signup, no tracking.
+> 411 free browser-based developer tools across 11 categories. No signup, no tracking.
 
 > Each tool has a markdown mirror at /tools/<slug>/.md. Full catalog at [/llms-full.txt](/llms-full.txt).
 
 ## Site
 
-- [Homepage](https://tools.scoreroute.com/): Browse all 410 free developer tools
+- [Homepage](https://tools.scoreroute.com/): Browse all 411 free developer tools
 - [Tools index](https://tools.scoreroute.com/tools/): All tools grouped by category
 - [Feedback & Bug Reports](https://tools.scoreroute.com/tools/feedback/): Submit feedback, report bugs, request features
 
@@ -320,6 +320,7 @@
 - [HTML Accessibility Validator - Free WCAG 2.1 AA/AAA Checker](https://tools.scoreroute.com/tools/accessibility-validator/.md) [HTML](https://tools.scoreroute.com/tools/accessibility-validator/)
 - [Online SQL Playground - Run SQLite in Browser](https://tools.scoreroute.com/tools/sql-playground/.md) [HTML](https://tools.scoreroute.com/tools/sql-playground/)
 - [System Design Interview Simulator](https://tools.scoreroute.com/tools/system-design-interview/.md) [HTML](https://tools.scoreroute.com/tools/system-design-interview/)
+- [Code Complexity Analyzer](https://tools.scoreroute.com/tools/code-complexity-analyzer/.md) [HTML](https://tools.scoreroute.com/tools/code-complexity-analyzer/)
 
 ## PDF Tools
 - [PDF Editor - Edit, Rotate, Delete, Annotate PDF Pages](https://tools.scoreroute.com/tools/pdf-editor/.md) [HTML](https://tools.scoreroute.com/tools/pdf-editor/)

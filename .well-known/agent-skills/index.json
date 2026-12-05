@@ -3,7 +3,7 @@
   "description": "Free collection of browser-based developer tools. No signup, no tracking, all client-side.",
   "version": "1.0.0",
   "homepage": "https://tools.scoreroute.com/",
-  "tool_count": 410,
+  "tool_count": 411,
   "categories": [
     "ai-language",
     "calculators",
@@ -2890,6 +2890,13 @@
       "category": "pdf-tools",
       "markdown_url": "https://tools.scoreroute.com/tools/pdf-to-ppt/.md",
       "description": "Free online PDF to PowerPoint converter. Convert PDF to PPTX in your browser with zero upload. 16:9, 4:3, and match-p..."
+    },
+    {
+      "name": "Code Complexity Analyzer",
+      "url": "https://tools.scoreroute.com/tools/code-complexity-analyzer/",
+      "category": "code-testing",
+      "markdown_url": "https://tools.scoreroute.com/tools/code-complexity-analyzer/.md",
+      "description": "Free code complexity analyzer for JS/Python. Cyclomatic, cognitive, maintainability, Halstead metrics with function b..."
     }
   ],
   "skills": [
@@ -5762,6 +5769,13 @@
       "category": "pdf-tools",
       "markdown_url": "https://tools.scoreroute.com/tools/pdf-to-ppt/.md",
       "description": "Free online PDF to PowerPoint converter. Convert PDF to PPTX in your browser with zero upload. 16:9, 4:3, and match-p..."
+    },
+    {
+      "name": "Code Complexity Analyzer",
+      "url": "https://tools.scoreroute.com/tools/code-complexity-analyzer/",
+      "category": "code-testing",
+      "markdown_url": "https://tools.scoreroute.com/tools/code-complexity-analyzer/.md",
+      "description": "Free code complexity analyzer for JS/Python. Cyclomatic, cognitive, maintainability, Halstead metrics with function b..."
     }
   ]
 }
