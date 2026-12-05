@@ -187,39 +187,27 @@
         status.className = cls;
       }
 
-      function loadLibraries() {
-        return new Promise(function(resolve, reject) {
-          if (window.pdfjsLib && window.PptxGenJS) {
-            pdfjsLib = window.pdfjsLib;
-            PptxGenJS = window.PptxGenJS;
-            resolve();
-            return;
-          }
-          var pdfjsLoaded = false;
-          var pptxLoaded = false;
-          function checkDone() {
-            if (pdfjsLoaded && pptxLoaded) {
-              pdfjsLib = window.pdfjsLib;
-              PptxGenJS = window.PptxGenJS;
-              resolve();
-            }
-          }
-          var s1 = document.createElement('script');
-          s1.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
-          s1.onload = function() {
-            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-            pdfjsLoaded = true;
-            checkDone();
-          };
-          s1.onerror = function() { reject(new Error('Failed to load PDF.js')); };
-          document.head.appendChild(s1);
+      async function loadPdfJs() {
+        if (pdfjsLib) return pdfjsLib;
+        try {
+          var module = await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs');
+          pdfjsLib = module;
+          module.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
+          return pdfjsLib;
+        } catch (e) {
+          throw new Error('Failed to load PDF.js: ' + e.message);
+        }
+      }
 
-          var s2 = document.createElement('script');
-          s2.src = 'https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js';
-          s2.onload = function() { pptxLoaded = true; checkDone(); };
-          s2.onerror = function() { reject(new Error('Failed to load PptxGenJS')); };
-          document.head.appendChild(s2);
-        });
+      async function loadPptxGenJS() {
+        if (PptxGenJS) return PptxGenJS;
+        try {
+          var module = await import('https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.es.js');
+          PptxGenJS = module.default || module.PptxGenJS;
+          return PptxGenJS;
+        } catch (e) {
+          throw new Error('Failed to load PptxGenJS: ' + e.message);
+        }
       }
 
       dropzone.addEventListener('click', function() { fileInput.click(); });
@@ -276,7 +264,8 @@
 
       async function convertToPPTX() {
         try {
-          await loadLibraries();
+          await loadPdfJs();
+          await loadPptxGenJS();
           pdfDoc = await pdfjsLib.getDocument({ data: pdfBytes }).promise;
           var numPages = pdfDoc.numPages;
           if (numPages === 0) throw new Error('PDF has no pages');
