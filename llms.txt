@@ -1,12 +1,12 @@
 # DevTools Hub
 
-> 409 free browser-based developer tools across 11 categories. No signup, no tracking.
+> 410 free browser-based developer tools across 11 categories. No signup, no tracking.
 
 > Each tool has a markdown mirror at /tools/<slug>/.md. Full catalog at [/llms-full.txt](/llms-full.txt).
 
 ## Site
 
-- [Homepage](https://tools.scoreroute.com/): Browse all 409 free developer tools
+- [Homepage](https://tools.scoreroute.com/): Browse all 410 free developer tools
 - [Tools index](https://tools.scoreroute.com/tools/): All tools grouped by category
 - [Feedback & Bug Reports](https://tools.scoreroute.com/tools/feedback/): Submit feedback, report bugs, request features
 
@@ -348,6 +348,7 @@
 - [PowerPoint to PDF Converter - Free PPTX to PDF Online](https://tools.scoreroute.com/tools/ppt-to-pdf/.md) [HTML](https://tools.scoreroute.com/tools/ppt-to-pdf/)
 - [PDF to Text Extractor - Free Online PDF Text Reader](https://tools.scoreroute.com/tools/pdf-to-text/.md) [HTML](https://tools.scoreroute.com/tools/pdf-to-text/)
 - [PDF to CSV Converter - Free Online PDF Tables to CSV](https://tools.scoreroute.com/tools/pdf-to-csv/.md) [HTML](https://tools.scoreroute.com/tools/pdf-to-csv/)
+- [PDF to PowerPoint Converter - Free Online PDF to PPTX](https://tools.scoreroute.com/tools/pdf-to-ppt/.md) [HTML](https://tools.scoreroute.com/tools/pdf-to-ppt/)
 
 ## Daily Life
 - [Astronomy Calendar - Moon Phases & Meteor Showers](https://tools.scoreroute.com/tools/astronomy-calendar/.md) [HTML](https://tools.scoreroute.com/tools/astronomy-calendar/)

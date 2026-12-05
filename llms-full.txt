@@ -1,6 +1,6 @@
 # DevTools Hub - Full Catalog
 
-> Complete catalog of 409 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
+> Complete catalog of 410 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
 
 ## Site Information
 
@@ -8,9 +8,9 @@
 - URL: https://tools.scoreroute.com/
 - Owner: BAOMING
 - Host: Cloudflare Pages
-- Total tools: 409
+- Total tools: 410
 - Categories: 11
-- Last updated: 2026-12-04
+- Last updated: 2026-12-05
 - License: Free to use, no signup, no tracking, 100% client-side
 
 ## Code Formatters (14 tools)
@@ -2588,7 +2588,7 @@ Free online SQL playground. Run SQLite queries in browser with Chinook, Northwin
 
 Free system design interview simulator. Practice with realistic questions, timed sessions, and AI-powered feedback. No signup required.
 
-## PDF Tools (26 tools)
+## PDF Tools (27 tools)
 
 Browse all: [PDF Tools](https://tools.scoreroute.com/tools/pdf-tools/.md)
 
@@ -2825,6 +2825,15 @@ Free PDF to text extractor. Extract plain text from any PDF in your browser. No 
 - Tags: pdf, csv, converter, table, extract, financial, invoice, data
 
 Free online PDF to CSV converter. Extract tables from PDF files to CSV format. 100% private, no upload, no signup, unlimited conversions.
+
+### PDF to PowerPoint Converter - Free Online PDF to PPTX
+
+- URL: https://tools.scoreroute.com/tools/pdf-to-ppt/
+- Markdown: https://tools.scoreroute.com/tools/pdf-to-ppt/.md
+- Category: PDF Tools
+- Tags: pdf, powerpoint, pptx, convert, slides, private
+
+Free online PDF to PowerPoint converter. Convert PDF to PPTX in your browser with zero upload. 16:9, 4:3, and match-page layouts. 100% private.
 
 ## Daily Life (37 tools)
 
@@ -3740,7 +3749,7 @@ Free AI text checker with real detector scores. Humanize text to bypass GPTZero,
 
 ## Pages
 
-- [Homepage](https://tools.scoreroute.com/): Browse all 409 tools
+- [Homepage](https://tools.scoreroute.com/): Browse all 410 tools
 - [About](https://tools.scoreroute.com/about/): Mission, technology stack, contact
 - [Privacy Policy](https://tools.scoreroute.com/privacy/): No tracking, no personal data collection
 - [Contact](https://tools.scoreroute.com/contact/): Report a bug, request a tool, or send feedback
