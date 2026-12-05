@@ -235,7 +235,7 @@
                     <div class="mc-form-row">
                         <div>
                             <label for="f-miles">Miles</label>
-                            <input id="f-miles" name="miles" data-testid="miles" type="number" step="0.1" min="0" placeholder="12.5" required>
+                            <input id="f-miles" name="miles" data-testid="miles" type="text" inputmode="decimal" pattern="[0-9\s.,]+" placeholder="12.5" required title="Enter miles (e.g. 12.5 or 12,5 or 1 234,5)">
                         </div>
                         <div>
                             <label for="f-odo-start">Odometer Start (optional)</label>
@@ -584,6 +584,30 @@
         return max + 1;
     }
 
+    function parseMilesInput(value) {
+        if (value == null) return NaN;
+        let cleaned = String(value).trim().replace(/\s+/g, '');
+        if (!cleaned) return NaN;
+        
+        const lastComma = cleaned.lastIndexOf(',');
+        const lastDot = cleaned.lastIndexOf('.');
+        
+        // Determine decimal separator: the last comma or dot
+        if (lastComma > lastDot) {
+            // Comma is decimal separator (European format: 1.234,5 or 1 234,5)
+            cleaned = cleaned.replace(/\./g, '').replace(',', '.');
+        } else if (lastDot > lastComma) {
+            // Dot is decimal separator (US format: 1,234.5 or standard 12.5)
+            cleaned = cleaned.replace(/,/g, '');
+        } else {
+            // No decimal separator (integer like 100)
+            cleaned = cleaned.replace(/,/g, '').replace(/\./g, '');
+        }
+        
+        const result = parseFloat(cleaned);
+        return isNaN(result) ? NaN : result;
+    }
+
     function addTrip() {
         const yr = currentYear();
         const dateInput = document.getElementById('f-date');
@@ -596,7 +620,7 @@
         const purposeInput = document.getElementById('f-purpose');
 
         const date = dateInput.value;
-        const miles = parseFloat(milesInput.value);
+        const miles = parseMilesInput(milesInput.value);
         if (!date) { showStatus('form-status', 'Date is required', 'error'); return; }
         if (!isFinite(miles) || miles < 0) { showStatus('form-status', 'Miles must be a non-negative number', 'error'); return; }
 
@@ -674,7 +698,7 @@
         const idx = trips.findIndex(x => x.id === editingId);
         if (idx < 0) { resetForm(); return; }
         const date = document.getElementById('f-date').value;
-        const miles = parseFloat(document.getElementById('f-miles').value);
+        const miles = parseMilesInput(document.getElementById('f-miles').value);
         if (!date) { showStatus('form-status', 'Date is required', 'error'); return; }
         if (!isFinite(miles) || miles < 0) { showStatus('form-status', 'Miles must be a non-negative number', 'error'); return; }
         trips[idx] = {

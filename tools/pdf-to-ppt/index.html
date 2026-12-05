@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF to PowerPoint Converter - Free Online PDF to PPTX</title>
+  <meta name="description" content="Free online PDF to PowerPoint converter. Convert PDF to PPTX in your browser with zero upload. 16:9, 4:3, and match-page layouts. 100% private.">
+  <link rel="canonical" href="https://tools.scoreroute.com/tools/pdf-to-ppt/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PDF to PowerPoint Converter - Free Online PDF to PPTX">
+  <meta property="og:description" content="Free online PDF to PowerPoint converter. Convert PDF to PPTX in your browser with zero upload. 16:9, 4:3, and match-page layouts. 100% private.">
+  <meta property="og:url" content="https://tools.scoreroute.com/tools/pdf-to-ppt/">
+  <meta property="og:image" content="https://tools.scoreroute.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PDF to PowerPoint Converter - Free Online PDF to PPTX">
+  <meta name="twitter:description" content="Free online PDF to PowerPoint converter. Convert PDF to PPTX in your browser with zero upload. 16:9, 4:3, and match-page layouts. 100% private.">
+  <meta name="twitter:url" content="https://tools.scoreroute.com/tools/pdf-to-ppt/">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "PDF to PowerPoint Converter - Free Online PDF to PPTX",
+    "url": "https://tools.scoreroute.com/tools/pdf-to-ppt/",
+    "description": "Free online PDF to PowerPoint converter. Convert PDF to PPTX in your browser with zero upload. 16:9, 4:3, and match-page layouts. 100% private.",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "All",
+    "browserRequirements": "Requires JavaScript and WebAssembly",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock"
+    },
+    "featureList": [
+      "Client-side PDF to PPTX conversion",
+      "No file upload - 100% private",
+      "Match PDF page aspect ratio or use 16:9/4:3 presets",
+      "Adjustable render quality (1x, 2x, 3x)",
+      "Multi-page PDF support",
+      "Unlimited conversions, no signup",
+      "Works offline after first load"
+    ],
+    "author": {
+      "@id": "https://tools.scoreroute.com/#author"
+    },
+    "datePublished": "2026-12-05",
+    "dateModified": "2026-12-05"
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>PDF to PowerPoint Converter</h1>
+      <p class="subtitle">Convert PDF to PPTX — Free, Private, Browser-Based</p>
+      <nav class="breadcrumb">
+        <a href="/">Home</a> &gt; <a href="/tools/">Tools</a> &gt; <span>PDF to PowerPoint</span>
+        <a href="/tools/feedback/" class="feedback-link">Report Problem</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <section class="tool-page">
+      <div class="tool-main">
+        <h2>Convert Your PDF to PowerPoint</h2>
+        <div class="dropzone" id="dropzone">
+          <div class="dropzone-icon">📄</div>
+          <p class="dropzone-text"><strong>Click to select PDF</strong> or drag &amp; drop here</p>
+          <p class="dropzone-hint">Supports .pdf files — your document never leaves this browser tab</p>
+          <input type="file" id="fileInput" accept=".pdf,application/pdf" hidden aria-label="PDF file input">
+        </div>
+        <div id="optionsPanel" class="options-panel" style="display:none;">
+          <div class="option-group">
+            <label for="layoutSelect">Slide Layout</label>
+            <select id="layoutSelect">
+              <option value="match">Match PDF Page (recommended)</option>
+              <option value="16x9">Widescreen 16:9</option>
+              <option value="4x3">Standard 4:3</option>
+            </select>
+            <p class="option-help">Match PDF Page sizes each slide to its source page aspect ratio.</p>
+          </div>
+          <div class="option-group">
+            <label for="scaleSelect">Render Quality</label>
+            <select id="scaleSelect">
+              <option value="1">Standard (1x) — smaller file</option>
+              <option value="2" selected>High (2x) — recommended</option>
+              <option value="3">Ultra (3x) — largest file, sharpest</option>
+            </select>
+            <p class="option-help">Higher scale = sharper images but larger .pptx file.</p>
+          </div>
+          <div class="btn-group">
+            <button id="convertBtn" class="btn btn-primary" disabled>Convert to PPTX</button>
+            <button id="clearBtn" class="btn btn-secondary" style="display:none;">Clear</button>
+          </div>
+        </div>
+        <div id="progressPanel" class="progress-panel" style="display:none;">
+          <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+          <p id="progressText" class="progress-text">Preparing...</p>
+        </div>
+        <div id="resultPanel" class="result-panel" style="display:none;">
+          <div class="result-success">✅ Conversion complete!</p>
+          <div class="btn-group">
+            <button id="downloadBtn" class="btn btn-primary">Download .pptx</button>
+            <button id="convertAnotherBtn" class="btn">Convert Another</button>
+          </div>
+        </div>
+        <div id="status" class="status"></div>
+      </div>
+      <div class="info-section">
+        <details class="faq-item" open>
+          <summary>How to Convert PDF to PowerPoint</summary>
+          <ol>
+            <li><strong>Select your PDF</strong> — click the drop zone or drag &amp; drop a .pdf file</li>
+            <li><strong>Choose options</strong> — pick slide layout (Match Page / 16:9 / 4:3) and render quality</li>
+            <li><strong>Click "Convert to PPTX"</strong> — your browser renders each page and builds the presentation</li>
+            <li><strong>Download</strong> — the .pptx file saves directly to your device</li>
+          </ol>
+        </details>
+        <details class="faq-item">
+          <summary>Why Use This Converter?</summary>
+          <ul>
+            <li><strong>100% Private</strong> — your PDF never leaves your browser. No server upload, no tracking.</li>
+            <li><strong>No Limits</strong> — convert unlimited files, any size (memory permitting).</li>
+            <li><strong>Layout Options</strong> — "Match PDF Page" preserves each page's exact proportions; 16:9 and 4:3 fit standard screens.</li>
+            <li><strong>Quality Control</strong> — choose 1x, 2x, or 3x render scale for file size vs. sharpness trade-off.</li>
+            <li><strong>Works Offline</strong> — after the first load, the libraries are cached and work without internet.</li>
+            <li><strong>AI Cannot Do This</strong> — LLMs cannot parse binary PDFs or generate valid .pptx archives. This tool runs a real rendering pipeline in your browser.</li>
+          </ul>
+        </details>
+        <details class="faq-item">
+          <summary>Technical Details</summary>
+          <ul>
+            <li>Built with <a href="https://mozilla.github.io/pdf.js/" target="_blank" rel="noopener">PDF.js</a> (Mozilla's PDF engine) and <a href="https://gitbrent.github.io/PptxGenJS/" target="_blank" rel="noopener">PptxGenJS</a> (client-side .pptx generation)</li>
+            <li>Each PDF page is rendered to a <code>&lt;canvas&gt;</code> at the chosen scale, then embedded as a JPEG image in the PPTX</li>
+            <li>Slide dimensions are calculated from the PDF page's point size (1 pt = 1/72 inch)</li>
+            <li>Canvas memory is freed after each page to handle large PDFs</li>
+            <li>Output is a standard Office Open XML (.pptx) file compatible with PowerPoint, Google Slides, Keynote, and LibreOffice Impress</li>
+          </ul>
+        </details>
+        <details class="faq-item">
+          <summary>Troubleshooting</summary>
+          <ul>
+            <li><strong>Large PDFs</strong> — For PDFs with 50+ pages, use 1x scale to avoid memory pressure. The tool processes pages sequentially.</li>
+            <li><strong>Password-protected PDFs</strong> — Not supported. Remove the password first using a dedicated tool.</li>
+            <li><strong>Scanned PDFs</strong> — Works fine; each scanned page becomes a slide image. For editable text, use OCR first.</li>
+            <li><strong>Mobile browsers</strong> — Supported, but very large PDFs may hit memory limits on older devices.</li>
+            <li><strong>Download doesn't start</strong> — Check browser downloads settings; some browsers block automatic downloads.</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>&copy; 2026 DevTools Hub | <a href="/">Free Developer Tools</a></p>
+  </footer>
+  <script src="/tools.js"></script>
+  <script>
+    (function() {
+      'use strict';
+      var dropzone = document.getElementById('dropzone');
+      var fileInput = document.getElementById('fileInput');
+      var optionsPanel = document.getElementById('optionsPanel');
+      var progressPanel = document.getElementById('progressPanel');
+      var progressFill = document.getElementById('progressFill');
+      var progressText = document.getElementById('progressText');
+      var resultPanel = document.getElementById('resultPanel');
+      var convertBtn = document.getElementById('convertBtn');
+      var clearBtn = document.getElementById('clearBtn');
+      var downloadBtn = document.getElementById('downloadBtn');
+      var convertAnotherBtn = document.getElementById('convertAnotherBtn');
+      var status = document.getElementById('status');
+      var layoutSelect = document.getElementById('layoutSelect');
+      var scaleSelect = document.getElementById('scaleSelect');
+
+      var pdfBytes = null;
+      var pdfDoc = null;
+      var pptxBlob = null;
+      var pdfjsLib = null;
+      var PptxGenJS = null;
+
+      function showStatus(msg, type) {
+        status.textContent = msg;
+        var cls = 'status';
+        if (type === 'error') cls += ' status-warn';
+        else if (type) cls += ' ' + type;
+        status.className = cls;
+      }
+
+      function loadLibraries() {
+        return new Promise(function(resolve, reject) {
+          if (window.pdfjsLib && window.PptxGenJS) {
+            pdfjsLib = window.pdfjsLib;
+            PptxGenJS = window.PptxGenJS;
+            resolve();
+            return;
+          }
+          var pdfjsLoaded = false;
+          var pptxLoaded = false;
+          function checkDone() {
+            if (pdfjsLoaded && pptxLoaded) {
+              pdfjsLib = window.pdfjsLib;
+              PptxGenJS = window.PptxGenJS;
+              resolve();
+            }
+          }
+          var s1 = document.createElement('script');
+          s1.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.8.69/pdf.min.js';
+          s1.onload = function() {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.8.69/pdf.worker.min.js';
+            pdfjsLoaded = true;
+            checkDone();
+          };
+          s1.onerror = function() { reject(new Error('Failed to load PDF.js')); };
+          document.head.appendChild(s1);
+
+          var s2 = document.createElement('script');
+          s2.src = 'https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js';
+          s2.onload = function() { pptxLoaded = true; checkDone(); };
+          s2.onerror = function() { reject(new Error('Failed to load PptxGenJS')); };
+          document.head.appendChild(s2);
+        });
+      }
+
+      dropzone.addEventListener('click', function() { fileInput.click(); });
+      dropzone.addEventListener('dragover', function(e) { e.preventDefault(); dropzone.classList.add('drag-over'); });
+      dropzone.addEventListener('dragleave', function(e) { e.preventDefault(); dropzone.classList.remove('drag-over'); });
+      dropzone.addEventListener('drop', function(e) {
+        e.preventDefault();
+        dropzone.classList.remove('drag-over');
+        if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+      });
+      fileInput.addEventListener('change', function(e) { if (e.target.files.length) handleFile(e.target.files[0]); });
+
+      function handleFile(file) {
+        if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+          showStatus('Please select a PDF file.', 'warn');
+          return;
+        }
+        showStatus('Loading PDF...', 'info');
+        var reader = new FileReader();
+        reader.onload = function(e) {
+          pdfBytes = new Uint8Array(e.target.result);
+          fileInput.value = '';
+          dropzone.querySelector('.dropzone-text').innerHTML = '<strong>' + file.name + '</strong> (' + (file.size/1024).toFixed(1) + ' KB)';
+          dropzone.querySelector('.dropzone-hint').textContent = 'Ready to convert';
+          convertBtn.disabled = false;
+          optionsPanel.style.display = 'block';
+          showStatus('PDF loaded. Choose options and click Convert.', 'success');
+        };
+        reader.readAsArrayBuffer(file);
+      }
+
+      clearBtn.addEventListener('click', function() {
+        pdfBytes = null;
+        pdfDoc = null;
+        pptxBlob = null;
+        dropzone.querySelector('.dropzone-text').innerHTML = '<strong>Click to select PDF</strong> or drag &amp; drop here';
+        dropzone.querySelector('.dropzone-hint').textContent = 'Supports .pdf files — your document never leaves this browser tab';
+        optionsPanel.style.display = 'none';
+        progressPanel.style.display = 'none';
+        resultPanel.style.display = 'none';
+        convertBtn.disabled = true;
+        clearBtn.style.display = 'none';
+        showStatus('', '');
+      });
+
+      convertBtn.addEventListener('click', function() {
+        convertBtn.disabled = true;
+        clearBtn.style.display = 'inline-block';
+        optionsPanel.style.display = 'none';
+        progressPanel.style.display = 'block';
+        resultPanel.style.display = 'none';
+        convertToPPTX();
+      });
+
+      async function convertToPPTX() {
+        try {
+          await loadLibraries();
+          pdfDoc = await pdfjsLib.getDocument({ data: pdfBytes }).promise;
+          var numPages = pdfDoc.numPages;
+          if (numPages === 0) throw new Error('PDF has no pages');
+
+          var layout = layoutSelect.value;
+          var scale = parseInt(scaleSelect.value, 10);
+
+          var pptx = new PptxGenJS();
+          var firstPage = await pdfDoc.getPage(1);
+          var firstVp = firstPage.getViewport({ scale: 1 });
+          var wIn, hIn;
+
+          if (layout === '16x9') {
+            wIn = 13.333; hIn = 7.5;
+          } else if (layout === '4x3') {
+            wIn = 10; hIn = 7.5;
+          } else {
+            wIn = Math.min(56, firstVp.width / 72);
+            hIn = Math.min(56, firstVp.height / 72);
+          }
+
+          if (layout !== 'match') {
+            pptx.defineLayout({ name: 'CUSTOM', width: wIn, height: hIn });
+            pptx.layout = 'CUSTOM';
+          }
+
+          for (var n = 1; n <= numPages; n++) {
+            progressText.textContent = 'Rendering page ' + n + ' of ' + numPages + '...';
+            progressFill.style.width = Math.round((n / numPages) * 100) + '%';
+
+            var page = await pdfDoc.getPage(n);
+            var vp = page.getViewport({ scale: scale });
+            var canvas = document.createElement('canvas');
+            canvas.width = Math.floor(vp.width);
+            canvas.height = Math.floor(vp.height);
+            var ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#fff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            await page.render({ canvasContext: ctx, viewport: vp }).promise;
+            var dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+
+            var slide;
+            if (layout === 'match') {
+              var pwIn = vp.width / scale / 72;
+              var phIn = vp.height / scale / 72;
+              pptx.defineLayout({ name: 'PAGE' + n, width: pwIn, height: phIn });
+              slide = pptx.addSlide({ masterName: 'PAGE' + n });
+              slide.addImage({ data: dataUrl, x: 0, y: 0, w: pwIn, h: phIn });
+            } else {
+              slide = pptx.addSlide();
+              var pwIn2 = vp.width / scale / 72;
+              var phIn2 = vp.height / scale / 72;
+              var fit = Math.min(wIn / pwIn2, hIn / phIn2);
+              var dw = pwIn2 * fit;
+              var dh = phIn2 * fit;
+              slide.addImage({ data: dataUrl, x: (wIn - dw) / 2, y: (hIn - dh) / 2, w: dw, h: dh });
+            }
+
+            canvas.width = canvas.height = 0;
+          }
+
+          progressText.textContent = 'Building .pptx file...';
+          progressFill.style.width = '100%';
+
+          pptxBlob = await pptx.write({ outputType: 'blob' });
+
+          progressPanel.style.display = 'none';
+          resultPanel.style.display = 'block';
+          showStatus('Conversion complete! Click Download to save.', 'success');
+        } catch (err) {
+          console.error(err);
+          progressPanel.style.display = 'none';
+          optionsPanel.style.display = 'block';
+          convertBtn.disabled = false;
+          showStatus('Conversion failed: ' + err.message, 'warn');
+        }
+      }
+
+      downloadBtn.addEventListener('click', function() {
+        if (!pptxBlob) return;
+        var url = URL.createObjectURL(pptxBlob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'converted.pptx';
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      convertAnotherBtn.addEventListener('click', function() {
+        pptxBlob = null;
+        pdfBytes = null;
+        pdfDoc = null;
+        dropzone.querySelector('.dropzone-text').innerHTML = '<strong>Click to select PDF</strong> or drag &amp; drop here';
+        dropzone.querySelector('.dropzone-hint').textContent = 'Supports .pdf files — your document never leaves this browser tab';
+        optionsPanel.style.display = 'none';
+        progressPanel.style.display = 'none';
+        resultPanel.style.display = 'none';
+        convertBtn.disabled = true;
+        clearBtn.style.display = 'none';
+        showStatus('', '');
+      });
+    })();
+  </script>
+
+</body>
+</html>

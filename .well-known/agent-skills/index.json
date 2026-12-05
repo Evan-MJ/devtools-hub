@@ -3,7 +3,7 @@
   "description": "Free collection of browser-based developer tools. No signup, no tracking, all client-side.",
   "version": "1.0.0",
   "homepage": "https://tools.scoreroute.com/",
-  "tool_count": 409,
+  "tool_count": 410,
   "categories": [
     "ai-language",
     "calculators",
@@ -2883,6 +2883,13 @@
       "category": "calculators",
       "markdown_url": "https://tools.scoreroute.com/tools/gtin-check-digit-calculator/.md",
       "description": "Free GTIN check digit calculator for UPC, EAN, GTIN-14, ITF-14 and ISBN. Validate a code, work out the missing check ..."
+    },
+    {
+      "name": "PDF to PowerPoint Converter - Free Online PDF to PPTX",
+      "url": "https://tools.scoreroute.com/tools/pdf-to-ppt/",
+      "category": "pdf-tools",
+      "markdown_url": "https://tools.scoreroute.com/tools/pdf-to-ppt/.md",
+      "description": "Free online PDF to PowerPoint converter. Convert PDF to PPTX in your browser with zero upload. 16:9, 4:3, and match-p..."
     }
   ],
   "skills": [
@@ -5748,6 +5755,13 @@
       "category": "calculators",
       "markdown_url": "https://tools.scoreroute.com/tools/gtin-check-digit-calculator/.md",
       "description": "Free GTIN check digit calculator for UPC, EAN, GTIN-14, ITF-14 and ISBN. Validate a code, work out the missing check ..."
+    },
+    {
+      "name": "PDF to PowerPoint Converter - Free Online PDF to PPTX",
+      "url": "https://tools.scoreroute.com/tools/pdf-to-ppt/",
+      "category": "pdf-tools",
+      "markdown_url": "https://tools.scoreroute.com/tools/pdf-to-ppt/.md",
+      "description": "Free online PDF to PowerPoint converter. Convert PDF to PPTX in your browser with zero upload. 16:9, 4:3, and match-p..."
     }
   ]
 }
