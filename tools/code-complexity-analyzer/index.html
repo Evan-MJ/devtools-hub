@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Code Complexity Analyzer | DevTools Hub</title>
+  <meta name="description" content="Free code complexity analyzer for JS/Python. Cyclomatic, cognitive, maintainability, Halstead metrics with function breakdown and refactoring hints.">
+  <link rel="canonical" href="https://tools.scoreroute.com/tools/code-complexity-analyzer/">
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:image" content="/og-image.png">
+  <meta property="og:title" content="Code Complexity Analyzer | DevTools Hub">
+  <meta property="og:description" content="Free code complexity analyzer for JS/Python. Cyclomatic, cognitive, maintainability, Halstead metrics with function breakdown and refactoring hints.">
+  <meta property="og:url" content="https://tools.scoreroute.com/tools/code-complexity-analyzer/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Code Complexity Analyzer - Free Code Metrics Tool">
+  <meta name="twitter:description" content="Free code complexity analyzer for JS/Python. Cyclomatic, cognitive, maintainability, Halstead metrics with function breakdown and refactoring hints.">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/theme/dracula.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Code Complexity Analyzer | DevTools Hub",
+    "url": "https://tools.scoreroute.com/tools/code-complexity-analyzer/",
+    "description": "Free code complexity analyzer for JS/Python. Cyclomatic, cognitive, maintainability, Halstead metrics with function breakdown and refactoring hints.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Modern browser with WebAssembly support",
+    "author": {
+      "@type": "Organization",
+      "name": "DevTools Hub",
+      "url": "https://tools.scoreroute.com"
+    },
+    "datePublished": "2026-12-05",
+    "dateModified": "2026-12-05",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "featureList": [
+      "Cyclomatic Complexity (McCabe)",
+      "Cognitive Complexity (SonarSource)",
+      "Maintainability Index",
+      "Halstead Metrics (Volume, Difficulty, Effort)",
+      "JavaScript analysis via Acorn AST",
+      "Python analysis via Radon (Pyodide WebAssembly)",
+      "Function-level breakdown with refactoring suggestions",
+      "File upload and code paste support",
+      "Export results as JSON"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is cyclomatic complexity?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Cyclomatic complexity (McCabe, 1976) measures the number of linearly independent paths through code. It counts decision points (if, while, for, case, catch, &&, ||, ?:) plus 1. Scores: 1-10 simple, 11-20 moderate, 21-50 complex, 50+ untestable."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is cognitive complexity?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Cognitive complexity (SonarSource) measures how hard code is to understand. Unlike cyclomatic complexity, it increments for nesting, recursion, and control flow breaks (break, continue, goto). It better correlates with human comprehension difficulty."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the maintainability index?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Maintainability Index (0-100) combines cyclomatic complexity, Halstead volume, and lines of code. Higher is better. 85+ highly maintainable, 65-85 moderate, below 65 difficult to maintain."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which languages are supported?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Currently JavaScript/TypeScript (via Acorn parser) and Python (via Radon in Pyodide WebAssembly). More languages planned. JavaScript runs entirely in-browser; Python loads Pyodide on first use (~5-10s)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my code sent to a server?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. JavaScript analysis runs in your browser using Acorn. Python analysis runs in Pyodide WebAssembly. Your code never leaves your browser. Close the tab and everything is gone."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What do the thresholds mean?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Cyclomatic: <=10 low risk, 11-20 moderate, 21-50 high, >50 very high. Cognitive: <=15 low, 16-30 moderate, >30 high. Maintainability: >=85 good, 65-84 moderate, <65 poor. Halstead Effort: higher means more mental effort to understand."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can AI replace this tool?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "AI can explain code, but cannot reliably calculate exact complexity metrics across large codebases. This tool provides precise, reproducible measurements with function-level breakdown and visual thresholds -- essential for code review gates and refactoring decisions."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    .cca-wrap { max-width: 1200px; margin: 0 auto; }
+    .cca-hero { background: linear-gradient(135deg, #1a1a2e 0%, #2d1b4e 50%, #1a1a2e 100%); border-radius: 14px; padding: 24px; margin: 18px 0; text-align: center; border: 1px solid #333; }
+    .cca-hero h2 { color: #fff; margin: 0 0 6px; font-size: 1.55rem; }
+    .cca-hero p { color: #a8a8c0; margin: 0; font-size: 0.95rem; }
+    .cca-pills { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
+    .cca-pill { padding: 4px 12px; background: #252540; border: 1px solid #3a3a5c; border-radius: 20px; font-size: 0.78rem; color: #a8a8c0; }
+    .cca-pill strong { color: #7eb3ff; }
+    .cca-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; min-height: 540px; }
+    @media(max-width: 900px) { .cca-layout { grid-template-columns: 1fr; } }
+    .cca-panel { display: flex; flex-direction: column; background: #1a1a2e; border: 1px solid #333; border-radius: 10px; overflow: hidden; }
+    .cca-tabs { display: flex; background: #252540; border-bottom: 1px solid #333; padding: 0 6px; align-items: center; }
+    .cca-lang-tab { padding: 10px 16px; background: transparent; border: none; color: #888; cursor: pointer; font-size: 0.85rem; font-weight: 500; transition: all 0.2s; }
+    .cca-lang-tab:hover { color: #fff; }
+    .cca-lang-tab.active { color: #fff; background: #1a1a2e; border-bottom: 2px solid #667eea; }
+    .cca-status-pill { margin-left: auto; padding: 4px 10px; background: #333; border-radius: 10px; font-size: 0.72rem; color: #a8a8c0; margin-right: 8px; }
+    .cca-status-pill.ready { color: #10b981; }
+    .cca-status-pill.loading { color: #f59e0b; }
+    .cca-status-pill.error { color: #ef4444; }
+    .cca-editor-host { flex: 1; position: relative; min-height: 380px; }
+    .cca-editor-host .CodeMirror { height: 100%; min-height: 380px; font-size: 0.88rem; }
+    .cca-toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 10px 14px; background: #252540; border-top: 1px solid #333; }
+    .cca-btn { padding: 8px 16px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; color: #fff; border-radius: 6px; font-size: 0.85rem; cursor: pointer; font-weight: 500; transition: filter 0.2s; }
+    .cca-btn:hover { filter: brightness(1.1); }
+    .cca-btn:disabled { opacity: 0.5; cursor: not-allowed; filter: none; }
+    .cca-btn-secondary { background: #333; border: 1px solid #444; color: #a8a8c0; }
+    .cca-btn-secondary:hover { background: #3a3a5c; color: #fff; }
+    .cca-tpl-row { display: flex; gap: 6px; flex-wrap: wrap; padding: 8px 14px; background: #252540; border-top: 1px solid #333; align-items: center; }
+    .cca-tpl-row span.lbl { color: #888; font-size: 0.78rem; margin-right: 4px; }
+    .cca-tpl-btn { padding: 4px 10px; background: #333; border: 1px solid #444; color: #a8a8c0; border-radius: 12px; font-size: 0.74rem; cursor: pointer; transition: all 0.2s; }
+    .cca-tpl-btn:hover { background: #3a3a5c; color: #fff; border-color: #667eea; }
+    .cca-results { flex: 1; background: #0a0a14; color: #d0d0e0; font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 0.82rem; padding: 12px 14px; overflow: auto; min-height: 380px; }
+    .cca-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 16px; padding: 12px; background: #1a1a2e; border: 1px solid #333; border-radius: 8px; }
+    .cca-metric { text-align: center; }
+    .cca-metric .value { font-size: 1.8rem; font-weight: 700; line-height: 1; }
+    .cca-metric .label { font-size: 0.7rem; color: #888; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 4px; }
+    .cca-metric.low .value { color: #10b981; }
+    .cca-metric.moderate .value { color: #f59e0b; }
+    .cca-metric.high .value { color: #ef4444; }
+    .cca-metric.veryhigh .value { color: #f97316; }
+    .cca-function-list { margin-top: 8px; }
+    .cca-func-item { background: #1a1a2e; border: 1px solid #333; border-radius: 6px; padding: 10px 12px; margin-bottom: 8px; transition: border-color 0.2s; }
+    .cca-func-item:hover { border-color: #444; }
+    .cca-func-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; flex-wrap: wrap; gap: 8px; }
+    .cca-func-name { font-weight: 600; color: #7eb3ff; font-size: 0.85rem; }
+    .cca-func-badge { padding: 2px 8px; border-radius: 4px; font-size: 0.65rem; font-weight: 600; text-transform: uppercase; }
+    .cca-badge-low { background: #064e3b; color: #10b981; }
+    .cca-badge-moderate { background: #78350f; color: #f59e0b; }
+    .cca-badge-high { background: #7f1d1d; color: #ef4444; }
+    .cca-badge-veryhigh { background: #7c2d12; color: #f97316; }
+    .cca-func-metrics { display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.72rem; color: #a8a8c0; }
+    .cca-func-metric { display: flex; align-items: center; gap: 4px; }
+    .cca-func-metric .label { color: #666; }
+    .cca-func-metric .value { font-weight: 600; }
+    .cca-func-suggestion { margin-top: 8px; padding: 8px 10px; background: #0a0a14; border-radius: 4px; font-size: 0.7rem; color: #888; border-left: 3px solid #667eea; }
+    .cca-hidden { display: none !important; }
+    .cca-info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 18px 0; }
+    .cca-info-card { background: #1a1a2e; border: 1px solid #333; border-left: 3px solid #667eea; border-radius: 8px; padding: 14px; }
+    .cca-info-card b { color: #fff; font-size: 0.9rem; display: block; margin-bottom: 4px; }
+    .cca-info-card p { color: #a8a8c0; font-size: 0.83rem; margin: 0; line-height: 1.55; }
+    .cca-thresholds { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 18px 0; }
+    .cca-threshold-card { background: #1a1a2e; border: 1px solid #333; border-radius: 8px; padding: 14px; }
+    .cca-threshold-card h4 { color: #fff; font-size: 0.85rem; margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
+    .cca-threshold-row { display: flex; justify-content: space-between; padding: 4px 0; font-size: 0.75rem; border-bottom: 1px solid #2a2a3e; }
+    .cca-threshold-row:last-child { border-bottom: none; }
+    .cca-threshold-row .range { color: #888; }
+    .cca-threshold-row .risk { font-weight: 600; }
+    .cca-risk-low { color: #10b981; }
+    .cca-risk-moderate { color: #f59e0b; }
+    .cca-risk-high { color: #ef4444; }
+    .cca-risk-veryhigh { color: #f97316; }
+    .cca-file-input { display: none; }
+    .cca-drop-zone { border: 2px dashed #333; border-radius: 8px; padding: 24px; text-align: center; color: #888; margin: 12px 0; cursor: pointer; transition: all 0.2s; }
+    .cca-drop-zone:hover, .cca-drop-zone.dragover { border-color: #667eea; color: #7eb3ff; background: #1a1a2e; }
+    .cca-drop-zone strong { color: #fff; }
+    .cca-lang-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; background: #252540; border: 1px solid #3a3a5c; border-radius: 12px; font-size: 0.7rem; color: #a8a8c0; }
+    .cca-lang-badge.javascript { border-color: #f7df1e; color: #f7df1e; }
+    .cca-lang-badge.python { border-color: #3776ab; color: #3776ab; }
+    .cca-export-btn { margin-left: auto; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Code Complexity Analyzer</h1>
+      <p class="subtitle">Cyclomatic, Cognitive, Maintainability & Halstead Metrics for JavaScript & Python</p>
+      <nav class="breadcrumb">
+        <a href="/">Home</a> &gt; <a href="/tools/code-testing/">Dev Tools</a> &gt; <span>Code Complexity Analyzer</span>
+        <a href="/tools/feedback/" class="feedback-link" title="Report a Problem">Report Problem</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="tool-page">
+      <div class="tool-main cca-wrap">
+
+        <div class="cca-hero">
+          <h2>Measure Code Complexity. Refactor with Confidence.</h2>
+          <p>AI can guess what your code does. This tool calculates exact metrics: cyclomatic complexity, cognitive complexity, maintainability index, and Halstead metrics. Identify functions that need refactoring before they become technical debt.</p>
+          <div class="cca-pills">
+            <span class="cca-pill"><strong>4</strong> metric families</span>
+            <span class="cca-pill">Cyclomatic (McCabe)</span>
+            <span class="cca-pill">Cognitive (SonarSource)</span>
+            <span class="cca-pill">Maintainability Index</span>
+            <span class="cca-pill">Halstead Metrics</span>
+            <span class="cca-pill">JS via Acorn</span>
+            <span class="cca-pill">Python via Radon</span>
+            <span class="cca-pill">100% private</span>
+          </div>
+        </div>
+
+        <div class="cca-layout">
+          <div class="cca-panel">
+            <div class="cca-tabs" id="cca-lang-tabs">
+              <button class="cca-lang-tab active" data-lang="javascript" type="button">JavaScript / TypeScript</button>
+              <button class="cca-lang-tab" data-lang="python" type="button">Python</button>
+              <span class="cca-status-pill" id="cca-py-status">Python: loads on first analysis</span>
+            </div>
+
+            <div class="cca-editor-host">
+              <textarea id="cca-editor" spellcheck="false" aria-label="Code editor"></textarea>
+            </div>
+
+            <div class="cca-tpl-row" id="cca-js-tpls">
+              <span class="lbl">Templates:</span>
+              <button class="cca-tpl-btn" type="button" data-lang="javascript" data-tpl="simple">Simple Function</button>
+              <button class="cca-tpl-btn" type="button" data-lang="javascript" data-tpl="nested">Nested Conditionals</button>
+              <button class="cca-tpl-btn" type="button" data-lang="javascript" data-tpl="complex">Complex Class</button>
+              <button class="cca-tpl-btn" type="button" data-lang="javascript" data-tpl="async">Async/Await</button>
+            </div>
+            <div class="cca-tpl-row cca-hidden" id="cca-py-tpls">
+              <span class="lbl">Templates:</span>
+              <button class="cca-tpl-btn" type="button" data-lang="python" data-tpl="simple">Simple Function</button>
+              <button class="cca-tpl-btn" type="button" data-lang="python" data-tpl="nested">Nested Loops</button>
+              <button class="cca-tpl-btn" type="button" data-lang="python" data-tpl="complex">Complex Class</button>
+              <button class="cca-tpl-btn" type="button" data-lang="python" data-tpl="comprehension">Comprehensions</button>
+            </div>
+
+            <div class="cca-drop-zone" id="cca-drop-zone" tabindex="0" aria-label="Drop code file here or click to select">
+              <strong>Drag & drop a .js, .ts, .py file</strong> or click to select
+              <input type="file" class="cca-file-input" id="cca-file-input" accept=".js,.ts,.jsx,.tsx,.py">
+            </div>
+
+            <div class="cca-toolbar">
+              <button class="cca-btn" type="button" id="cca-analyze-btn">Analyze Complexity</button>
+              <button class="cca-btn cca-btn-secondary" type="button" id="cca-clear-btn">Clear</button>
+              <button class="cca-btn cca-btn-secondary cca-export-btn" type="button" id="cca-export-btn" disabled>Export JSON</button>
+            </div>
+          </div>
+
+          <div class="cca-panel">
+            <div class="cca-tabs">
+              <span class="cca-lang-tab active" style="cursor:default;">Analysis Results</span>
+              <span class="cca-status-pill" id="cca-run-status">Ready</span>
+            </div>
+
+            <div id="cca-results" class="cca-results" aria-live="polite">
+              <div class="cca-summary" id="cca-summary" style="display:none;">
+                <div class="cca-metric" id="cca-metric-cyclomatic">
+                  <div class="value">--</div>
+                  <div class="label">Cyclomatic (max)</div>
+                </div>
+                <div class="cca-metric" id="cca-metric-cognitive">
+                  <div class="value">--</div>
+                  <div class="label">Cognitive (max)</div>
+                </div>
+                <div class="cca-metric" id="cca-metric-maintainability">
+                  <div class="value">--</div>
+                  <div class="label">Maintainability</div>
+                </div>
+                <div class="cca-metric" id="cca-metric-halstead">
+                  <div class="value">--</div>
+                  <div class="label">Halstead Effort</div>
+                </div>
+              </div>
+              <div class="cca-function-list" id="cca-function-list"></div>
+              <div id="cca-empty-state" style="text-align:center; padding:40px; color:#666;">
+                <div style="font-size:3rem; margin-bottom:12px;">📊</div>
+                <p>Paste code or drop a file, then click <strong>Analyze Complexity</strong></p>
+                <p style="font-size:0.85rem; margin-top:8px;">Supports JavaScript, TypeScript, and Python</p>
+              </div>
+              <div id="cca-loading" class="cca-hidden" style="text-align:center; padding:40px; color:#f59e0b;">
+                <div style="font-size:1.5rem; margin-bottom:12px;">⏳</div>
+                <p>Analyzing...</p>
+              </div>
+              <div id="cca-error" class="cca-hidden" style="text-align:center; padding:40px; color:#ef4444;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cca-thresholds">
+          <div class="cca-threshold-card">
+            <h3>Cyclomatic Complexity (McCabe)</h3>
+            <div class="cca-threshold-row"><span class="range">1 - 10</span><span class="risk cca-risk-low">Low risk</span></div>
+            <div class="cca-threshold-row"><span class="range">11 - 20</span><span class="risk cca-risk-moderate">Moderate</span></div>
+            <div class="cca-threshold-row"><span class="range">21 - 50</span><span class="risk cca-risk-high">High</span></div>
+            <div class="cca-threshold-row"><span class="range">50+</span><span class="risk cca-risk-veryhigh">Very high</span></div>
+          </div>
+          <div class="cca-threshold-card">
+            <h3>Cognitive Complexity (SonarSource)</h3>
+            <div class="cca-threshold-row"><span class="range">0 - 15</span><span class="risk cca-risk-low">Low risk</span></div>
+            <div class="cca-threshold-row"><span class="range">16 - 30</span><span class="risk cca-risk-moderate">Moderate</span></div>
+            <div class="cca-threshold-row"><span class="range">30+</span><span class="risk cca-risk-high">High</span></div>
+          </div>
+          <div class="cca-threshold-card">
+            <h3>Maintainability Index (0-100)</h3>
+            <div class="cca-threshold-row"><span class="range">85 - 100</span><span class="risk cca-risk-low">Highly maintainable</span></div>
+            <div class="cca-threshold-row"><span class="range">65 - 84</span><span class="risk cca-risk-moderate">Moderate</span></div>
+            <div class="cca-threshold-row"><span class="range">0 - 64</span><span class="risk cca-risk-high">Difficult</span></div>
+          </div>
+          <div class="cca-threshold-card">
+            <h3>Halstead Effort</h3>
+            <div class="cca-threshold-row"><span class="range">Lower is better</span><span class="risk">Mental effort to understand</span></div>
+            <div class="cca-threshold-row"><span class="range">Volume</span><span class="risk">Information content</span></div>
+            <div class="cca-threshold-row"><span class="range">Difficulty</span><span class="risk">Error proneness</span></div>
+            <div class="cca-threshold-row"><span class="range">Time (sec)</span><span class="risk">Est. implementation time</span></div>
+          </div>
+        </div>
+
+        <div class="cca-info-grid">
+          <div class="cca-info-card">
+            <b>How It Works</b>
+            <p>Paste code or drop a file. JavaScript/TypeScript is parsed by Acorn (ESM in-browser). Python runs through Radon in Pyodide WebAssembly. Both compute exact metrics from the AST -- no heuristics, no AI guesses.</p>
+          </div>
+          <div class="cca-info-card">
+            <b>Why AI Cannot Replace This</b>
+            <p>AI chatbots can explain code, but cannot reliably calculate exact complexity metrics across large files. This tool provides precise, reproducible measurements with function-level breakdown and visual thresholds -- essential for code review gates and refactoring decisions.</p>
+          </div>
+          <div class="cca-info-card">
+            <b>What You Can Do</b>
+            <p>Enforce complexity gates in CI/CD, identify refactoring candidates before code review, track technical debt over time, compare complexity before/after refactoring, teach students about code quality metrics.</p>
+          </div>
+          <div class="cca-info-card">
+            <b>Privacy & Security</b>
+            <p>Your code never leaves your browser. JavaScript runs in Acorn parser. Python runs in Pyodide WebAssembly. No server upload, no telemetry, no tracking. Close the tab and everything is gone.</p>
+          </div>
+        </div>
+
+        <h2 style="color:#fff; font-size:1.2rem; margin:24px 0 12px;">Frequently Asked Questions</h2>
+        <div class="faq-item">
+          <h3>What is cyclomatic complexity?</h3>
+          <p>Cyclomatic complexity (McCabe, 1976) measures the number of linearly independent paths through code. It counts decision points (if, while, for, case, catch, &&, ||, ?:) plus 1. Scores: 1-10 simple, 11-20 moderate, 21-50 complex, 50+ untestable.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What is cognitive complexity?</h3>
+          <p>Cognitive complexity (SonarSource) measures how hard code is to understand. Unlike cyclomatic complexity, it increments for nesting, recursion, and control flow breaks (break, continue, goto). It better correlates with human comprehension difficulty.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What is the maintainability index?</h3>
+          <p>Maintainability Index (0-100) combines cyclomatic complexity, Halstead volume, and lines of code. Higher is better. 85+ highly maintainable, 65-85 moderate, below 65 difficult to maintain.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Which languages are supported?</h3>
+          <p>Currently JavaScript/TypeScript (via Acorn parser) and Python (via Radon in Pyodide WebAssembly). More languages planned. JavaScript runs entirely in-browser; Python loads Pyodide on first use (~5-10s).</p>
+        </div>
+        <div class="faq-item">
+          <h3>Is my code sent to a server?</h3>
+          <p>No. JavaScript analysis runs in your browser using Acorn. Python analysis runs in Pyodide WebAssembly. Your code never leaves your browser. Close the tab and everything is gone.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What do the thresholds mean?</h3>
+          <p>Cyclomatic: <=10 low risk, 11-20 moderate, 21-50 high, >50 very high. Cognitive: <=15 low, 16-30 moderate, >30 high. Maintainability: >=85 good, 65-84 moderate, <65 poor. Halstead Effort: higher means more mental effort to understand.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Can AI replace this tool?</h3>
+          <p>AI can explain code, but cannot reliably calculate exact complexity metrics across large codebases. This tool provides precise, reproducible measurements with function-level breakdown and visual thresholds -- essential for code review gates and refactoring decisions.</p>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 DevTools Hub | <a href="/">Free Developer Tools</a></p>
+  </footer>
+
+  <script src="/tools.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/mode/javascript/javascript.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/mode/python/python.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/addon/edit/matchbrackets.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/addon/edit/closebrackets.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/addon/comment/comment.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/acorn@8.19.0/dist/acorn.js"></script>
+  <script>
+    // Simple AST walker for complexity analysis (supports base visitors)
+    var acornWalk = {
+      simple: function(node, visitors, base) {
+        var state = {};
+        function walk(n, st) {
+          if (!n || typeof n !== 'object') return;
+          var type = n.type;
+          if (visitors[type]) visitors[type](n, st);
+          if (base && base[type]) base[type](n, st);
+          for (var key in n) {
+            if (key === 'parent' || key === 'loc' || key === 'range') continue;
+            var child = n[key];
+            if (Array.isArray(child)) {
+              child.forEach(function(c) { walk(c, st); });
+            } else if (child && typeof child === 'object' && child.type) {
+              walk(child, st);
+            }
+          }
+          if (base && base[type + ':exit']) base[type + ':exit'](n, st);
+        }
+        walk(node, state);
+      }
+    };
+</body>
+</html>
