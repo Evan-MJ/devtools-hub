@@ -199,15 +199,22 @@
         }
       }
 
-      async function loadPptxGenJS() {
-        if (PptxGenJS) return PptxGenJS;
-        try {
-          var module = await import('https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.es.js');
-          PptxGenJS = module.default || module.PptxGenJS;
-          return PptxGenJS;
-        } catch (e) {
-          throw new Error('Failed to load PptxGenJS: ' + e.message);
-        }
+      function loadPptxGenJS() {
+        return new Promise(function(resolve, reject) {
+          if (window.PptxGenJS) {
+            PptxGenJS = window.PptxGenJS;
+            resolve();
+            return;
+          }
+          var s = document.createElement('script');
+          s.src = 'https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js';
+          s.onload = function() {
+            PptxGenJS = window.PptxGenJS;
+            resolve();
+          };
+          s.onerror = function() { reject(new Error('Failed to load PptxGenJS')); };
+          document.head.appendChild(s);
+        });
       }
 
       dropzone.addEventListener('click', function() { fileInput.click(); });
