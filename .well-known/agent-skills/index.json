@@ -3,7 +3,7 @@
   "description": "Free collection of browser-based developer tools. No signup, no tracking, all client-side.",
   "version": "1.0.0",
   "homepage": "https://tools.scoreroute.com/",
-  "tool_count": 411,
+  "tool_count": 412,
   "categories": [
     "ai-language",
     "calculators",
@@ -2897,6 +2897,13 @@
       "category": "code-testing",
       "markdown_url": "https://tools.scoreroute.com/tools/code-complexity-analyzer/.md",
       "description": "Free code complexity analyzer for JS/Python. Cyclomatic, cognitive, maintainability, Halstead metrics with function b..."
+    },
+    {
+      "name": "Watermark Remover - Free AI Online",
+      "url": "https://tools.scoreroute.com/tools/watermark-remover/",
+      "category": "media",
+      "markdown_url": "https://tools.scoreroute.com/tools/watermark-remover/.md",
+      "description": "Free AI watermark remover. Remove text, logos, date stamps, and full-screen watermarks from images automatically. Bat..."
     }
   ],
   "skills": [
@@ -5776,6 +5783,13 @@
       "category": "code-testing",
       "markdown_url": "https://tools.scoreroute.com/tools/code-complexity-analyzer/.md",
       "description": "Free code complexity analyzer for JS/Python. Cyclomatic, cognitive, maintainability, Halstead metrics with function b..."
+    },
+    {
+      "name": "Watermark Remover - Free AI Online",
+      "url": "https://tools.scoreroute.com/tools/watermark-remover/",
+      "category": "media",
+      "markdown_url": "https://tools.scoreroute.com/tools/watermark-remover/.md",
+      "description": "Free AI watermark remover. Remove text, logos, date stamps, and full-screen watermarks from images automatically. Bat..."
     }
   ]
 }
