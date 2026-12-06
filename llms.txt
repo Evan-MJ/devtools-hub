@@ -1,12 +1,12 @@
 # DevTools Hub
 
-> 411 free browser-based developer tools across 11 categories. No signup, no tracking.
+> 412 free browser-based developer tools across 11 categories. No signup, no tracking.
 
 > Each tool has a markdown mirror at /tools/<slug>/.md. Full catalog at [/llms-full.txt](/llms-full.txt).
 
 ## Site
 
-- [Homepage](https://tools.scoreroute.com/): Browse all 411 free developer tools
+- [Homepage](https://tools.scoreroute.com/): Browse all 412 free developer tools
 - [Tools index](https://tools.scoreroute.com/tools/): All tools grouped by category
 - [Feedback & Bug Reports](https://tools.scoreroute.com/tools/feedback/): Submit feedback, report bugs, request features
 
@@ -269,6 +269,7 @@
 - [Video Merger - Combine Multiple Videos Online Free](https://tools.scoreroute.com/tools/video-merger/.md) [HTML](https://tools.scoreroute.com/tools/video-merger/)
 - [EXIF Remover - Strip Photo Metadata & GPS Location Free](https://tools.scoreroute.com/tools/exif-remover/.md) [HTML](https://tools.scoreroute.com/tools/exif-remover/)
 - [AI Headshot Generator - Free Professional Headshots](https://tools.scoreroute.com/tools/ai-headshot-generator/.md) [HTML](https://tools.scoreroute.com/tools/ai-headshot-generator/)
+- [Watermark Remover - Free AI Online](https://tools.scoreroute.com/tools/watermark-remover/.md) [HTML](https://tools.scoreroute.com/tools/watermark-remover/)
 
 ## Network Tools
 - [DNS & WHOIS Lookup - Check Domain Records](https://tools.scoreroute.com/tools/dns-lookup/.md) [HTML](https://tools.scoreroute.com/tools/dns-lookup/)

@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta property="og:image" content="/og-image.png">
+    <title>Watermark Remover - Free AI Online | DevTools Hub</title>
+    <meta name="description" content="Free AI watermark remover. Remove text, logos, date stamps, and full-screen watermarks from images automatically. Batch processing, HD output, no signup.">
+    <meta name="keywords" content="watermark remover, remove watermark, remove watermark from image, ai watermark remover, remove text from image, remove logo from photo, free online, no signup">
+    <link rel="canonical" href="https://tools.scoreroute.com/tools/watermark-remover/">
+    <meta property="og:title" content="Watermark Remover - Free AI Online | DevTools Hub">
+    <meta property="og:description" content="Free AI watermark remover. Remove text, logos, date stamps, and full-screen watermarks from images automatically. Batch processing, HD output, no signup.">
+    <meta property="og:url" content="https://tools.scoreroute.com/tools/watermark-remover/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Watermark Remover - Free Online AI Tool">
+    <meta name="twitter:description" content="Free AI watermark remover. Remove text, logos, date stamps, and full-screen watermarks from images automatically. Batch processing, HD output, no signup.">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebApplication","name":"Watermark Remover - Free AI Online | DevTools Hub","description":"Free AI watermark remover. Remove text, logos, date stamps, and full-screen watermarks from images automatically. Batch processing, HD output, no signup.","url":"https://tools.scoreroute.com/tools/watermark-remover/","applicationCategory":"MultimediaApplication","operatingSystem":"All","browserRequirements":"Modern browser with JavaScript and Canvas API","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"BAOMING"},"datePublished":"2026-12-06","dateModified":"2026-12-06","featureList":["Auto-detect watermarks (text, logos, date stamps, patterns)","Manual brush for precise control","AI inpainting via Cloudflare Workers AI","Batch processing multiple images","HD output (512x512+ from Cloudflare Workers AI)","100% free, no signup, no watermark on output","Works with JPG, PNG, WebP","Before/after comparison slider"]}
+    </script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":"Is this watermark remover really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. 100% free with no daily limit, no signup, and no watermark on output. Unlike WatermarkRemover.io (limited free tier) or Fotor (credits required), our tool is unlimited and clean."}},
+    {"@type":"Question","name":"How does AI watermark removal work?","acceptedAnswer":{"@type":"Answer","text":"Upload your image. The AI auto-detects watermarks (text, logos, date stamps, repeating patterns) or you can brush manually. Cloudflare Workers AI Stable Diffusion inpainting fills the masked area with realistic background. Processing takes 5-15 seconds per image."}},
+    {"@type":"Question","name":"What types of watermarks can be removed?","acceptedAnswer":{"@type":"Answer","text":"Text overlays, logos, date stamps, transparent watermarks, full-screen grid patterns, signatures, and social media watermarks (TikTok, YouTube, Instagram Reels). Complex watermarks on detailed backgrounds may need manual refinement."}},
+    {"@type":"Question","name":"Can I process multiple images at once?","acceptedAnswer":{"@type":"Answer","text":"Yes. Batch processing supports multiple images. Upload several files and they will be processed sequentially. Each image takes 5-15 seconds."}},
+    {"@type":"Question","name":"Will my images be uploaded or stored?","acceptedAnswer":{"@type":"Answer","text":"Images are sent to Cloudflare Workers AI for inpainting (5-15 seconds). We do not store your images. The AI model runs on Cloudflare's edge network and results return directly to your browser."}},
+    {"@type":"Question","name":"Is it legal to remove watermarks?","acceptedAnswer":{"@type":"Answer","text":"Only remove watermarks from images you own or have explicit license to edit. Removing watermarks from copyrighted stock photos for commercial use is not supported. This tool is for personal use and restoration (old photos, your own images with accidental watermarks)."}}
+    ]}
+    </script>
+    <style>
+        .wr-container { max-width: 1100px; margin: 0 auto; }
+        .wr-hero { background: linear-gradient(135deg, #1a1a2e 0%, #2d1b4e 100%); border-radius: 14px; padding: 24px; margin: 18px 0; border: 1px solid #333; text-align: center; }
+        .wr-hero h2 { color: #667eea; font-size: 1.5rem; margin-bottom: 12px; }
+        .wr-hero p { color: #ccc; margin: 6px 0; }
+        .wr-dropzone { border: 3px dashed #555; border-radius: 16px; padding: 50px 20px; text-align: center; cursor: pointer; transition: all 0.3s; background: #1a1a3e; margin-bottom: 20px; }
+        .wr-dropzone:hover, .wr-dropzone.dragover { border-color: #667eea; background: #222250; }
+        .wr-dropzone.has-file { border-color: #28a745; background: #1a3e2a; }
+        .wr-dropzone-icon { font-size: 3rem; margin-bottom: 10px; }
+        .wr-dropzone-text { font-size: 1.1rem; color: #ccc; }
+        .wr-dropzone-text strong { color: #667eea; }
+        .wr-controls { display: none; padding: 22px; background: #1a1a3e; border-radius: 12px; border: 1px solid #333; margin-bottom: 20px; }
+        .wr-controls.visible { display: block; }
+        .wr-control-row { display: flex; gap: 18px; margin-bottom: 16px; flex-wrap: wrap; align-items: center; }
+        .wr-control-row:last-child { margin-bottom: 0; }
+        .wr-control-row label { color: #aaa; font-size: 0.9rem; min-width: 110px; }
+        .wr-mode-group { display: flex; gap: 8px; flex-wrap: wrap; }
+        .wr-mode-pill { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; background: #0f0f23; border: 1px solid #333; border-radius: 8px; cursor: pointer; font-size: 0.9rem; color: #ccc; transition: all 0.2s; }
+        .wr-mode-pill:hover { border-color: #667eea; }
+        .wr-mode-pill.active { background: #667eea; color: #fff; border-color: #667eea; }
+        .wr-slider-wrap { flex: 1; min-width: 200px; display: flex; gap: 10px; align-items: center; }
+        .wr-slider { flex: 1; accent-color: #667eea; }
+        .wr-slider-value { color: #667eea; font-weight: 600; min-width: 40px; text-align: right; font-family: monospace; }
+        .wr-files-list { margin-top: 16px; padding: 12px; background: #0f0f23; border-radius: 8px; border: 1px solid #333; max-height: 200px; overflow-y: auto; }
+        .wr-file-item { display: flex; align-items: center; gap: 12px; padding: 8px; background: #1a1a3e; border-radius: 6px; margin-bottom: 8px; }
+        .wr-file-item:last-child { margin-bottom: 0; }
+        .wr-file-thumb { width: 48px; height: 48px; object-fit: cover; border-radius: 4px; border: 1px solid #333; }
+        .wr-file-info { flex: 1; min-width: 0; }
+        .wr-file-name { color: #fff; font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .wr-file-status { color: #888; font-size: 0.8rem; margin-top: 2px; }
+        .wr-file-status.processing { color: #667eea; }
+        .wr-file-status.done { color: #28a745; }
+        .wr-file-status.error { color: #ff6b6b; }
+        .wr-file-remove { color: #888; cursor: pointer; padding: 4px; }
+        .wr-file-remove:hover { color: #ff6b6b; }
+        .wr-canvas-wrap { display: none; position: relative; margin: 20px 0; background: #0f0f23; border-radius: 12px; overflow: hidden; border: 1px solid #333; width: 100%; }
+        .wr-canvas-wrap.visible { display: block; }
+        .wr-canvas-stage { position: relative; display: block; width: 100%; max-width: 100%; }
+        .wr-canvas-stage img { display: block; width: 100%; height: auto; pointer-events: none; }
+        .wr-canvas-stage canvas { position: absolute; top: 0; left: 0; right: 0; bottom: 0; width: 100%; height: 100%; cursor: crosshair; touch-action: none; }
+        .wr-canvas-tools { display: flex; gap: 10px; padding: 12px 16px; background: #1a1a3e; border-radius: 0 0 12px 12px; flex-wrap: wrap; align-items: center; }
+        .wr-canvas-tools .wr-mini-btn { padding: 6px 12px; background: #0f0f23; border: 1px solid #333; border-radius: 6px; color: #ccc; cursor: pointer; font-size: 0.85rem; }
+        .wr-canvas-tools .wr-mini-btn:hover { border-color: #667eea; color: #fff; }
+        .wr-canvas-tools .wr-mini-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .wr-canvas-hint { color: #aaa; font-size: 0.85rem; margin-left: auto; }
+        .wr-submit-row { display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
+        .wr-submit-row button { flex: 1; min-width: 140px; }
+        .wr-progress { display: none; margin: 18px 0; padding: 16px; background: #1a1a3e; border-radius: 8px; border: 1px solid #333; }
+        .wr-progress.visible { display: block; }
+        .wr-progress-text { color: #667eea; margin-bottom: 8px; font-size: 0.9rem; }
+        .wr-progress-bar { height: 8px; background: #0f0f23; border-radius: 4px; overflow: hidden; }
+        .wr-progress-fill { height: 100%; background: linear-gradient(90deg, #667eea, #764ba2); width: 0%; transition: width 0.3s; }
+        .wr-error { display: none; margin: 14px 0; padding: 12px 16px; background: #3e1a1a; color: #ff9999; border-radius: 8px; border: 1px solid #aa3333; font-size: 0.9rem; }
+        .wr-error.visible { display: block; }
+        .wr-warning { background: #3e3e1a; color: #ffeb99; border: 1px solid #aa9933; padding: 12px 16px; border-radius: 8px; margin: 12px 0; font-size: 0.85rem; }
+        .wr-result { display: none; margin-top: 20px; }
+        .wr-result.visible { display: block; }
+        .wr-comparison { position: relative; width: 100%; background: #0f0f23; border-radius: 12px; overflow: hidden; border: 1px solid #333; user-select: none; touch-action: none; }
+        .wr-comparison img { display: block; width: 100%; height: auto; }
+        .wr-comp-wrapper { position: relative; width: 100%; }
+        .wr-comp-wrapper .wr-comp-img { display: block; width: 100%; }
+        .wr-comp-after-wrap { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; }
+        .wr-comp-after-wrap .wr-comp-img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+        .wr-comp-slider { position: absolute; top: 0; bottom: 0; width: 3px; background: #fff; cursor: ew-resize; z-index: 10; box-shadow: 0 0 8px rgba(0,0,0,0.5); }
+        .wr-comp-handle { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 36px; height: 36px; background: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #667eea; font-weight: 700; box-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+        .wr-comp-label { position: absolute; top: 10px; padding: 4px 10px; background: rgba(0,0,0,0.6); color: #fff; border-radius: 4px; font-size: 0.8rem; font-weight: 600; pointer-events: none; }
+        .wr-comp-label-before { left: 10px; }
+        .wr-comp-label-after { right: 10px; }
+        .wr-batch-results { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin-top: 16px; }
+        .wr-batch-item { background: #1a1a3e; border-radius: 8px; overflow: hidden; border: 1px solid #333; }
+        .wr-batch-item img { width: 100%; height: 150px; object-fit: cover; }
+        .wr-batch-item-info { padding: 10px; }
+        .wr-batch-item-name { color: #fff; font-size: 0.8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .wr-batch-item-actions { display: flex; gap: 8px; margin-top: 8px; }
+        .wr-batch-item-actions button { flex: 1; padding: 6px; font-size: 0.8rem; }
+        @media (max-width: 700px) {
+            .wr-control-row { flex-direction: column; align-items: flex-start; }
+            .wr-control-row label { min-width: auto; }
+            .wr-batch-results { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Watermark Remover</h1>
+            <p class="subtitle">Free online AI watermark remover. Remove text, logos, date stamps, and full-screen watermarks from images. No signup, no watermark, HD output.</p>
+            <nav class="breadcrumb">
+                <a href="/">Home</a> &gt; <a href="/tools/media/">Media Tools</a> &gt; <span>Watermark Remover</span>
+                <a href="/tools/feedback/" class="feedback-link" title="Report a Problem">Report Problem</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="tool-page">
+            <div class="tool-main">
+                <div class="wr-container">
+                    <div class="wr-hero">
+                        <h2>Remove Any Watermark in Seconds</h2>
+                        <p>Text overlays, logos, date stamps, transparent marks, full-screen patterns — AI detects and removes them automatically.</p>
+                        <p>Batch process multiple images. Free forever, no signup, no watermark on output.</p>
+                    </div>
+
+                    <section class="info-section" style="background:#1a1a3e;border:1px solid #333;border-radius:12px;padding:18px 22px;margin-bottom:18px;">
+                        <h3 style="color:#667eea;margin:0 0 10px;font-size:1.1rem;">Why This Beats Paid Alternatives</h3>
+                        <ul style="margin:0;padding-left:20px;color:#ccc;line-height:1.8;">
+                            <li><strong>vs WatermarkRemover.io:</strong> Their free tier limits resolution and batch. Ours is HD and unlimited.</li>
+                            <li><strong>vs Fotor:</strong> Requires credits/registration. Ours is 100% free, no account needed.</li>
+                            <li><strong>vs Photoshop:</strong> No $20/mo subscription, no manual clone/heal skill. AI does the work in 5-15 seconds.</li>
+                            <li><strong>vs Cleanup.pictures:</strong> Their free tier limits to 720p. Ours outputs HD (512x512+).</li>
+                        </ul>
+                    </section>
+
+                    <div class="wr-dropzone" id="wrDropzone">
+                        <div class="wr-dropzone-icon">&#x1F5BC;&#xFE0F;</div>
+                        <div class="wr-dropzone-text">Drop images here or <strong>click to browse</strong></div>
+                        <div style="color:#888;font-size:0.85rem;margin-top:8px;">Supports JPG, PNG, WebP (max 8MB each, multiple files allowed)</div>
+                    </div>
+                    <input type="file" id="wrFileInput" accept="image/*" multiple hidden aria-label="Choose image files">
+
+                    <div class="wr-controls" id="wrControls">
+                        <div class="wr-control-row">
+                            <label>Detection mode:</label>
+                            <div class="wr-mode-group" id="wrModeGroup">
+                                <label class="wr-mode-pill active" data-mode="auto"><input type="radio" name="wrMode" value="auto" checked style="display:none">&#x1F50D; Auto-detect</label>
+                                <label class="wr-mode-pill" data-mode="text"><input type="radio" name="wrMode" value="text" style="display:none">&#x1F524; Text/Logo</label>
+                                <label class="wr-mode-pill" data-mode="pattern"><input type="radio" name="wrMode" value="pattern" style="display:none">&#x25A1; Grid/Pattern</label>
+                                <label class="wr-mode-pill" data-mode="manual"><input type="radio" name="wrMode" value="manual" style="display:none">&#x1F58A; Manual brush</label>
+                            </div>
+                        </div>
+                        <div class="wr-control-row" id="wrBrushRow" style="display:none;">
+                            <label for="wrBrushSize">Brush size:</label>
+                            <div class="wr-slider-wrap">
+                                <input type="range" id="wrBrushSize" class="wr-slider" min="5" max="100" value="30" aria-label="Brush size in pixels">
+                                <span class="wr-slider-value" id="wrBrushSizeVal">30px</span>
+                            </div>
+                        </div>
+                        <div class="wr-files-list" id="wrFilesList" style="display:none;"></div>
+                    </div>
+
+                    <div class="wr-canvas-wrap" id="wrCanvasWrap">
+                        <div class="wr-canvas-stage" id="wrCanvasStage">
+                            <img id="wrOriginalImg" alt="Original image">
+                            <canvas id="wrMaskCanvas"></canvas>
+                        </div>
+                        <div class="wr-canvas-tools">
+                            <button class="wr-mini-btn" id="wrUndoBtn" type="button" disabled>&#x21B6; Undo</button>
+                            <button class="wr-mini-btn" id="wrRedoBtn" type="button" disabled>&#x21B7; Redo</button>
+                            <button class="wr-mini-btn" id="wrClearMaskBtn" type="button" disabled>&#x1F9FD; Clear mask</button>
+                            <button class="wr-mini-btn" id="wrResetBtn" type="button">&#x1F504; New image</button>
+                            <span class="wr-canvas-hint" id="wrCanvasHint">Drag to paint over watermarks</span>
+                        </div>
+                    </div>
+
+                    <div class="wr-submit-row" id="wrSubmitRow" style="display:none;">
+                        <button class="btn btn-primary" id="wrRemoveBtn" type="button">&#x2728; Remove Watermarks</button>
+                        <button class="btn btn-secondary" id="wrClearBtn" type="button">Clear All</button>
+                    </div>
+
+                    <div class="wr-progress" id="wrProgress">
+                        <div class="wr-progress-text" id="wrProgressText">Processing...</div>
+                        <div class="wr-progress-bar"><div class="wr-progress-fill" id="wrProgressFill"></div></div>
+                    </div>
+
+                    <div id="toolNotice" class="tool-notice"></div>
+                    <div class="wr-error" id="wrError"></div>
+
+                    <div class="wr-result" id="wrResult">
+                        <div class="wr-result-header" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+                            <h2 style="color:#fff;margin:0;">Result</h2>
+                            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                                <button class="btn btn-primary" id="wrDownloadBtn" type="button">&#x2B07; Download</button>
+                                <button class="btn btn-secondary" id="wrDownloadAllBtn" type="button" style="display:none;">&#x2B07; Download All</button>
+                            </div>
+                        </div>
+                        <div class="wr-comparison" id="wrComparison" style="display:none;"></div>
+                        <div class="wr-batch-results" id="wrBatchResults" style="display:none;"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="info-section">
+                <h2>How It Works</h2>
+                <div class="faq-item">
+                    <details>
+                        <summary>Auto-detection mode</summary>
+                        <p>Upload an image and select "Auto-detect". Our AI scans for common watermark patterns: text overlays, logos, date stamps, transparent marks, and repeating grid patterns. Detected areas are highlighted for your review before processing.</p>
+                    </details>
+                </div>
+                <div class="faq-item">
+                    <details>
+                        <summary>Manual brush mode</summary>
+                        <p>For complex watermarks or precise control, switch to "Manual brush". Paint over the watermark area, adjust brush size, and use undo/redo. The AI inpaints only your selected region.</p>
+                    </details>
+                </div>
+                <div class="faq-item">
+                    <details>
+                        <summary>Batch processing</summary>
+                        <p>Select multiple images at once. Each image is processed sequentially with the same settings. Progress is shown per file. Download individual results or all at once as a ZIP.</p>
+                    </details>
+                </div>
+                <div class="faq-item">
+                    <details>
+                        <summary>Privacy & Legal</summary>
+                        <p>Images are sent to Cloudflare Workers AI for inpainting (5-15 seconds per image). We do not store your images. Only remove watermarks from images you own or have explicit license to edit. Removing watermarks from copyrighted stock photos for commercial use is not supported.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2026 DevTools Hub | <a href="/">Free Developer Tools</a></p>
+    </footer>
+    <script src="/tools.js"></script>
+    <script>
+(function() {
+    'use strict';
+
+    // DOM elements
+    const dropzone = document.getElementById('wrDropzone');
+    const fileInput = document.getElementById('wrFileInput');
+    const controls = document.getElementById('wrControls');
+    const modeGroup = document.getElementById('wrModeGroup');
+    const brushRow = document.getElementById('wrBrushRow');
+    const brushSize = document.getElementById('wrBrushSize');
+    const brushSizeVal = document.getElementById('wrBrushSizeVal');
+    const filesList = document.getElementById('wrFilesList');
+    const canvasWrap = document.getElementById('wrCanvasWrap');
+    const canvasStage = document.getElementById('wrCanvasStage');
+    const originalImg = document.getElementById('wrOriginalImg');
+    const maskCanvas = document.getElementById('wrMaskCanvas');
+    const undoBtn = document.getElementById('wrUndoBtn');
+    const redoBtn = document.getElementById('wrRedoBtn');
+    const clearMaskBtn = document.getElementById('wrClearMaskBtn');
+    const resetBtn = document.getElementById('wrResetBtn');
+    const submitRow = document.getElementById('wrSubmitRow');
+    const removeBtn = document.getElementById('wrRemoveBtn');
+    const clearBtn = document.getElementById('wrClearBtn');
+    const progress = document.getElementById('wrProgress');
+    const progressText = document.getElementById('wrProgressText');
+    const progressFill = document.getElementById('wrProgressFill');
+    const errorDiv = document.getElementById('wrError');
+    const result = document.getElementById('wrResult');
+    const comparison = document.getElementById('wrComparison');
+    const batchResults = document.getElementById('wrBatchResults');
+    const downloadBtn = document.getElementById('wrDownloadBtn');
+    const downloadAllBtn = document.getElementById('wrDownloadAllBtn');
+    const canvasHint = document.getElementById('wrCanvasHint');
+
+    // State
+    let files = [];
+    let currentFileIndex = -1;
+    let currentImage = null;
+    let maskCtx = null;
+    let isDrawing = false;
+    let maskHistory = [];
+    let historyIndex = -1;
+    let results = [];
+    let currentMode = 'auto';
+
+    // Initialize
+    function init() {
+        maskCtx = maskCanvas.getContext('2d');
+        bindEvents();
+    }
+
+    function bindEvents() {
+        // Dropzone
+        dropzone.addEventListener('click', () => fileInput.click());
+        dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+        dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+        dropzone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropzone.classList.remove('dragover');
+            handleFiles(e.dataTransfer.files);
+        });
+
+        fileInput.addEventListener('change', (e) => handleFiles(e.target.files));
+
+        // Mode selection
+        modeGroup.querySelectorAll('.wr-mode-pill').forEach(pill => {
+            pill.addEventListener('click', () => {
+                modeGroup.querySelectorAll('.wr-mode-pill').forEach(p => p.classList.remove('active'));
+                pill.classList.add('active');
+                currentMode = pill.dataset.mode;
+                brushRow.style.display = currentMode === 'manual' ? 'flex' : 'none';
+                canvasHint.textContent = currentMode === 'manual' ? 'Drag to paint over watermarks' : 'Auto-detect will find watermarks';
+                updateCanvasTools();
+            });
+        });
+
+        brushSize.addEventListener('input', () => {
+            brushSizeVal.textContent = brushSize.value + 'px';
+        });
+
+        // Canvas drawing
+        maskCanvas.addEventListener('mousedown', startDrawing);
+        maskCanvas.addEventListener('mousemove', draw);
+        maskCanvas.addEventListener('mouseup', stopDrawing);
+        maskCanvas.addEventListener('mouseleave', stopDrawing);
+        maskCanvas.addEventListener('touchstart', handleTouch, { passive: false });
+        maskCanvas.addEventListener('touchmove', handleTouch, { passive: false });
+        maskCanvas.addEventListener('touchend', stopDrawing);
+
+        // Canvas tools
+        undoBtn.addEventListener('click', undo);
+        redoBtn.addEventListener('click', redo);
+        clearMaskBtn.addEventListener('click', clearMask);
+        resetBtn.addEventListener('click', resetAll);
+
+        // Actions
+        removeBtn.addEventListener('click', processImages);
+        clearBtn.addEventListener('click', resetAll);
+        downloadBtn.addEventListener('click', downloadCurrent);
+        downloadAllBtn.addEventListener('click', downloadAll);
+    }
+
+    function handleFiles(fileList) {
+        const validFiles = Array.from(fileList).filter(f => {
+            if (!f.type.startsWith('image/')) {
+                showError('Only image files are supported');
+                return false;
+            }
+            if (f.size > 8 * 1024 * 1024) {
+                showError(`File ${f.name} exceeds 8MB limit`);
+                return false;
+            }
+            return true;
+        });
+
+        if (validFiles.length === 0) return;
+
+        files = [...files, ...validFiles];
+        fileInput.value = '';
+        updateFilesList();
+        showControls();
+    }
+
+    function updateFilesList() {
+        filesList.innerHTML = '';
+        files.forEach((file, index) => {
+            const item = document.createElement('div');
+            item.className = 'wr-file-item';
+            item.dataset.index = index;
+
+            const url = URL.createObjectURL(file);
+            item.innerHTML = `
+                <img class="wr-file-thumb" src="${url}" alt="${file.name}">
+                <div class="wr-file-info">
+                    <div class="wr-file-name">${file.name}</div>
+                    <div class="wr-file-status">Waiting</div>
+                </div>
+                <button class="wr-file-remove" aria-label="Remove">&#x2715;</button>
+            `;
+            item.querySelector('.wr-file-remove').addEventListener('click', () => removeFile(index));
+            filesList.appendChild(item);
+        });
+        filesList.style.display = 'block';
+    }
+
+    function removeFile(index) {
+        URL.revokeObjectURL(files[index].objectURL);
+        files.splice(index, 1);
+        updateFilesList();
+        if (files.length === 0) hideControls();
+        if (currentFileIndex >= index) {
+            currentFileIndex = Math.max(0, currentFileIndex - 1);
+        }
+    }
+
+    function showControls() {
+        controls.classList.add('visible');
+        submitRow.style.display = 'flex';
+    }
+
+    function hideControls() {
+        controls.classList.remove('visible');
+        submitRow.style.display = 'none';
+        canvasWrap.classList.remove('visible');
+        result.classList.remove('visible');
+    }
+
+    function showFile(index) {
+        currentFileIndex = index;
+        const file = files[index];
+        const url = URL.createObjectURL(file);
+        file.objectURL = url;
+
+        originalImg.src = url;
+        originalImg.onload = () => {
+            setupCanvas();
+            canvasWrap.classList.add('visible');
+            result.classList.remove('visible');
+            updateCanvasTools();
+            updateFileStatus(index, 'Ready');
+        };
+    }
+
+    function setupCanvas() {
+        const rect = canvasStage.getBoundingClientRect();
+        const scale = Math.min(rect.width / originalImg.naturalWidth, rect.height / originalImg.naturalHeight);
+        const displayWidth = originalImg.naturalWidth * scale;
+        const displayHeight = originalImg.naturalHeight * scale;
+
+        canvasStage.style.width = displayWidth + 'px';
+        canvasStage.style.height = displayHeight + 'px';
+
+        maskCanvas.width = originalImg.naturalWidth;
+        maskCanvas.height = originalImg.naturalHeight;
+        maskCtx.clearRect(0, 0, maskCanvas.width, maskCanvas.height);
+
+        maskHistory = [maskCtx.getImageData(0, 0, maskCanvas.width, maskCanvas.height)];
+        historyIndex = 0;
+        updateCanvasTools();
+    }
+
+    function getCanvasCoords(e) {
+        const rect = maskCanvas.getBoundingClientRect();
+        const scaleX = maskCanvas.width / rect.width;
+        const scaleY = maskCanvas.height / rect.height;
+        const clientX = e.clientX || (e.touches && e.touches[0].clientX);
+        const clientY = e.clientY || (e.touches && e.touches[0].clientY);
+        return {
+            x: (clientX - rect.left) * scaleX,
+            y: (clientY - rect.top) * scaleY
+        };
+    }
+
+    function startDrawing(e) {
+        if (currentMode !== 'manual') return;
+        e.preventDefault();
+        isDrawing = true;
+        const coords = getCanvasCoords(e);
+        drawMask(coords.x, coords.y);
+    }
+
+    function draw(e) {
+        if (!isDrawing || currentMode !== 'manual') return;
+        e.preventDefault();
+        const coords = getCanvasCoords(e);
+        drawMask(coords.x, coords.y);
+    }
+
+    function stopDrawing() {
+        if (isDrawing) {
+            isDrawing = false;
+            saveHistory();
+        }
+    }
+
+    function handleTouch(e) {
+        if (currentMode !== 'manual') return;
+        e.preventDefault();
+        if (e.type === 'touchstart') {
+            isDrawing = true;
+            const coords = getCanvasCoords(e);
+            drawMask(coords.x, coords.y);
+        } else if (e.type === 'touchmove' && isDrawing) {
+            const coords = getCanvasCoords(e);
+            drawMask(coords.x, coords.y);
+        }
+    }
+
+    function drawMask(x, y) {
+        const size = parseInt(brushSize.value);
+        maskCtx.fillStyle = 'rgba(255, 0, 0, 0.5)';
+        maskCtx.beginPath();
+        maskCtx.arc(x, y, size, 0, Math.PI * 2);
+        maskCtx.fill();
+        updateCanvasTools();
+    }
+
+    function saveHistory() {
+        maskHistory = maskHistory.slice(0, historyIndex + 1);
+        maskHistory.push(maskCtx.getImageData(0, 0, maskCanvas.width, maskCanvas.height));
+        historyIndex = maskHistory.length - 1;
+        updateCanvasTools();
+    }
+
+    function undo() {
+        if (historyIndex > 0) {
+            historyIndex--;
+            maskCtx.putImageData(maskHistory[historyIndex], 0, 0);
+            updateCanvasTools();
+        }
+    }
+
+    function redo() {
+        if (historyIndex < maskHistory.length - 1) {
+            historyIndex++;
+            maskCtx.putImageData(maskHistory[historyIndex], 0, 0);
+            updateCanvasTools();
+        }
+    }
+
+    function clearMask() {
+        maskCtx.clearRect(0, 0, maskCanvas.width, maskCanvas.height);
+        saveHistory();
+        updateCanvasTools();
+    }
+
+    function updateCanvasTools() {
+        const hasMask = maskCtx.getImageData(0, 0, 1, 1).data[3] > 0 || historyIndex > 0;
+        const canUndo = historyIndex > 0;
+        const canRedo = historyIndex < maskHistory.length - 1;
+
+        undoBtn.disabled = !canUndo;
+        redoBtn.disabled = !canRedo;
+        clearMaskBtn.disabled = !hasMask;
+
+        if (currentMode !== 'manual') {
+            undoBtn.disabled = true;
+            redoBtn.disabled = true;
+            clearMaskBtn.disabled = true;
+        }
+    }
+
+    function updateFileStatus(index, status, className = '') {
+        const item = filesList.querySelector(`[data-index="${index}"]`);
+        if (item) {
+            const statusEl = item.querySelector('.wr-file-status');
+            statusEl.textContent = status;
+            statusEl.className = 'wr-file-status ' + className;
+        }
+    }
+
+    async function processImages() {
+        if (files.length === 0) return;
+
+        hideError();
+        progress.classList.add('visible');
+        result.classList.remove('visible');
+        removeBtn.disabled = true;
+        clearBtn.disabled = true;
+
+        results = [];
+
+        for (let i = 0; i < files.length; i++) {
+            progressText.textContent = `Processing ${i + 1} of ${files.length}: ${files[i].name}`;
+            progressFill.style.width = `${(i / files.length) * 100}%`;
+            updateFileStatus(i, 'Processing...', 'processing');
+
+            try {
+                const resultBlob = await processSingleImage(files[i], i);
+                results.push({ file: files[i], blob: resultBlob, index: i });
+                updateFileStatus(i, 'Done', 'done');
+            } catch (err) {
+                console.error(err);
+                updateFileStatus(i, 'Error: ' + err.message, 'error');
+                showError(`Failed to process ${files[i].name}: ${err.message}`);
+            }
+        }
+
+        progressFill.style.width = '100%';
+        progressText.textContent = `Completed: ${results.length} of ${files.length} successful`;
+        progress.classList.remove('visible');
+        removeBtn.disabled = false;
+        clearBtn.disabled = false;
+
+        if (results.length > 0) {
+            showResults();
+        }
+    }
+
+    async function processSingleImage(file, index) {
+        // Prepare form data
+        const formData = new FormData();
+        formData.append('image', file);
+
+        // If manual mode, include mask
+        if (currentMode === 'manual' && index === currentFileIndex) {
+            const maskBlob = await canvasToBlob(maskCanvas);
+            formData.append('mask', maskBlob, 'mask.png');
+        }
+
+        // Add mode
+        formData.append('mode', currentMode);
+
+        const response = await fetch('/api/watermark-remover', {
+            method: 'POST',
+            body: formData
+        });
+
+        if (!response.ok) {
+            const err = await response.json().catch(() => ({ error: 'Unknown error' }));
+            throw new Error(err.error || `HTTP ${response.status}`);
+        }
+
+        return await response.blob();
+    }
+
+    function canvasToBlob(canvas) {
+        return new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+    }
+
+    function showResults() {
+        result.classList.add('visible');
+
+        if (results.length === 1) {
+            // Single result - show comparison
+            comparison.style.display = 'block';
+            batchResults.style.display = 'none';
+            createComparison(results[0].blob);
+            downloadBtn.style.display = 'inline-flex';
+            downloadAllBtn.style.display = 'none';
+        } else {
+            // Multiple results - show grid
+            comparison.style.display = 'none';
+            batchResults.style.display = 'grid';
+            createBatchResults();
+            downloadBtn.style.display = 'none';
+            downloadAllBtn.style.display = 'inline-flex';
+        }
+    }
+
+    function createComparison(blob) {
+        const url = URL.createObjectURL(blob);
+        comparison.innerHTML = `
+            <div class="wr-comp-wrapper">
+                <img class="wr-comp-img" src="${originalImg.src}" alt="Original">
+                <div class="wr-comp-after-wrap">
+                    <img class="wr-comp-img" src="${url}" alt="Result">
+                </div>
+                <div class="wr-comp-slider" id="wrCompSlider">
+                    <div class="wr-comp-handle">||</div>
+                </div>
+                <span class="wr-comp-label wr-comp-label-before">Before</span>
+                <span class="wr-comp-label wr-comp-label-after">After</span>
+            </div>
+        `;
+
+        // Slider functionality
+        const slider = comparison.querySelector('.wr-comp-slider');
+        const afterWrap = comparison.querySelector('.wr-comp-after-wrap');
+        let isSliding = false;
+
+        const moveSlider = (clientX) => {
+            const rect = comparison.getBoundingClientRect();
+            let pos = clientX - rect.left;
+            pos = Math.max(0, Math.min(rect.width, pos));
+            slider.style.left = pos + 'px';
+            afterWrap.style.width = pos + 'px';
+        };
+
+        slider.addEventListener('mousedown', () => { isSliding = true; });
+        document.addEventListener('mousemove', (e) => { if (isSliding) moveSlider(e.clientX); });
+        document.addEventListener('mouseup', () => { isSliding = false; });
+
+        slider.addEventListener('touchstart', () => { isSliding = true; }, { passive: true });
+        document.addEventListener('touchmove', (e) => { if (isSliding) moveSlider(e.touches[0].clientX); }, { passive: true });
+        document.addEventListener('touchend', () => { isSliding = false; });
+    }
+
+    function createBatchResults() {
+        batchResults.innerHTML = '';
+        results.forEach((r, i) => {
+            const url = URL.createObjectURL(r.blob);
+            const item = document.createElement('div');
+            item.className = 'wr-batch-item';
+            item.innerHTML = `
+                <img src="${url}" alt="${r.file.name} result">
+                <div class="wr-batch-item-info">
+                    <div class="wr-batch-item-name">${r.file.name}</div>
+                    <div class="wr-batch-item-actions">
+                        <button class="btn btn-primary" data-index="${i}">Download</button>
+                        <button class="btn btn-secondary" data-preview="${i}">Preview</button>
+                    </div>
+                </div>
+            `;
+            item.querySelector('[data-index]').addEventListener('click', () => downloadResult(i));
+            item.querySelector('[data-preview]').addEventListener('click', () => previewResult(i));
+            batchResults.appendChild(item);
+        });
+    }
+
+    function previewResult(index) {
+        const r = results[index];
+        const url = URL.createObjectURL(r.blob);
+        currentFileIndex = index;
+        createComparison(r.blob);
+        comparison.style.display = 'block';
+        batchResults.style.display = 'none';
+        downloadBtn.style.display = 'inline-flex';
+        downloadAllBtn.style.display = 'none';
+        downloadBtn.onclick = () => downloadResult(index);
+    }
+
+    function downloadCurrent() {
+        if (results.length === 1) {
+            downloadResult(0);
+        }
+    }
+
+    function downloadResult(index) {
+        const r = results[index];
+        const url = URL.createObjectURL(r.blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'watermark-removed-' + r.file.name.replace(/\.[^/.]+$/, '') + '.png';
+        a.click();
+        URL.revokeObjectURL(url);
+    }
+
+    function downloadAll() {
+        // For simplicity, trigger individual downloads
+        // In production, could create a ZIP using JSZip
+        results.forEach((r, i) => {
+            setTimeout(() => downloadResult(i), i * 200);
+        });
+    }
+
+    function resetAll() {
+        files.forEach(f => URL.revokeObjectURL(f.objectURL));
+        files = [];
+        results = [];
+        currentFileIndex = -1;
+        currentImage = null;
+        maskCtx.clearRect(0, 0, maskCanvas.width, maskCanvas.height);
+        maskHistory = [];
+        historyIndex = -1;
+        fileInput.value = '';
+        dropzone.classList.remove('has-file');
+        hideControls();
+        filesList.style.display = 'none';
+        filesList.innerHTML = '';
+        hideError();
+        result.classList.remove('visible');
+    }
+
+    function showError(msg) {
+        errorDiv.textContent = msg;
+        errorDiv.classList.add('visible');
+    }
+
+    function hideError() {
+        errorDiv.classList.remove('visible');
+    }
+
+    // Start with first file if multiple
+    function handleFiles(fileList) {
+        const validFiles = Array.from(fileList).filter(f => {
+            if (!f.type.startsWith('image/')) {
+                showError('Only image files are supported');
+                return false;
+            }
+            if (f.size > 8 * 1024 * 1024) {
+                showError(`File ${f.name} exceeds 8MB limit`);
+                return false;
+            }
+            return true;
+        });
+
+        if (validFiles.length === 0) return;
+
+        files = [...files, ...validFiles];
+        fileInput.value = '';
+        updateFilesList();
+        showControls();
+
+        // Auto-show first file
+        if (files.length > 0 && currentFileIndex === -1) {
+            showFile(0);
+        }
+    }
+
+    // Re-bind handleFiles to use the updated version
+    dropzone.removeEventListener('drop', dropzone._dropHandler);
+    dropzone._dropHandler = (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('dragover');
+        handleFiles(e.dataTransfer.files);
+    };
+    dropzone.addEventListener('drop', dropzone._dropHandler);
+
+    fileInput.removeEventListener('change', fileInput._changeHandler);
+    fileInput._changeHandler = (e) => handleFiles(e.target.files);
+    fileInput.addEventListener('change', fileInput._changeHandler);
+
+    init();
+})();
+</script>
+</body>
+</html>

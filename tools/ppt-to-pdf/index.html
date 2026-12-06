@@ -50,7 +50,7 @@
     {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
         {"@type":"Question","name":"Will my presentation be uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. The PPTX file is unzipped in your browser's memory, its XML is parsed by the page's own code, and the PDF is built by javascript in the same tab. No bytes ever leave your device, so confidential decks, client pitches and exam slides stay private. You can verify this in the browser's Network tab: after the page has loaded, the converter makes no outbound requests."}},
         {"@type":"Question","name":"Does the PDF keep selectable text?","acceptedAnswer":{"@type":"Answer","text":"Yes, in the default text mode. Slide text is written straight into the PDF as real characters at real coordinates, so recipients can select, copy, search and screen-read it. The image mode instead renders each slide to a picture, which preserves complex graphics but leaves the text not selectable. You pick the mode; nothing is switched on your behalf."}},
-        {"@type":"Question","name":"Which file formats are supported?","acceptedAnswer":{"@type":"Answer","text":"Modern .pptx files (Office Open XML). The legacy binary .ppt format from PowerPoint 97-2003 is a different, complicated structure that this tool does not parse - resave it as .pptx in PowerPoint first. Google Slides can export PPTX via File > Download > Microsoft PowerPoint."}},
+        {"@type":"Question","name":"Which file formats are supported?","acceptedAnswer":{"@type":"Answer","text":"Modern .pptx files (Office Open XML). Legacy .ppt files (PowerPoint 97-2003 binary format) are not supported directly — open them in PowerPoint and save as .pptx first, then upload. Google Slides can export PPTX via File > Download > Microsoft PowerPoint."}},
         {"@type":"Question","name":"How faithful is the conversion compared with server converters?","acceptedAnswer":{"@type":"Answer","text":"The text mode draws text, shape fills and outlines, images and tables, and simplifies advanced effects such as 3-D rotation, charts, gradient fills and custom fonts. The image mode captures those details by taking a picture of the parsed slide, so it looks closer to the original but the text is not selectable. Either way, one slide becomes one page and every page keeps the slide's own size."}},
         {"@type":"Question","name":"What happens to animations and transitions?","acceptedAnswer":{"@type":"Answer","text":"They are dropped, by design. A PDF is a static document, so every slide appears in its final built state with all elements visible, exactly as PowerPoint itself prints slides."}},
         {"@type":"Question","name":"Can speaker notes be included?","acceptedAnswer":{"@type":"Answer","text":"Yes. Tick the speaker notes box and each slide is followed by a notes page titled with the slide number, carrying the notes text for that slide. Leave it unticked and the PDF contains slides only, one page each."}},
@@ -124,10 +124,10 @@
             <div class="tool-main">
                 <h2>Add PowerPoint files to convert</h2>
                 <div class="p2p-dropzone" id="ppt-dropzone" role="button" tabindex="0">
-                    <div class="p2p-dropzone-icon">📎</div>
-                    <div class="p2p-dropzone-text"><strong>Drop .pptx files here</strong> or click to browse</div>
-                    <div class="p2p-dropzone-hint">Batch supported &middot; several decks land in one ZIP</div>
-                    <input type="file" id="ppt-input" accept=".pptx" multiple hidden aria-hidden="true">
+<div class="p2p-dropzone-icon">📎</div>
+<div class="p2p-dropzone-text"><strong>Drop .pptx files here</strong> or click to browse</div>
+<div class="p2p-dropzone-hint">Batch supported &middot; several decks land in one ZIP &middot; legacy .ppt not supported — open in PowerPoint and save as .pptx first</div>
+<input type="file" id="ppt-input" accept=".pptx" multiple hidden aria-hidden="true">
                 </div>
                 <div class="p2p-file-list" id="ppt-file-list"></div>
                 <fieldset class="p2p-fieldset p2p-options">
@@ -167,7 +167,7 @@
                 </details>
                 <details class="faq-item">
                     <summary>Which file formats are supported?</summary>
-                    <p>Modern .pptx files (Office Open XML). The legacy binary .ppt format from PowerPoint 97-2003 is a different, complicated structure that this tool does not parse - resave it as .pptx in PowerPoint first. Google Slides can export PPTX via File > Download > Microsoft PowerPoint.</p>
+                    <p>Modern .pptx files (Office Open XML). Legacy .ppt files (PowerPoint 97-2003 binary format) are not supported directly — open them in PowerPoint and save as .pptx first, then upload. Google Slides can export PPTX via File > Download > Microsoft PowerPoint.</p>
                 </details>
                 <details class="faq-item">
                     <summary>How faithful is the conversion compared with server converters?</summary>
@@ -232,10 +232,14 @@
 
     function addFiles(fileList) {
         const all = Array.from(fileList || []);
-        const ok = all.filter((f) => /\.pptx$/i.test(f.name));
+        const pptxFiles = all.filter((f) => /\.pptx$/i.test(f.name));
         const bad = all.filter((f) => !/\.pptx$/i.test(f.name));
-        for (const f of ok) app.files.push({ file: f, name: f.name, size: f.size, status: "ready" });
-        showError(bad.length ? "Only .pptx files supported (resave legacy .ppt from PowerPoint as .pptx): " + bad.map((b) => b.name).join(", ") : "");
+        for (const f of pptxFiles) app.files.push({ file: f, name: f.name, size: f.size, status: "ready" });
+        if (bad.length) {
+            showError("Only .pptx files are supported. Files rejected: " + bad.map((b) => b.name).join(", "));
+        } else {
+            showError("");
+        }
         render();
     }
 

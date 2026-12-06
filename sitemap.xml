@@ -2334,6 +2334,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://tools.scoreroute.com/tools/watermark-remover/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://tools.scoreroute.com/tools/weather-forecast/</loc>
     <lastmod>2026-11-03</lastmod>
     <changefreq>monthly</changefreq>

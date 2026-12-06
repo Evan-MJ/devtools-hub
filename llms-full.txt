@@ -1,6 +1,6 @@
 # DevTools Hub - Full Catalog
 
-> Complete catalog of 411 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
+> Complete catalog of 412 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
 
 ## Site Information
 
@@ -8,9 +8,9 @@
 - URL: https://tools.scoreroute.com/
 - Owner: BAOMING
 - Host: Cloudflare Pages
-- Total tools: 411
+- Total tools: 412
 - Categories: 11
-- Last updated: 2026-12-05
+- Last updated: 2026-12-06
 - License: Free to use, no signup, no tracking, 100% client-side
 
 ## Code Formatters (14 tools)
@@ -1469,7 +1469,7 @@ Free online date format converter. Convert between ISO, US, EU, Chinese, RFC2822
 
 Free JSON to Code converter. Generate TypeScript, Go, Rust, Java, Python, C#, Swift, Kotlin, Dart types from JSON. Deterministic output, no hallucination.
 
-## Media Tools (76 tools)
+## Media Tools (77 tools)
 
 Browse all: [Media Tools](https://tools.scoreroute.com/tools/media/.md)
 
@@ -2157,6 +2157,15 @@ Free online EXIF remover. Strip all metadata or just GPS location from photos be
 
 Free AI headshot generator. Create professional LinkedIn headshots from your selfie. Corporate, casual, and creative styles. No signup, no watermark.
 
+### Watermark Remover - Free AI Online
+
+- URL: https://tools.scoreroute.com/tools/watermark-remover/
+- Markdown: https://tools.scoreroute.com/tools/watermark-remover/.md
+- Category: Media Tools
+- Tags: watermark, remover, remove, ai, text, logo, date, stamp, batch, free
+
+Free AI watermark remover. Remove text, logos, date stamps, and full-screen watermarks from images automatically. Batch processing, HD output, no signup.
+
 ## Network Tools (27 tools)
 
 Browse all: [Network Tools](https://tools.scoreroute.com/tools/network/.md)
@@ -2813,7 +2822,7 @@ Audit your PDF against PDF/UA-1, WCAG 2.1 AA and Section 508: tagging, alt text,
 - URL: https://tools.scoreroute.com/tools/ppt-to-pdf/
 - Markdown: https://tools.scoreroute.com/tools/ppt-to-pdf/.md
 - Category: PDF Tools
-- Tags: pptx, ppt, powerpoint, pdf, converter, slides, presentation
+- Tags: pptx, powerpoint, pdf, converter, slides, presentation
 
 Convert PPTX slides to PDF right in your browser. Text stays selectable and searchable. Batch conversion, optional speaker notes, no upload and no signup.
 
@@ -3758,7 +3767,7 @@ Free AI text checker with real detector scores. Humanize text to bypass GPTZero,
 
 ## Pages
 
-- [Homepage](https://tools.scoreroute.com/): Browse all 411 tools
+- [Homepage](https://tools.scoreroute.com/): Browse all 412 tools
 - [About](https://tools.scoreroute.com/about/): Mission, technology stack, contact
 - [Privacy Policy](https://tools.scoreroute.com/privacy/): No tracking, no personal data collection
 - [Contact](https://tools.scoreroute.com/contact/): Report a bug, request a tool, or send feedback
