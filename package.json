@@ -22,7 +22,8 @@
   },
   "homepage": "https://github.com/Evan-MJ/devtools-hub#readme",
   "dependencies": {
-    "@cfworker/json-schema": "^3.0.0"
+    "@cfworker/json-schema": "^3.0.0",
+    "canvas": "^3.2.3"
   },
   "devDependencies": {
     "imap": "^0.8.19",

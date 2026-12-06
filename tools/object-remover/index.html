@@ -20,16 +20,16 @@
     <meta name="twitter:description" content="Free AI object remover. Brush over unwanted people, text, watermarks, signs, blemishes and let AI fill the background. No signup, no watermark, HD output.">
     <link rel="stylesheet" href="/styles.css">
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"WebApplication","name":"Object Remover - AI Magic Eraser for Photos | DevTools Hub","description":"Free AI object remover. Brush over unwanted people, text, watermarks, signs, blemishes and let AI fill the background. No signup, no watermark, HD output.","url":"https://tools.scoreroute.com/tools/object-remover/","applicationCategory":"MultimediaApplication","operatingSystem":"All","browserRequirements":"Modern browser with JavaScript and Canvas API","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"BAOMING"},"datePublished":"2026-09-08","dateModified":"2026-09-08","featureList":["5 AI modes: generic, person, text/watermark, sign, blemish","Adjustable brush size 5-100px","Optional custom prompt for precise control","Before/after slider comparison","One-click undo/redo","HD output (512x512+ from Cloudflare Workers AI)","100% free, no signup, no watermark","Works with JPG, PNG, WebP","AI inpainting via Cloudflare Workers AI Stable Diffusion"]}
+    {"@context":"https://schema.org","@type":"WebApplication","name":"Object Remover - AI Magic Eraser for Photos | DevTools Hub","description":"Free AI object remover. Brush over unwanted people, text, watermarks, signs, blemishes and let AI fill the background. No signup, no watermark, HD output.","url":"https://tools.scoreroute.com/tools/object-remover/","applicationCategory":"MultimediaApplication","operatingSystem":"All","browserRequirements":"Modern browser with JavaScript and Canvas API","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"BAOMING"},"datePublished":"2026-09-08","dateModified":"2026-12-06","featureList":["8 AI modes: generic, person, text, watermark, sign, blemish, object, clutter","Adjustable brush size 5-100px","Optional custom prompt for precise control","Before/after slider comparison","One-click undo/redo","HD output (1024px wide)","100% free, no signup, no watermark","Works with JPG, PNG, WebP","AI repaints the area you brush over"]}
     </script>
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
     {"@type":"Question","name":"Is this object remover really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. 100% free with no daily limit, no signup, and no watermark on output. Unlike Cleanup.pictures (free tier limited to 720p) or Magic Eraser by Magic Studio (free version adds watermark), our tool is unlimited and clean."}},
-    {"@type":"Question","name":"How does AI object removal work?","acceptedAnswer":{"@type":"Answer","text":"You brush over the unwanted area to create a mask, pick a mode (person, text, watermark, sign, blemish, or generic), and our AI (Cloudflare Workers AI Stable Diffusion Inpainting) fills the masked area with a realistic background continuation. The whole process takes 5-15 seconds."}},
-    {"@type":"Question","name":"What image sizes are supported?","acceptedAnswer":{"@type":"Answer","text":"Input images up to 8MB, any common format (JPG, PNG, WebP). The AI processes at 512x512 internally and outputs at that resolution. For best results, use images between 500px and 3000px on the longest side."}},
-    {"@type":"Question","name":"Can I remove watermarks from any photo?","acceptedAnswer":{"@type":"Answer","text":"Only remove watermarks from images you own or have explicit license to edit. Our tool uses AI inpainting to fill the masked area, which works well for simple backgrounds but may struggle with complex patterns. The watermark ethics reminder: only edit images you have rights to."}},
-    {"@type":"Question","name":"How is this different from Photoshop or other paid tools?","acceptedAnswer":{"@type":"Answer","text":"Photoshop requires manual clone/heal work and skill. Cleanup.pictures charges $3-5/month for HD. Magic Eraser free tier watermarks output. Our tool: 100% free, no watermark, no signup, AI does the heavy lifting in 5-15 seconds."}},
-    {"@type":"Question","name":"Will my images be uploaded?","acceptedAnswer":{"@type":"Answer","text":"The image and mask are sent to Cloudflare Workers AI for inpainting (5-15 seconds). We do not store your images. The AI model runs on Cloudflare's edge network and the result is returned directly to your browser."}},
+    {"@type":"Question","name":"How does AI object removal work?","acceptedAnswer":{"@type":"Answer","text":"You brush over the unwanted area to create a mask, pick a mode (person, text, watermark, sign, blemish, or generic), and the AI image editor repaints the masked area with a realistic background continuation. The whole process takes about 10 seconds."}},
+    {"@type":"Question","name":"What image sizes are supported?","acceptedAnswer":{"@type":"Answer","text":"Input images up to 8MB, any common format (JPG, PNG, WebP). The AI works on a 1024px-wide canvas and outputs at that resolution. For best results, use images between 500px and 3000px on the longest side."}},
+    {"@type":"Question","name":"Can I remove watermarks from any photo?","acceptedAnswer":{"@type":"Answer","text":"Only remove watermarks from images you own or have explicit license to edit. Our tool asks the AI to repaint the masked area, which works well for simple backgrounds but may struggle with complex patterns. The watermark ethics reminder: only edit images you have rights to."}},
+    {"@type":"Question","name":"How is this different from Photoshop or other paid tools?","acceptedAnswer":{"@type":"Answer","text":"Photoshop requires manual clone/heal work and skill. Cleanup.pictures charges $3-5/month for HD. Magic Eraser free tier watermarks output. Our tool: 100% free, no watermark, no signup, AI does the heavy lifting in about 10 seconds."}},
+    {"@type":"Question","name":"Will my images be uploaded?","acceptedAnswer":{"@type":"Answer","text":"The image and mask are sent to our third-party image model provider to be edited (about 10 seconds). We do not store your images - the result is returned directly to your browser and the provider serves it from a temporary link."}},
     {"@type":"Question","name":"What if the result has artifacts?","acceptedAnswer":{"@type":"Answer","text":"Brush over a slightly larger area (overflow the edges by ~20%), or run it again on the same area. The AI is non-deterministic - sometimes a second pass produces cleaner output. Use the undo button to revert."}}
     ]}
     </script>
@@ -127,7 +127,7 @@
                         <ul style="margin:0;padding-left:20px;color:#ccc;line-height:1.8;">
                             <li><strong>vs Cleanup.pictures:</strong> Their free tier limits output to 720p. Ours is HD. No $3-5/mo subscription.</li>
                             <li><strong>vs Magic Eraser (Magic Studio):</strong> Their free version adds a watermark and limits batch. Ours is clean and unlimited.</li>
-                            <li><strong>vs Photoshop:</strong> No $20/mo subscription, no manual clone/heal skill required. AI does the work in 5-15 seconds.</li>
+                            <li><strong>vs Photoshop:</strong> No $20/mo subscription, no manual clone/heal skill required. AI does the work in about 10 seconds.</li>
                             <li><strong>vs remove.bg:</strong> They only remove backgrounds, not objects. We do both.</li>
                         </ul>
                     </section>
@@ -238,7 +238,7 @@
 
             <aside class="info-section" style="margin-top:30px;">
                 <h2>About This Tool</h2>
-                <p>The Object Remover (AI Magic Eraser) uses Cloudflare Workers AI's Stable Diffusion Inpainting model to fill any area you brush over with a contextually-aware background. It handles people, text, watermarks, signs, blemishes, power lines, tourists in vacation photos, and any other unwanted element.</p>
+                <p>The Object Remover (AI Magic Eraser) sends the area you brush over to an AI image model, which repaints it with a contextually-aware background. It handles people, text, watermarks, signs, blemishes, power lines, tourists in vacation photos, and any other unwanted element.</p>
 
                 <h3>How It Works</h3>
                 <ol>
@@ -246,7 +246,7 @@
                     <li><strong>Pick a mode</strong> that matches what you're removing (or leave on Generic).</li>
                     <li><strong>Brush</strong> over the area you want gone. Overflow slightly past the edges (about 20%) for best results.</li>
                     <li><strong>Optional:</strong> Add a custom prompt describing what the background should look like..</li>
-                    <li><strong>Click Erase</strong> &mdash; AI processes in 5-15 seconds and returns the cleaned image.</li>
+                    <li><strong>Click Erase</strong> &mdash; AI processes in about 10 seconds and returns the cleaned image.</li>
                     <li><strong>Compare</strong> before/after with the slider, then download as PNG.</li>
                 </ol>
 
@@ -265,10 +265,10 @@
 
                 <h3>Technical Details</h3>
                 <ul>
-                    <li><strong>Model:</strong> <code>@cf/runwayml/stable-diffusion-v1-5-inpainting</code> (Cloudflare Workers AI, free tier).</li>
-                    <li><strong>Resolution:</strong> AI outputs 512x512 internally; your source image is downscaled for processing then AI output is composited back. For best results, upload images 500-3000px on the longest side.</li>
-                    <li><strong>Privacy:</strong> Images are sent to Cloudflare's edge network for AI processing. We do not store your images. The result is returned directly to your browser.</li>
-                    <li><strong>Time per image:</strong> 5-15 seconds depending on AI queue and image complexity.</li>
+                    <li><strong>Model:</strong> <code>agnes-image-2.1-flash</code>, an AI image editor served through our third-party image model provider.</li>
+                    <li><strong>Resolution:</strong> the AI works on a 1024px-wide canvas; your source image is scaled to that canvas for processing. For best results, upload images 500-3000px on the longest side.</li>
+                    <li><strong>Privacy:</strong> Images are sent to our third-party image model provider for processing. We do not store your images - the result is returned directly to your browser and the provider serves it from a temporary link.</li>
+                    <li><strong>Time per image:</strong> about 10 seconds depending on the AI queue and image complexity.</li>
                     <li><strong>Cost:</strong> $0. We pay the AI bill so you don't have to.</li>
                 </ul>
 
@@ -279,7 +279,7 @@
                 </details>
                 <details class="faq-item">
                     <summary>How long does it take?</summary>
-                    <p>5-15 seconds per image. The AI is non-deterministic so different runs may produce slightly different results.</p>
+                    <p>About 10 seconds per image. The AI is non-deterministic so different runs may produce slightly different results.</p>
                 </details>
                 <details class="faq-item">
                     <summary>Can I remove watermarks legally?</summary>
@@ -347,7 +347,7 @@
         // --- State ---
         var selectedFile = null;
         var sourceImage = null;       // HTMLImageElement
-        var sourceImageData = null;   // ImageData (resized 512x512)
+        var sourceImageData = null;   // ImageData (scaled to the working canvas)
         var workingWidth = 512;
         var workingHeight = 512;
         var maskHistory = [];
@@ -584,15 +584,16 @@
             srcCanvas.height = workingHeight;
             srcCanvas.getContext('2d').putImageData(sourceImageData, 0, 0);
 
-            // Build mask PNG (white where user brushed, black elsewhere)
+            // Build mask PNG (transparent where user brushed, opaque elsewhere): the
+            // inpainting endpoint repaints the TRANSPARENT pixels of the mask.
             var maskOut = document.createElement('canvas');
             maskOut.width = workingWidth;
             maskOut.height = workingHeight;
             var mctx = maskOut.getContext('2d');
-            // Fill black
-            mctx.fillStyle = '#000000';
+            // Fill opaque
+            mctx.fillStyle = '#ffffff';
             mctx.fillRect(0, 0, workingWidth, workingHeight);
-            // Convert red alpha mask to white mask
+            // Turn the brushed strokes into holes
             var maskImgData = mctx.getImageData(0, 0, workingWidth, workingHeight);
             for (var i2 = 0; i2 < maskData.data.length; i2 += 4) {
                 var a = maskData.data[i2 + 3];
@@ -600,7 +601,7 @@
                     maskImgData.data[i2] = 255;
                     maskImgData.data[i2 + 1] = 255;
                     maskImgData.data[i2 + 2] = 255;
-                    maskImgData.data[i2 + 3] = 255;
+                    maskImgData.data[i2 + 3] = 0;
                 }
             }
             mctx.putImageData(maskImgData, 0, 0);
@@ -609,7 +610,7 @@
             var maskDataURL = maskOut.toDataURL('image/png');
             var customPrompt = promptInput.value.trim();
 
-            showProgress('AI is removing the object... (5-15 seconds)');
+            showProgress('AI is removing the object... (about 10 seconds)');
             setProgress(50);
 
             fetch('/api/object-remover', {

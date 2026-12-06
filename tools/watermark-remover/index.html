@@ -20,15 +20,15 @@
     <meta name="twitter:description" content="Free AI watermark remover. Remove text, logos, date stamps, and full-screen watermarks from images automatically. Batch processing, HD output, no signup.">
     <link rel="stylesheet" href="/styles.css">
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"WebApplication","name":"Watermark Remover - Free AI Online | DevTools Hub","description":"Free AI watermark remover. Remove text, logos, date stamps, and full-screen watermarks from images automatically. Batch processing, HD output, no signup.","url":"https://tools.scoreroute.com/tools/watermark-remover/","applicationCategory":"MultimediaApplication","operatingSystem":"All","browserRequirements":"Modern browser with JavaScript and Canvas API","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"BAOMING"},"datePublished":"2026-12-06","dateModified":"2026-12-06","featureList":["Auto-detect watermarks (text, logos, date stamps, patterns)","Manual brush for precise control","AI inpainting via Cloudflare Workers AI","Batch processing multiple images","HD output (512x512+ from Cloudflare Workers AI)","100% free, no signup, no watermark on output","Works with JPG, PNG, WebP","Before/after comparison slider"]}
+    {"@context":"https://schema.org","@type":"WebApplication","name":"Watermark Remover - Free AI Online | DevTools Hub","description":"Free AI watermark remover. Remove text, logos, date stamps, and full-screen watermarks from images automatically. Batch processing, HD output, no signup.","url":"https://tools.scoreroute.com/tools/watermark-remover/","applicationCategory":"MultimediaApplication","operatingSystem":"All","browserRequirements":"Modern browser with JavaScript and Canvas API","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"BAOMING"},"datePublished":"2026-12-06","dateModified":"2026-12-06","featureList":["Removes watermarks (text, logos, date stamps, patterns)","Manual brush for precise control","AI image editing that repaints the marked area","Batch processing multiple images","HD output (1024px wide)","100% free, no signup, no watermark on output","Works with JPG, PNG, WebP","Before/after comparison slider"]}
     </script>
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
     {"@type":"Question","name":"Is this watermark remover really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. 100% free with no daily limit, no signup, and no watermark on output. Unlike WatermarkRemover.io (limited free tier) or Fotor (credits required), our tool is unlimited and clean."}},
-    {"@type":"Question","name":"How does AI watermark removal work?","acceptedAnswer":{"@type":"Answer","text":"Upload your image. The AI auto-detects watermarks (text, logos, date stamps, repeating patterns) or you can brush manually. Cloudflare Workers AI Stable Diffusion inpainting fills the masked area with realistic background. Processing takes 5-15 seconds per image."}},
+    {"@type":"Question","name":"How does AI watermark removal work?","acceptedAnswer":{"@type":"Answer","text":"Upload your image and pick a mode. The AI is told to take the picture without the watermark and keeps the scene, objects, colours and framing as they are, repainting the cleaned areas with the surrounding texture. Switch to Manual brush and paint over the watermark to mark exactly what should go. Processing takes about 10 seconds per image."}},
     {"@type":"Question","name":"What types of watermarks can be removed?","acceptedAnswer":{"@type":"Answer","text":"Text overlays, logos, date stamps, transparent watermarks, full-screen grid patterns, signatures, and social media watermarks (TikTok, YouTube, Instagram Reels). Complex watermarks on detailed backgrounds may need manual refinement."}},
-    {"@type":"Question","name":"Can I process multiple images at once?","acceptedAnswer":{"@type":"Answer","text":"Yes. Batch processing supports multiple images. Upload several files and they will be processed sequentially. Each image takes 5-15 seconds."}},
-    {"@type":"Question","name":"Will my images be uploaded or stored?","acceptedAnswer":{"@type":"Answer","text":"Images are sent to Cloudflare Workers AI for inpainting (5-15 seconds). We do not store your images. The AI model runs on Cloudflare's edge network and results return directly to your browser."}},
+    {"@type":"Question","name":"Can I process multiple images at once?","acceptedAnswer":{"@type":"Answer","text":"Yes. Batch processing supports multiple images. Upload several files and they will be processed sequentially. Each image takes about 10 seconds."}},
+    {"@type":"Question","name":"Will my images be uploaded or stored?","acceptedAnswer":{"@type":"Answer","text":"Images are sent to our third-party image model provider to be edited (about 10 seconds). We do not store your images - the edited result returns directly to your browser and the provider serves it from a temporary link."}},
     {"@type":"Question","name":"Is it legal to remove watermarks?","acceptedAnswer":{"@type":"Answer","text":"Only remove watermarks from images you own or have explicit license to edit. Removing watermarks from copyrighted stock photos for commercial use is not supported. This tool is for personal use and restoration (old photos, your own images with accidental watermarks)."}}
     ]}
     </script>
@@ -132,7 +132,7 @@
                 <div class="wr-container">
                     <div class="wr-hero">
                         <h2>Remove Any Watermark in Seconds</h2>
-                        <p>Text overlays, logos, date stamps, transparent marks, full-screen patterns — AI detects and removes them automatically.</p>
+                        <p>Text overlays, logos, date stamps, transparent marks, full-screen patterns — AI removes them automatically, one image at a time or in a batch.</p>
                         <p>Batch process multiple images. Free forever, no signup, no watermark on output.</p>
                     </div>
 
@@ -142,7 +142,7 @@
                             <li><strong>vs WatermarkRemover.io:</strong> Their free tier limits resolution and batch. Ours is HD and unlimited.</li>
                             <li><strong>vs Fotor:</strong> Requires credits/registration. Ours is 100% free, no account needed.</li>
                             <li><strong>vs Photoshop:</strong> No $20/mo subscription, no manual clone/heal skill. AI does the work in 5-15 seconds.</li>
-                            <li><strong>vs Cleanup.pictures:</strong> Their free tier limits to 720p. Ours outputs HD (512x512+).</li>
+                            <li><strong>vs Cleanup.pictures:</strong> Their free tier limits to 720p. Ours outputs HD (1024px wide).</li>
                         </ul>
                     </section>
 
@@ -155,9 +155,9 @@
 
                     <div class="wr-controls" id="wrControls">
                         <div class="wr-control-row">
-                            <label>Detection mode:</label>
+                            <label>Removal mode:</label>
                             <div class="wr-mode-group" id="wrModeGroup">
-                                <label class="wr-mode-pill active" data-mode="auto"><input type="radio" name="wrMode" value="auto" checked style="display:none">&#x1F50D; Auto-detect</label>
+                                <label class="wr-mode-pill active" data-mode="auto"><input type="radio" name="wrMode" value="auto" checked style="display:none">&#x1F50D; Auto (whole image)</label>
                                 <label class="wr-mode-pill" data-mode="text"><input type="radio" name="wrMode" value="text" style="display:none">&#x1F524; Text/Logo</label>
                                 <label class="wr-mode-pill" data-mode="pattern"><input type="radio" name="wrMode" value="pattern" style="display:none">&#x25A1; Grid/Pattern</label>
                                 <label class="wr-mode-pill" data-mode="manual"><input type="radio" name="wrMode" value="manual" style="display:none">&#x1F58A; Manual brush</label>
@@ -217,14 +217,14 @@
                 <h2>How It Works</h2>
                 <div class="faq-item">
                     <details>
-                        <summary>Auto-detection mode</summary>
-                        <p>Upload an image and select "Auto-detect". Our AI scans for common watermark patterns: text overlays, logos, date stamps, transparent marks, and repeating grid patterns. Detected areas are highlighted for your review before processing.</p>
+                        <summary>Auto mode</summary>
+                        <p>Upload an image and leave it on "Auto-detect". The AI is asked to take the picture without the watermark - text overlays, logos, date stamps, transparent marks and repeating grid patterns - while keeping the scene, objects, colours and framing as they are, and repainting the cleaned areas with the surrounding texture. Nothing is highlighted for review: the whole image is sent to the model in one go.</p>
                     </details>
                 </div>
                 <div class="faq-item">
                     <details>
                         <summary>Manual brush mode</summary>
-                        <p>For complex watermarks or precise control, switch to "Manual brush". Paint over the watermark area, adjust brush size, and use undo/redo. The AI inpaints only your selected region.</p>
+                        <p>For complex watermarks or precise control, switch to "Manual brush". Paint over the watermark area, adjust brush size, and use undo/redo. The painted region is marked as the area to repaint, and the AI fills it with the surrounding texture while leaving the rest of the picture alone.</p>
                     </details>
                 </div>
                 <div class="faq-item">
@@ -236,7 +236,7 @@
                 <div class="faq-item">
                     <details>
                         <summary>Privacy & Legal</summary>
-                        <p>Images are sent to Cloudflare Workers AI for inpainting (5-15 seconds per image). We do not store your images. Only remove watermarks from images you own or have explicit license to edit. Removing watermarks from copyrighted stock photos for commercial use is not supported.</p>
+                        <p>Images are sent to our third-party image model provider to be edited (about 10 seconds per image). We do not store your images - the edited result returns directly to your browser and the provider serves it from a temporary link. Only remove watermarks from images you own or have explicit license to edit. Removing watermarks from copyrighted stock photos for commercial use is not supported.</p>
                     </details>
                 </div>
             </div>
@@ -350,38 +350,62 @@
     }
 
     function handleFiles(fileList) {
-        const validFiles = Array.from(fileList).filter(f => {
+        const validFiles = [];
+        const fileArray = Array.from(fileList);
+        
+        // First pass: validate files
+        const fileData = [];
+        for (const f of fileArray) {
             if (!f.type.startsWith('image/')) {
                 showError('Only image files are supported');
-                return false;
+                continue;
             }
             if (f.size > 8 * 1024 * 1024) {
                 showError(`File ${f.name} exceeds 8MB limit`);
-                return false;
+                continue;
             }
-            return true;
-        });
+            fileData.push({ file: f, name: f.name, size: f.size, type: f.type });
+        }
 
-        if (validFiles.length === 0) return;
+        if (fileData.length === 0) return;
+
+        // Create blob URLs BEFORE clearing input to keep File objects alive
+        for (const fd of fileData) {
+            const url = URL.createObjectURL(fd.file);
+            validFiles.push({ 
+                file: fd.file, 
+                blob: fd.file, 
+                name: fd.name, 
+                size: fd.size, 
+                type: fd.type,
+                objectURL: url
+            });
+        }
 
         files = [...files, ...validFiles];
-        fileInput.value = '';
+        // Don't clear input immediately - keep File objects alive
+        // fileInput.value = '';  // Commented out to prevent File invalidation
         updateFilesList();
         showControls();
+
+        // Auto-show first file
+        if (files.length > 0 && currentFileIndex === -1) {
+            showFile(0);
+        }
     }
 
     function updateFilesList() {
         filesList.innerHTML = '';
-        files.forEach((file, index) => {
+        files.forEach((fileObj, index) => {
             const item = document.createElement('div');
             item.className = 'wr-file-item';
             item.dataset.index = index;
 
-            const url = URL.createObjectURL(file);
+            const url = fileObj.objectURL;
             item.innerHTML = `
-                <img class="wr-file-thumb" src="${url}" alt="${file.name}">
+                <img class="wr-file-thumb" src="${url}" alt="${fileObj.name}">
                 <div class="wr-file-info">
-                    <div class="wr-file-name">${file.name}</div>
+                    <div class="wr-file-name">${fileObj.name}</div>
                     <div class="wr-file-status">Waiting</div>
                 </div>
                 <button class="wr-file-remove" aria-label="Remove">&#x2715;</button>
@@ -396,7 +420,11 @@
         URL.revokeObjectURL(files[index].objectURL);
         files.splice(index, 1);
         updateFilesList();
-        if (files.length === 0) hideControls();
+        if (files.length === 0) {
+            hideControls();
+            // Clear input when all files removed
+            fileInput.value = '';
+        }
         if (currentFileIndex >= index) {
             currentFileIndex = Math.max(0, currentFileIndex - 1);
         }
@@ -416,9 +444,9 @@
 
     function showFile(index) {
         currentFileIndex = index;
-        const file = files[index];
-        const url = URL.createObjectURL(file);
-        file.objectURL = url;
+        const fileObj = files[index];
+        const url = fileObj.objectURL || URL.createObjectURL(fileObj.blob);
+        fileObj.objectURL = url;
 
         originalImg.src = url;
         originalImg.onload = () => {
@@ -596,14 +624,14 @@
         }
     }
 
-    async function processSingleImage(file, index) {
+    async function processSingleImage(fileObj, index) {
         // Prepare form data
         const formData = new FormData();
-        formData.append('image', file);
+        formData.append('image', fileObj.blob, fileObj.name);
 
         // If manual mode, include mask
         if (currentMode === 'manual' && index === currentFileIndex) {
-            const maskBlob = await canvasToBlob(maskCanvas);
+            const maskBlob = await buildInpaintMask(maskCanvas);
             formData.append('mask', maskBlob, 'mask.png');
         }
 
@@ -623,8 +651,18 @@
         return await response.blob();
     }
 
-    function canvasToBlob(canvas) {
-        return new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+    // The inpainting endpoint repaints the TRANSPARENT pixels of the mask, so the brush
+    // strokes have to become holes in an opaque mask, not the other way round.
+    function buildInpaintMask(brushed) {
+        const out = document.createElement('canvas');
+        out.width = brushed.width;
+        out.height = brushed.height;
+        const ctx = out.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, out.width, out.height);
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.drawImage(brushed, 0, 0);
+        return new Promise(resolve => out.toBlob(resolve, 'image/png'));
     }
 
     function showResults() {
@@ -770,44 +808,17 @@
         errorDiv.classList.remove('visible');
     }
 
-    // Start with first file if multiple
-    function handleFiles(fileList) {
-        const validFiles = Array.from(fileList).filter(f => {
-            if (!f.type.startsWith('image/')) {
-                showError('Only image files are supported');
-                return false;
-            }
-            if (f.size > 8 * 1024 * 1024) {
-                showError(`File ${f.name} exceeds 8MB limit`);
-                return false;
-            }
-            return true;
-        });
-
-        if (validFiles.length === 0) return;
-
-        files = [...files, ...validFiles];
-        fileInput.value = '';
-        updateFilesList();
-        showControls();
-
-        // Auto-show first file
-        if (files.length > 0 && currentFileIndex === -1) {
-            showFile(0);
-        }
-    }
-
     // Re-bind handleFiles to use the updated version
     dropzone.removeEventListener('drop', dropzone._dropHandler);
-    dropzone._dropHandler = (e) => {
+    dropzone._dropHandler = async (e) => {
         e.preventDefault();
         dropzone.classList.remove('dragover');
-        handleFiles(e.dataTransfer.files);
+        await handleFiles(e.dataTransfer.files);
     };
     dropzone.addEventListener('drop', dropzone._dropHandler);
 
     fileInput.removeEventListener('change', fileInput._changeHandler);
-    fileInput._changeHandler = (e) => handleFiles(e.target.files);
+    fileInput._changeHandler = async (e) => await handleFiles(e.target.files);
     fileInput.addEventListener('change', fileInput._changeHandler);
 
     init();
