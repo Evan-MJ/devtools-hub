@@ -112,7 +112,8 @@ const KNOWN_REAL_FAILURES = [
   'pdf-to-csv :: No table data found in this PDF. The document may not contain structured tables. This tool works best with PDFs that have clear table layouts (financial reports, invoices, data sheets). For scanned PDFs, use the <a href=/tools/pdf-ocr/ style=color:#7eb3ff>PDF OCR tool</a> first.',
   'pdf-to-excel :: No table data found in editor. Please check the format.',
   'pdf-to-excel :: No table data found in this PDF. Try a different PDF with structured tabular content.',
-  'prayer-times :: No valid prayer times for this date at this latitude - polar day/night region. Try a moderate latitude.'
+  'prayer-times :: No valid prayer times for this date at this latitude - polar day/night region. Try a moderate latitude.',
+  'psd-to-png :: Please upload a PSD or PSB file'
 ];
 
 // --- the tree scan ----------------------------------------------------------

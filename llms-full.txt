@@ -1,6 +1,6 @@
 # DevTools Hub - Full Catalog
 
-> Complete catalog of 412 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
+> Complete catalog of 413 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
 
 ## Site Information
 
@@ -8,7 +8,7 @@
 - URL: https://tools.scoreroute.com/
 - Owner: BAOMING
 - Host: Cloudflare Pages
-- Total tools: 412
+- Total tools: 413
 - Categories: 11
 - Last updated: 2026-12-06
 - License: Free to use, no signup, no tracking, 100% client-side
@@ -1469,7 +1469,7 @@ Free online date format converter. Convert between ISO, US, EU, Chinese, RFC2822
 
 Free JSON to Code converter. Generate TypeScript, Go, Rust, Java, Python, C#, Swift, Kotlin, Dart types from JSON. Deterministic output, no hallucination.
 
-## Media Tools (77 tools)
+## Media Tools (78 tools)
 
 Browse all: [Media Tools](https://tools.scoreroute.com/tools/media/.md)
 
@@ -2165,6 +2165,15 @@ Free AI headshot generator. Create professional LinkedIn headshots from your sel
 - Tags: watermark, remover, remove, ai, text, logo, date, stamp, batch, free
 
 Free AI watermark remover. Remove text, logos, date stamps, and full-screen watermarks from images automatically. Batch processing, HD output, no signup.
+
+### PSD to PNG/JPG Converter
+
+- URL: https://tools.scoreroute.com/tools/psd-to-png/
+- Markdown: https://tools.scoreroute.com/tools/psd-to-png/.md
+- Category: Media Tools
+- Tags: psd, png, jpg, converter, photoshop, convert, transparency, layers
+
+Free online PSD to PNG/JPG converter. Convert Photoshop files to PNG or JPG in browser. No upload, 100% private, no signup.
 
 ## Network Tools (27 tools)
 
@@ -3767,7 +3776,7 @@ Free AI text checker with real detector scores. Humanize text to bypass GPTZero,
 
 ## Pages
 
-- [Homepage](https://tools.scoreroute.com/): Browse all 412 tools
+- [Homepage](https://tools.scoreroute.com/): Browse all 413 tools
 - [About](https://tools.scoreroute.com/about/): Mission, technology stack, contact
 - [Privacy Policy](https://tools.scoreroute.com/privacy/): No tracking, no personal data collection
 - [Contact](https://tools.scoreroute.com/contact/): Report a bug, request a tool, or send feedback

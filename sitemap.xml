@@ -1716,6 +1716,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://tools.scoreroute.com/tools/psd-to-png/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://tools.scoreroute.com/tools/pto-calculator/</loc>
     <lastmod>2026-10-24</lastmod>
     <changefreq>monthly</changefreq>

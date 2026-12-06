@@ -3,7 +3,7 @@
   "description": "Free collection of browser-based developer tools. No signup, no tracking, all client-side.",
   "version": "1.0.0",
   "homepage": "https://tools.scoreroute.com/",
-  "tool_count": 412,
+  "tool_count": 413,
   "categories": [
     "ai-language",
     "calculators",
@@ -2904,6 +2904,13 @@
       "category": "media",
       "markdown_url": "https://tools.scoreroute.com/tools/watermark-remover/.md",
       "description": "Free AI watermark remover. Remove text, logos, date stamps, and full-screen watermarks from images automatically. Bat..."
+    },
+    {
+      "name": "PSD to PNG/JPG Converter",
+      "url": "https://tools.scoreroute.com/tools/psd-to-png/",
+      "category": "media",
+      "markdown_url": "https://tools.scoreroute.com/tools/psd-to-png/.md",
+      "description": "Free online PSD to PNG/JPG converter. Convert Photoshop files to PNG or JPG in browser. No upload, 100% private, no s..."
     }
   ],
   "skills": [
@@ -5790,6 +5797,13 @@
       "category": "media",
       "markdown_url": "https://tools.scoreroute.com/tools/watermark-remover/.md",
       "description": "Free AI watermark remover. Remove text, logos, date stamps, and full-screen watermarks from images automatically. Bat..."
+    },
+    {
+      "name": "PSD to PNG/JPG Converter",
+      "url": "https://tools.scoreroute.com/tools/psd-to-png/",
+      "category": "media",
+      "markdown_url": "https://tools.scoreroute.com/tools/psd-to-png/.md",
+      "description": "Free online PSD to PNG/JPG converter. Convert Photoshop files to PNG or JPG in browser. No upload, 100% private, no s..."
     }
   ]
 }

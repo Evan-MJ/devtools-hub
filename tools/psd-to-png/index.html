@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta property="og:image" content="/og-image.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PSD to PNG/JPG Converter | DevTools Hub</title>
+    <meta name="description" content="Free online PSD to PNG/JPG converter. Convert Photoshop files to PNG or JPG in browser. No upload, 100% private, no signup.">
+    <link rel="canonical" href="https://tools.scoreroute.com/tools/psd-to-png/">
+    <meta property="og:title" content="PSD to PNG/JPG Converter | DevTools Hub">
+    <meta property="og:description" content="Free online PSD to PNG/JPG converter. Convert Photoshop files to PNG or JPG in browser. No upload, 100% private, no signup.">
+    <meta property="og:url" content="https://tools.scoreroute.com/tools/psd-to-png/">
+    <meta property="og:type" content="website">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebApplication","name":"PSD to PNG/JPG Converter | DevTools Hub","url":"https://tools.scoreroute.com/tools/psd-to-png/","description":"Free online PSD to PNG/JPG converter. Convert Photoshop files to PNG or JPG in browser. No upload, 100% private, no signup.","applicationCategory":"Multimedia","operatingSystem":"All"}
+    </script>
+    <link rel="stylesheet" href="/styles.css">
+    <style>
+        .converter-area { max-width: 900px; margin: 2rem auto; }
+        .converter-area * { color: #ccc; }
+        .dropzone { border: 3px dashed #555; border-radius: 12px; padding: 3rem; text-align: center; cursor: pointer; transition: all 0.3s; background: #1a1a3e; }
+        .dropzone:hover, .dropzone.dragover { border-color: #667eea; background: #222250; }
+        .dropzone.has-file { border-color: #28a745; background: #1a3e2a; }
+        .dropzone-icon { font-size: 3rem; margin-bottom: 1rem; }
+        .dropzone-text { font-size: 1.1rem; }
+        .dropzone-text strong { color: #667eea; }
+        .file-info { display: none; margin: 1rem 0; padding: 1rem; background: #1a1a3e; border-radius: 8px; border: 1px solid #333; }
+        .file-info.visible { display: block; }
+        .file-info-row { display: flex; justify-content: space-between; padding: 0.3rem 0; }
+        .file-info-label { color: #888; }
+        .preview-area { display: none; margin: 1.5rem 0; text-align: center; }
+        .preview-area.visible { display: block; }
+        .preview-area img { max-width: 100%; max-height: 400px; border-radius: 8px; border: 1px solid #333; }
+        .controls-area { display: none; margin: 1.5rem 0; padding: 1.5rem; background: #1a1a3e; border-radius: 8px; border: 1px solid #333; }
+        .controls-area.visible { display: block; }
+        .controls-row { display: flex; gap: 1rem; margin: 1rem 0; flex-wrap: wrap; align-items: center; justify-content: center; }
+        .btn { padding: 0.75rem 1.5rem; border: none; border-radius: 6px; font-size: 1rem; cursor: pointer; transition: opacity 0.2s; }
+        .btn:hover { opacity: 0.9; }
+        .btn-primary { background: linear-gradient(135deg, #667eea, #764ba2); color: #fff; }
+        .btn-success { background: #28a745; color: #fff; }
+        .btn-secondary { background: #555; color: #fff; }
+        .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .format-select { padding: 0.75rem 1rem; border-radius: 6px; border: 1px solid #555; font-size: 1rem; background: #1a1a3e; color: #fff; min-width: 150px; }
+        .format-select option { background: #0f0f23; color: #fff; }
+        .quality-area { display: flex; align-items: center; gap: 1rem; margin: 1rem 0; }
+        .quality-area label { color: #888; }
+        .quality-slider { flex: 1; accent-color: #667eea; }
+        .quality-value { color: #667eea; font-weight: 600; min-width: 40px; }
+        .result-area { display: none; margin: 1rem 0; padding: 1.5rem; background: #1a3e2a; border-radius: 8px; text-align: center; border: 1px solid #28a745; }
+        .result-area.visible { display: block; }
+        .result-area p { color: #fff; margin: 0.5rem 0; }
+        .btn-group { display: flex; gap: 1rem; justify-content: center; margin-top: 1rem; flex-wrap: wrap; }
+        .layer-list { display: none; margin: 1rem 0; padding: 1rem; background: #1a1a3e; border-radius: 8px; border: 1px solid #333; max-height: 300px; overflow-y: auto; }
+        .layer-list.visible { display: block; }
+        .layer-item { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem; border-radius: 4px; transition: background 0.2s; }
+        .layer-item:hover { background: #222250; }
+        .layer-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: #667eea; cursor: pointer; }
+        .layer-name { flex: 1; font-size: 0.9rem; color: #ccc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .layer-type { font-size: 0.75rem; color: #888; background: #2a2a4e; padding: 0.15rem 0.5rem; border-radius: 12px; }
+        .layer-visibility { color: #28a745; }
+        .layer-visibility.hidden { color: #dc3545; }
+        section h2 { color: #fff; margin-top: 2rem; }
+        section p, section li { color: #ccc; }
+        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin: 2rem 0; }
+        .feature-card { background: #1a1a3e; padding: 1.5rem; border-radius: 8px; border-left: 4px solid #667eea; }
+        .feature-card h3 { color: #fff; margin-bottom: 0.5rem; }
+        .feature-card p { color: #aaa; }
+        .hero-text { color: #ccc; font-size: 1.1rem; }
+        ol li, ul li { margin: 0.5rem 0; }
+        .supported-formats { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; margin: 1rem 0; }
+        .format-badge { background: #2a2a4e; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.85rem; color: #667eea; }
+        .progress-area { display: none; margin: 1rem 0; padding: 1rem; background: #1a1a3e; border-radius: 8px; border: 1px solid #333; text-align: center; }
+        .progress-area.visible { display: block; }
+        .progress-bar { width: 100%; height: 8px; background: #333; border-radius: 4px; overflow: hidden; margin: 0.5rem 0; }
+        .progress-fill { height: 100%; background: linear-gradient(135deg, #667eea, #764ba2); width: 0%; transition: width 0.3s; }
+        .progress-text { color: #aaa; font-size: 0.9rem; }
+        .error-area { display: none; margin: 1rem 0; padding: 1rem; background: #3e1a1a; border-radius: 8px; border: 1px solid #dc3545; text-align: center; }
+        .error-area.visible { display: block; }
+        .error-area p { color: #ff6b6b; margin: 0; }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <a href="/" class="logo">DevTools Hub</a>
+            <nav class="main-nav">
+                <a href="/">Home</a>
+                <a href="/tools/feedback/">Feedback</a>
+            </nav>
+        </div>
+    </header>
+    <main class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span>/</span>
+            <a href="/tools/">Tools</a>
+            <span>/</span>
+            <a href="/tools/media/">Media Tools</a>
+            <span>/</span>
+            <span aria-current="page">PSD to PNG/JPG Converter</span>
+            <a href="/tools/feedback/" class="feedback-link">Report Problem</a>
+        </nav>
+        <h1>PSD to PNG/JPG Converter</h1>
+        <p class="hero-text">Convert Photoshop PSD files to PNG or JPG instantly in your browser. No upload, no Photoshop required, 100% private.</p>
+
+        <div class="supported-formats">
+            <span class="format-badge">PSD → PNG</span>
+            <span class="format-badge">PSD → JPG</span>
+            <span class="format-badge">PSB Support</span>
+            <span class="format-badge">Transparency</span>
+            <span class="format-badge">Layer Control</span>
+        </div>
+
+        <div class="converter-area">
+            <div id="dropzone" class="dropzone">
+                <div class="dropzone-icon">&#128444;</div>
+                <div class="dropzone-text">
+                    <strong>Click to upload</strong> or drag &amp; drop<br>
+                    PSD / PSB files (max 100MB)
+                </div>
+                <input type="file" id="fileInput" accept=".psd,.psb" style="display:none" aria-label="Upload PSD file">
+            </div>
+
+            <div id="fileInfo" class="file-info">
+                <div class="file-info-row"><span class="file-info-label">File:</span><span id="fileName">-</span></div>
+                <div class="file-info-row"><span class="file-info-label">Size:</span><span id="fileSize">-</span></div>
+                <div class="file-info-row"><span class="file-info-label">Dimensions:</span><span id="fileDimensions">-</span></div>
+                <div class="file-info-row"><span class="file-info-label">Type:</span><span id="fileType">-</span></div>
+                <div class="file-info-row"><span class="file-info-label">Layers:</span><span id="fileLayers">-</span></div>
+            </div>
+
+            <div id="previewArea" class="preview-area">
+                <img id="previewImg" alt="Preview">
+            </div>
+
+            <div id="layerList" class="layer-list">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+                    <strong style="color:#fff;">Layer Visibility</strong>
+                    <label style="display:flex;align-items:center;gap:0.5rem;color:#ccc;font-size:0.9rem;cursor:pointer;">
+                        <input type="checkbox" id="toggleAllLayers" checked> Toggle All
+                    </label>
+                </div>
+                <div id="layerItems"></div>
+            </div>
+
+            <div id="controlsArea" class="controls-area">
+                <div class="controls-row">
+                    <label for="outputFormat">Convert to:</label>
+                    <select id="outputFormat" class="format-select">
+                        <option value="image/png">PNG (preserves transparency)</option>
+                        <option value="image/jpeg">JPG (smaller file size)</option>
+                    </select>
+                </div>
+                <div id="qualityArea" class="quality-area" style="display:none;">
+                    <label for="qualitySlider">JPG Quality:</label>
+                    <input type="range" id="qualitySlider" class="quality-slider" min="10" max="100" value="90">
+                    <span id="qualityValue" class="quality-value">90%</span>
+                </div>
+                <div id="bgColorArea" class="quality-area" style="display:none;">
+                    <label for="bgColor">Background Color:</label>
+                    <input type="color" id="bgColor" value="#ffffff" style="width:50px;height:30px;border:none;border-radius:4px;cursor:pointer;">
+                </div>
+                <div class="btn-group">
+                    <button id="convertBtn" class="btn btn-primary">Convert Image</button>
+                    <button id="downloadBtn" class="btn btn-success" style="display:none">Download</button>
+                    <button id="resetBtn" class="btn btn-secondary">Reset</button>
+                </div>
+            </div>
+
+            <div id="progressArea" class="progress-area">
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+                <div id="progressText" class="progress-text">Processing...</div>
+            </div>
+
+            <div id="errorArea" class="error-area">
+                <p id="errorText"></p>
+            </div>
+
+            <div id="resultArea" class="result-area">
+                <p id="resultInfo">Conversion complete!</p>
+                <p id="resultSize"></p>
+                <div class="btn-group">
+                    <button id="downloadBtn2" class="btn btn-success">Download Converted Image</button>
+                </div>
+            </div>
+        </div>
+
+        <section>
+            <h2>How to Convert PSD to PNG/JPG</h2>
+            <ol>
+                <li><strong>Upload</strong> your PSD or PSB file by clicking or dragging it into the dropzone</li>
+                <li><strong>Select output format</strong> - PNG for transparency, JPG for smaller files</li>
+                <li><strong>Adjust quality</strong> for JPG output (optional)</li>
+                <li><strong>Set background color</strong> for JPG (used for transparent areas)</li>
+                <li><strong>Toggle layer visibility</strong> to include/exclude specific layers</li>
+                <li><strong>Click "Convert Image"</strong> to process your file</li>
+                <li><strong>Download</strong> the converted image</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2>Features</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>No Upload Required</h3>
+                    <p>All conversion happens locally in your browser. Your PSD files never leave your device.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Layer Control</h3>
+                    <p>Toggle individual layer visibility before conversion. Export only what you need.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Transparency Support</h3>
+                    <p>PNG output preserves transparency. JPG output lets you choose a background color.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>100% Private</h3>
+                    <p>Your design files are processed entirely in your browser. No servers, no uploads, complete privacy.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>PSB Support</h3>
+                    <p>Also supports Photoshop Large Document Format (PSB) files up to 100MB.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>No Photoshop Needed</h3>
+                    <p>Convert PSD files without owning Adobe Photoshop. Works on any device with a modern browser.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Frequently Asked Questions</h2>
+            <dl style="color:#ccc;">
+                <dt style="color:#fff;margin-top:1rem;">Can I convert multiple PSD files at once?</dt>
+                <dd style="margin:0.5rem 0 1rem 0;">Currently one file at a time. For batch conversion, process each file individually.</dd>
+                <dt style="color:#fff;margin-top:1rem;">Does it preserve text layers as editable text?</dt>
+                <dd style="margin:0.5rem 0 1rem 0;">Text layers are rasterized during conversion. The output is a flat image (PNG/JPG).</dd>
+                <dt style="color:#fff;margin-top:1rem;">What is the maximum file size?</dt>
+                <dd style="margin:0.5rem 0 1rem 0;">Up to 100MB. Larger files may take longer to process depending on your device.</dd>
+                <dt style="color:#fff;margin-top:1rem;">Are my files uploaded to a server?</dt>
+                <dd style="margin:0.5rem 0 1rem 0;">No. All processing happens in your browser using JavaScript. Your files never leave your device.</dd>
+                <dt style="color:#fff;margin-top:1rem;">Can I convert PSB (Large Document Format) files?</dt>
+                <dd style="margin:0.5rem 0 1rem 0;">Yes, PSB files are supported with the same 100MB limit.</dd>
+            </dl>
+        </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/psd.js@latest/dist/psd.min.js"></script>
+    <script>
+    (function() {
+        var dz = document.getElementById('dropzone');
+        var fileInput = document.getElementById('fileInput');
+        var fileInfo = document.getElementById('fileInfo');
+        var fileName = document.getElementById('fileName');
+        var fileSize = document.getElementById('fileSize');
+        var fileDimensions = document.getElementById('fileDimensions');
+        var fileType = document.getElementById('fileType');
+        var fileLayers = document.getElementById('fileLayers');
+        var previewArea = document.getElementById('previewArea');
+        var previewImg = document.getElementById('previewImg');
+        var controlsArea = document.getElementById('controlsArea');
+        var outputFormat = document.getElementById('outputFormat');
+        var qualityArea = document.getElementById('qualityArea');
+        var qualitySlider = document.getElementById('qualitySlider');
+        var qualityValue = document.getElementById('qualityValue');
+        var bgColorArea = document.getElementById('bgColorArea');
+        var bgColor = document.getElementById('bgColor');
+        var convertBtn = document.getElementById('convertBtn');
+        var downloadBtn = document.getElementById('downloadBtn');
+        var resetBtn = document.getElementById('resetBtn');
+        var resultArea = document.getElementById('resultArea');
+        var resultInfo = document.getElementById('resultInfo');
+        var resultSize = document.getElementById('resultSize');
+        var downloadBtn2 = document.getElementById('downloadBtn2');
+        var layerList = document.getElementById('layerList');
+        var layerItems = document.getElementById('layerItems');
+        var toggleAllLayers = document.getElementById('toggleAllLayers');
+        var progressArea = document.getElementById('progressArea');
+        var progressFill = document.getElementById('progressFill');
+        var progressText = document.getElementById('progressText');
+        var errorArea = document.getElementById('errorArea');
+        var errorText = document.getElementById('errorText');
+
+        var currentFile = null;
+        var currentPsd = null;
+        var currentImageData = null;
+        var convertedBlob = null;
+        var convertedUrl = null;
+        var layerVisibility = {};
+
+        function formatSize(bytes) {
+            if (bytes < 1024) return bytes + ' B';
+            if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+            return (bytes / 1048576).toFixed(2) + ' MB';
+        }
+
+        function getFormatLabel(mimeType) {
+            var labels = {
+                'image/jpeg': 'JPG',
+                'image/png': 'PNG',
+                'image/psd': 'PSD',
+                'image/psb': 'PSB'
+            };
+            return labels[mimeType] || mimeType;
+        }
+
+        function showError(msg) {
+            errorText.textContent = msg;
+            errorArea.classList.add('visible');
+            setTimeout(function() { errorArea.classList.remove('visible'); }, 5000);
+        }
+
+        function updateProgress(percent, text) {
+            progressFill.style.width = percent + '%';
+            progressText.textContent = text;
+        }
+
+        dz.addEventListener('click', function() { fileInput.click(); });
+        dz.addEventListener('dragover', function(e) { e.preventDefault(); dz.classList.add('dragover'); });
+        dz.addEventListener('dragleave', function() { dz.classList.remove('dragover'); });
+        dz.addEventListener('drop', function(e) {
+            e.preventDefault();
+            dz.classList.remove('dragover');
+            var files = e.dataTransfer.files;
+            if (files.length > 0) handleFile(files[0]);
+        });
+        fileInput.addEventListener('change', function() {
+            if (fileInput.files.length > 0) handleFile(fileInput.files[0]);
+        });
+
+        function handleFile(file) {
+            if (!file.name.match(/\.(psd|psb)$/i)) {
+                showError('Please upload a PSD or PSB file');
+                return;
+            }
+            if (file.size > 100 * 1024 * 1024) {
+                showError('File size exceeds 100MB limit');
+                return;
+            }
+
+            resetAll();
+            currentFile = file;
+            fileName.textContent = file.name;
+            fileSize.textContent = formatSize(file.size);
+            fileType.textContent = file.name.endsWith('.psb') ? 'PSB' : 'PSD';
+            fileInfo.classList.add('visible');
+            dz.classList.add('has-file');
+            dz.querySelector('.dropzone-text').innerHTML = '<strong>' + file.name + '</strong><br>Click or drag to replace';
+
+            progressArea.classList.add('visible');
+            updateProgress(10, 'Reading file...');
+
+            var reader = new FileReader();
+            reader.onload = function(e) {
+                updateProgress(30, 'Parsing PSD...');
+                try {
+                    var arrayBuffer = e.target.result;
+                    currentPsd = PSD.fromArrayBuffer(arrayBuffer);
+                    updateProgress(50, 'Loading layers...');
+                    currentPsd.parse();
+                    updateProgress(70, 'Rendering preview...');
+
+                    var width = currentPsd.header.width;
+                    var height = currentPsd.header.height;
+                    fileDimensions.textContent = width + ' x ' + height + ' px';
+                    fileLayers.textContent = currentPsd.tree().children().length;
+
+                    var image = currentPsd.image;
+                    if (image) {
+                        var canvas = document.createElement('canvas');
+                        canvas.width = width;
+                        canvas.height = height;
+                        var ctx = canvas.getContext('2d');
+                        var imageData = ctx.createImageData(width, height);
+                        var pixels = imageData.data;
+                        var psdPixels = image.getPixels();
+                        for (var i = 0; i < psdPixels.length; i++) {
+                            var p = psdPixels[i];
+                            pixels[i * 4] = p[0];
+                            pixels[i * 4 + 1] = p[1];
+                            pixels[i * 4 + 2] = p[2];
+                            pixels[i * 4 + 3] = p[3];
+                        }
+                        ctx.putImageData(imageData, 0, 0);
+                        currentImageData = canvas.toDataURL('image/png');
+                        previewImg.src = currentImageData;
+                        previewArea.classList.add('visible');
+                    }
+
+                    buildLayerList();
+                    layerList.classList.add('visible');
+                    controlsArea.classList.add('visible');
+                    updateProgress(100, 'Ready');
+                    setTimeout(function() { progressArea.classList.remove('visible'); }, 500);
+                } catch (err) {
+                    showError('Failed to parse PSD: ' + err.message);
+                    progressArea.classList.remove('visible');
+                }
+            };
+            reader.onerror = function() {
+                showError('Failed to read file');
+                progressArea.classList.remove('visible');
+            };
+            reader.readAsArrayBuffer(file);
+        }
+
+        function buildLayerList() {
+            layerItems.innerHTML = '';
+            layerVisibility = {};
+
+            function processLayers(node, depth) {
+                if (node.isGroup()) {
+                    var groupDiv = document.createElement('div');
+                    groupDiv.style.marginLeft = (depth * 15) + 'px';
+                    groupDiv.style.color = '#888';
+                    groupDiv.style.fontSize = '0.85rem';
+                    groupDiv.style.fontWeight = '600';
+                    groupDiv.textContent = node.name || 'Group';
+                    layerItems.appendChild(groupDiv);
+                } else if (node.isLayer()) {
+                    var layerDiv = document.createElement('div');
+                    layerDiv.className = 'layer-item';
+                    layerDiv.style.marginLeft = (depth * 15) + 'px';
+
+                    var checkbox = document.createElement('input');
+                    checkbox.type = 'checkbox';
+                    checkbox.checked = true;
+                    checkbox.dataset.layerId = node.name + '_' + Math.random().toString(36).substr(2, 9);
+                    layerVisibility[checkbox.dataset.layerId] = true;
+
+                    var nameSpan = document.createElement('span');
+                    nameSpan.className = 'layer-name';
+                    nameSpan.textContent = node.name || 'Unnamed Layer';
+
+                    var typeSpan = document.createElement('span');
+                    typeSpan.className = 'layer-type';
+                    typeSpan.textContent = node.type || 'Layer';
+
+                    var visSpan = document.createElement('span');
+                    visSpan.className = 'layer-visibility';
+                    visSpan.textContent = node.visible ? 'Visible' : 'Hidden';
+
+                    checkbox.addEventListener('change', function() {
+                        layerVisibility[this.dataset.layerId] = this.checked;
+                        visSpan.textContent = this.checked ? 'Visible' : 'Hidden';
+                        visSpan.classList.toggle('hidden', !this.checked);
+                    });
+
+                    layerDiv.appendChild(checkbox);
+                    layerDiv.appendChild(nameSpan);
+                    layerDiv.appendChild(typeSpan);
+                    layerDiv.appendChild(visSpan);
+                    layerItems.appendChild(layerDiv);
+                }
+
+                if (node.children && node.children().length) {
+                    node.children().forEach(function(child) {
+                        processLayers(child, depth + 1);
+                    });
+                }
+            }
+
+            currentPsd.tree().children().forEach(function(child) {
+                processLayers(child, 0);
+            });
+        }
+
+        toggleAllLayers.addEventListener('change', function() {
+            var checkboxes = layerItems.querySelectorAll('input[type="checkbox"]');
+            checkboxes.forEach(function(cb) {
+                cb.checked = toggleAllLayers.checked;
+                layerVisibility[cb.dataset.layerId] = toggleAllLayers.checked;
+            });
+            var visSpans = layerItems.querySelectorAll('.layer-visibility');
+            visSpans.forEach(function(vs) {
+                vs.textContent = toggleAllLayers.checked ? 'Visible' : 'Hidden';
+                vs.classList.toggle('hidden', !toggleAllLayers.checked);
+            });
+        });
+
+        outputFormat.addEventListener('change', function() {
+            var fmt = outputFormat.value;
+            if (fmt === 'image/png') {
+                qualityArea.style.display = 'none';
+                bgColorArea.style.display = 'none';
+            } else {
+                qualityArea.style.display = 'flex';
+                bgColorArea.style.display = 'flex';
+            }
+        });
+
+        qualitySlider.addEventListener('input', function() {
+            qualityValue.textContent = qualitySlider.value + '%';
+        });
+
+        convertBtn.addEventListener('click', function() {
+            if (!currentPsd || !currentImageData) return;
+            convertBtn.disabled = true;
+            convertBtn.textContent = 'Converting...';
+            progressArea.classList.add('visible');
+            updateProgress(10, 'Preparing layers...');
+
+            try {
+                var visibleLayerIds = Object.keys(layerVisibility).filter(function(id) {
+                    return layerVisibility[id];
+                });
+
+                var fmt = outputFormat.value;
+                var quality = parseInt(qualitySlider.value) / 100;
+                var bg = bgColor.value;
+
+                updateProgress(30, 'Rendering with selected layers...');
+
+                var tree = currentPsd.tree();
+                var exportRoot = tree.export();
+
+                function setLayerVisibility(node, visible) {
+                    if (node.isLayer()) {
+                        var layerId = Object.keys(layerVisibility).find(function(id) {
+                            return layerVisibility[id] !== undefined && node.name && id.startsWith(node.name);
+                        });
+                        if (layerId) {
+                            node.visible = layerVisibility[layerId];
+                        } else {
+                            node.visible = visible;
+                        }
+                    }
+                    if (node.children && node.children().length) {
+                        node.children().forEach(function(child) {
+                            setLayerVisibility(child, visible);
+                        });
+                    }
+                }
+
+                var visibleIds = Object.keys(layerVisibility).filter(function(id) { return layerVisibility[id]; });
+                tree.descendants().forEach(function(node) {
+                    if (node.isLayer()) {
+                        var matched = false;
+                        visibleIds.forEach(function(vid) {
+                            if (vid.startsWith(node.name + '_')) {
+                                node.visible = true;
+                                matched = true;
+                            }
+                        });
+                        if (!matched && node.name) {
+                            var found = false;
+                            visibleIds.forEach(function(vid) {
+                                if (vid.startsWith(node.name)) found = true;
+                            });
+                            if (!found) node.visible = false;
+                        }
+                    }
+                });
+
+                updateProgress(50, 'Generating composite...');
+                var composite = tree.export();
+                var image = composite.image;
+
+                updateProgress(70, 'Creating output...');
+                var canvas = document.createElement('canvas');
+                canvas.width = image.width;
+                canvas.height = image.height;
+                var ctx = canvas.getContext('2d');
+
+                if (fmt === 'image/jpeg') {
+                    ctx.fillStyle = bg;
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+                }
+
+                var imageData = ctx.createImageData(image.width, image.height);
+                var pixels = imageData.data;
+                var psdPixels = image.getPixels();
+                for (var i = 0; i < psdPixels.length; i++) {
+                    var p = psdPixels[i];
+                    pixels[i * 4] = p[0];
+                    pixels[i * 4 + 1] = p[1];
+                    pixels[i * 4 + 2] = p[2];
+                    pixels[i * 4 + 3] = p[3];
+                }
+                ctx.putImageData(imageData, 0, 0);
+
+                var mimeType = fmt;
+                var qualityParam = (fmt === 'image/png') ? undefined : quality;
+
+                canvas.toBlob(function(blob) {
+                    if (blob) {
+                        convertedBlob = blob;
+                        if (convertedUrl) URL.revokeObjectURL(convertedUrl);
+                        convertedUrl = URL.createObjectURL(blob);
+
+                        resultInfo.textContent = 'Conversion complete!';
+                        resultSize.textContent = 'New size: ' + formatSize(blob.size);
+                        resultArea.classList.add('visible');
+                        downloadBtn.style.display = 'inline-block';
+
+                        downloadBtn.onclick = function() {
+                            var a = document.createElement('a');
+                            a.href = convertedUrl;
+                            var ext = fmt === 'image/jpeg' ? 'jpg' : 'png';
+                            a.download = (currentFile.name.replace(/\.[^.]+$/, '') || 'converted') + '_converted.' + ext;
+                            a.click();
+                        };
+                        downloadBtn2.onclick = downloadBtn.onclick;
+                        updateProgress(100, 'Done');
+                        setTimeout(function() { progressArea.classList.remove('visible'); }, 500);
+                    } else {
+                        showError('Conversion failed. Please try a different format.');
+                        progressArea.classList.remove('visible');
+                    }
+                    convertBtn.disabled = false;
+                    convertBtn.textContent = 'Convert Image';
+                }, mimeType, qualityParam);
+
+            } catch (err) {
+                showError('Conversion error: ' + err.message);
+                progressArea.classList.remove('visible');
+                convertBtn.disabled = false;
+                convertBtn.textContent = 'Convert Image';
+            }
+        });
+
+        function resetAll() {
+            currentFile = null;
+            currentPsd = null;
+            currentImageData = null;
+            layerVisibility = {};
+            if (convertedUrl) URL.revokeObjectURL(convertedUrl);
+            convertedBlob = null;
+            convertedUrl = null;
+            fileInfo.classList.remove('visible');
+            previewArea.classList.remove('visible');
+            controlsArea.classList.remove('visible');
+            resultArea.classList.remove('visible');
+            layerList.classList.remove('visible');
+            layerItems.innerHTML = '';
+            progressArea.classList.remove('visible');
+            errorArea.classList.remove('visible');
+            dz.classList.remove('has-file');
+            dz.querySelector('.dropzone-text').innerHTML = '<strong>Click to upload</strong> or drag &amp; drop<br>PSD / PSB files (max 100MB)';
+            fileInput.value = '';
+            outputFormat.value = 'image/png';
+            qualityArea.style.display = 'none';
+            bgColorArea.style.display = 'none';
+            qualitySlider.value = 90;
+            qualityValue.textContent = '90%';
+            bgColor.value = '#ffffff';
+            toggleAllLayers.checked = true;
+            downloadBtn.style.display = 'none';
+        }
+
+        resetBtn.addEventListener('click', resetAll);
+    })();
+    </script>
+    <footer style="text-align:center;padding:30px 20px;color:#888;font-size:0.9rem;border-top:1px solid #1a1a3e;margin-top:40px;">
+        <p style="margin-bottom:8px;">&copy; 2026 <a href="/" style="color:#667eea;text-decoration:none;">DevTools Hub</a> &middot; <a href="/about/" style="color:#667eea;text-decoration:none;">About</a> &middot; <a href="/privacy/" style="color:#667eea;text-decoration:none;">Privacy</a> &middot; <a href="/tools/feedback/" style="color:#667eea;text-decoration:none;">Feedback</a></p>
+        <p style="font-size:0.8rem;color:#666;">Hundreds of free browser-based developer tools. No signup. 100% private.</p>
+    </footer>
+</body>
+</html>
