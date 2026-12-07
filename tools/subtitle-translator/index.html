@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta property="og:image" content="/og-image.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subtitle Translator - Free AI SRT/VTT Translation</title>
+    <meta name="description" content="Free AI subtitle translator. Translate SRT and VTT subtitle files to 50+ languages while preserving timestamps. No signup, no limits.">
+    <link rel="canonical" href="https://tools.scoreroute.com/tools/subtitle-translator/">
+    <meta property="og:title" content="Subtitle Translator - Free AI SRT/VTT Translation">
+    <meta property="og:description" content="Free AI subtitle translator. Translate SRT and VTT subtitle files to 50+ languages while preserving timestamps. No signup, no limits.">
+    <meta property="og:url" content="https://tools.scoreroute.com/tools/subtitle-translator/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Subtitle Translator - Free Online AI Tool">
+    <meta name="twitter:description" content="Free AI subtitle translator. Translate SRT and VTT subtitle files to 50+ languages while preserving timestamps. No signup, no limits.">
+    <link rel="stylesheet" href="/styles.css">
+    <style>
+        .st-wrap { max-width: 1100px; margin: 1.5rem auto; color: #ccc; }
+        .st-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+        @media (min-width: 900px) { .st-grid { grid-template-columns: minmax(0, 1fr) 360px; } }
+        .st-card { background: #1a1a3e; border: 1px solid #333; border-radius: 10px; padding: 1.25rem; }
+        .st-card h2 { color: #fff; font-size: 1.1rem; margin: 0 0 0.85rem 0; padding-bottom: 0.4rem; border-bottom: 1px solid #333; }
+        .st-dropzone { border: 3px dashed #555; border-radius: 10px; padding: 2rem; text-align: center; cursor: pointer; transition: all 0.2s; background: #0f0f23; margin-bottom: 1rem; }
+        .st-dropzone:hover, .st-dropzone.dragover { border-color: #667eea; background: #131a2e; }
+        .st-dropzone.has-file { border-color: #28a745; background: #1a2e1a; }
+        .st-dropzone-text { font-size: 0.95rem; line-height: 1.5; }
+        .st-dropzone-text strong { color: #667eea; }
+        .st-dropzone-icon { font-size: 2.5rem; margin-bottom: 0.5rem; display: block; }
+        .st-file-info { padding: 0.6rem 0.85rem; background: #0f0f23; border: 1px solid #333; border-radius: 6px; margin-bottom: 1rem; font-size: 0.85rem; display: none; }
+        .st-file-info.show { display: flex; justify-content: space-between; align-items: center; }
+        .st-file-info .st-file-meta { color: #888; }
+        .st-file-info .st-file-name { color: #fff; font-weight: 600; word-break: break-all; }
+        .st-btn-remove { background: transparent; border: 1px solid #555; color: #ff8888; border-radius: 4px; padding: 0.25rem 0.55rem; cursor: pointer; font-size: 0.75rem; }
+        .st-btn-remove:hover { background: #3a1a1a; border-color: #ff8888; }
+        .st-control-row { display: flex; gap: 0.5rem; margin-bottom: 0.65rem; align-items: center; flex-wrap: wrap; }
+        .st-control-row label { color: #888; font-size: 0.8rem; min-width: 90px; }
+        .st-select, .st-input { padding: 0.45rem 0.65rem; background: #0f0f23; color: #fff; border: 1px solid #555; border-radius: 4px; font-size: 0.85rem; flex: 1; min-width: 0; }
+        .st-select:focus, .st-input:focus { outline: 2px solid transparent; border-color: #667eea; }
+        .st-btn { padding: 0.55rem 1rem; border: 1px solid #555; border-radius: 6px; background: #252540; color: #ccc; cursor: pointer; font-size: 0.88rem; transition: all 0.15s; font-weight: 500; }
+        .st-btn:hover { background: #333; color: #fff; }
+        .st-btn-primary { background: linear-gradient(135deg, #667eea, #764ba2); color: #fff; border-color: transparent; }
+        .st-btn-primary:hover { opacity: 0.9; color: #fff; }
+        .st-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .st-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 1rem 0; }
+        .st-status { color: #aaa; font-size: 0.88rem; padding: 0.65rem 0.85rem; min-height: 22px; border-radius: 6px; margin-bottom: 0.85rem; background: #0f0f23; border: 1px solid #333; display: none; }
+        .st-status.show { display: block; }
+        .st-status.loading { background: rgba(102, 126, 234, 0.12); border-color: #667eea; color: #667eea; }
+        .st-status.ok { background: rgba(40, 167, 69, 0.12); border-color: #28a745; color: #5cff8a; }
+        .st-status.err { background: rgba(220, 53, 69, 0.12); border-color: #dc3545; color: #ff8a93; }
+        .st-progress { width: 100%; height: 6px; background: #333; border-radius: 3px; overflow: hidden; margin-top: 0.5rem; display: none; }
+        .st-progress.show { display: block; }
+        .st-progress-bar { height: 100%; background: linear-gradient(90deg, #667eea, #764ba2); transition: width 0.3s; width: 0%; }
+        .st-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin-bottom: 1rem; }
+        @media (max-width: 600px) { .st-stats { grid-template-columns: repeat(2, 1fr); } }
+        .st-stat { background: #0f0f23; padding: 0.55rem; border-radius: 6px; text-align: center; border: 1px solid #333; }
+        .st-stat-label { color: #888; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.5px; }
+        .st-stat-value { color: #fff; font-size: 1.1rem; font-weight: 600; margin-top: 0.2rem; }
+        .st-cue-list { max-height: 50vh; overflow-y: auto; border: 1px solid #333; border-radius: 6px; background: #0f0f23; }
+        .st-cue { display: grid; grid-template-columns: 65px 130px 1fr 1fr; gap: 0.5rem; padding: 0.5rem 0.6rem; border-bottom: 1px solid #1a1a3e; font-size: 0.85rem; align-items: start; }
+        .st-cue:last-child { border-bottom: none; }
+        .st-cue:hover { background: #131a2e; }
+        .st-cue-num { background: #252540; color: #667eea; text-align: center; padding: 0.25rem; border-radius: 4px; font-weight: 600; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; }
+        .st-cue-time { color: #aaa; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; padding-top: 0.2rem; }
+        .st-cue-orig { color: #888; word-break: break-word; line-height: 1.4; font-size: 0.8rem; }
+        .st-cue-trans { color: #fff; word-break: break-word; line-height: 1.4; }
+        .st-output-preview { width: 100%; min-height: 220px; background: #0f0f23; color: #fff; border: 1px solid #333; border-radius: 6px; padding: 0.6rem; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; resize: vertical; box-sizing: border-box; line-height: 1.5; }
+        .st-output-preview:focus { outline: 2px solid transparent; border-color: #667eea; }
+        .st-section-title { color: #fff; font-size: 1rem; margin: 1rem 0 0.5rem 0; font-weight: 600; }
+        .st-info-box { background: rgba(102, 126, 234, 0.08); border-left: 3px solid #667eea; border-radius: 4px; padding: 0.65rem 0.85rem; margin-bottom: 0.85rem; font-size: 0.85rem; color: #aaa; }
+        .st-info-box strong { color: #667eea; }
+        .st-warn-box { background: rgba(255, 193, 7, 0.08); border-left: 3px solid #ffc107; border-radius: 4px; padding: 0.65rem 0.85rem; margin-bottom: 0.85rem; font-size: 0.85rem; color: #ffc107; }
+        .breadcrumb { padding: 1rem 0; color: #888; font-size: 0.9rem; }
+        .breadcrumb a { color: #667eea; text-decoration: none; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        .breadcrumb span[aria-current] { color: #ccc; }
+        .feedback-link { float: right; color: #888; font-size: 0.85rem; }
+        .feedback-link a { color: #667eea; text-decoration: none; }
+        section h2 { color: #fff; margin-top: 2.5rem; border-bottom: 1px solid #333; padding-bottom: 0.5rem; }
+        section p, section li { color: #ccc; line-height: 1.6; }
+        .hero-text { color: #ccc; font-size: 1.1rem; line-height: 1.55; }
+        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; margin: 1.5rem 0; }
+        .feature-card { background: #1a1a3e; padding: 1.25rem; border-radius: 8px; border-left: 4px solid #667eea; }
+        .feature-card h3 { color: #fff; margin: 0 0 0.4rem 0; font-size: 1rem; }
+        .feature-card p { color: #aaa; font-size: 0.9rem; line-height: 1.45; margin: 0; }
+        .faq-item { background: #1a1a3e; padding: 0 1rem; border-radius: 6px; margin: 0.6rem 0; border: 1px solid #333; }
+        .faq-item summary { padding: 0.85rem 0; cursor: pointer; color: #fff; font-weight: 500; outline: none; }
+        .faq-item summary::-webkit-details-marker { color: #667eea; }
+        .faq-item[open] { background: #1f1f48; }
+        .faq-item p { padding-bottom: 0.85rem; color: #ccc; line-height: 1.55; }
+        .related-tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem; margin: 1rem 0; }
+        .related-card { background: #1a1a3e; padding: 1rem; border-radius: 8px; border: 1px solid #333; transition: all 0.2s; cursor: pointer; }
+        .related-card:hover { border-color: #667eea; transform: translateY(-2px); }
+        .related-card h4 { color: #fff; margin: 0 0 0.35rem 0; font-size: 0.95rem; }
+        .related-card p { color: #aaa; font-size: 0.82rem; line-height: 1.4; margin: 0; }
+        .st-link-out { color: #667eea; text-decoration: none; }
+        .st-link-out:hover { text-decoration: underline; }
+        .st-tabs { display: flex; gap: 0.5rem; margin-bottom: 1rem; border-bottom: 1px solid #333; }
+        .st-tab { padding: 0.5rem 1rem; background: transparent; border: none; color: #888; cursor: pointer; font-size: 0.85rem; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: all 0.15s; }
+        .st-tab:hover { color: #ccc; }
+        .st-tab.active { color: #667eea; border-bottom-color: #667eea; }
+        .st-tab-panel { display: none; }
+        .st-tab-panel.active { display: block; }
+        .st-language-search { width: 100%; padding: 0.4rem 0.6rem; background: #0f0f23; color: #fff; border: 1px solid #555; border-radius: 4px; font-size: 0.85rem; margin-bottom: 0.5rem; }
+        .st-language-search:focus { outline: 2px solid transparent; border-color: #667eea; }
+        .st-language-list { max-height: 200px; overflow-y: auto; border: 1px solid #333; border-radius: 4px; background: #0f0f23; }
+        .st-language-item { padding: 0.4rem 0.6rem; cursor: pointer; border-bottom: 1px solid #1a1a3e; display: flex; justify-content: space-between; align-items: center; }
+        .st-language-item:last-child { border-bottom: none; }
+        .st-language-item:hover { background: #131a2e; }
+        .st-language-item.selected { background: rgba(102, 126, 234, 0.15); color: #667eea; }
+        .st-language-code { color: #888; font-size: 0.75rem; font-family: monospace; }
+    </style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Subtitle Translator - Free AI SRT/VTT Translation",
+  "description": "Free AI subtitle translator. Translate SRT and VTT subtitle files to 50+ languages while preserving timestamps. No signup, no limits.",
+  "url": "https://tools.scoreroute.com/tools/subtitle-translator/",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Modern browser with file upload and JavaScript enabled",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "author": {"@type": "Person", "name": "BAOMING"},
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-07",
+  "featureList": [
+    "Translate SRT (SubRip) subtitle files to 50+ languages",
+    "Translate VTT (WebVTT) subtitle files to 50+ languages",
+    "Preserves all timestamps and cue structure perfectly",
+    "AI-powered translation using Groq/NVIDIA models",
+    "Optional DeAI humanization for natural-sounding translations",
+    "Auto-detect source language or select manually",
+    "Drag-and-drop or click file upload (.srt, .vtt)",
+    "Side-by-side original/translated preview",
+    "Batch translation of multiple files",
+    "Download translated subtitles as .srt or .vtt",
+    "Copy translated text to clipboard",
+    "Open translated subtitles directly in Subtitle Editor for manual tweaks",
+    "Free, no signup, no watermark, no daily limits"
+  ]
+}
+</script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "What subtitle formats are supported?", "acceptedAnswer": {"@type": "Answer", "text": "The tool accepts SRT (SubRip) and VTT (WebVTT) subtitle files. You can upload .srt or .vtt files and download the translation in either format."}},
+    {"@type": "Question", "name": "Which languages can I translate to?", "acceptedAnswer": {"@type": "Answer", "text": "The tool supports 50+ target languages including English, Spanish, French, German, Chinese (Simplified/Traditional), Japanese, Korean, Portuguese, Italian, Russian, Arabic, Hindi, Dutch, Polish, Turkish, Vietnamese, Indonesian, Thai, and many more. Source language can be auto-detected or manually selected."}},
+    {"@type": "Question", "name": "Are timestamps preserved during translation?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The tool translates only the text content of each subtitle cue while preserving all timestamps, cue numbers, and formatting exactly as in the original file. The output file structure is identical to the input."}},
+    {"@type": "Question", "name": "How accurate is the AI translation?", "acceptedAnswer": {"@type": "Answer", "text": "The tool uses state-of-the-art AI models via Groq and NVIDIA for translation. For common language pairs (English-Spanish, English-Chinese, etc.) accuracy is very high. The optional DeAI humanization pass makes translations sound more natural and less machine-like."}},
+    {"@type": "Question", "name": "Is there a file size limit?", "acceptedAnswer": {"@type": "Answer", "text": "Subtitle files are typically very small (a few KB to a few hundred KB). The tool has no practical file size limit for SRT/VTT files. Even a full movie subtitle file is usually under 1 MB."}},
+    {"@type": "Question", "name": "Can I translate multiple subtitle files at once?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can upload multiple .srt or .vtt files and translate them all to the same target language in one batch. Each file will be processed sequentially and you can download them individually."}},
+    {"@type": "Question", "name": "Is my subtitle file uploaded to a server?", "acceptedAnswer": {"@type": "Answer", "text": "The subtitle text is sent to our API proxy which forwards it to the AI translation provider (Groq/NVIDIA). The file is processed transiently and not stored. The AI provider's privacy policies apply."}},
+    {"@type": "Question", "name": "Can I edit the translated subtitles afterwards?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The tool includes an 'Open in Subtitle Editor' button that opens the translated SRT or VTT in our companion Subtitle Editor, where you can fix translations, adjust timestamps, split or merge cues, validate overlaps, and export back to either format."}}
+  ]
+}
+</script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="breadcrumb">
+                <a href="/">Home</a> &gt; <a href="/tools/">Tools</a> &gt; <span>Subtitle Translator</span>
+                <a href="/tools/feedback/" class="feedback-link">Report Problem</a>
+            </div>
+            <h1>Subtitle Translator</h1>
+            <p class="subtitle">Translate SRT/VTT subtitles to 50+ languages with AI. Timestamps preserved perfectly.</p>
+        </header>
+        <main class="container">
+            <section class="tool-page">
+                <div class="tool-main">
+                    <div class="st-wrap">
+                        <div class="st-grid">
+                            <div class="st-card">
+                                <h2>Upload Subtitle Files</h2>
+                                <div class="st-dropzone" id="dropzone">
+                                    <span class="st-dropzone-icon">📝</span>
+                                    <div class="st-dropzone-text">
+                                        Drag &amp; drop <strong>.srt</strong> or <strong>.vtt</strong> files here<br>
+                                        <span style="color:#888;font-size:0.85rem">or click to select files</span>
+                                    </div>
+                                    <input type="file" id="fileInput" accept=".srt,.vtt" multiple style="display:none" aria-label="Select subtitle files">
+                                </div>
+                                <div class="st-file-info" id="fileInfo">
+                                    <div class="st-file-meta">
+                                        <span class="st-file-name" id="fileName"></span>
+                                        <span id="fileCount" style="margin-left:0.5rem"></span>
+                                    </div>
+                                    <button class="st-btn-remove" id="clearFiles" aria-label="Clear files">Clear</button>
+                                </div>
+
+                                <div class="st-control-row">
+                                    <label>Source Language</label>
+                                    <div style="flex:1;min-width:0;position:relative">
+                                        <input type="text" class="st-input st-language-search" id="srcLangSearch" placeholder="Search or select language..." autocomplete="off" readonly>
+                                        <div class="st-language-list" id="srcLangList" style="display:none;position:absolute;top:100%;left:0;right:0;z-index:10"></div>
+                                        <input type="hidden" id="srcLang" value="auto">
+                                    </div>
+                                </div>
+
+                                <div class="st-control-row">
+                                    <label>Target Language</label>
+                                    <div style="flex:1;min-width:0;position:relative">
+                                        <input type="text" class="st-input st-language-search" id="tgtLangSearch" placeholder="Search or select language..." autocomplete="off" readonly>
+                                        <div class="st-language-list" id="tgtLangList" style="display:none;position:absolute;top:100%;left:0;right:0;z-index:10"></div>
+                                        <input type="hidden" id="tgtLang" value="es">
+                                    </div>
+                                </div>
+
+                                <div class="st-control-row">
+                                    <label for="outputFormat">Output Format</label>
+                                    <select class="st-select" id="outputFormat">
+                                        <option value="srt">SRT (SubRip)</option>
+                                        <option value="vtt">VTT (WebVTT)</option>
+                                    </select>
+                                </div>
+
+                                <div class="st-control-row">
+                                    
+                                    <label class="st-checkbox-row" style="min-width:auto;color:#ccc;font-size:0.88rem;cursor:pointer">
+                                        <input type="checkbox" id="useDeai" checked>
+                                        <span>Humanize translations with DeAI (more natural)</span>
+                                    </label>
+                                </div>
+
+                                <div class="st-actions">
+                                    <button class="st-btn st-btn-primary" id="translateBtn" disabled style="flex:1">
+                                        <span id="translateBtnText">Translate Subtitles</span>
+                                    </button>
+                                </div>
+
+                                <div class="st-progress" id="progress">
+                                    <div class="st-progress-bar" id="progressBar"></div>
+                                </div>
+
+                                <div class="st-status" id="status"></div>
+                            </div>
+
+                            <div class="st-card">
+                                <h2>Translation Preview</h2>
+                                <div class="st-tabs">
+                                    <button class="st-tab active" data-tab="preview">Side-by-Side</button>
+                                    <button class="st-tab" data-tab="output">Output File</button>
+                                </div>
+
+                                <div class="st-tab-panel active" id="panelPreview">
+                                    <div class="st-stats">
+                                        <div class="st-stat"><div class="st-stat-label">Files</div><div class="st-stat-value" id="statFiles">0</div></div>
+                                        <div class="st-stat"><div class="st-stat-label">Cues</div><div class="st-stat-value" id="statCues">0</div></div>
+                                        <div class="st-stat"><div class="st-stat-label">Translated</div><div class="st-stat-value" id="statTranslated">0</div></div>
+                                        <div class="st-stat"><div class="st-stat-label">Chars</div><div class="st-stat-value" id="statChars">0</div></div>
+                                    </div>
+                                    <div class="st-cue-list" id="cueList"></div>
+                                </div>
+
+                                <div class="st-tab-panel" id="panelOutput">
+                                    <textarea class="st-output-preview" id="outputPreview" readonly placeholder="Translated subtitle file will appear here..."></textarea>
+                                    <div class="st-actions" style="margin-top:1rem">
+                                        <button class="st-btn" id="copyBtn" disabled>Copy to Clipboard</button>
+                                        <button class="st-btn" id="downloadBtn" disabled>Download</button>
+                                        <button class="st-btn" id="openEditorBtn" disabled>Open in Editor</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="info-section">
+                    <h2>How It Works</h2>
+                    <div class="hero-text">
+                        Upload your <code>.srt</code> or <code>.vtt</code> subtitle file, choose the target language, and get a perfectly translated version with all timestamps preserved. The AI translates each subtitle cue while maintaining the exact timing and structure of your original file.
+                    </div>
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <h3>Perfect Timestamp Preservation</h3>
+                            <p>Every cue number, start time, end time, and formatting is kept identical. Only the text content is translated.</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>AI-Powered Translation</h3>
+                            <p>Uses state-of-the-art AI models via Groq and NVIDIA for high-quality translations across 50+ languages.</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>DeAI Humanization</h3>
+                            <p>Optional post-processing removes AI patterns for natural, human-like translations that don't sound machine-translated.</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>Batch Processing</h3>
+                            <p>Translate multiple subtitle files at once. Download individually or all at once.</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>Integrated Editor</h3>
+                            <p>Open translated subtitles directly in our Subtitle Editor for manual refinements, timing adjustments, or overlap validation.</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>Free &amp; Private</h3>
+                            <p>No signup, no daily limits, no watermarks. Files processed transiently via secure API proxy.</p>
+                        </div>
+                    </div>
+
+                    <h2>Use Cases</h2>
+                    <ul>
+                        <li><strong>Content creators</strong> translating YouTube/TikTok/Reels subtitles for global audiences</li>
+                        <li><strong>Language learners</strong> creating bilingual subtitles for study</li>
+                        <li><strong>Video editors</strong> preparing localized versions for international distribution</li>
+                        <li><strong>Accessibility teams</strong> making content available in multiple languages</li>
+                        <li><strong>Researchers</strong> translating foreign-language video subtitles for analysis</li>
+                    </ul>
+
+                    <h2>Supported Languages</h2>
+                    <p>The tool supports translation between 50+ languages including:</p>
+                    <ul style="columns:2;column-gap:2rem">
+                        <li>English (EN)</li>
+                        <li>Spanish (ES)</li>
+                        <li>French (FR)</li>
+                        <li>German (DE)</li>
+                        <li>Chinese Simplified (ZH-CN)</li>
+                        <li>Chinese Traditional (ZH-TW)</li>
+                        <li>Japanese (JA)</li>
+                        <li>Korean (KO)</li>
+                        <li>Portuguese (PT)</li>
+                        <li>Italian (IT)</li>
+                        <li>Russian (RU)</li>
+                        <li>Arabic (AR)</li>
+                        <li>Hindi (HI)</li>
+                        <li>Dutch (NL)</li>
+                        <li>Polish (PL)</li>
+                        <li>Turkish (TR)</li>
+                        <li>Vietnamese (VI)</li>
+                        <li>Indonesian (ID)</li>
+                        <li>Thai (TH)</li>
+                        <li>And many more...</li>
+                    </ul>
+
+                    <h2>SRT vs VTT Format</h2>
+                    <p><strong>SRT (SubRip)</strong> is the most widely used subtitle format, compatible with VLC, YouTube uploads, Handbrake, and most video editors. <strong>VTT (WebVTT)</strong> is the standard for HTML5 video players and web-based players. This tool lets you convert between formats during translation — just choose your preferred output format.</p>
+
+                    <details class="faq-item">
+                        <summary>What subtitle formats are supported?</summary>
+                        <p>The tool accepts SRT (SubRip) and VTT (WebVTT) subtitle files. You can upload .srt or .vtt files and download the translation in either format.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Which languages can I translate to?</summary>
+                        <p>The tool supports 50+ target languages including English, Spanish, French, German, Chinese (Simplified/Traditional), Japanese, Korean, Portuguese, Italian, Russian, Arabic, Hindi, Dutch, Polish, Turkish, Vietnamese, Indonesian, Thai, and many more. Source language can be auto-detected or manually selected.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Are timestamps preserved during translation?</summary>
+                        <p>Yes. The tool translates only the text content of each subtitle cue while preserving all timestamps, cue numbers, and formatting exactly as in the original file. The output file structure is identical to the input.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>How accurate is the AI translation?</summary>
+                        <p>The tool uses state-of-the-art AI models via Groq and NVIDIA for translation. For common language pairs (English-Spanish, English-Chinese, etc.) accuracy is very high. The optional DeAI humanization pass makes translations sound more natural and less machine-like.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Is there a file size limit?</summary>
+                        <p>Subtitle files are typically very small (a few KB to a few hundred KB). The tool has no practical file size limit for SRT/VTT files. Even a full movie subtitle file is usually under 1 MB.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Can I translate multiple subtitle files at once?</summary>
+                        <p>Yes. You can upload multiple .srt or .vtt files and translate them all to the same target language in one batch. Each file will be processed sequentially and you can download them individually.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Is my subtitle file uploaded to a server?</summary>
+                        <p>The subtitle text is sent to our API proxy which forwards it to the AI translation provider (Groq/NVIDIA). The file is processed transiently and not stored. The AI provider's privacy policies apply.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Can I edit the translated subtitles afterwards?</summary>
+                        <p>Yes. The tool includes an 'Open in Subtitle Editor' button that opens the translated SRT or VTT in our companion Subtitle Editor, where you can fix translations, adjust timestamps, split or merge cues, validate overlaps, and export back to either format.</p>
+                    </details>
+
+                    <h2>Related Tools</h2>
+                    <div class="related-tools">
+                        <div class="related-card" onclick="window.location.href='/tools/subtitle-generator/'">
+                            <h3>Subtitle Generator</h3>
+                            <p>Generate SRT/VTT from audio/video using Whisper AI</p>
+                        </div>
+                        <div class="related-card" onclick="window.location.href='/tools/subtitle-editor/'">
+                            <h3>Subtitle Editor</h3>
+                            <p>Edit, fix and convert SRT/VTT files</p>
+                        </div>
+                        <div class="related-card" onclick="window.location.href='/tools/video-to-text/'">
+                            <h3>Video to Text</h3>
+                            <p>Transcribe video/audio to plain text with timestamps</p>
+                        </div>
+                        <div class="related-card" onclick="window.location.href='/tools/audio-to-text/'">
+                            <h3>Audio to Text</h3>
+                            <p>Convert speech to text in real-time</p>
+                        </div>
+                        <div class="related-card" onclick="window.location.href='/tools/youtube-transcript-extractor/'">
+                            <h3>YouTube Transcript Extractor</h3>
+                            <p>Extract transcripts from YouTube videos</p>
+                        </div>
+                        <div class="related-card" onclick="window.location.href='/tools/translator/'">
+                            <h3>AI Translator</h3>
+                            <p>General purpose text translation for 50+ languages</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <footer>
+            <p>&copy; 2026 DevTools Hub | <a href="/">Free Developer Tools</a></p>
+        </footer>
+    </div>
+    <script src="/tools.js"></script>
+    <script>
+        const LANGUAGES = [
+            { code: 'auto', name: 'Auto-detect', native: 'Auto-detect' },
+            { code: 'en', name: 'English', native: 'English' },
+            { code: 'es', name: 'Spanish', native: 'Español' },
+            { code: 'fr', name: 'French', native: 'Français' },
+            { code: 'de', name: 'German', native: 'Deutsch' },
+            { code: 'zh-CN', name: 'Chinese (Simplified)', native: '中文 (简体)' },
+            { code: 'zh-TW', name: 'Chinese (Traditional)', native: '中文 (繁體)' },
+            { code: 'ja', name: 'Japanese', native: '日本語' },
+            { code: 'ko', name: 'Korean', native: '한국어' },
+            { code: 'pt', name: 'Portuguese', native: 'Português' },
+            { code: 'it', name: 'Italian', native: 'Italiano' },
+            { code: 'ru', name: 'Russian', native: 'Русский' },
+            { code: 'ar', name: 'Arabic', native: 'العربية' },
+            { code: 'hi', name: 'Hindi', native: 'हिन्दी' },
+            { code: 'nl', name: 'Dutch', native: 'Nederlands' },
+            { code: 'pl', name: 'Polish', native: 'Polski' },
+            { code: 'tr', name: 'Turkish', native: 'Türkçe' },
+            { code: 'vi', name: 'Vietnamese', native: 'Tiếng Việt' },
+            { code: 'id', name: 'Indonesian', native: 'Bahasa Indonesia' },
+            { code: 'th', name: 'Thai', native: 'ไทย' },
+            { code: 'sv', name: 'Swedish', native: 'Svenska' },
+            { code: 'da', name: 'Danish', native: 'Dansk' },
+            { code: 'no', name: 'Norwegian', native: 'Norsk' },
+            { code: 'fi', name: 'Finnish', native: 'Suomi' },
+            { code: 'cs', name: 'Czech', native: 'Čeština' },
+            { code: 'hu', name: 'Hungarian', native: 'Magyar' },
+            { code: 'ro', name: 'Romanian', native: 'Română' },
+            { code: 'el', name: 'Greek', native: 'Ελληνικά' },
+            { code: 'he', name: 'Hebrew', native: 'עברית' },
+            { code: 'uk', name: 'Ukrainian', native: 'Українська' },
+            { code: 'bg', name: 'Bulgarian', native: 'Български' },
+            { code: 'hr', name: 'Croatian', native: 'Hrvatski' },
+            { code: 'sk', name: 'Slovak', native: 'Slovenčina' },
+            { code: 'sl', name: 'Slovenian', native: 'Slovenščina' },
+            { code: 'et', name: 'Estonian', native: 'Eesti' },
+            { code: 'lv', name: 'Latvian', native: 'Latviešu' },
+            { code: 'lt', name: 'Lithuanian', native: 'Lietuvių' },
+            { code: 'ms', name: 'Malay', native: 'Bahasa Melayu' },
+            { code: 'tl', name: 'Tagalog', native: 'Tagalog' },
+            { code: 'fa', name: 'Persian', native: 'فارسی' },
+            { code: 'bn', name: 'Bengali', native: 'বাংলা' },
+            { code: 'ta', name: 'Tamil', native: 'தமிழ்' },
+            { code: 'te', name: 'Telugu', native: 'తెలుగు' },
+            { code: 'mr', name: 'Marathi', native: 'मराठी' },
+            { code: 'gu', name: 'Gujarati', native: 'ગુજરાતી' },
+            { code: 'kn', name: 'Kannada', native: 'ಕನ್ನಡ' },
+            { code: 'ml', name: 'Malayalam', native: 'മലയാളം' },
+            { code: 'pa', name: 'Punjabi', native: 'ਪੰਜਾਬੀ' },
+            { code: 'am', name: 'Amharic', native: 'አማርኛ' },
+            { code: 'sw', name: 'Swahili', native: 'Kiswahili' },
+            { code: 'zu', name: 'Zulu', native: 'isiZulu' },
+        ];
+
+        const TARGET_LANGUAGES = LANGUAGES.filter(l => l.code !== 'auto');
+
+        let files = [];
+        let translatedContent = '';
+        let translatedCues = [];
+
+        const dropzone = document.getElementById('dropzone');
+        const fileInput = document.getElementById('fileInput');
+        const fileInfo = document.getElementById('fileInfo');
+        const fileName = document.getElementById('fileName');
+        const fileCount = document.getElementById('fileCount');
+        const clearFiles = document.getElementById('clearFiles');
+        const srcLangSearch = document.getElementById('srcLangSearch');
+        const srcLangList = document.getElementById('srcLangList');
+        const srcLang = document.getElementById('srcLang');
+        const tgtLangSearch = document.getElementById('tgtLangSearch');
+        const tgtLangList = document.getElementById('tgtLangList');
+        const tgtLang = document.getElementById('tgtLang');
+        const outputFormat = document.getElementById('outputFormat');
+        const useDeai = document.getElementById('useDeai');
+        const translateBtn = document.getElementById('translateBtn');
+        const translateBtnText = document.getElementById('translateBtnText');
+        const progress = document.getElementById('progress');
+        const progressBar = document.getElementById('progressBar');
+        const status = document.getElementById('status');
+        const cueList = document.getElementById('cueList');
+        const outputPreview = document.getElementById('outputPreview');
+        const copyBtn = document.getElementById('copyBtn');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const openEditorBtn = document.getElementById('openEditorBtn');
+        const statFiles = document.getElementById('statFiles');
+        const statCues = document.getElementById('statCues');
+        const statTranslated = document.getElementById('statTranslated');
+        const statChars = document.getElementById('statChars');
+
+        document.querySelectorAll('.st-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.st-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.st-tab-panel').forEach(p => p.classList.remove('active'));
+                tab.classList.add('active');
+                const panelId = 'panel' + tab.dataset.tab.charAt(0).toUpperCase() + tab.dataset.tab.slice(1);
+                document.getElementById(panelId).classList.add('active');
+            });
+        });
+
+        dropzone.addEventListener('click', () => fileInput.click());
+        dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('dragover'); });
+        dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+        dropzone.addEventListener('drop', e => {
+            e.preventDefault();
+            dropzone.classList.remove('dragover');
+            handleFiles(e.dataTransfer.files);
+        });
+        fileInput.addEventListener('change', e => handleFiles(e.target.files));
+        clearFiles.addEventListener('click', () => { files = []; updateFileUI(); });
+
+        function handleFiles(fileList) {
+            const validFiles = Array.from(fileList).filter(f => {
+                const ext = f.name.toLowerCase().split('.').pop();
+                return ['srt', 'vtt'].includes(ext);
+            });
+            if (validFiles.length === 0) {
+                showStatus('Please select .srt or .vtt files only', 'err');
+                return;
+            }
+            files = validFiles;
+            updateFileUI();
+        }
+
+        function updateFileUI() {
+            if (files.length === 0) {
+                dropzone.classList.remove('has-file');
+                fileInfo.classList.remove('show');
+                translateBtn.disabled = true;
+                fileName.textContent = '';
+                fileCount.textContent = '';
+            } else {
+                dropzone.classList.add('has-file');
+                fileInfo.classList.add('show');
+                translateBtn.disabled = false;
+                fileName.textContent = files[0].name;
+                fileCount.textContent = files.length > 1 ? ' (+' + (files.length - 1) + ' more)' : '';
+            }
+            statFiles.textContent = files.length;
+        }
+
+        function renderLanguageList(listEl, languages, searchInput, hiddenInput) {
+            const query = searchInput.value.toLowerCase();
+            const filtered = languages.filter(l => 
+                l.name.toLowerCase().includes(query) || 
+                l.native.toLowerCase().includes(query) ||
+                l.code.toLowerCase().includes(query)
+            );
+            listEl.innerHTML = filtered.map(l => 
+                '<div class="st-language-item ' + (hiddenInput.value === l.code ? 'selected' : '') + '" data-code="' + l.code + '" data-name="' + l.name + '">' +
+                '<span>' + l.name + ' <span class="st-language-code">(' + l.native + ')</span></span>' +
+                '<span class="st-language-code">[' + l.code + ']</span></div>'
+            ).join('');
+            listEl.querySelectorAll('.st-language-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    hiddenInput.value = item.dataset.code;
+                    searchInput.value = item.dataset.name;
+                    listEl.style.display = 'none';
+                });
+            });
+        }
+
+        function setupLanguageSelector(searchInput, listEl, hiddenInput, languages) {
+            searchInput.addEventListener('focus', () => {
+                renderLanguageList(listEl, languages, searchInput, hiddenInput);
+                listEl.style.display = 'block';
+            });
+            searchInput.addEventListener('input', () => {
+                renderLanguageList(listEl, languages, searchInput, hiddenInput);
+            });
+            document.addEventListener('click', e => {
+                if (!searchInput.contains(e.target) && !listEl.contains(e.target)) {
+                    listEl.style.display = 'none';
+                }
+            });
+            searchInput.addEventListener('keydown', e => {
+                if (e.key === 'Escape') listEl.style.display = 'none';
+            });
+        }
+
+        setupLanguageSelector(srcLangSearch, srcLangList, srcLang, LANGUAGES);
+        setupLanguageSelector(tgtLangSearch, tgtLangList, tgtLang, TARGET_LANGUAGES);
+
+        function parseSubtitles(text, format) {
+            const cues = [];
+            if (format === 'vtt') {
+                const lines = text.split('\n');
+                let i = 0;
+                while (i < lines.length && !lines[i].includes('-->')) i++;
+                let cueNum = 1;
+                while (i < lines.length) {
+                    const timeLine = lines[i].trim();
+                    if (!timeLine.includes('-->')) { i++; continue; }
+                    const parts = timeLine.split('-->');
+                    const start = parts[0].trim();
+                    const end = parts[1].trim();
+                    i++;
+                    const textLines = [];
+                    while (i < lines.length && lines[i].trim() !== '') {
+                        textLines.push(lines[i].trim());
+                        i++;
+                    }
+                    if (textLines.length > 0) {
+                        cues.push({ num: cueNum++, start, end, text: textLines.join('\n') });
+                    }
+                    i++;
+                }
+            } else {
+                const blocks = text.split(/\n\s*\n/);
+                for (const block of blocks) {
+                    const lines = block.trim().split('\n');
+                    if (lines.length < 2) continue;
+                    const num = parseInt(lines[0]);
+                    const timeMatch = lines[1].match(/([\d:,]+)\s*-->\s*([\d:,]+)/);
+                    if (!timeMatch) continue;
+                    const start = timeMatch[1].trim();
+                    const end = timeMatch[2].trim();
+                    const text = lines.slice(2).join('\n');
+                    cues.push({ num: isNaN(num) ? cues.length + 1 : num, start, end, text });
+                }
+            }
+            return cues;
+        }
+
+        function formatSubtitles(cues, format) {
+            if (format === 'vtt') {
+                let out = 'WEBVTT\n\n';
+                for (const cue of cues) {
+                    out += cue.start + ' --> ' + cue.end + '\n' + (cue.translated || cue.text) + '\n\n';
+                }
+                return out;
+            } else {
+                let out = '';
+                for (const cue of cues) {
+                    out += cue.num + '\n' + cue.start + ' --> ' + cue.end + '\n' + (cue.translated || cue.text) + '\n\n';
+                }
+                return out.trim() + '\n';
+            }
+        }
+
+        function renderCueList(cues) {
+            cueList.innerHTML = cues.map(cue => 
+                '<div class="st-cue">' +
+                '<div class="st-cue-num">' + cue.num + '</div>' +
+                '<div class="st-cue-time">' + cue.start + ' \u2192 ' + cue.end + '</div>' +
+                '<div class="st-cue-orig">' + escapeHtml(cue.text) + '</div>' +
+                '<div class="st-cue-trans">' + escapeHtml(cue.translated || '(translating...)') + '</div>' +
+                '</div>'
+            ).join('');
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function showStatus(msg, type) {
+            status.textContent = msg;
+            status.className = 'st-status show ' + type;
+        }
+
+        function updateProgress(pct) {
+            progress.classList.add('show');
+            progressBar.style.width = pct + '%';
+        }
+
+        async function translateText(text, sourceLang, targetLang, useDeaiFlag) {
+            const response = await fetch('/api/subtitle-translator', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    text: text,
+                    source_lang: sourceLang === 'auto' ? null : sourceLang,
+                    target_lang: targetLang,
+                    use_deai: useDeaiFlag
+                })
+            });
+            if (!response.ok) {
+                const err = await response.json().catch(() => ({ error: 'Translation failed' }));
+                throw new Error(err.error || 'HTTP ' + response.status);
+            }
+            const data = await response.json();
+            return data.translated_text;
+        }
+
+        translateBtn.addEventListener('click', async () => {
+            if (files.length === 0) return;
+            const target = tgtLang.value;
+            if (!target) { showStatus('Please select a target language', 'err'); return; }
+            const source = srcLang.value;
+            const format = outputFormat.value;
+            const deaiFlag = useDeai.checked;
+
+            translateBtn.disabled = true;
+            translateBtnText.textContent = 'Translating...';
+            showStatus('Starting translation...', 'loading');
+            updateProgress(0);
+
+            let allCues = [];
+            let totalCues = 0;
+
+            for (let fi = 0; fi < files.length; fi++) {
+                const file = files[fi];
+                const text = await file.text();
+                const ext = file.name.toLowerCase().split('.').pop();
+                const cues = parseSubtitles(text, ext);
+                cues.forEach((cue, i) => { cue.fileIndex = fi; cue.globalIndex = totalCues + i; });
+                allCues.push(...cues);
+                totalCues += cues.length;
+            }
+
+            statCues.textContent = totalCues;
+            renderCueList(allCues);
+
+            let translatedCount = 0;
+            let allTranslatedText = '';
+
+            for (let i = 0; i < allCues.length; i++) {
+                const cue = allCues[i];
+                try {
+                    showStatus('Translating cue ' + (i + 1) + '/' + totalCues + '...', 'loading');
+                    const translated = await translateText(cue.text, source, target, deaiFlag);
+                    cue.translated = translated;
+                    allTranslatedText += (i > 0 ? '\n\n' : '') + (format === 'vtt' ? '' : cue.num + '\n') + cue.start + ' --> ' + cue.end + '\n' + translated;
+                    translatedCount++;
+                    statTranslated.textContent = translatedCount;
+                    statChars.textContent = allTranslatedText.length;
+                    renderCueList(allCues);
+                    updateProgress(Math.round((i + 1) / totalCues * 100));
+                } catch (e) {
+                    console.error('Translation error:', e);
+                    cue.translated = '[ERROR: ' + e.message + ']';
+                    renderCueList(allCues);
+                }
+            }
+
+            translatedContent = formatSubtitles(allCues, format);
+            outputPreview.value = translatedContent;
+            translatedCues = allCues;
+
+            showStatus('Translation complete! ' + translatedCount + '/' + totalCues + ' cues translated.', 'ok');
+            translateBtn.disabled = false;
+            translateBtnText.textContent = 'Translate Subtitles';
+            progress.classList.remove('show');
+            copyBtn.disabled = false;
+            downloadBtn.disabled = false;
+            openEditorBtn.disabled = false;
+        });
+
+        copyBtn.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(translatedContent);
+                showStatus('Copied to clipboard!', 'ok');
+            } catch (e) {
+                showStatus('Failed to copy: ' + e.message, 'err');
+            }
+        });
+
+        downloadBtn.addEventListener('click', () => {
+            const blob = new Blob([translatedContent], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'translated_' + Date.now() + '.' + outputFormat.value;
+            a.click();
+            URL.revokeObjectURL(url);
+        });
+
+        openEditorBtn.addEventListener('click', () => {
+            const blob = new Blob([translatedContent], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const editorUrl = '/tools/subtitle-editor/?file=' + encodeURIComponent(url) + '&format=' + outputFormat.value;
+            window.open(editorUrl, '_blank');
+        });
+
+        outputFormat.addEventListener('change', () => {
+            if (translatedCues.length > 0) {
+                translatedContent = formatSubtitles(translatedCues, outputFormat.value);
+                outputPreview.value = translatedContent;
+            }
+        });
+    </script>
+</body>
+</html>

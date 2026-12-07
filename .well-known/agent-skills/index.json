@@ -3,7 +3,7 @@
   "description": "Free collection of browser-based developer tools. No signup, no tracking, all client-side.",
   "version": "1.0.0",
   "homepage": "https://tools.scoreroute.com/",
-  "tool_count": 413,
+  "tool_count": 414,
   "categories": [
     "ai-language",
     "calculators",
@@ -2911,6 +2911,13 @@
       "category": "media",
       "markdown_url": "https://tools.scoreroute.com/tools/psd-to-png/.md",
       "description": "Free online PSD to PNG/JPG converter. Convert Photoshop files to PNG or JPG in browser. No upload, 100% private, no s..."
+    },
+    {
+      "name": "Subtitle Translator - Free AI SRT/VTT Translation",
+      "url": "https://tools.scoreroute.com/tools/subtitle-translator/",
+      "category": "media",
+      "markdown_url": "https://tools.scoreroute.com/tools/subtitle-translator/.md",
+      "description": "Free AI subtitle translator. Translate SRT and VTT subtitle files to 50+ languages while preserving timestamps. No si..."
     }
   ],
   "skills": [
@@ -5804,6 +5811,13 @@
       "category": "media",
       "markdown_url": "https://tools.scoreroute.com/tools/psd-to-png/.md",
       "description": "Free online PSD to PNG/JPG converter. Convert Photoshop files to PNG or JPG in browser. No upload, 100% private, no s..."
+    },
+    {
+      "name": "Subtitle Translator - Free AI SRT/VTT Translation",
+      "url": "https://tools.scoreroute.com/tools/subtitle-translator/",
+      "category": "media",
+      "markdown_url": "https://tools.scoreroute.com/tools/subtitle-translator/.md",
+      "description": "Free AI subtitle translator. Translate SRT and VTT subtitle files to 50+ languages while preserving timestamps. No si..."
     }
   ]
 }
