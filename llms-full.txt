@@ -1,6 +1,6 @@
 # DevTools Hub - Full Catalog
 
-> Complete catalog of 413 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
+> Complete catalog of 414 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
 
 ## Site Information
 
@@ -8,9 +8,9 @@
 - URL: https://tools.scoreroute.com/
 - Owner: BAOMING
 - Host: Cloudflare Pages
-- Total tools: 413
+- Total tools: 414
 - Categories: 11
-- Last updated: 2026-12-06
+- Last updated: 2026-12-07
 - License: Free to use, no signup, no tracking, 100% client-side
 
 ## Code Formatters (14 tools)
@@ -1469,7 +1469,7 @@ Free online date format converter. Convert between ISO, US, EU, Chinese, RFC2822
 
 Free JSON to Code converter. Generate TypeScript, Go, Rust, Java, Python, C#, Swift, Kotlin, Dart types from JSON. Deterministic output, no hallucination.
 
-## Media Tools (78 tools)
+## Media Tools (79 tools)
 
 Browse all: [Media Tools](https://tools.scoreroute.com/tools/media/.md)
 
@@ -2174,6 +2174,15 @@ Free AI watermark remover. Remove text, logos, date stamps, and full-screen wate
 - Tags: psd, png, jpg, converter, photoshop, convert, transparency, layers
 
 Free online PSD to PNG/JPG converter. Convert Photoshop files to PNG or JPG in browser. No upload, 100% private, no signup.
+
+### Subtitle Translator - Free AI SRT/VTT Translation
+
+- URL: https://tools.scoreroute.com/tools/subtitle-translator/
+- Markdown: https://tools.scoreroute.com/tools/subtitle-translator/.md
+- Category: Media Tools
+- Tags: subtitle, translator, srt, vtt, translate, translation, languages, free
+
+Free AI subtitle translator. Translate SRT and VTT subtitle files to 50+ languages while preserving timestamps. No signup, no limits.
 
 ## Network Tools (27 tools)
 
@@ -3776,7 +3785,7 @@ Free AI text checker with real detector scores. Humanize text to bypass GPTZero,
 
 ## Pages
 
-- [Homepage](https://tools.scoreroute.com/): Browse all 413 tools
+- [Homepage](https://tools.scoreroute.com/): Browse all 414 tools
 - [About](https://tools.scoreroute.com/about/): Mission, technology stack, contact
 - [Privacy Policy](https://tools.scoreroute.com/privacy/): No tracking, no personal data collection
 - [Contact](https://tools.scoreroute.com/contact/): Report a bug, request a tool, or send feedback
