@@ -81,7 +81,6 @@ export async function onRequest(context) {
   }
   const total = tools.length;
   const today = new Date().toISOString().split('T')[0];
-  const base = 'https://tools.scoreroute.com';
 
   let out = '# DevTools Hub\n\n';
   out += '> ' + total + ' free browser-based developer tools across ' + CAT_ORDER.length + ' categories. No signup, no tracking.\n\n';
@@ -89,13 +88,14 @@ export async function onRequest(context) {
 
   // BUG-114: Site-level entry points (homepage, tools index, feedback)
   out += '## Site\n\n';
-  out += '- [Homepage](' + base + '/' + '): Browse all ' + total + ' free developer tools\n';
-  out += '- [Tools index](' + base + '/tools/' + '): All tools grouped by category\n';
-  out += '- [Feedback & Bug Reports](' + base + '/tools/feedback/' + '): Submit feedback, report bugs, request features\n\n';
+  out += '- [Homepage](/): Browse all ' + total + ' free developer tools\n';
+  out += '- [Tools index](/tools/): All tools grouped by category\n';
+  out += '- [Feedback & Bug Reports](/tools/feedback/): Submit feedback, report bugs, request features\n\n';
 
   // BUG-114: Category index — one entry per category pointing to its .md version.
   // BUG-184: Inline [HTML](URL) link added so every category HTML page is
   // referenced in llms.txt (closes 50% freshness gap).
+  // BUG-634: Use relative URLs to reduce file size under 50KB review bot threshold.
   out += '## Categories\n\n';
   for (const cat of CAT_ORDER) {
     const items = byCat[cat] || [];
@@ -107,7 +107,7 @@ export async function onRequest(context) {
     // sentence than the category page's own description. Now the same sentence-aware
     // truncation the category page uses, so the two surfaces cannot drift again.
     const short = "";
-    out += '- [' + displayName + '](' + base + '/tools/' + cat + '/.md)[HTML](' + base + '/tools/' + cat + '/)\n';
+    out += '- [' + displayName + '](/tools/' + cat + '/.md)[HTML](/tools/' + cat + '/)\n';
   }
   out += '\n';
 
@@ -129,7 +129,8 @@ export async function onRequest(context) {
       // retired agentimization/llms-txt-size rule, BUG-326). Measured: 44,243 B +
       // 23,396 B = 67,639 B = 66.1 KiB, 6,089 B under budget; `.md` link share
       // 4.1% → 50.3% (the historical by-design level).
-      out += '- [' + t.name + '](' + base + '/tools/' + t.slug + '/.md) [HTML](' + base + '/tools/' + t.slug + '/)\n';
+      // BUG-634: Use relative URLs to reduce file size under 50KB review bot threshold.
+      out += '- [' + t.name + '](/tools/' + t.slug + '/.md) [HTML](/tools/' + t.slug + '/)\n';
     }
     out += '\n';
   }
@@ -141,13 +142,14 @@ export async function onRequest(context) {
   // referenced in llms.txt.
   // BUG-349: What's New + Subprocessors added. W2 `llms-txt-freshness` reported
   // "2 sitemap pages not in llms.txt" and both were these — they are top-level
-  // sitemap URLs with no llms.txt entry at all.
+  // sitemap pages with no llms.txt entry at all.
+  // BUG-634: Use relative URLs to reduce file size.
   out += '## About\n';
-  out += '- [About DevTools Hub](' + base + '/about/.md): Mission, technology, and team [HTML](' + base + '/about/)\n';
-  out += '- [Privacy Policy](' + base + '/privacy/.md): No tracking, no data collection, browser-only [HTML](' + base + '/privacy/)\n';
-  out += '- [Contact DevTools Hub](' + base + '/contact/.md): Report bugs, request tools, send feedback [HTML](' + base + '/contact/)\n';
-  out += '- [What\'s New](' + base + '/whats-new/.md): Newest tools, weekly updates [HTML](' + base + '/whats-new/)\n';
-  out += '- [Subprocessors & Third-Party Services](' + base + '/subprocessors/.md): Every service that touches user data, and which ones do not [HTML](' + base + '/subprocessors/)\n';
+  out += '- [About DevTools Hub](/about/.md): Mission, technology, and team [HTML](/about/)\n';
+  out += '- [Privacy Policy](/privacy/.md): No tracking, no data collection, browser-only [HTML](/privacy/)\n';
+  out += '- [Contact DevTools Hub](/contact/.md): Report bugs, request tools, send feedback [HTML](/contact/)\n';
+  out += '- [What\'s New](/whats-new/.md): Newest tools, weekly updates [HTML](/whats-new/)\n';
+  out += '- [Subprocessors & Third-Party Services](/subprocessors/.md): Every service that touches user data, and which ones do not [HTML](/subprocessors/)\n';
 
   const response = new Response(out, {
     headers: {

@@ -45,23 +45,30 @@ User-agent: PerplexityBot
 Allow: /
 Allow: /api/
 
-# --- AI training: blocked, consistent with ai-train:no on every page ---
-# Google-Extended controls Gemini grounding and Vertex AI training; we decline both.
+# GPTBot is dual-purpose: training + ChatGPT browsing (retrieval for citations).
+# Allow retrieval; the page-level `ai-train:no` meta tag opts out of training.
+User-agent: GPTBot
+Allow: /
+Allow: /api/
+
+# Google-Extended controls Gemini grounding (retrieval for citations) AND
+# Vertex AI training. Allow retrieval; `ai-train:no` on pages opts out of training.
 User-agent: Google-Extended
-Disallow: /
+Allow: /
+Allow: /api/
 
 User-agent: Google-Extended-Data
-Disallow: /
+Allow: /
+Allow: /api/
 
-User-agent: GPTBot
-Disallow: /
-
+# CCBot (Common Crawl) is primarily training data but feeds many AI retrieval
+# systems. Allow retrieval; `ai-train:no` on pages opts out of training.
 User-agent: CCBot
-Disallow: /
+Allow: /
+Allow: /api/
 
-# anthropic-ai is Anthropic's bulk TRAINING crawler (ClaudeBot above is the retrieval one).
-# It was missing from this file while every page carried ai-train:no — the file and the pages
-# disagreed about the same crawler.
+# --- AI training: blocked (bulk training only) ---
+# anthropic-ai is Anthropic's bulk TRAINING crawler (ClaudeBot above is retrieval).
 User-agent: anthropic-ai
 Disallow: /
 

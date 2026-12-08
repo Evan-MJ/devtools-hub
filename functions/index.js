@@ -375,7 +375,7 @@ export async function onRequest(context) {
     '<link rel="stylesheet" href="/home.css">' + nl +
     '<link rel="stylesheet" href="/styles.css">' + nl +
     '<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1, ai-train:no, ai-input:no">' + nl +
-    '<title>DevTools Hub - ' + totalCount + '+ Free Online Developer Tools</title>' + nl +
+    '<title>DevTools Hub - Free Online Developer Tools | JSON Formatter, Image Compressor, QR Generator, AI Chat</title>' + nl +
     // BUG-172: trimmed to ≤155 chars while preserving 3 probe phrases ("free online developer tools", "JSON formatter online", "image compressor free") for SquirrelScan AI-citability (was 174/158 — Warning 1/17 `core/meta-description`)
     // BUG-571: stronger CTA in meta description per content quality feedback
     // BUG-579: meta description ≤160 chars (was 166)
@@ -392,12 +392,12 @@ export async function onRequest(context) {
     // `Accept: text/markdown` both return the same 200 text/markdown body) — it was only
     // undiscoverable from the HTML.
     '<link rel="alternate" type="text/markdown" href="https://tools.scoreroute.com/.md">' + nl +
-    '<meta property="og:title" content="DevTools Hub - ' + totalCount + '+ Free Online Developer Tools">' + nl +
+    '<meta property="og:title" content="DevTools Hub - Free Online Developer Tools">' + nl +
     '<meta property="og:description" content="' + totalCount + '+ free browser tools: JSON formatter, image compressor, QR generator, AI chat, PDF merger & more. No signup, no upload, no tracking.">' + nl +
     '<meta property="og:url" content="https://tools.scoreroute.com/">' + nl +
     '<meta property="og:type" content="website">' + nl +
     '<meta name="twitter:card" content="summary_large_image">' + nl +
-    '<meta name="twitter:title" content="DevTools Hub - ' + totalCount + '+ Free Online Developer Tools">' + nl +
+    '<meta name="twitter:title" content="DevTools Hub - Free Online Developer Tools">' + nl +
     '<meta name="twitter:description" content="' + totalCount + '+ free browser tools: JSON formatter, image compressor, QR generator, AI chat, PDF merger & more. No signup, no upload, no tracking.">' + nl +
     '<meta name="twitter:image" content="/og-image.png">' + nl +
     '<meta name="twitter:url" content="https://tools.scoreroute.com/">' + nl +
@@ -548,8 +548,8 @@ export async function onRequest(context) {
     '<div class="nav-swipe-hint" id="nav-swipe-hint" hidden>Swipe left to see more categories →</div>' + nl;
 
   const main = nl +     '<header class="site-header"><div class="container">' + nl +
-    '<h1><a href="/">DevTools Hub - ' + totalCount + '+ Free Online Developer Tools</a></h1>' + nl +
-    '<p class="subtitle">' + totalCount + '+ free developer tools &middot; no signup &middot; runs in your browser</p>' + nl +
+    '<h1><a href="/">DevTools Hub - Free Online Developer Tools</a></h1>' + nl +
+    '<p class="subtitle">Hundreds of browser-based utilities &middot; no signup &middot; runs in your browser</p>' + nl +
     '<nav class="top-nav"><a href="/about/">About</a> <a href="/privacy/">Privacy</a> <a href="/subprocessors/">Subprocessors</a> <a href="/sitemap.xml">Sitemap</a> <a href="/tools/feedback/">Feedback</a></nav>' + nl +
     '</div></header>' + nl +
     catNavHtml +
