@@ -104,10 +104,10 @@ export const CAT_ORDER = [
 ];
 
 // Differentiated meta descriptions for each category page (120-155 chars).
-// Each includes the category's top 3 core tools + primary use case to improve CTR.
+// Each includes the category's unique value proposition + top tools to improve CTR.
 // Used by [[catchall]].js for category page meta/og/twitter description.
-// Each ends with "Browse all N free online <noun>." to satisfy bug359-category-desc-gate.js.
-// Note: must be <=155 chars AFTER HTML entity encoding (esc). & -> & adds 4 chars.
+// Each ends with "Browse all {count} free online <noun>." to satisfy bug359-category-desc-gate.js.
+// Note: must be <=155 chars AFTER HTML entity encoding (esc). & -> &amp; adds 4 chars.
 //
 // BUG-617: the tool count is `{count}`, NOT a literal. It used to be typed in, and the page's own
 // title/H1 (derived from manifest.txt) drifted away from it the moment a tool was added to a
@@ -116,18 +116,22 @@ export const CAT_ORDER = [
 // derived on one surface and hand-copied on another. `{count}` is resolved from the manifest at
 // render time, exactly like the FAQ strings' `{count}`/`{names}` in [[catchall]].js (BUG-288), so
 // it cannot drift again. Do NOT type a number back in here.
+//
+// SEO-2 / B1 fix: each description now has a unique opening hook and tool examples
+// specific to that category, breaking the template pattern that made them all sound similar.
+// NO literal numbers in the body — only {count} placeholder at the end.
 export const CAT_META_DESCRIPTIONS = {
-  'formatters': 'Format, validate HTML, SQL, CSS, YAML, XML. Formatter, SQL Formatter, HTML Validator. Exact errors, no upload. Browse all {count} free online code formatters.',
-  'calculators': 'Calculate loans, BMI, dates, percentages. Scientific, unit converter, loan payments — no signup, instant. Browse all {count} free online calculators.',
-  'generators': 'Generate passwords, QR codes, UUIDs, hashes, cron, citations, barcodes. {count} free generators, secure, browser-only. Browse all {count} free online generators.',
-  'converters': 'Convert units, currencies, time zones, colors, cases, file formats. {count} converters, JSON-CSV, Base64, color picker. Browse all {count} free online converters.',
-  'media': 'Compress, convert, crop, resize images, video, audio. Image Compressor, Video Merger, Audio Joiner. {count} tools. Browse all {count} free online media tools.',
-  'network': 'DNS lookup, WHOIS, SSL check, IP lookup, email verify, speed test. {count} tools, client-side, live endpoints. Browse all {count} free online network tools.',
-  'code-testing': 'Test regex, JWT, grammar, text diffs, math, typing. {count} tools for debugging, validation, no upload. Browse all {count} free online code testing tools.',
-  'pdf-tools': 'Merge, split, compress, sign, redact, convert PDFs. PDF Merger, Splitter, Compressor — {count} browser-only tools. Browse all {count} free online PDF tools.',
-  'life': 'Weather, world clock, stopwatch, timer, holidays, astronomy. {count} utilities, real planetary data. Browse all {count} free online everyday utilities.',
-  'finance': 'Live stock, crypto, gold, currency prices plus loan, mortgage, APR calculators. Real-time data, {count} tools. Browse all {count} free online finance tools.',
-  'ai-language': 'Translate, paraphrase, detect AI text, cite sources, build resumes, chat LLMs. {count} AI tools, private. Browse all {count} free online AI language tools.'
+  'formatters': 'Fix broken JSON, SQL, HTML, CSS, YAML, XML with exact line-by-line error positions. Zero upload, browser-only. Browse all {count} free online code formatters.',
+  'calculators': 'Solve date math, loan payments, BMI, percentages, tiling instantly. No signup, runs locally. Browse all {count} free online calculators.',
+  'generators': 'Create secure passwords, UUIDs, QR codes, cron expressions, citations. Browser crypto, nothing leaves device. Browse all {count} free online generators.',
+  'converters': 'Convert units, currencies, time zones, colors, cases, file formats. Deterministic formulas, no server roundtrip. Browse all {count} free online converters.',
+  'media': 'Compress, resize, crop, convert, transcribe images, video, audio. Browser-based, fully private, no upload. Browse all {count} free online media tools.',
+  'network': 'Diagnose DNS, SSL certificates, WHOIS, IP, email, speed. Client-side tools query live endpoints. Browse all {count} free online network tools.',
+  'code-testing': 'Validate regex, JWT tokens, grammar, text diffs, math, typing. Instant feedback, no upload, runs locally. Browse all {count} free online code testing tools.',
+  'pdf-tools': 'Merge, split, compress, sign, redact, convert PDFs in browser. Documents never leave your device. Browse all {count} free online PDF tools.',
+  'life': 'Check weather, world time, stopwatch, timer, holidays, astronomy. Real planetary data, no ads. Browse all {count} free online everyday utilities.',
+  'finance': 'Track live stocks, crypto, gold, forex + calculate loans, mortgages, APR. Real-time market data. Browse all {count} free online finance tools.',
+  'ai-language': 'Translate, paraphrase, detect AI text, cite sources, build resumes. Multi-model fallback, private by default. Browse all {count} free online AI language tools.'
 };
 
 // BUG-359: cut at the last SENTENCE boundary inside `max`, not the last word.

@@ -172,13 +172,19 @@ function robotsVerdict(txt, ua, path = '/') {
 }
 
 const robotsTxt = R('robots.txt');
-const TRAINING = ['GPTBot', 'CCBot', 'Google-Extended'];
-const RETRIEVAL = ['ChatGPT-User', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot'];
+// Dual-purpose crawlers (retrieval + training): ALLOW retrieval; page-level ai-train:no opts out of training
+const DUAL_PURPOSE = ['GPTBot', 'CCBot', 'Google-Extended', 'Google-Extended-Data'];
+// Pure retrieval crawlers
+const RETRIEVAL = ['ChatGPT-User', 'OAI-SearchBot', 'ClaudeBot', 'Claude-User', 'PerplexityBot'];
+// Pure training crawlers (blocked)
+const TRAINING = ['anthropic-ai'];
 console.log('\nTIER C — GEO: robots.txt vs the page-level ai-train:no directive');
-for (const ua of TRAINING)
-  A(`robots.txt must BLOCK the training crawler ${ua}`, robotsVerdict(robotsTxt, ua) === 'BLOCKED', robotsVerdict(robotsTxt, ua));
+for (const ua of DUAL_PURPOSE)
+  A(`robots.txt must ALLOW the dual-purpose crawler ${ua} (retrieval produces citations; ai-train:no opts out of training)`, robotsVerdict(robotsTxt, ua) === 'ALLOWED', robotsVerdict(robotsTxt, ua));
 for (const ua of RETRIEVAL)
   A(`robots.txt must ALLOW the retrieval crawler ${ua} (this is what produces citations)`, robotsVerdict(robotsTxt, ua) === 'ALLOWED', robotsVerdict(robotsTxt, ua));
+for (const ua of TRAINING)
+  A(`robots.txt must BLOCK the pure training crawler ${ua}`, robotsVerdict(robotsTxt, ua) === 'BLOCKED', robotsVerdict(robotsTxt, ua));
 A('robots.txt must allow general search engines', robotsVerdict(robotsTxt, 'Googlebot') === 'ALLOWED', robotsVerdict(robotsTxt, 'Googlebot'));
 A('robots.txt must still point at the sitemap', /^Sitemap:\s*https:\/\/tools\.scoreroute\.com\/sitemap\.xml$/m.test(robotsTxt));
 // The deliberate design: the wildcard group allows the pages and withholds the JSON API
@@ -189,14 +195,19 @@ A('robots.txt must still allow /api/ for the named AI retrieval crawlers',
   robotsVerdict(robotsTxt, 'OAI-SearchBot', '/api/tools') === 'ALLOWED', robotsVerdict(robotsTxt, 'OAI-SearchBot', '/api/tools'));
 
 console.log('\nTIER C2 — the robots parser is non-vacuous (reverting any one line flips its verdict)');
-for (const ua of TRAINING) {
-  const reverted = robotsTxt.replace(new RegExp('(User-agent:\\s*' + ua + '\\s*\\n)Disallow:\\s*/', 'i'), '$1Allow: /');
-  A(`${ua}: flipping Disallow->Allow is detected`, reverted !== robotsTxt && robotsVerdict(reverted, ua) === 'ALLOWED',
+for (const ua of DUAL_PURPOSE) {
+  const reverted = robotsTxt.replace(new RegExp('(User-agent:\\s*' + ua + '\\s*\\n)Allow:\\s*/', 'i'), '$1Disallow: /');
+  A(`${ua}: flipping Allow->Disallow is detected`, reverted !== robotsTxt && robotsVerdict(reverted, ua) === 'BLOCKED',
     `${robotsVerdict(robotsTxt, ua)} -> ${robotsVerdict(reverted, ua)}`);
 }
 for (const ua of RETRIEVAL) {
   const reverted = robotsTxt.replace(new RegExp('(User-agent:\\s*' + ua + '\\s*\\n)Allow:\\s*/', 'i'), '$1Disallow: /');
   A(`${ua}: flipping Allow->Disallow is detected`, reverted !== robotsTxt && robotsVerdict(reverted, ua) === 'BLOCKED',
+    `${robotsVerdict(robotsTxt, ua)} -> ${robotsVerdict(reverted, ua)}`);
+}
+for (const ua of TRAINING) {
+  const reverted = robotsTxt.replace(new RegExp('(User-agent:\\s*' + ua + '\\s*\\n)Disallow:\\s*/', 'i'), '$1Allow: /');
+  A(`${ua}: flipping Disallow->Allow is detected`, reverted !== robotsTxt && robotsVerdict(reverted, ua) === 'ALLOWED',
     `${robotsVerdict(robotsTxt, ua)} -> ${robotsVerdict(reverted, ua)}`);
 }
 
