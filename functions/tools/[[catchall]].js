@@ -55,10 +55,12 @@ import { parseManifest } from '../../libs/manifest.js';
       ['sql-formatter', 'SQL Formatter'],
       ' for a dump that arrived on one line, and the ',
       ['json-diff', 'JSON Diff'],
-      ' when you need to know what actually changed between two payloads rather than just how they are spaced, and when the artifact you actually need is a compressed or converted file rather than formatted text, the Media Tools category answers it — for example ',
-      ['image-compressor', 'free image compressor'],
+      ' when you need to know what actually changed between two payloads rather than just how they are spaced, and when the artifact you actually need is a compressed or converted file rather than formatted text, the ',
+      ['category:media', 'Media Tools'],
+      ' category answers it — for example ',
+      ['image-compressor', 'Image Compressor'],
       ' for oversized assets, or ',
-      ['audio-joiner', 'audio joiner'],
+      ['audio-joiner', 'Audio Joiner'],
       ' for recordings that arrived in pieces.'
     ],
     'calculators': [
@@ -70,10 +72,14 @@ import { parseManifest } from '../../libs/manifest.js';
       ['tile-calculator', 'Tile Calculator'],
       ' and ',
       ['paint-calculator', 'Paint Calculator'],
-      ' turn a room measurement into an order of materials instead of a guess, and when the job is not arithmetic at all — a payload that needs reformatting rather than a number, or an image that needs to weigh less rather than be measured — ',
-      ['json-formatter', 'Code Formatters category\'s json formatter online'],
+      ' turn a room measurement into an order of materials instead of a guess, and when the job is not arithmetic at all — a payload that needs reformatting rather than a number, or an image that needs to weigh less rather than be measured — the ',
+      ['category:formatters', 'Code Formatters'],
       ' and ',
-      ['image-compressor', 'Media Tools category\'s image compressor'],
+      ['category:media', 'Media Tools'],
+      ' categories answer it — for example ',
+      ['json-formatter', 'JSON Formatter'],
+      ' and ',
+      ['image-compressor', 'Image Compressor'],
       ' are the two pages those jobs belong to.'
     ],
     'generators': [
@@ -85,10 +91,14 @@ import { parseManifest } from '../../libs/manifest.js';
       ['cron-generator', 'Cron Generator'],
       ' explains what each of the five fields does, and the ',
       ['css-grid-generator', 'CSS Grid Generator'],
-      ' writes the rule as you move the controls, and when the need is actually a formatted or compressed artifact rather than a generated value, the Code Formatters and Media Tools categories answer it — for example ',
-      ['json-formatter', 'json formatter online'],
+      ' writes the rule as you move the controls, and when the need is actually a formatted or compressed artifact rather than a generated value, the ',
+      ['category:formatters', 'Code Formatters'],
+      ' and ',
+      ['category:media', 'Media Tools'],
+      ' categories answer it — for example ',
+      ['json-formatter', 'JSON Formatter'],
       ' for API payloads and config files, or ',
-      ['image-compressor', 'free image compressor'],
+      ['image-compressor', 'Image Compressor'],
       ' for oversized assets.'
     ],
     'converters': [
@@ -98,10 +108,14 @@ import { parseManifest } from '../../libs/manifest.js';
       ['timestamp-converter', 'Timestamp Converter'],
       ' reads Unix time in both directions including milliseconds, and the ',
       ['json-csv-converter', 'JSON to CSV Converter'],
-      ' and its siblings run both ways, so you can paste a fragment back the other direction, and when the data or the file is not here to be converted at all — a payload that needs reformatting rather than reshaping, or an image that needs to weigh less rather than change type — ',
-      ['json-formatter', 'Code Formatters category\'s json formatter online'],
+      ' and its siblings run both ways, so you can paste a fragment back the other direction, and when the data or the file is not here to be converted at all — a payload that needs reformatting rather than reshaping, or an image that needs to weigh less rather than change type — the ',
+      ['category:formatters', 'Code Formatters'],
       ' and ',
-      ['image-compressor', 'Media Tools category\'s image compressor'],
+      ['category:media', 'Media Tools'],
+      ' categories answer it — for example ',
+      ['json-formatter', 'JSON Formatter'],
+      ' and ',
+      ['image-compressor', 'Image Compressor'],
       ' are the two pages those jobs belong to.'
     ],
     'media': [
@@ -111,8 +125,10 @@ import { parseManifest } from '../../libs/manifest.js';
       ['audio-joiner', 'Audio Joiner'],
       ' merges several recordings into a single file, and the ',
       ['subtitle-editor', 'Subtitle Editor'],
-      ' reads and writes SRT and VTT. Tools that need a GPU — upscaling, background removal, restoration — say so on their own page, and those are the exception rather than the rule here, and when the file leaving this category is media but the job is structured text instead — a config dump or an API payload that arrived formatted badly — ',
-      ['json-formatter', 'Code Formatters category\'s json formatter online'],
+      ' reads and writes SRT and VTT. Tools that need a GPU — upscaling, background removal, restoration — say so on their own page, and those are the exception rather than the rule here, and when the file leaving this category is media but the job is structured text instead — a config dump or an API payload that arrived formatted badly — the ',
+      ['category:formatters', 'Code Formatters'],
+      ' category answers it — for example ',
+      ['json-formatter', 'JSON Formatter'],
       ' is where that work happens.'
     ],
     'network': [
@@ -124,10 +140,14 @@ import { parseManifest } from '../../libs/manifest.js';
       ['ssl-checker', 'SSL Certificate Checker'],
       ' shows the full chain and the expiry date, and the ',
       ['ping-test', 'Ping Test'],
-      ' separates latency from jitter and loss so you know whether a slow request is a long path or a congested one, and when the fault you are chasing turns out to be a file rather than a link — a payload that arrived formatted badly, or an image too heavy to upload — ',
-      ['json-formatter', 'Code Formatters category\'s json formatter online'],
+      ' separates latency from jitter and loss so you know whether a slow request is a long path or a congested one, and when the fault you are chasing turns out to be a file rather than a link — a payload that arrived formatted badly, or an image too heavy to upload — the ',
+      ['category:formatters', 'Code Formatters'],
       ' and ',
-      ['image-compressor', 'Media Tools category\'s image compressor'],
+      ['category:media', 'Media Tools'],
+      ' categories answer it — for example ',
+      ['json-formatter', 'JSON Formatter'],
+      ' and ',
+      ['image-compressor', 'Image Compressor'],
       ' are two of the developer tools that answer that job.'
     ],
     'code-testing': [
@@ -139,10 +159,14 @@ import { parseManifest } from '../../libs/manifest.js';
       ['jwt-decoder', 'JWT Decoder'],
       ' shows header and payload separately so a signing fault is distinguishable from a bad claim, and the ',
       ['online-code-runner', 'Online Code Runner'],
-      ' executes Python, JavaScript and HTML so you can check a snippet before it reaches your codebase, and when the thing you pasted turns out to be a payload that needs reformatting rather than testing, or an image that has to weigh less before it can be sent anywhere, ',
-      ['json-formatter', 'Code Formatters category\'s json formatter online'],
+      ' executes Python, JavaScript and HTML so you can check a snippet before it reaches your codebase, and when the thing you pasted turns out to be a payload that needs reformatting rather than testing, or an image that has to weigh less before it can be sent anywhere, the ',
+      ['category:formatters', 'Code Formatters'],
       ' and ',
-      ['image-compressor', 'Media Tools category\'s image compressor'],
+      ['category:media', 'Media Tools'],
+      ' categories cover those jobs — for example ',
+      ['json-formatter', 'JSON Formatter'],
+      ' and ',
+      ['image-compressor', 'Image Compressor'],
       ' are two of the developer tools that cover those jobs.'
     ],
     'pdf-tools': [
@@ -154,10 +178,14 @@ import { parseManifest } from '../../libs/manifest.js';
       ['pdf-redactor', 'PDF Redactor'],
       ' is built to remove content rather than draw a box over it, and the ',
       ['pdf-accessibility-checker', 'PDF Accessibility Checker'],
-      ' reports the PDF/UA and WCAG problems that make a file unusable with a screen reader, and when the file you were handed is not a PDF at all — a payload that needs reformatting, or an image that has to weigh less before it is sent — ',
-      ['json-formatter', 'Code Formatters category\'s json formatter online'],
+      ' reports the PDF/UA and WCAG problems that make a file unusable with a screen reader, and when the file you were handed is not a PDF at all — a payload that needs reformatting, or an image that has to weigh less before it is sent — the ',
+      ['category:formatters', 'Code Formatters'],
       ' and ',
-      ['image-compressor', 'Media Tools category\'s image compressor'],
+      ['category:media', 'Media Tools'],
+      ' categories cover those jobs — for example ',
+      ['json-formatter', 'JSON Formatter'],
+      ' and ',
+      ['image-compressor', 'Image Compressor'],
       ' are two of the developer tools that cover those jobs.'
     ],
     'life': [
@@ -171,10 +199,14 @@ import { parseManifest } from '../../libs/manifest.js';
       ['mouse-tester', 'Mouse Tester'],
       ' find dead keys and failing buttons, and the ',
       ['weather-forecast', 'Weather Forecast'],
-      ' gives a seven-day outlook you can chart, and none of this needs a server; when the task that follows is a file rather than a device — a payload that arrived formatted badly, or an image too heavy to upload — ',
-      ['json-formatter', 'Code Formatters category\'s json formatter online'],
+      ' gives a seven-day outlook you can chart, and none of this needs a server; when the task that follows is a file rather than a device — a payload that arrived formatted badly, or an image too heavy to upload — the ',
+      ['category:formatters', 'Code Formatters'],
       ' and ',
-      ['image-compressor', 'Media Tools category\'s image compressor'],
+      ['category:media', 'Media Tools'],
+      ' categories cover those jobs — for example ',
+      ['json-formatter', 'JSON Formatter'],
+      ' and ',
+      ['image-compressor', 'Image Compressor'],
       ' are two of the developer tools for that.'
     ],
     'finance': [
@@ -184,10 +216,14 @@ import { parseManifest } from '../../libs/manifest.js';
       ['loan-calculator', 'Loan Calculator'],
       ' build a full amortisation schedule including PMI, tax and insurance, so an extra monthly payment can be weighed against a shorter term, and the ',
       ['compound-interest-calculator', 'Compound Interest Calculator'],
-      ' shows what a fixed monthly contribution becomes over decades. Live quotes are indicative and can lag the market by a few seconds, and when the figure you are checking has to travel inside a document — a payload that arrived formatted badly, or an image too heavy to attach — ',
-      ['json-formatter', 'Code Formatters category\'s json formatter online'],
+      ' shows what a fixed monthly contribution becomes over decades. Live quotes are indicative and can lag the market by a few seconds, and when the figure you are checking has to travel inside a document — a payload that arrived formatted badly, or an image too heavy to attach — the ',
+      ['category:formatters', 'Code Formatters'],
       ' and ',
-      ['image-compressor', 'Media Tools category\'s image compressor'],
+      ['category:media', 'Media Tools'],
+      ' categories cover those jobs — for example ',
+      ['json-formatter', 'JSON Formatter'],
+      ' and ',
+      ['image-compressor', 'Image Compressor'],
       ' are two of the developer tools for that.'
     ],
     'ai-language': [
@@ -201,27 +237,45 @@ import { parseManifest } from '../../libs/manifest.js';
       ['citation-generator', 'Citation Generator'],
       ' formats APA, MLA and Chicago from details you supply rather than inventing a source, and the ',
       ['ats-resume-checker', 'ATS Resume Checker'],
-      ' scores a resume against the parsing rules employers actually use, and when the job is structured text or a lighter file rather than drafted prose — an API payload that needs reformatting, or an image that needs to weigh less — ',
-      ['json-formatter', 'Code Formatters category\'s json formatter online'],
+      ' scores a resume against the parsing rules employers actually use, and when the job is structured text or a lighter file rather than drafted prose — an API payload that needs reformatting, or an image that needs to weigh less — the ',
+      ['category:formatters', 'Code Formatters'],
       ' and ',
-      ['image-compressor', 'Media Tools category\'s image compressor'],
+      ['category:media', 'Media Tools'],
+      ' categories cover those jobs — for example ',
+      ['json-formatter', 'JSON Formatter'],
+      ' and ',
+      ['image-compressor', 'Image Compressor'],
       ' are the two pages those jobs belong to.'
     ]
   };
 
-  // BUG-313: one renderer, two formats. A hand-maintained HTML template and a hand-maintained
-  // markdown template are two values for one claim, and they had already drifted.
-  function catIntro(parts, fmt) {
-    if (!parts) return '';
-    let out = '';
-    for (const p of parts) {
-      if (typeof p === 'string') { out += p; continue; }
+// BUG-313: one renderer, two formats. A hand-maintained HTML template and a hand-maintained
+// markdown template are two values for one claim, and they had already drifted.
+//
+// Part format:
+//   - string: plain prose
+//   - ['slug', 'anchor text']: link to a tool in this category (verified in manifest.txt)
+//   - ['category:slug', 'anchor text']: link to a category page (e.g. /tools/formatters/)
+function catIntro(parts, fmt) {
+  if (!parts) return '';
+  let out = '';
+  for (const p of parts) {
+    if (typeof p === 'string') { out += p; continue; }
+    const slug = p[0];
+    const text = p[1];
+    if (slug.startsWith('category:')) {
+      const catSlug = slug.slice(9);
       out += fmt === 'md'
-        ? '[' + p[1] + '](https://tools.scoreroute.com/tools/' + p[0] + '/)'
-        : '<a href="/tools/' + p[0] + '/">' + esc(p[1]) + '</a>';
+        ? '[' + text + '](https://tools.scoreroute.com/tools/' + catSlug + '/)'
+        : '<a href="/tools/' + catSlug + '/">' + esc(text) + '</a>';
+    } else {
+      out += fmt === 'md'
+        ? '[' + text + '](https://tools.scoreroute.com/tools/' + slug + '/)'
+        : '<a href="/tools/' + slug + '/">' + esc(text) + '</a>';
     }
-    return out;
   }
+  return out;
+}
 
   // BUG-092: External citations map for SEO/GEO (Audit Warning 15 agentimization/external-citations:
   // "Only 1/10 pages have ≥2 outbound links"). Each entry maps tool slug → 2-4 authoritative
@@ -2105,7 +2159,7 @@ async function loadManifest(assets, baseUrl) {
     // BUG-513: one manifest parser for every reader (libs/manifest.js).
     const tools = {};
     for (const t of parseManifest(text)) {
-      tools[t.slug] = { category: t.category, name: t.name, desc: t.desc };
+      tools[t.slug] = { category: t.category, name: t.name, desc: t.desc, tags: t.tags, example_input: t.example_input };
     }
     return tools;
   })();
@@ -2363,6 +2417,23 @@ function injectBreadcrumbSchema(html, tool, slug) {
   return html.replace(/<\/body>/i, script + '\n</body>');
 }
 
+function injectFavoriteButton(html, slug) {
+  const favBtn = '<button class="tool-fav-btn" data-slug="' + slug + '" aria-label="Add to favorites" title="Add to favorites">★</button>';
+  // Try to inject after breadcrumb nav
+  const bcMatch = html.match(/<nav\b[^>]*class="[^"]*\bbreadcrumb\b[^"]*"[^>]*>([\s\S]*?)<\/nav>/i);
+  if (bcMatch) {
+    const favHtml = '\n<div class="fav-history">' + favBtn + '</div>';
+    return html.replace(bcMatch[0], bcMatch[0] + favHtml);
+  }
+  // Fallback: inject before tool-main
+  const tmMatch = html.match(/<div\b[^>]*class="[^"]*\btool-main\b[^"]*"[^>]*>/i);
+  if (tmMatch) {
+    const favHtml = '\n<div class="fav-history" style="text-align:right;margin-bottom:16px;">' + favBtn + '</div>';
+    return html.replace(tmMatch[0], favHtml + tmMatch[0]);
+  }
+  return html;
+}
+
 function patchToolHtml(html, tool, slug, lastMod) {
   const newTitle = esc(smartTitle(tool.name));
   const newDesc = esc(smartDesc(tool.desc));
@@ -2371,6 +2442,7 @@ function patchToolHtml(html, tool, slug, lastMod) {
   const canonical = 'https://tools.scoreroute.com/tools/' + slug + '/';
 
   html = injectBreadcrumb(html, tool, slug);
+  html = injectFavoriteButton(html, slug);
 
   html = html.replace(/<title>[^<]*<\/title>/, '<title>' + newTitle + '</title>');
   html = html.replace(
@@ -2932,7 +3004,8 @@ const _today = new Date().toISOString().split('T')[0];
           'div.textContent=t.name;' + '\n' +
           'dropdown.appendChild(div);' + '\n' +
           '});' + '\n' +
-          'highlightedIndex=-1;' + '\n' +
+          'highlightedIndex=0;' + '\n' +
+          'highlightOption(0);' + '\n' +
           'openDropdown();' + '\n' +
           '}' + '\n' +
           'function filt(){' + '\n' +
