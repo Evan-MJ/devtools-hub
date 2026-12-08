@@ -3,7 +3,7 @@
   "description": "Free collection of browser-based developer tools. No signup, no tracking, all client-side.",
   "version": "1.0.0",
   "homepage": "https://tools.scoreroute.com/",
-  "tool_count": 414,
+  "tool_count": 415,
   "categories": [
     "ai-language",
     "calculators",
@@ -2918,6 +2918,13 @@
       "category": "media",
       "markdown_url": "https://tools.scoreroute.com/tools/subtitle-translator/.md",
       "description": "Free AI subtitle translator. Translate SRT and VTT subtitle files to 50+ languages while preserving timestamps. No si..."
+    },
+    {
+      "name": "AI PDF Summarizer - Free Online Document Summarization",
+      "url": "https://tools.scoreroute.com/tools/ai-pdf-summarizer/",
+      "category": "ai-language",
+      "markdown_url": "https://tools.scoreroute.com/tools/ai-pdf-summarizer/.md",
+      "description": "Free AI PDF summarizer. Upload a PDF and get an instant AI-powered summary with key points. No upload limits, no sign..."
     }
   ],
   "skills": [
@@ -5818,6 +5825,13 @@
       "category": "media",
       "markdown_url": "https://tools.scoreroute.com/tools/subtitle-translator/.md",
       "description": "Free AI subtitle translator. Translate SRT and VTT subtitle files to 50+ languages while preserving timestamps. No si..."
+    },
+    {
+      "name": "AI PDF Summarizer - Free Online Document Summarization",
+      "url": "https://tools.scoreroute.com/tools/ai-pdf-summarizer/",
+      "category": "ai-language",
+      "markdown_url": "https://tools.scoreroute.com/tools/ai-pdf-summarizer/.md",
+      "description": "Free AI PDF summarizer. Upload a PDF and get an instant AI-powered summary with key points. No upload limits, no sign..."
     }
   ]
 }

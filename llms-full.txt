@@ -1,6 +1,6 @@
 # DevTools Hub - Full Catalog
 
-> Complete catalog of 414 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
+> Complete catalog of 415 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
 
 ## Site Information
 
@@ -8,9 +8,9 @@
 - URL: https://tools.scoreroute.com/
 - Owner: BAOMING
 - Host: Cloudflare Pages
-- Total tools: 414
+- Total tools: 415
 - Categories: 11
-- Last updated: 2026-12-07
+- Last updated: 2026-12-08
 - License: Free to use, no signup, no tracking, 100% client-side
 
 ## Code Formatters (14 tools)
@@ -3428,7 +3428,7 @@ Free car lease calculator. Work out monthly payments from MSRP, residual value, 
 
 Free APR calculator. Work out the real yearly cost of a loan once fees are included, compare up to three offers, and see every payment.
 
-## AI Language (39 tools)
+## AI Language (40 tools)
 
 Browse all: [AI Language](https://tools.scoreroute.com/tools/ai-language/.md)
 
@@ -3783,9 +3783,18 @@ Free AI code generator and assistant. Generate, explain, debug, convert code in 
 
 Free AI text checker with real detector scores. Humanize text to bypass GPTZero, Turnitin, Copyleaks. Before/after MAGE and burstiness shown.
 
+### AI PDF Summarizer - Free Online Document Summarization
+
+- URL: https://tools.scoreroute.com/tools/ai-pdf-summarizer/
+- Markdown: https://tools.scoreroute.com/tools/ai-pdf-summarizer/.md
+- Category: AI Language
+- Tags: ai, pdf, summarizer, document, summary, key points, free
+
+Free AI PDF summarizer. Upload a PDF and get an instant AI-powered summary with key points. No upload limits, no signup, 100% private.
+
 ## Pages
 
-- [Homepage](https://tools.scoreroute.com/): Browse all 414 tools
+- [Homepage](https://tools.scoreroute.com/): Browse all 415 tools
 - [About](https://tools.scoreroute.com/about/): Mission, technology stack, contact
 - [Privacy Policy](https://tools.scoreroute.com/privacy/): No tracking, no personal data collection
 - [Contact](https://tools.scoreroute.com/contact/): Report a bug, request a tool, or send feedback
