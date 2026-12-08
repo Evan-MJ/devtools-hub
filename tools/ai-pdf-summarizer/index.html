@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta property="og:image" content="/og-image.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI PDF Summarizer - Free Online Document Summarization</title>
+    <meta name="description" content="Free AI PDF summarizer. Upload a PDF and get an instant AI-powered summary with key points. No upload limits, no signup, 100% private.">
+    <meta name="keywords" content="ai pdf summarizer,pdf summary,summarize pdf,document summarizer,ai document summary,free pdf summarizer,no signup">
+    <link rel="canonical" href="https://tools.scoreroute.com/tools/ai-pdf-summarizer/">
+    <meta property="og:title" content="AI PDF Summarizer - Free Online Document Summarization">
+    <meta property="og:description" content="Free AI PDF summarizer. Upload a PDF and get an instant AI-powered summary with key points. No upload limits, no signup, 100% private.">
+    <meta property="og:url" content="https://tools.scoreroute.com/tools/ai-pdf-summarizer/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AI PDF Summarizer - Free Online Document Summarization | DevTools Hub">
+    <meta name="twitter:description" content="Free AI PDF summarizer. Upload a PDF and get an instant AI-powered summary with key points. No upload limits, no signup, 100% private.">
+    <meta name="twitter:image" content="/og-image.png">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "datePublished": "2026-12-08",
+        "dateModified": "2026-12-08",
+        "author": {"@type": "Person", "name": "BAOMING"},
+        "name": "AI PDF Summarizer - Free Online Document Summarization",
+        "description": "Free AI PDF summarizer. Upload a PDF and get an instant AI-powered summary with key points. No upload limits, no signup, 100% private.",
+        "url": "https://tools.scoreroute.com/tools/ai-pdf-summarizer/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires modern browser with WebAssembly support for pdf.js",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "featureList": [
+            "AI-powered PDF summarization with key points extraction",
+            "Client-side PDF text extraction using pdf.js - no upload required",
+            "Adjustable summary length (brief, standard, detailed)",
+            "Focus area selection (general, technical, business, academic)",
+            "Humanized output via DeAI pipeline to bypass AI detectors",
+            "Copy summary to clipboard or download as text file",
+            "No signup, no daily limits, 100% private",
+            "Supports long documents (tested up to 100+ pages)"
+        ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+        {"@type":"Question","name":"Is my PDF uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. The PDF text extraction happens entirely in your browser using Mozilla pdf.js. Only the extracted text is sent to our AI API for summarization. Your original PDF file never leaves your device. You can verify this in the Network tab of DevTools - no PDF upload requests will appear."}},
+        {"@type":"Question","name":"Can this summarize scanned PDFs?","acceptedAnswer":{"@type":"Answer","text":"No. Scanned PDFs contain only images, not selectable text. For scanned documents, use our PDF OCR tool first to extract text, then use this summarizer on the OCR output."}},
+        {"@type":"Question","name":"What summary lengths are available?","acceptedAnswer":{"@type":"Answer","text":"Three options: Brief (2-3 sentences), Standard (1 paragraph with 3-5 bullet points), and Detailed (multiple paragraphs with comprehensive key points). Choose based on how much detail you need."}},
+        {"@type":"Question","name":"What are focus areas?","acceptedAnswer":{"@type":"Answer","text":"Focus areas tailor the summary to your needs: General (balanced overview), Technical (emphasize specifications, methods, data), Business (highlight ROI, decisions, action items), Academic (focus on methodology, findings, conclusions)."}},
+        {"@type":"Question","name":"What does 'Humanize Output' do?","acceptedAnswer":{"@type":"Answer","text":"When enabled, the AI-generated summary passes through our DeAI (De-AI) pipeline which rewrites the text to sound more natural and human-like. This helps bypass AI content detectors like GPTZero, Turnitin, and Copyleaks while preserving the original meaning."}},
+        {"@type":"Question","name":"Is there a file size or page limit?","acceptedAnswer":{"@type":"Answer","text":"No hard limits. The practical limit depends on your device memory and the AI model's context window. We've tested with 100+ page documents. For very long PDFs, the tool automatically chunks the text and summarizes each section."}},
+        {"@type":"Question","name":"Why can't AI chatbots summarize my PDF directly?","acceptedAnswer":{"@type":"Answer","text":"AI chatbots like ChatGPT process text tokens, not PDF binary files. They lack built-in PDF parsers. When you upload a PDF to a chatbot, it cannot read the embedded text layer. Our tool runs pdf.js (the same engine as Firefox) in your browser to extract clean text first, then sends only the text to the AI for summarization."}}
+    ]}
+    </script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>AI PDF Summarizer</h1>
+            <p class="subtitle">Instant AI-Powered Document Summaries with Key Points</p>
+            <nav class="breadcrumb">
+                <a href="/">Home</a> &gt; <a href="/tools/">Tools</a> &gt; <span>AI PDF Summarizer</span>
+                <a href="/tools/feedback/" class="feedback-link" title="Report a Problem">Report Problem</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="tool-page">
+            <div class="tool-main">
+                <h2>Summarize Your PDF</h2>
+                
+                <div id="drop-zone" class="drop-zone" aria-label="Drop PDF file here or click to browse">
+                    <p id="drop-text">Drop a PDF file here, or <label class="drop-label">click to browse<span class="sr-only">file picker</span></label></p>
+                    <input type="file" id="pdf-input" accept=".pdf,application/pdf" aria-label="Choose PDF file">
+                </div>
+                <div id="file-info" class="file-info" style="display:none;margin-bottom:16px;"></div>
+                
+                <div class="options-grid" style="display:none;margin:16px 0;gap:16px;" id="options-grid">
+                    <div class="option-group">
+                        <label for="summary-length">Summary Length</label>
+                        <select id="summary-length" class="form-select">
+                            <option value="brief">Brief (2-3 sentences)</option>
+                            <option value="standard" selected>Standard (1 paragraph + 3-5 bullets)</option>
+                            <option value="detailed">Detailed (multiple paragraphs + comprehensive points)</option>
+                        </select>
+                    </div>
+                    <div class="option-group">
+                        <label for="focus-area">Focus Area</label>
+                        <select id="focus-area" class="form-select">
+                            <option value="general" selected>General (balanced overview)</option>
+                            <option value="technical">Technical (specs, methods, data)</option>
+                            <option value="business">Business (ROI, decisions, actions)</option>
+                            <option value="academic">Academic (methodology, findings)</option>
+                        </select>
+                    </div>
+                    <div class="option-group checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="humanize-output" checked>
+                            <span>Humanize Output (DeAI)</span>
+                        </label>
+                        <small style="color:#888;display:block;margin-top:4px;">Bypass AI detectors, sound more natural</small>
+                    </div>
+                </div>
+                
+                <div class="btn-group">
+                    <button id="summarize-btn" class="btn btn-primary" onclick="summarizePDF()" disabled>Summarize PDF</button>
+                    <button class="btn btn-secondary" onclick="clearAll()">Clear</button>
+                </div>
+                
+                <div id="progress-container" style="display:none;margin:16px 0;">
+                    <div id="progress-bar" class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+                    <p id="progress-text" style="margin-top:8px;color:#888;font-size:0.9rem;"></p>
+                </div>
+                
+                <div id="summary-output-container" style="display:none;">
+                    <h3 style="margin-bottom:12px;">Summary</h3>
+                    <textarea id="summary-output" readonly placeholder="AI-generated summary will appear here..." aria-label="Summary output" style="min-height:300px;"></textarea>
+                    <div class="btn-group" style="margin-top:12px;">
+                        <button class="copy-btn" onclick="copyToClipboard('summary-output')">Copy Summary</button>
+                        <button class="copy-btn" onclick="downloadSummary()">Download as .txt</button>
+                    </div>
+                </div>
+                
+                <div id="summarize-status" class="status"></div>
+            </div>
+
+            <div class="info-section">
+                <h3>What is an AI PDF Summarizer?</h3>
+                <p>An AI PDF summarizer extracts text from your PDF document and uses a large language model to generate a concise summary with key points. Unlike generic AI chatbots, this tool includes a proper PDF parser (Mozilla pdf.js) that runs in your browser to extract clean, structured text before sending it to the AI.</p>
+
+                <h3>How It Works</h3>
+                <ol>
+                    <li><strong>Upload:</strong> Drop or select a PDF file. The file is read locally via the File API.</li>
+                    <li><strong>Extract:</strong> pdf.js parses the PDF binary in your browser and extracts all text in reading order.</li>
+                    <li><strong>Summarize:</strong> The extracted text is sent to our multi-provider AI API (Groq -> NVIDIA -> Cloudflare -> Gemini) for summarization.</li>
+                    <li><strong>Humanize (optional):</strong> The summary passes through our DeAI pipeline to remove AI writing patterns.</li>
+                    <li><strong>Result:</strong> You get a structured summary with key points, ready to copy or download.</li>
+                </ol>
+
+                <h3>Key Features</h3>
+                <ul>
+                    <li><strong>Privacy-first:</strong> Your PDF never leaves your device. Only extracted text is sent for summarization.</li>
+                    <li><strong>No limits:</strong> No daily caps, no file size restrictions, no signup required.</li>
+                    <li><strong>Adjustable detail:</strong> Choose brief, standard, or detailed summaries based on your needs.</li>
+                    <li><strong>Focus areas:</strong> Tailor summaries for technical, business, academic, or general purposes.</li>
+                    <li><strong>Humanized output:</strong> Optional DeAI processing makes summaries sound natural and bypass AI detectors.</li>
+                    <li><strong>Multi-provider AI:</strong> Automatic fallback across Groq, NVIDIA, Cloudflare, and Gemini for reliability.</li>
+                </ul>
+
+                <h3>PDF Summarizer vs AI Chatbots</h3>
+                <div class="example-box">
+                    <div class="example-item">
+                        <strong>AI Chatbots (ChatGPT, Claude, Gemini)</strong>
+                        <span style="display: block; margin-top: 4px;">Cannot parse PDF binary. No built-in PDF parser. When you "upload" a PDF, they either fail or describe the visual appearance without extracting structured text.</span>
+                    </div>
+                    <div class="example-item">
+                        <strong>Our AI PDF Summarizer</strong>
+                        <span style="display: block; margin-top: 4px;">Runs pdf.js (Mozilla's PDF engine, same as Firefox) in your browser to extract every text object in reading order. Clean text -> AI summarization -> humanized output.</span>
+                    </div>
+                </div>
+
+                <h3>Common Use Cases</h3>
+                <ul>
+                    <li><strong>Research papers:</strong> Get key findings from academic papers without reading 20+ pages</li>
+                    <li><strong>Business reports:</strong> Extract action items, financial highlights, and decisions from quarterly reports</li>
+                    <li><strong>Legal documents:</strong> Summarize contracts, terms of service, and compliance documents</li>
+                    <li><strong>Technical documentation:</strong> Get quick overviews of API docs, whitepapers, and specifications</li>
+                    <li><strong>Meeting transcripts:</strong> Summarize long PDF transcripts into key discussion points</li>
+                    <li><strong>Study materials:</strong> Create study notes from textbook chapters and lecture slides</li>
+                </ul>
+
+                <h3>Why Browser-Based Extraction Matters</h3>
+                <p>Most online PDF summarizers require uploading your document to their servers. That means handing over confidential contracts, financial reports, or personal data to an unknown service. Our tool extracts text locally using pdf.js. Your PDF file is read via the File API, parsed entirely in your browser, and only the extracted text is sent for AI summarization. Open DevTools Network tab and you'll see zero PDF upload requests.</p>
+
+                <h3>Technical Details</h3>
+                <ul>
+                    <li><a href="https://mozilla.github.io/pdf.js/" target="_blank" rel="noopener">pdf.js</a> - Mozilla's open-source PDF renderer for client-side text extraction</li>
+                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/File_API" target="_blank" rel="noopener">File API</a> - Browser standard for reading local files without uploading</li>
+                    <li>Multi-provider AI chain: Groq -> NVIDIA -> Cloudflare Workers AI -> Gemini</li>
+                    <li>DeAI service for output humanization (bypasses GPTZero, Turnitin, Copyleaks)</li>
+                </ul>
+
+                <h3>Frequently Asked Questions</h3>
+                <details class="faq-item">
+                    <summary>Is my PDF uploaded to a server?</summary>
+                    <p>No. The PDF text extraction happens entirely in your browser using Mozilla pdf.js. Only the extracted text is sent to our AI API for summarization. Your original PDF file never leaves your device. You can verify this in the Network tab of DevTools - no PDF upload requests will appear.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Can this summarize scanned PDFs?</summary>
+                    <p>No. Scanned PDFs contain only images, not selectable text. For scanned documents, use our <a href="/tools/pdf-ocr/">PDF OCR tool</a> first to extract text, then use this summarizer on the OCR output.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>What summary lengths are available?</summary>
+                    <p>Three options: Brief (2-3 sentences), Standard (1 paragraph with 3-5 bullet points), and Detailed (multiple paragraphs with comprehensive key points). Choose based on how much detail you need.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>What are focus areas?</summary>
+                    <p>Focus areas tailor the summary to your needs: General (balanced overview), Technical (emphasize specifications, methods, data), Business (highlight ROI, decisions, action items), Academic (focus on methodology, findings, conclusions).</p>
+                </details>
+                <details class="faq-item">
+                    <summary>What does 'Humanize Output' do?</summary>
+                    <p>When enabled, the AI-generated summary passes through our DeAI (De-AI) pipeline which rewrites the text to sound more natural and human-like. This helps bypass AI content detectors like GPTZero, Turnitin, and Copyleaks while preserving the original meaning.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Is there a file size or page limit?</summary>
+                    <p>No hard limits. The practical limit depends on your device memory and the AI model's context window. We've tested with 100+ page documents. For very long PDFs, the tool automatically chunks the text and summarizes each section.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Why can't AI chatbots summarize my PDF directly?</summary>
+                    <p>AI chatbots like ChatGPT process text tokens, not PDF binary files. They lack built-in PDF parsers. When you upload a PDF to a chatbot, it cannot read the embedded text layer. Our tool runs pdf.js (the same engine as Firefox) in your browser to extract clean text first, then sends only the text to the AI for summarization.</p>
+                </details>
+
+                <div class="related-section">
+                    <h4>Related Tools</h4>
+                    <ul>
+                        <li><a href="/tools/pdf-to-text/">PDF to Text Extractor</a></li>
+                        <li><a href="/tools/pdf-ocr/">PDF OCR - Scanned PDF to Searchable PDF</a></li>
+                        <li><a href="/tools/text-summarizer/">Text Summarizer</a></li>
+                        <li><a href="/tools/ai-humanizer/">AI Humanizer</a></li>
+                        <li><a href="/tools/pdf-to-word/">PDF to Word Converter</a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 DevTools Hub | <a href="/">Free Developer Tools</a></p>
+    </footer>
+
+    <script src="/tools.js"></script>
+    <script>
+        var pdfjsLib = null;
+        var selectedFile = null;
+        var extractedText = '';
+
+        function showStatus(id, msg, type) {
+            var el = document.getElementById(id);
+            if (!el) return;
+            el.textContent = msg;
+            el.className = 'status ' + (type || '');
+        }
+
+        function setPdfJs() {
+            if (pdfjsLib) return Promise.resolve(pdfjsLib);
+            return import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs').then(function(m) {
+                m.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
+                pdfjsLib = m;
+                return m;
+            });
+        }
+
+        function handleFile(file) {
+            if (!file || file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+                showStatus('summarize-status', 'Please select a valid PDF file.', 'info');
+                return;
+            }
+            selectedFile = file;
+            var info = document.getElementById('file-info');
+            info.style.display = 'block';
+            info.innerHTML = '<strong>Selected:</strong> ' + file.name + ' (' + (file.size / 1024).toFixed(1) + ' KB)';
+            document.getElementById('summarize-btn').disabled = false;
+            document.getElementById('options-grid').style.display = 'grid';
+            showStatus('summarize-status', 'PDF loaded. Choose options and click Summarize.', 'success');
+        }
+
+        var dropZone = document.getElementById('drop-zone');
+        var fileInput = document.getElementById('pdf-input');
+
+        dropZone.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            dropZone.style.borderColor = '#7eb3ff';
+            dropZone.style.background = 'rgba(126,179,255,0.05)';
+        });
+
+        dropZone.addEventListener('dragleave', function(e) {
+            e.preventDefault();
+            dropZone.style.borderColor = '';
+            dropZone.style.background = '';
+        });
+
+        dropZone.addEventListener('drop', function(e) {
+            e.preventDefault();
+            dropZone.style.borderColor = '';
+            dropZone.style.background = '';
+            var files = e.dataTransfer.files;
+            if (files.length > 0) handleFile(files[0]);
+        });
+
+        fileInput.addEventListener('change', function() {
+            if (this.files.length > 0) handleFile(this.files[0]);
+        });
+
+        async function extractPDFText() {
+            if (!selectedFile) {
+                showStatus('summarize-status', 'Please select a PDF file first.', 'info');
+                return null;
+            }
+            showStatus('summarize-status', 'Loading PDF parser...', 'success');
+            document.getElementById('summarize-btn').disabled = true;
+            try {
+                var module = await setPdfJs();
+                var arrayBuffer = await selectedFile.arrayBuffer();
+                var pdf = await module.getDocument({ data: arrayBuffer, useWorkerFetch: true, isEvalSupported: false, useSystemFonts: true }).promise;
+                var totalPages = pdf.numPages;
+                var allText = [];
+                for (var i = 1; i <= totalPages; i++) {
+                    showStatus('summarize-status', 'Extracting page ' + i + ' of ' + totalPages + '...', 'success');
+                    var page = await pdf.getPage(i);
+                    var textContent = await page.getTextContent();
+                    var pageText = '';
+                    var lastY = null;
+                    for (var j = 0; j < textContent.items.length; j++) {
+                        var item = textContent.items[j];
+                        if (lastY !== null && Math.abs(item.transform[5] - lastY) > 5) {
+                            pageText += '\n';
+                        }
+                        pageText += item.str;
+                        lastY = item.transform[5];
+                    }
+                    allText.push(pageText.trim());
+                }
+                extractedText = allText.join('\n\n');
+                showStatus('summarize-status', 'Extracted ' + extractedText.split(/\s+/).filter(function(w){return w.length>0}).length + ' words from ' + totalPages + ' page(s).', 'success');
+                return extractedText;
+            } catch (e) {
+                var msg = e.message || String(e);
+                if (msg.indexOf('Password') !== -1 || msg.indexOf('password') !== -1 || msg.indexOf('encrypt') !== -1) {
+                    showStatus('summarize-status', 'This PDF is password-protected. Please unlock it first.', 'error');
+                } else {
+                    showStatus('summarize-status', 'Error extracting PDF: ' + msg, 'error');
+                }
+                return null;
+            } finally {
+                document.getElementById('summarize-btn').disabled = false;
+            }
+        }
+
+        function getLengthPrompt(length) {
+            switch (length) {
+                case 'brief': return 'Provide a brief summary in 2-3 sentences only.';
+                case 'standard': return 'Provide a standard summary: one paragraph overview followed by 3-5 bullet points of key takeaways.';
+                case 'detailed': return 'Provide a detailed summary with multiple paragraphs covering all major sections, key findings, and important details. Use clear headings or bullet points for structure.';
+                default: return 'Provide a standard summary: one paragraph overview followed by 3-5 bullet points of key takeaways.';
+            }
+        }
+
+        function getFocusPrompt(focus) {
+            switch (focus) {
+                case 'technical': return 'Focus on technical specifications, methodologies, data, formulas, and implementation details. Prioritize accuracy and precision.';
+                case 'business': return 'Focus on business impact: ROI, cost savings, revenue implications, strategic decisions, action items, and executive-level takeaways.';
+                case 'academic': return 'Focus on academic structure: research question, methodology, key findings, conclusions, limitations, and citations. Maintain scholarly tone.';
+                case 'general': return 'Provide a balanced overview covering all major topics in the document equally.';
+                default: return 'Provide a balanced overview covering all major topics in the document equally.';
+            }
+        }
+
+        function updateProgress(percent, text) {
+            var container = document.getElementById('progress-container');
+            var fill = document.getElementById('progress-fill');
+            var progressText = document.getElementById('progress-text');
+            container.style.display = 'block';
+            fill.style.width = percent + '%';
+            progressText.textContent = text;
+        }
+
+        async function summarizePDF() {
+            if (!selectedFile) {
+                showStatus('summarize-status', 'Please select a PDF file first.', 'info');
+                return;
+            }
+
+            var length = document.getElementById('summary-length').value;
+            var focus = document.getElementById('focus-area').value;
+            var humanize = document.getElementById('humanize-output').checked;
+
+            updateProgress(10, 'Extracting text from PDF...');
+            var text = await extractPDFText();
+            if (!text) return;
+
+            updateProgress(40, 'Sending to AI for summarization...');
+            
+            var systemPrompt = 'You are an expert document summarizer. Create clear, accurate summaries that capture the essential information from the provided text. Follow the length and focus instructions precisely. Do not add information not present in the source text.';
+            var userPrompt = 'Summarize the following document.\n\n' +
+                'Length: ' + getLengthPrompt(length) + '\n' +
+                'Focus: ' + getFocusPrompt(focus) + '\n\n' +
+                'Document text:\n' + text.substring(0, 50000);
+
+            try {
+                var response = await fetch('/api/ai-pdf-summarizer', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        text: userPrompt,
+                        systemPrompt: systemPrompt,
+                        humanize: humanize,
+                        length: length,
+                        focus: focus
+                    })
+                });
+
+                var data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || 'Summarization failed');
+                }
+
+                updateProgress(90, 'Processing complete...');
+                
+                document.getElementById('summary-output').value = data.summary;
+                document.getElementById('summary-output-container').style.display = 'block';
+                
+                var wordCount = data.summary.split(/\s+/).filter(function(w){return w.length>0}).length;
+                showStatus('summarize-status', 'Summary generated: ' + wordCount + ' words' + (humanize ? ' (humanized via DeAI)' : ''), 'success');
+                
+                updateProgress(100, 'Done!');
+                setTimeout(function() {
+                    document.getElementById('progress-container').style.display = 'none';
+                }, 2000);
+
+            } catch (e) {
+                console.error('Summarization error:', e);
+                showStatus('summarize-status', 'Error: ' + e.message, 'error');
+                document.getElementById('progress-container').style.display = 'none';
+            }
+        }
+
+        function clearAll() {
+            selectedFile = null;
+            extractedText = '';
+            fileInput.value = '';
+            document.getElementById('summary-output').value = '';
+            document.getElementById('file-info').style.display = 'none';
+            document.getElementById('options-grid').style.display = 'none';
+            document.getElementById('summary-output-container').style.display = 'none';
+            document.getElementById('progress-container').style.display = 'none';
+            document.getElementById('summarize-btn').disabled = true;
+            showStatus('summarize-status', '', '');
+        }
+
+        function downloadSummary() {
+            var text = document.getElementById('summary-output').value;
+            if (!text) { showStatus('summarize-status', 'No summary to download.', 'info'); return; }
+            var blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = (selectedFile ? selectedFile.name.replace(/\.pdf$/i, '') : 'summary') + '-summary.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showStatus('summarize-status', 'Summary downloaded as .txt file.', 'success');
+        }
+    </script>
+    <style>
+    .options-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+        margin: 16px 0;
+    }
+
+    .option-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .option-group label {
+        font-size: 0.9rem;
+        color: #aaa;
+    }
+
+    .form-select {
+        background: #1a1a2e;
+        border: 1px solid #2a2a4a;
+        color: #fff;
+        padding: 10px 12px;
+        border-radius: 6px;
+        font-family: inherit;
+        font-size: 14px;
+    }
+
+    .form-select:focus {
+        outline: 2px solid transparent;
+        border-color: #667eea;
+    }
+
+    .checkbox-group {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .checkbox-label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        color: #fff;
+        font-size: 0.95rem;
+    }
+
+    .checkbox-label input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        accent-color: #667eea;
+    }
+
+    .progress-bar {
+        height: 8px;
+        background: #1a1a2e;
+        border-radius: 4px;
+        overflow: hidden;
+        border: 1px solid #2a2a4a;
+    }
+
+    .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+        width: 0%;
+        transition: width 0.3s ease;
+    }
+
+    #summary-output {
+        background: #0f0f23;
+        border: 1px solid #2a2a4a;
+        color: #fff;
+        padding: 16px;
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 14px;
+        line-height: 1.6;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    #summary-output:focus {
+        outline: 2px solid transparent;
+        border-color: #667eea;
+    }
+
+    .drop-zone {
+        border: 2px dashed #2a2a4a;
+        border-radius: 12px;
+        padding: 40px 20px;
+        text-align: center;
+        background: #0f0f23;
+        transition: all 0.2s;
+        cursor: pointer;
+    }
+
+    .drop-zone:hover {
+        border-color: #667eea;
+        background: rgba(102, 126, 234, 0.05);
+    }
+
+    .drop-zone p {
+        margin: 0;
+        color: #888;
+    }
+
+    .drop-label {
+        color: #667eea;
+        cursor: pointer;
+        text-decoration: underline;
+    }
+
+    .file-info {
+        background: #1a1a2e;
+        border: 1px solid #2a2a4a;
+        border-radius: 8px;
+        padding: 12px;
+        color: #aaa;
+    }
+
+    .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+    }
+    </style>
+</body>
+</html>

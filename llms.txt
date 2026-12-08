@@ -1,12 +1,12 @@
 # DevTools Hub
 
-> 414 free browser-based developer tools across 11 categories. No signup, no tracking.
+> 415 free browser-based developer tools across 11 categories. No signup, no tracking.
 
 > Each tool has a markdown mirror at /tools/<slug>/.md. Full catalog at [/llms-full.txt](/llms-full.txt).
 
 ## Site
 
-- [Homepage](https://tools.scoreroute.com/): Browse all 414 free developer tools
+- [Homepage](https://tools.scoreroute.com/): Browse all 415 free developer tools
 - [Tools index](https://tools.scoreroute.com/tools/): All tools grouped by category
 - [Feedback & Bug Reports](https://tools.scoreroute.com/tools/feedback/): Submit feedback, report bugs, request features
 
@@ -459,6 +459,7 @@
 - [Keyword Research Tool - Free SEO Keyword Finder](https://tools.scoreroute.com/tools/keyword-research/.md) [HTML](https://tools.scoreroute.com/tools/keyword-research/)
 - [AI Code Generator](https://tools.scoreroute.com/tools/ai-code-generator/.md) [HTML](https://tools.scoreroute.com/tools/ai-code-generator/)
 - [AI Text Checker - Detect & Humanize AI Text](https://tools.scoreroute.com/tools/ai-text-checker/.md) [HTML](https://tools.scoreroute.com/tools/ai-text-checker/)
+- [AI PDF Summarizer - Free Online Document Summarization](https://tools.scoreroute.com/tools/ai-pdf-summarizer/.md) [HTML](https://tools.scoreroute.com/tools/ai-pdf-summarizer/)
 
 ## About
 - [About DevTools Hub](https://tools.scoreroute.com/about/.md): Mission, technology, and team [HTML](https://tools.scoreroute.com/about/)
