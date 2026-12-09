@@ -417,7 +417,7 @@
                 if (state.db) state.db.close();
                 state.db = db;
                 state.currentDb = name;
-                setDbStatus(name + ' ready (' + db.getRowsAffected() + ' statements)');
+                setDbStatus(name + ' ready');
                 showPlanPlaceholder();
             } catch (e) {
                 setDbStatus('load failed: ' + e.message);
