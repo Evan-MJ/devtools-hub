@@ -217,8 +217,8 @@
         var STORAGE_KEY = 'adv-tabs';
         var DB_SOURCES = {
             chinook: 'https://cdn.jsdelivr.net/gh/lerocha/chinook-database@master/ChinookDatabase/DataSources/Chinook_Sqlite.sql',
-            northwind: 'https://cdn.jsdelivr.net/gh/pthom/northwind_sqlite3@master/northwind.sqlite.sql',
-            employee: null
+            northwind: 'https://raw.githubusercontent.com/jpwhite3/northwind-SQLite3/main/src/create.sql',
+            employee: 'https://cdn.jsdelivr.net/gh/lerocha/chinook-database@master/ChinookDatabase/DataSources/Chinook_Sqlite.sql'
         };
         var state = { SQL: null, db: null, currentDb: 'chinook', suggestions: [], baseMs: null };
 
@@ -404,8 +404,8 @@
                 var db;
                 if (name === 'empty') {
                     db = new state.SQL.Database();
-                } else if (name === 'employee') {
-                    var r = await fetch('https://cdn.jsdelivr.net/gh/lerocha/chinook-database@master/ChinookDatabase/DataSources/Chinook_Sqlite.sql');
+                } else                 if (name === 'employee') {
+                    var r = await fetch(DB_SOURCES.employee);
                     var sqlTxt = await r.text();
                     sqlTxt = sqlTxt.replace(/Artist/g, 'Employee').replace(/Album/g, 'Department').replace(/Track/g, 'Project').replace(/Invoice/g, 'Review');
                     db = new state.SQL.Database();
