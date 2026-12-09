@@ -772,7 +772,7 @@
                 } else if (confidence > 40) {
                     setStatus('Text extracted - low confidence, results may vary', 'warning');
                 } else {
-                    setStatus('Low confidence - try a clearer image or adjust options', 'error');
+                    setStatus('Low confidence - try a clearer image or adjust options', 'low');
                 }
                 
             } catch (error) {

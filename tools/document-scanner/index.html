@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta property="og:image" content="/og-image.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Scanner - Scan to PDF with Camera | DevTools Hub</title>
+    <meta name="description" content="Free online document scanner. Scan docs, receipts, IDs, whiteboards with camera. Auto edge detection, perspective correction, multi-page PDF. 100% private.">
+    <link rel="canonical" href="https://tools.scoreroute.com/tools/document-scanner/">
+    <meta property="og:title" content="Document Scanner - Scan to PDF with Camera | DevTools Hub">
+    <meta property="og:description" content="Free online document scanner. Scan docs, receipts, IDs, whiteboards with camera. Auto edge detection, perspective correction, multi-page PDF. 100% private.">
+    <meta property="og:url" content="https://tools.scoreroute.com/tools/document-scanner/">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="/styles.css">
+<style>
+.ds-layout { display: grid; grid-template-columns: 1fr; gap: 24px; }
+@media (min-width: 768px) { .ds-layout { grid-template-columns: 1fr 1fr; } }
+.ds-tab-bar { display: flex; gap: 0; margin-bottom: 0; border: 1px solid #2a2a4a; border-radius: 10px; overflow: hidden; }
+.ds-tab-btn { flex: 1; padding: 12px 16px; background: #0f0f23; color: #888; border: none; cursor: pointer; font-size: 0.9rem; transition: all 0.2s; }
+.ds-tab-btn.active { background: #667eea; color: #fff; }
+.ds-tab-btn:hover:not(.active) { background: #1a1a3e; color: #aaa; }
+.ds-tab-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.ds-tab-content { display: none; }
+.ds-tab-content.active { display: block; }
+.ds-drop-zone { border: 2px dashed #2a2a4a; border-radius: 12px; padding: 48px 24px; text-align: center; cursor: pointer; transition: all 0.2s; margin-top: 16px; }
+.ds-drop-zone:hover, .ds-drop-zone.dragover { border-color: #667eea; background: rgba(102,126,234,0.05); }
+.ds-drop-zone p { color: #888; font-size: 0.9rem; margin-bottom: 8px; }
+.ds-drop-zone .icon { font-size: 2.5rem; margin-bottom: 12px; display: block; }
+.ds-drop-zone .hint { color: #555; font-size: 0.8rem; margin-top: 8px; }
+.ds-camera-preview { width: 100%; max-width: 480px; border-radius: 12px; margin: 16px auto; display: block; background: #0f0f23; }
+.ds-canvas-preview { width: 100%; max-width: 480px; border-radius: 12px; margin: 16px auto; display: block; background: #0f0f23; }
+.ds-camera-controls { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; justify-content: center; }
+.ds-camera-controls { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; justify-content: center; }
+.ds-scan-pages { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; max-height: 200px; overflow-y: auto; padding-right: 8px; }
+.ds-scan-page { background: #1a1a2e; border: 1px solid #2a2a4a; border-radius: 8px; padding: 8px; display: flex; gap: 10px; align-items: center; position: relative; }
+.ds-scan-page.thumbnail { min-height: 60px; }
+.ds-scan-page-thumb { width: 80px; height: 60px; object-fit: cover; border-radius: 4px; flex-shrink: 0; }
+.ds-scan-page-info { flex: 1; min-width: 0; }
+.ds-scan-page-name { font-size: 0.8rem; color: #ddd; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ds-scan-page-meta { font-size: 0.7rem; color: #888; margin-top: 2px; }
+.ds-scan-page-actions { display: flex; gap: 6px; flex-shrink: 0; }
+.ds-scan-page-btn { padding: 4px 8px; font-size: 0.7rem; border-radius: 4px; border: none; cursor: pointer; background: #2a2a4a; color: #aaa; transition: all 0.2s; }
+.ds-scan-page-btn:hover { background: #667eea; color: #fff; }
+.ds-scan-page-btn.delete:hover { background: #e74c3c; color: #fff; }
+.ds-output-options { background: #1a1a2e; border: 1px solid #2a2a4a; border-radius: 12px; padding: 16px; margin-top: 16px; }
+.ds-output-options h4 { color: #667eea; margin-bottom: 12px; font-size: 0.9rem; }
+.ds-option-row { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; align-items: center; }
+.ds-option-row label { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: #ccc; cursor: pointer; }
+.ds-option-row input[type="radio"], .ds-option-row input[type="checkbox"] { accent-color: #667eea; }
+.ds-action-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; justify-content: center; }
+.ds-hint { color: #555; font-size: 0.8rem; text-align: center; margin-top: 8px; }
+.ds-processing-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15,15,35,0.95); display: none; flex-direction: column; align-items: center; justify-content: center; z-index: 1000; gap: 16px; }
+.ds-processing-overlay.active { display: flex; }
+.ds-spinner { width: 48px; height: 48px; border: 4px solid #2a2a4a; border-top-color: #667eea; border-radius: 50%; animation: ds-spin 1s linear infinite; }
+@keyframes ds-spin { to { transform: rotate(360deg); } }
+.ds-processing-text { color: #ccc; font-size: 1rem; }
+.ds-empty-state { text-align: center; padding: 32px; color: #555; font-size: 0.9rem; }
+.ds-enhance-panel { background: #1a1a2e; border: 1px solid #2a2a4a; border-radius: 12px; padding: 16px; margin-top: 16px; display: none; }
+.ds-enhance-panel.active { display: block; }
+.ds-slider-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.ds-slider-row label { min-width: 100px; font-size: 0.85rem; color: #ccc; }
+.ds-slider-row input[type="range"] { flex: 1; accent-color: #667eea; }
+.ds-slider-row span { min-width: 40px; font-size: 0.8rem; color: #888; }
+.ds-mode-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.ds-mode-btn { padding: 8px 16px; border-radius: 8px; border: 1px solid #2a2a4a; background: #0f0f23; color: #888; cursor: pointer; font-size: 0.85rem; transition: all 0.2s; }
+.ds-mode-btn.active { background: #667eea; color: #fff; border-color: #667eea; }
+.ds-mode-btn:hover:not(.active) { background: #1a1a3e; color: #aaa; }
+</style>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "datePublished": "2026-12-09",
+        "dateModified": "2026-12-09",
+        "author": {"@type": "Person", "name": "BAOMING"},
+        "name": "Document Scanner - Scan to PDF with Camera | DevTools Hub",
+        "description": "Free online document scanner. Scan docs, receipts, IDs, whiteboards with camera. Auto edge detection, perspective correction, multi-page PDF. 100% private.",
+        "url": "https://tools.scoreroute.com/tools/document-scanner/",
+        "applicationCategory": "UtilityApplication",
+        "operatingSystem": "Any",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "featureList": ["Live camera scanning", "Auto edge detection", "Perspective correction", "Multi-page PDF", "Image enhancement", "100% private"]
+    }
+    </script>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1>Document Scanner</h1>
+            <p class="subtitle">Scan Documents, Receipts, IDs &amp; Whiteboards to PDF - No App Required</p>
+            <nav class="breadcrumb">
+                <a href="/">Home</a> &gt; <a href="/">Tools</a> &gt; <span>Document Scanner</span>
+                <a href="/tools/feedback/" class="feedback-link" title="Report a Problem">Report Problem</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="tool-page">
+            <div class="ds-layout">
+                <div class="tool-main" style="margin-bottom:0;">
+                    <h2>Scan Document</h2>
+                    <div class="ds-tab-bar">
+                        <button class="ds-tab-btn active" id="ds-tab-upload" onclick="switchTab('upload')" aria-label="Upload Images Tab">Upload</button>
+                        <button class="ds-tab-btn" id="ds-tab-camera" onclick="switchTab('camera')" aria-label="Camera Tab">Camera</button>
+                        <button class="ds-tab-btn" id="ds-tab-pages" onclick="switchTab('pages')" aria-label="Scanned Pages Tab">Pages (<span id="ds-page-count">0</span>)</button>
+                    </div>
+
+                    <div class="ds-tab-content active" id="ds-panel-upload">
+                        <div class="ds-drop-zone" id="ds-dropzone">
+                            <span class="icon">&#128247;</span>
+                            <p><strong>Drop document images here</strong></p>
+                            <p>or click to browse &middot; PNG, JPG, WebP, PDF</p>
+                            <p class="hint">Multiple files supported &middot; Auto-enhancement enabled</p>
+                        </div>
+                        <input aria-label="Document image files" type="file" id="ds-file-input" accept="image/png,image/jpeg,image/webp,application/pdf" multiple style="display:none">
+                        <div id="ds-upload-preview" style="display:none; margin-top:16px;">
+                            <p style="color:#888;font-size:0.85rem;margin-bottom:8px;">Selected files:</p>
+                            <div id="ds-file-list" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+                        </div>
+                    </div>
+
+                    <div class="ds-tab-content" id="ds-panel-camera">
+                        <video id="ds-camera-video" class="ds-camera-preview" autoplay muted playsinline></video>
+                        <canvas id="ds-camera-canvas" class="ds-canvas-preview" style="display:none;"></canvas>
+                        <div class="ds-camera-controls">
+                            <button class="btn btn-primary" id="ds-start-camera" onclick="startCamera()">Start Camera</button>
+                            <button class="btn" id="ds-capture" onclick="capturePhoto()" disabled>Capture</button>
+                            <button class="btn" id="ds-stop-camera" onclick="stopCamera()" disabled>Stop</button>
+                            <button class="btn btn-secondary" id="ds-retake" onclick="retakePhoto()" style="display:none;">Retake</button>
+                        </div>
+                        <p class="ds-hint">Position document in frame &mdash; edges will be detected automatically</p>
+                        <div id="ds-captured-preview" style="display:none; margin-top:16px;">
+                            <p style="color:#888;font-size:0.85rem;margin-bottom:8px;">Captured:</p>
+                            <canvas id="ds-captured-canvas" style="max-width:100%;border-radius:8px;background:#0f0f23;"></canvas>
+                            <div class="ds-camera-controls" style="margin-top:12px;justify-content:center;">
+                                <button class="btn btn-primary" onclick="addCapturedToPages()">Add to Pages</button>
+                                <button class="btn btn-secondary" onclick="retakePhoto()">Retake</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ds-tab-content" id="ds-panel-pages">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+                            <span style="color:#888;font-size:0.9rem;">Scanned pages (<span id="ds-pages-total">0</span>)</span>
+                            <div style="display:flex;gap:8px;">
+                                <button class="btn btn-secondary" onclick="clearAllPages()" style="font-size:0.8rem;padding:6px 12px;">Clear All</button>
+                                <button class="btn" onclick="reorderPagesMode()" style="font-size:0.8rem;padding:6px 12px;" id="ds-reorder-btn">Reorder</button>
+                            </div>
+                        </div>
+                        <div id="ds-scan-pages" class="ds-scan-pages">
+                            <div class="ds-empty-state" id="ds-empty-pages">No pages yet. Scan or upload documents to add pages.</div>
+                        </div>
+                        
+                        <div class="ds-enhance-panel" id="ds-enhance-panel">
+                            <h3 style="color:#667eea;margin-bottom:12px;font-size:0.9rem;">Enhancement Settings</h3>
+                            <div class="ds-mode-btns">
+                                <button class="ds-mode-btn active" data-mode="original" onclick="setEnhanceMode('original')">Original</button>
+                                <button class="ds-mode-btn" data-mode="enhance" onclick="setEnhanceMode('enhance')">Enhance</button>
+                                <button class="ds-mode-btn" data-mode="bw" onclick="setEnhanceMode('bw')">Black & White</button>
+                                <button class="ds-mode-btn" data-mode="magic" onclick="setEnhanceMode('magic')">Magic Color</button>
+                            </div>
+                            <div class="ds-slider-row" id="ds-contrast-row" style="display:none;">
+                                <label>Contrast</label>
+                                <input type="range" id="ds-contrast" min="0" max="200" value="100" oninput="updateEnhancePreview()">
+                                <span id="ds-contrast-val">100%</span>
+                            </div>
+                            <div class="ds-slider-row" id="ds-brightness-row" style="display:none;">
+                                <label>Brightness</label>
+                                <input type="range" id="ds-brightness" min="-100" max="100" value="0" oninput="updateEnhancePreview()">
+                                <span id="ds-brightness-val">0</span>
+                            </div>
+                            <div class="ds-slider-row" id="ds-sharpness-row" style="display:none;">
+                                <label>Sharpness</label>
+                                <input type="range" id="ds-sharpness" min="0" max="200" value="100" oninput="updateEnhancePreview()">
+                                <span id="ds-sharpness-val">100%</span>
+                            </div>
+                            <div class="ds-camera-controls" style="margin-top:12px;justify-content:center;">
+                                <button class="btn btn-primary" onclick="applyEnhanceToPage()">Apply to Page</button>
+                                <button class="btn btn-secondary" onclick="closeEnhancePanel()">Cancel</button>
+                            </div>
+                        </div>
+
+                        <div class="ds-output-options">
+                            <h4>Output Options</h4>
+                            <div class="ds-option-row">
+                                <label><input type="radio" name="ds-output" value="pdf" checked onchange="updateOutputPreview()"> PDF (multi-page)</label>
+                                <label><input type="radio" name="ds-output" value="images" onchange="updateOutputPreview()"> Images (ZIP)</label>
+                            </div>
+                            <div class="ds-option-row">
+                                <label><input type="radio" name="ds-pdf-size" value="a4" checked> A4</label>
+                                <label><input type="radio" name="ds-pdf-size" value="letter"> Letter</label>
+                                <label><input type="radio" name="ds-pdf-size" value="auto"> Auto (page size)</label>
+                            </div>
+                            <div class="ds-option-row">
+                                <label><input type="checkbox" name="ds-ocr" id="ds-ocr" disabled> OCR (searchable PDF) - <span style="color:#888;">Coming soon</span></label>
+                            </div>
+                        </div>
+
+                        <div class="ds-action-bar">
+                            <button class="btn btn-primary" id="ds-generate-btn" onclick="generateOutput()" disabled>Generate PDF</button>
+                            <button class="btn" onclick="downloadAsImages()">Download as Images</button>
+                        </div>
+                    </div>
+
+                    <div id="ds-status" class="status"></div>
+                </div>
+
+                <div class="info-section">
+                    <h3>What is a Document Scanner?</h3>
+                    <p>A Document Scanner turns your smartphone, tablet, or computer camera into a portable document scanner. Unlike taking a regular photo, it automatically detects document edges, corrects perspective distortion, enhances readability, and exports professional-quality PDFs or images &mdash; all in your browser with zero uploads.</p>
+
+                    <h3>Why Use an Online Document Scanner?</h3>
+                    <ul>
+                        <li><strong>No App Installation:</strong> Works instantly in any browser &mdash; Chrome, Safari, Firefox, Edge</li>
+                        <li><strong>100% Private:</strong> All processing happens locally in your browser. Your documents never leave your device.</li>
+                        <li><strong>Professional Results:</strong> Automatic edge detection + perspective correction = flat, scanner-quality output</li>
+                        <li><strong>Multi-Page PDF:</strong> Scan multiple pages and combine into a single PDF document</li>
+                        <li><strong>Multiple Enhancement Modes:</strong> Original, Enhanced, Black & White, Magic Color for different document types</li>
+                        <li><strong>Works on Any Device:</strong> Phone, tablet, laptop &mdash; uses whichever camera is available</li>
+                    </ul>
+
+                    <h3>How Document Scanning Works</h3>
+                    <ol style="margin:12px 0 20px 24px;color:#aaa;">
+                        <li><strong>Capture:</strong> Take a photo via camera or upload an image</li>
+                        <li><strong>Edge Detection:</strong> OpenCV finds document corners using contour analysis</li>
+                        <li><strong>Perspective Correction:</strong> Homography transform rectifies the document to a flat rectangle</li>
+                        <li><strong>Enhancement:</strong> Contrast, brightness, and sharpening optimize readability</li>
+                        <li><strong>Export:</strong> Save as multi-page PDF or individual images</li>
+                    </ol>
+
+                    <h3>Perfect For</h3>
+                    <div class="example-box">
+                        <div class="example-item">
+                            <strong>Documents &amp; Contracts</strong>
+                            <p style="color:#888;font-size:0.9rem;margin-top:4px;">Scan signed contracts, letters, forms, and paperwork for digital archiving</p>
+                        </div>
+                        <div class="example-item">
+                            <strong>Receipts &amp; Expenses</strong>
+                            <p style="color:#888;font-size:0.9rem;margin-top:4px;">Digitize receipts for expense reports, tax records, and reimbursements</p>
+                        </div>
+                        <div class="example-item">
+                            <strong>ID Cards &amp; Passports</strong>
+                            <p style="color:#888;font-size:0.9rem;margin-top:4px;">Scan identification documents for verification or backup</p>
+                        </div>
+                        <div class="example-item">
+                            <strong>Whiteboards &amp; Notes</strong>
+                            <p style="color:#888;font-size:0.9rem;margin-top:4px;">Capture meeting notes, diagrams, and brainstorming sessions</p>
+                        </div>
+                        <div class="example-item">
+                            <strong>Business Cards</strong>
+                            <p style="color:#888;font-size:0.9rem;margin-top:4px;">Quickly digitize contact information from business cards</p>
+                        </div>
+                    </div>
+
+                    <h3>Frequently Asked Questions</h3>
+                    <details class="faq-item">
+                        <summary>Do I need to install anything?</summary>
+                        <p>No. This document scanner runs entirely in your web browser using WebAssembly (OpenCV.js). There is no app to download, no extension to install, and no registration required.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Are my documents uploaded to a server?</summary>
+                        <p>Absolutely not. All image processing &mdash; edge detection, perspective correction, enhancement, and PDF generation &mdash; happens locally in your browser using JavaScript and WebAssembly. Your documents never leave your device.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>What file formats can I upload?</summary>
+                        <p>You can upload PNG, JPEG/JPG, and WebP images. For camera capture, the image is processed directly from the video stream without ever being saved as a file first.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>How do I get the best scan quality?</summary>
+                        <p>For best results: (1) Use good lighting &mdash; natural light or bright indoor light works best; (2) Place the document on a contrasting background (dark surface for light paper, light surface for dark paper); (3) Hold the camera parallel to the document; (4) Ensure all four corners are visible in the frame; (5) Tap to focus on the document if your device supports it.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Can I scan multiple pages into one PDF?</summary>
+                        <p>Yes! Each scan or upload adds a page to your document. Use the Pages tab to reorder, enhance individually, or remove pages. Then click "Generate PDF" to create a multi-page PDF, or "Download as Images" for a ZIP of individual pages.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>What enhancement modes are available?</summary>
+                        <p><strong>Original:</strong> No changes, just perspective correction. <strong>Enhance:</strong> Boosts contrast and sharpness for better readability. <strong>Black & White:</strong> Converts to high-contrast B&W, ideal for text documents and receipts. <strong>Magic Color:</strong> Smart color enhancement that preserves colors while improving text clarity.</p>
+                    </details>
+
+                    <div class="related-section">
+                        <h4>Related Tools</h4>
+                        <ul>
+                            <li><a href="/tools/image-to-pdf/">Image to PDF Converter</a></li>
+                            <li><a href="/tools/pdf-ocr/">PDF OCR - Searchable PDF</a></li>
+                            <li><a href="/tools/image-to-text/">Image to Text (OCR)</a></li>
+                            <li><a href="/tools/qr-code-reader/">QR Code Reader</a></li>
+                            <li><a href="/tools/barcode-scanner/">Barcode Scanner</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer style="text-align:center;padding:30px 20px;color:#888;font-size:0.9rem;border-top:1px solid #1a1a3e;margin-top:40px;">
+        <p style="margin-bottom:8px;">&copy; 2026 <a href="/" style="color:#667eea;text-decoration:none;">DevTools Hub</a> &middot; <a href="/about/" style="color:#667eea;text-decoration:none;">About</a> &middot; <a href="/privacy/" style="color:#667eea;text-decoration:none;">Privacy</a> &middot; <a href="/tools/feedback/" style="color:#667eea;text-decoration:none;">Feedback</a></p>
+        <p style="font-size:0.8rem;color:#666;">Hundreds of free browser-based developer tools. No signup. 100% private.</p>
+    </footer>
+
+    <div class="ds-processing-overlay" id="ds-processing">
+        <div class="ds-spinner"></div>
+        <div class="ds-processing-text" id="ds-processing-text">Processing...</div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/opencv.js@4.10.0/opencv.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+    <script>
+(function() {
+    'use strict';
+
+    var dropzone = document.getElementById('ds-dropzone');
+    var fileInput = document.getElementById('ds-file-input');
+    var fileList = document.getElementById('ds-file-list');
+    var uploadPreview = document.getElementById('ds-upload-preview');
+    var cameraVideo = document.getElementById('ds-camera-video');
+    var cameraCanvas = document.getElementById('ds-camera-canvas');
+    var capturedCanvas = document.getElementById('ds-captured-canvas');
+    var capturedPreview = document.getElementById('ds-captured-preview');
+    var startCameraBtn = document.getElementById('ds-start-camera');
+    var captureBtn = document.getElementById('ds-capture');
+    var stopCameraBtn = document.getElementById('ds-stop-camera');
+    var retakeBtn = document.getElementById('ds-retake');
+    var scanPagesContainer = document.getElementById('ds-scan-pages');
+    var emptyPages = document.getElementById('ds-empty-pages');
+    var pageCountEl = document.getElementById('ds-page-count');
+    var pagesTotalEl = document.getElementById('ds-pages-total');
+    var enhancePanel = document.getElementById('ds-enhance-panel');
+    var enhanceContrast = document.getElementById('ds-contrast');
+    var enhanceBrightness = document.getElementById('ds-brightness');
+    var enhanceSharpness = document.getElementById('ds-sharpness');
+    var contrastVal = document.getElementById('ds-contrast-val');
+    var brightnessVal = document.getElementById('ds-brightness-val');
+    var sharpnessVal = document.getElementById('ds-sharpness-val');
+    var contrastRow = document.getElementById('ds-contrast-row');
+    var brightnessRow = document.getElementById('ds-brightness-row');
+    var sharpnessRow = document.getElementById('ds-sharpness-row');
+    var generateBtn = document.getElementById('ds-generate-btn');
+    var reorderBtn = document.getElementById('ds-reorder-btn');
+    var statusEl = document.getElementById('ds-status');
+    var processingOverlay = document.getElementById('ds-processing');
+    var processingText = document.getElementById('ds-processing-text');
+
+    var cameraStream = null;
+    var capturedImageData = null;
+    var scannedPages = [];
+    var currentEnhancePageIndex = -1;
+    var currentEnhanceMode = 'original';
+    var cvReady = false;
+    var reorderMode = false;
+
+    function showStatus(msg, type) {
+        statusEl.textContent = msg;
+        statusEl.className = 'status ' + (type || '');
+        if (type) setTimeout(function(){ clearStatus(); }, 4000);
+    }
+
+    function clearStatus() {
+        statusEl.textContent = '';
+        statusEl.className = 'status';
+    }
+
+    function showProcessing(text) {
+        processingText.textContent = text;
+        processingOverlay.classList.add('active');
+    }
+
+    function hideProcessing() {
+        processingOverlay.classList.remove('active');
+    }
+
+    function updatePageCount() {
+        var count = scannedPages.length;
+        pageCountEl.textContent = count;
+        pagesTotalEl.textContent = count;
+        generateBtn.disabled = count === 0;
+        if (count === 0) {
+            emptyPages.style.display = 'block';
+        } else {
+            emptyPages.style.display = 'none';
+        }
+    }
+
+    function renderPages() {
+        scanPagesContainer.innerHTML = '';
+        if (scannedPages.length === 0) {
+            scanPagesContainer.appendChild(emptyPages);
+            return;
+        }
+        scannedPages.forEach(function(page, index) {
+            var div = document.createElement('div');
+            div.className = 'ds-scan-page thumbnail' + (reorderMode ? ' reorder' : '');
+            div.draggable = reorderMode;
+            div.dataset.index = index;
+            
+            var thumbCanvas = document.createElement('canvas');
+            thumbCanvas.width = 80;
+            thumbCanvas.height = 60;
+            var thumbCtx = thumbCanvas.getContext('2d');
+            var srcImg = page.enhancedCanvas || page.originalCanvas;
+            if (srcImg) {
+                thumbCtx.drawImage(srcImg, 0, 0, 80, 60);
+            }
+            
+            var modeLabel = page.enhanceMode === 'original' ? '' : ' [' + page.enhanceMode + ']';
+            
+            div.innerHTML = 
+                '<img class="ds-scan-page-thumb" src="' + thumbCanvas.toDataURL('image/jpeg', 0.8) + '" alt="Page ' + (index + 1) + '">' +
+                '<div class="ds-scan-page-info">' +
+                    '<div class="ds-scan-page-name">Page ' + (index + 1) + modeLabel + '</div>' +
+                    '<div class="ds-scan-page-meta">' + (page.originalCanvas ? page.originalCanvas.width + 'x' + page.originalCanvas.height : '') + '</div>' +
+                '</div>' +
+                '<div class="ds-scan-page-actions">' +
+                    '<button class="ds-scan-page-btn" onclick="openEnhancePanel(' + index + ')">Enhance</button>' +
+                    '<button class="ds-scan-page-btn delete" onclick="removePage(' + index + ')">Delete</button>' +
+                '</div>';
+            
+            if (reorderMode) {
+                div.addEventListener('dragstart', handleDragStart);
+                div.addEventListener('dragover', handleDragOver);
+                div.addEventListener('drop', handleDragDrop);
+                div.addEventListener('dragend', handleDragEnd);
+            }
+            
+            scanPagesContainer.appendChild(div);
+        });
+    }
+
+    var dragSrcEl = null;
+    function handleDragStart(e) {
+        dragSrcEl = this;
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/html', this.innerHTML);
+        this.classList.add('dragging');
+    }
+    function handleDragOver(e) {
+        e.preventDefault();
+        e.dataTransfer.dropEffect = 'move';
+        return false;
+    }
+    function handleDragDrop(e) {
+        e.stopPropagation();
+        if (dragSrcEl !== this) {
+            var fromIdx = parseInt(dragSrcEl.dataset.index);
+            var toIdx = parseInt(this.dataset.index);
+            var page = scannedPages.splice(fromIdx, 1)[0];
+            scannedPages.splice(toIdx, 0, page);
+            renderPages();
+        }
+        return false;
+    }
+    function handleDragEnd() {
+        this.classList.remove('dragging');
+        dragSrcEl = null;
+    }
+
+    function reorderPagesMode() {
+        reorderMode = !reorderMode;
+        reorderBtn.textContent = reorderMode ? 'Done' : 'Reorder';
+        reorderBtn.classList.toggle('btn-primary', reorderMode);
+        renderPages();
+    }
+
+    function removePage(index) {
+        scannedPages.splice(index, 1);
+        updatePageCount();
+        renderPages();
+    }
+
+    function clearAllPages() {
+        if (scannedPages.length === 0) return;
+        if (!confirm('Remove all scanned pages?')) return;
+        scannedPages = [];
+        updatePageCount();
+        renderPages();
+    }
+
+    function switchTab(tab) {
+        document.querySelectorAll('.ds-tab-content').forEach(function(el) { el.classList.remove('active'); });
+        document.querySelectorAll('.ds-tab-btn').forEach(function(el) { el.classList.remove('active'); });
+        document.getElementById('ds-panel-' + tab).classList.add('active');
+        document.getElementById('ds-tab-' + tab).classList.add('active');
+        if (tab !== 'camera') stopCamera();
+        if (tab === 'pages') renderPages();
+    }
+    window.switchTab = switchTab;
+
+    dropzone.addEventListener('click', function() { fileInput.click(); });
+
+    dropzone.addEventListener('dragover', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        dropzone.classList.add('dragover');
+    });
+
+    dropzone.addEventListener('dragleave', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        dropzone.classList.remove('dragover');
+    });
+
+    dropzone.addEventListener('drop', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        dropzone.classList.remove('dragover');
+        var files = e.dataTransfer.files;
+        handleFiles(files);
+    });
+
+    fileInput.addEventListener('change', function() {
+        handleFiles(fileInput.files);
+        fileInput.value = '';
+    });
+
+    function handleFiles(files) {
+        if (!files.length) return;
+        showProcessing('Processing ' + files.length + ' file(s)...');
+        var processed = 0;
+        Array.from(files).forEach(function(file) {
+            if (file.type === 'application/pdf') {
+                showStatus('PDF import not yet supported. Please convert to images first.', 'info');
+                processed++;
+                if (processed === files.length) hideProcessing();
+                return;
+            }
+            var reader = new FileReader();
+            reader.onload = function(e) {
+                var img = new Image();
+                img.onload = function() {
+                    processImage(img, file.name);
+                    processed++;
+                    if (processed === files.length) hideProcessing();
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+        uploadPreview.style.display = 'block';
+        fileList.innerHTML = '';
+        Array.from(files).forEach(function(file) {
+            var span = document.createElement('span');
+            span.style.cssText = 'background:#1a1a2e;padding:4px 10px;border-radius:4px;font-size:0.8rem;color:#aaa;border:1px solid #2a2a4a;';
+            span.textContent = file.name;
+            fileList.appendChild(span);
+        });
+    }
+
+    function processImage(img, name) {
+        if (!cvReady) {
+            showStatus('OpenCV not ready yet. Please wait...', 'info');
+            setTimeout(function() { processImage(img, name); }, 500);
+            return;
+        }
+        showProcessing('Detecting document edges...');
+        var src = cv.imread(img);
+        var gray = new cv.Mat();
+        cv.cvtColor(src, gray, cv.COLOR_RGBA2GRAY);
+        var blurred = new cv.Mat();
+        cv.GaussianBlur(gray, blurred, new cv.Size(5, 5), 0);
+        var edged = new cv.Mat();
+        cv.Canny(blurred, edged, 75, 200);
+        var contours = new cv.MatVector();
+        var hierarchy = new cv.Mat();
+        cv.findContours(edged, contours, hierarchy, cv.RETR_EXTERNAL, cv.CHAIN_APPROX_SIMPLE);
+        var maxArea = 0;
+        var bestContour = null;
+        for (var i = 0; i < contours.size(); i++) {
+            var cnt = contours.get(i);
+            var area = cv.contourArea(cnt);
+            if (area > maxArea) {
+                var peri = cv.arcLength(cnt, true);
+                var approx = new cv.Mat();
+                cv.approxPolyDP(cnt, approx, 0.02 * peri, true);
+                if (approx.rows === 4 && area > src.cols * src.rows * 0.1) {
+                    maxArea = area;
+                    if (bestContour) bestContour.delete();
+                    bestContour = approx;
+                } else {
+                    approx.delete();
+                }
+            }
+        }
+        var warped = null;
+        var corners = null;
+        if (bestContour) {
+            corners = orderPoints(bestContour);
+            warped = fourPointTransform(src, corners);
+            showStatus('Document detected and corrected!', 'success');
+        } else {
+            warped = src.clone();
+            showStatus('No document edges found. Using full image.', 'info');
+        }
+        var page = {
+            name: name || 'Scan',
+            originalCanvas: matToCanvas(warped),
+            enhancedCanvas: null,
+            enhanceMode: 'original',
+            enhanceParams: { contrast: 100, brightness: 0, sharpness: 100 },
+            timestamp: Date.now()
+        };
+        src.delete(); gray.delete(); blurred.delete(); edged.delete(); contours.delete(); hierarchy.delete();
+        if (bestContour) bestContour.delete();
+        if (warped !== src) warped.delete();
+        scannedPages.push(page);
+        updatePageCount();
+        renderPages();
+        showProcessing('Done');
+        setTimeout(hideProcessing, 500);
+    }
+
+    function orderPoints(contour) {
+        var pts = [];
+        for (var i = 0; i < 4; i++) {
+            pts.push({ x: contour.data32S[i * 2], y: contour.data32S[i * 2 + 1] });
+        }
+        pts.sort(function(a, b) { return a.x - b.x; });
+        var left = pts.slice(0, 2).sort(function(a, b) { return a.y - b.y; });
+        var right = pts.slice(2, 4).sort(function(a, b) { return a.y - b.y; });
+        return [left[0], right[0], right[1], left[1]];
+    }
+
+    function fourPointTransform(src, pts) {
+        var tl = pts[0], tr = pts[1], br = pts[2], bl = pts[3];
+        var widthA = Math.sqrt(Math.pow(br.x - bl.x, 2) + Math.pow(br.y - bl.y, 2));
+        var widthB = Math.sqrt(Math.pow(tr.x - tl.x, 2) + Math.pow(tr.y - tl.y, 2));
+        var maxWidth = Math.max(widthA, widthB);
+        var heightA = Math.sqrt(Math.pow(tr.x - br.x, 2) + Math.pow(tr.y - br.y, 2));
+        var heightB = Math.sqrt(Math.pow(tl.x - bl.x, 2) + Math.pow(tl.y - bl.y, 2));
+        var maxHeight = Math.max(heightA, heightB);
+        var dst = cv.matFromArray(4, 1, cv.CV_32FC2, [
+            0, 0,
+            maxWidth - 1, 0,
+            maxWidth - 1, maxHeight - 1,
+            0, maxHeight - 1
+        ]);
+        var srcMat = cv.matFromArray(4, 1, cv.CV_32FC2, [
+            tl.x, tl.y,
+            tr.x, tr.y,
+            br.x, br.y,
+            bl.x, bl.y
+        ]);
+        var M = cv.getPerspectiveTransform(srcMat, dst);
+        var warped = new cv.Mat();
+        cv.warpPerspective(src, warped, M, new cv.Size(maxWidth, maxHeight));
+        srcMat.delete(); dst.delete(); M.delete();
+        return warped;
+    }
+
+    function matToCanvas(mat) {
+        var canvas = document.createElement('canvas');
+        canvas.width = mat.cols;
+        canvas.height = mat.rows;
+        var ctx = canvas.getContext('2d');
+        var imgData = ctx.createImageData(mat.cols, mat.rows);
+        var data = imgData.data;
+        var matData = mat.data;
+        for (var i = 0, j = 0; i < matData.length; i += 4, j += 4) {
+            data[j] = matData[i];
+            data[j + 1] = matData[i + 1];
+            data[j + 2] = matData[i + 2];
+            data[j + 3] = matData[i + 3];
+        }
+        ctx.putImageData(imgData, 0, 0);
+        return canvas;
+    }
+
+    function startCamera() {
+        if (cameraStream) return;
+        var constraints = { video: { facingMode: 'environment', width: { ideal: 1280 }, height: { ideal: 720 } } };
+        navigator.mediaDevices.getUserMedia(constraints).then(function(stream) {
+            cameraStream = stream;
+            cameraVideo.srcObject = stream;
+            cameraVideo.play();
+            cameraVideo.onloadedmetadata = function() {
+                cameraCanvas.width = cameraVideo.videoWidth;
+                cameraCanvas.height = cameraVideo.videoHeight;
+            };
+            startCameraBtn.disabled = true;
+            captureBtn.disabled = false;
+            stopCameraBtn.disabled = false;
+            retakeBtn.style.display = 'none';
+            capturedPreview.style.display = 'none';
+        }).catch(function(err) {
+            showStatus('Camera access denied: ' + err.message, 'error');
+        });
+    }
+    window.startCamera = startCamera;
+
+    function stopCamera() {
+        if (cameraStream) {
+            cameraStream.getTracks().forEach(function(track) { track.stop(); });
+            cameraStream = null;
+        }
+        cameraVideo.srcObject = null;
+        startCameraBtn.disabled = false;
+        captureBtn.disabled = true;
+        stopCameraBtn.disabled = true;
+    }
+    window.stopCamera = stopCamera;
+
+    function capturePhoto() {
+        if (!cameraStream) return;
+        cameraCanvas.width = cameraVideo.videoWidth;
+        cameraCanvas.height = cameraVideo.videoHeight;
+        var ctx = cameraCanvas.getContext('2d');
+        ctx.drawImage(cameraVideo, 0, 0);
+        capturedCanvas.width = cameraCanvas.width;
+        capturedCanvas.height = cameraCanvas.height;
+        var cctx = capturedCanvas.getContext('2d');
+        cctx.drawImage(cameraCanvas, 0, 0);
+        capturedImageData = cctx.getImageData(0, 0, capturedCanvas.width, capturedCanvas.height);
+        cameraVideo.style.display = 'none';
+        cameraCanvas.style.display = 'block';
+        captureBtn.style.display = 'none';
+        retakeBtn.style.display = 'inline-flex';
+        capturedPreview.style.display = 'block';
+        stopCamera();
+    }
+    window.capturePhoto = capturePhoto;
+
+    function retakePhoto() {
+        cameraVideo.style.display = 'block';
+        cameraCanvas.style.display = 'none';
+        captureBtn.style.display = 'inline-flex';
+        retakeBtn.style.display = 'none';
+        capturedPreview.style.display = 'none';
+        capturedImageData = null;
+        startCamera();
+    }
+    window.retakePhoto = retakePhoto;
+
+    function addCapturedToPages() {
+        if (!capturedImageData) return;
+        var tempCanvas = document.createElement('canvas');
+        tempCanvas.width = capturedCanvas.width;
+        tempCanvas.height = capturedCanvas.height;
+        var tctx = tempCanvas.getContext('2d');
+        tctx.putImageData(capturedImageData, 0, 0);
+        if (!cvReady) {
+            showStatus('OpenCV not ready. Please wait...', 'info');
+            return;
+        }
+        showProcessing('Processing captured image...');
+        var src = cv.imread(tempCanvas);
+        var gray = new cv.Mat();
+        cv.cvtColor(src, gray, cv.COLOR_RGBA2GRAY);
+        var blurred = new cv.Mat();
+        cv.GaussianBlur(gray, blurred, new cv.Size(5, 5), 0);
+        var edged = new cv.Mat();
+        cv.Canny(blurred, edged, 75, 200);
+        var contours = new cv.MatVector();
+        var hierarchy = new cv.Mat();
+        cv.findContours(edged, contours, hierarchy, cv.RETR_EXTERNAL, cv.CHAIN_APPROX_SIMPLE);
+        var maxArea = 0;
+        var bestContour = null;
+        for (var i = 0; i < contours.size(); i++) {
+            var cnt = contours.get(i);
+            var area = cv.contourArea(cnt);
+            if (area > maxArea) {
+                var peri = cv.arcLength(cnt, true);
+                var approx = new cv.Mat();
+                cv.approxPolyDP(cnt, approx, 0.02 * peri, true);
+                if (approx.rows === 4 && area > src.cols * src.rows * 0.1) {
+                    maxArea = area;
+                    if (bestContour) bestContour.delete();
+                    bestContour = approx;
+                } else {
+                    approx.delete();
+                }
+            }
+        }
+        var warped = null;
+        if (bestContour) {
+            var corners = orderPoints(bestContour);
+            warped = fourPointTransform(src, corners);
+            showStatus('Document detected and corrected!', 'success');
+        } else {
+            warped = src.clone();
+            showStatus('No edges found. Using full image.', 'info');
+        }
+        var page = {
+            name: 'Camera Scan ' + (scannedPages.length + 1),
+            originalCanvas: matToCanvas(warped),
+            enhancedCanvas: null,
+            enhanceMode: 'original',
+            enhanceParams: { contrast: 100, brightness: 0, sharpness: 100 },
+            timestamp: Date.now()
+        };
+        src.delete(); gray.delete(); blurred.delete(); edged.delete(); contours.delete(); hierarchy.delete();
+        if (bestContour) bestContour.delete();
+        if (warped !== src) warped.delete();
+        scannedPages.push(page);
+        updatePageCount();
+        renderPages();
+        retakePhoto();
+        hideProcessing();
+    }
+    window.addCapturedToPages = addCapturedToPages;
+
+    function openEnhancePanel(index) {
+        currentEnhancePageIndex = index;
+        var page = scannedPages[index];
+        currentEnhanceMode = page.enhanceMode || 'original';
+        enhancePanel.classList.add('active');
+        document.querySelectorAll('.ds-mode-btn').forEach(function(btn) {
+            btn.classList.toggle('active', btn.dataset.mode === currentEnhanceMode);
+        });
+        enhanceContrast.value = page.enhanceParams?.contrast || 100;
+        enhanceBrightness.value = page.enhanceParams?.brightness || 0;
+        enhanceSharpness.value = page.enhanceParams?.sharpness || 100;
+        contrastVal.textContent = enhanceContrast.value + '%';
+        brightnessVal.textContent = enhanceBrightness.value;
+        sharpnessVal.textContent = enhanceSharpness.value + '%';
+        updateEnhanceUI();
+        updateEnhancePreview();
+    }
+    window.openEnhancePanel = openEnhancePanel;
+
+    function closeEnhancePanel() {
+        enhancePanel.classList.remove('active');
+        currentEnhancePageIndex = -1;
+    }
+    window.closeEnhancePanel = closeEnhancePanel;
+
+    function setEnhanceMode(mode) {
+        currentEnhanceMode = mode;
+        document.querySelectorAll('.ds-mode-btn').forEach(function(btn) {
+            btn.classList.toggle('active', btn.dataset.mode === mode);
+        });
+        updateEnhanceUI();
+        updateEnhancePreview();
+    }
+    window.setEnhanceMode = setEnhanceMode;
+
+    function updateEnhanceUI() {
+        var showSliders = currentEnhanceMode !== 'original';
+        contrastRow.style.display = showSliders ? 'flex' : 'none';
+        brightnessRow.style.display = showSliders ? 'flex' : 'none';
+        sharpnessRow.style.display = showSliders ? 'flex' : 'none';
+    }
+
+    function updateEnhancePreview() {
+        if (currentEnhancePageIndex < 0) return;
+        var page = scannedPages[currentEnhancePageIndex];
+        var srcCanvas = page.originalCanvas;
+        if (!srcCanvas) return;
+        var dstCanvas = document.createElement('canvas');
+        dstCanvas.width = srcCanvas.width;
+        dstCanvas.height = srcCanvas.height;
+        var ctx = dstCanvas.getContext('2d');
+        ctx.drawImage(srcCanvas, 0, 0);
+        var imgData = ctx.getImageData(0, 0, dstCanvas.width, dstCanvas.height);
+        var data = imgData.data;
+        var contrast = (enhanceContrast.value || 100) / 100;
+        var brightness = enhanceBrightness.value || 0;
+        var sharpness = (enhanceSharpness.value || 100) / 100;
+        if (currentEnhanceMode === 'bw') {
+            for (var i = 0; i < data.length; i += 4) {
+                var gray = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+                gray = (gray - 128) * contrast + 128 + brightness;
+                gray = Math.max(0, Math.min(255, gray));
+                data[i] = data[i + 1] = data[i + 2] = gray;
+            }
+        } else if (currentEnhanceMode === 'enhance' || currentEnhanceMode === 'magic') {
+            for (var i = 0; i < data.length; i += 4) {
+                for (var c = 0; c < 3; c++) {
+                    var val = (data[i + c] - 128) * contrast + 128 + brightness;
+                    data[i + c] = Math.max(0, Math.min(255, val));
+                }
+            }
+        }
+        if (sharpness !== 1 && currentEnhanceMode !== 'original') {
+            var sharpened = ctx.createImageData(dstCanvas.width, dstCanvas.height);
+            var kernel = [0, -1, 0, -1, 5, -1, 0, -1, 0];
+            for (var y = 1; y < dstCanvas.height - 1; y++) {
+                for (var x = 1; x < dstCanvas.width - 1; x++) {
+                    for (var c = 0; c < 3; c++) {
+                        var sum = 0;
+                        for (var ky = -1; ky <= 1; ky++) {
+                            for (var kx = -1; kx <= 1; kx++) {
+                                var idx = ((y + ky) * dstCanvas.width + (x + kx)) * 4 + c;
+                                sum += data[idx] * kernel[(ky + 1) * 3 + (kx + 1)];
+                            }
+                        }
+                        var idx = (y * dstCanvas.width + x) * 4 + c;
+                        sharpened.data[idx] = Math.max(0, Math.min(255, sum));
+                    }
+                    sharpened.data[(y * dstCanvas.width + x) * 4 + 3] = 255;
+                }
+            }
+            ctx.putImageData(sharpened, 0, 0);
+        } else {
+            ctx.putImageData(imgData, 0, 0);
+        }
+        page.enhancedCanvas = dstCanvas;
+        page.enhanceMode = currentEnhanceMode;
+        page.enhanceParams = { contrast: enhanceContrast.value, brightness: enhanceBrightness.value, sharpness: enhanceSharpness.value };
+        renderPages();
+    }
+    window.updateEnhancePreview = updateEnhancePreview;
+
+    function applyEnhanceToPage() {
+        if (currentEnhancePageIndex >= 0) {
+            var page = scannedPages[currentEnhancePageIndex];
+            page.enhanceMode = currentEnhanceMode;
+            page.enhanceParams = { contrast: enhanceContrast.value, brightness: enhanceBrightness.value, sharpness: enhanceSharpness.value };
+        }
+        closeEnhancePanel();
+        renderPages();
+        showStatus('Enhancement applied', 'success');
+    }
+    window.applyEnhanceToPage = applyEnhanceToPage;
+
+    function updateOutputPreview() {
+        // Could add preview logic here
+    }
+    window.updateOutputPreview = updateOutputPreview;
+
+    function generateOutput() {
+        if (scannedPages.length === 0) return;
+        var outputType = document.querySelector('input[name="ds-output"]:checked').value;
+        var pdfSize = document.querySelector('input[name="ds-pdf-size"]:checked').value;
+        if (outputType === 'pdf') {
+            generatePDF(pdfSize);
+        } else {
+            downloadAsImages();
+        }
+    }
+    window.generateOutput = generateOutput;
+
+    function generatePDF(pageSize) {
+        showProcessing('Generating PDF...');
+        var pdfLib = window.PDFLib;
+        if (!pdfLib) {
+            showStatus('PDF library not loaded', 'error');
+            hideProcessing();
+            return;
+        }
+        var doc = pdfLib.PDFDocument.create();
+        var pagePromises = scannedPages.map(function(page) {
+            var canvas = page.enhancedCanvas || page.originalCanvas;
+            return canvasToImageBytes(canvas);
+        });
+        Promise.all(pagePromises).then(function(imageBytesArray) {
+            var pageAdded = 0;
+            var addNextPage = function() {
+                if (pageAdded >= imageBytesArray.length) {
+                    return doc.save().then(function(pdfBytes) {
+                        downloadBlob(pdfBytes, 'scanned-document.pdf', 'application/pdf');
+                        showStatus('PDF generated successfully!', 'success');
+                        hideProcessing();
+                    });
+                }
+                var imgBytes = imageBytesArray[pageAdded];
+                var img = doc.embedPng(imgBytes);
+                var page;
+                if (pageSize === 'auto') {
+                    page = doc.addPage([img.width, img.height]);
+                } else if (pageSize === 'a4') {
+                    page = doc.addPage([595.28, 841.89]);
+                } else {
+                    page = doc.addPage([612, 792]);
+                }
+                var scale = Math.min(page.getWidth() / img.width, page.getHeight() / img.height) * 0.95;
+                var x = (page.getWidth() - img.width * scale) / 2;
+                var y = (page.getHeight() - img.height * scale) / 2;
+                page.drawImage(img, { x: x, y: y, width: img.width * scale, height: img.height * scale });
+                pageAdded++;
+                addNextPage();
+            };
+            addNextPage();
+        }).catch(function(err) {
+            showStatus('PDF generation failed: ' + err.message, 'error');
+            hideProcessing();
+        });
+    }
+
+    function canvasToImageBytes(canvas) {
+        return new Promise(function(resolve) {
+            canvas.toBlob(function(blob) {
+                var reader = new FileReader();
+                reader.onload = function() { resolve(new Uint8Array(reader.result)); };
+                reader.readAsArrayBuffer(blob);
+            }, 'image/png');
+        });
+    }
+
+    function downloadAsImages() {
+        if (scannedPages.length === 0) return;
+        showProcessing('Creating ZIP...');
+        var zip = new JSZip();
+        var folder = zip.folder('scanned-document');
+        scannedPages.forEach(function(page, index) {
+            var canvas = page.enhancedCanvas || page.originalCanvas;
+            canvas.toBlob(function(blob) {
+                folder.file('page-' + (index + 1) + '.png', blob);
+            }, 'image/png');
+        });
+        zip.generateAsync({ type: 'blob' }).then(function(content) {
+            downloadBlob(content, 'scanned-document.zip', 'application/zip');
+            showStatus('ZIP downloaded successfully!', 'success');
+            hideProcessing();
+        });
+    }
+    window.downloadAsImages = downloadAsImages;
+
+    function downloadBlob(blob, filename, type) {
+        var url = URL.createObjectURL(new Blob([blob], { type: type }));
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        a.click();
+        URL.revokeObjectURL(url);
+    }
+
+    cv['onRuntimeInitialized'] = function() {
+        cvReady = true;
+        showStatus('Document scanner ready', 'success');
+    };
+
+    updatePageCount();
+    renderPages();
+})();
+    </script>
+</body>
+</html>

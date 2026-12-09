@@ -3,7 +3,7 @@
   "description": "Free collection of browser-based developer tools. No signup, no tracking, all client-side.",
   "version": "1.0.0",
   "homepage": "https://tools.scoreroute.com/",
-  "tool_count": 416,
+  "tool_count": 417,
   "categories": [
     "ai-language",
     "calculators",
@@ -2932,6 +2932,13 @@
       "category": "code-testing",
       "markdown_url": "https://tools.scoreroute.com/tools/sql-query-advisor/.md",
       "description": "Free online SQL query advisor. Paste a slow query, read its execution plan in plain English, and get index suggestion..."
+    },
+    {
+      "name": "Document Scanner - Scan to PDF with Camera",
+      "url": "https://tools.scoreroute.com/tools/document-scanner/",
+      "category": "media",
+      "markdown_url": "https://tools.scoreroute.com/tools/document-scanner/.md",
+      "description": "Free online document scanner. Scan docs, receipts, IDs, whiteboards with camera. Auto edge detection, perspective cor..."
     }
   ],
   "skills": [
@@ -5846,6 +5853,13 @@
       "category": "code-testing",
       "markdown_url": "https://tools.scoreroute.com/tools/sql-query-advisor/.md",
       "description": "Free online SQL query advisor. Paste a slow query, read its execution plan in plain English, and get index suggestion..."
+    },
+    {
+      "name": "Document Scanner - Scan to PDF with Camera",
+      "url": "https://tools.scoreroute.com/tools/document-scanner/",
+      "category": "media",
+      "markdown_url": "https://tools.scoreroute.com/tools/document-scanner/.md",
+      "description": "Free online document scanner. Scan docs, receipts, IDs, whiteboards with camera. Auto edge detection, perspective cor..."
     }
   ]
 }

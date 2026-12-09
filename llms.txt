@@ -1,12 +1,12 @@
 # DevTools Hub
 
-> 416 free browser-based developer tools across 11 categories. No signup, no tracking.
+> 417 free browser-based developer tools across 11 categories. No signup, no tracking.
 
 > Each tool has a markdown mirror at /tools/<slug>/.md. Full catalog at [/llms-full.txt](/llms-full.txt).
 
 ## Site
 
-- [Homepage](/): Browse all 416 free developer tools
+- [Homepage](/): Browse all 417 free developer tools
 - [Tools index](/tools/): All tools grouped by category
 - [Feedback & Bug Reports](/tools/feedback/): Submit feedback, report bugs, request features
 
@@ -272,6 +272,7 @@
 - [Watermark Remover - Free AI Online](/tools/watermark-remover/.md) [HTML](/tools/watermark-remover/)
 - [PSD to PNG/JPG Converter](/tools/psd-to-png/.md) [HTML](/tools/psd-to-png/)
 - [Subtitle Translator - Free AI SRT/VTT Translation](/tools/subtitle-translator/.md) [HTML](/tools/subtitle-translator/)
+- [Document Scanner - Scan to PDF with Camera](/tools/document-scanner/.md) [HTML](/tools/document-scanner/)
 
 ## Network Tools
 - [DNS & WHOIS Lookup - Check Domain Records](/tools/dns-lookup/.md) [HTML](/tools/dns-lookup/)

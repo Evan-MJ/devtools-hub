@@ -1,6 +1,6 @@
 # DevTools Hub - Full Catalog
 
-> Complete catalog of 416 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
+> Complete catalog of 417 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
 
 ## Site Information
 
@@ -8,7 +8,7 @@
 - URL: https://tools.scoreroute.com/
 - Owner: BAOMING
 - Host: Cloudflare Pages
-- Total tools: 416
+- Total tools: 417
 - Categories: 11
 - Last updated: 2026-12-09
 - License: Free to use, no signup, no tracking, 100% client-side
@@ -1469,7 +1469,7 @@ Free online date format converter. Convert between ISO, US, EU, Chinese, RFC2822
 
 Free JSON to Code converter. Generate TypeScript, Go, Rust, Java, Python, C#, Swift, Kotlin, Dart types from JSON. Deterministic output, no hallucination.
 
-## Media Tools (79 tools)
+## Media Tools (80 tools)
 
 Browse all: [Media Tools](https://tools.scoreroute.com/tools/media/.md)
 
@@ -2183,6 +2183,15 @@ Free online PSD to PNG/JPG converter. Convert Photoshop files to PNG or JPG in b
 - Tags: subtitle, translator, srt, vtt, translate, translation, languages, free
 
 Free AI subtitle translator. Translate SRT and VTT subtitle files to 50+ languages while preserving timestamps. No signup, no limits.
+
+### Document Scanner - Scan to PDF with Camera
+
+- URL: https://tools.scoreroute.com/tools/document-scanner/
+- Markdown: https://tools.scoreroute.com/tools/document-scanner/.md
+- Category: Media Tools
+- Tags: scanner, document, scan, pdf, camera, receipt, ocr, edge-detection, perspective
+
+Free online document scanner. Scan docs, receipts, IDs, whiteboards with camera. Auto edge detection, perspective correction, multi-page PDF. 100% private.
 
 ## Network Tools (27 tools)
 
@@ -3803,7 +3812,7 @@ Free AI PDF summarizer. Upload a PDF and get an instant AI-powered summary with 
 
 ## Pages
 
-- [Homepage](https://tools.scoreroute.com/): Browse all 416 tools
+- [Homepage](https://tools.scoreroute.com/): Browse all 417 tools
 - [About](https://tools.scoreroute.com/about/): Mission, technology stack, contact
 - [Privacy Policy](https://tools.scoreroute.com/privacy/): No tracking, no personal data collection
 - [Contact](https://tools.scoreroute.com/contact/): Report a bug, request a tool, or send feedback
