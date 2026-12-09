@@ -3281,7 +3281,7 @@ const _today = new Date().toISOString().split('T')[0];
       if (tool && tool.example_input) {
         const exampleScript = '<script>' + '\n' +
           'document.addEventListener("DOMContentLoaded",function(){' + '\n' +
-          'var input=document.querySelector(".tool-main textarea[id$=\"-input\"], .tool-main textarea:not([readonly])");' + '\n' +
+          'var input=document.querySelector(".tool-main textarea[id$=\'-input\'], .tool-main textarea:not([readonly])");' + '\n' +
           'if(input && !input.value){' + '\n' +
           'input.value=' + JSON.stringify(tool.example_input) + ';' + '\n' +
           'input.classList.add("has-example");' + '\n' +
