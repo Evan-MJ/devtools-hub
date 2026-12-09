@@ -315,7 +315,47 @@
 (function() {
     'use strict';
 
-    var dropzone = document.getElementById('ds-dropzone');
+    function waitForCv() {
+        return new Promise(function(resolve) {
+            if (window.cv && typeof window.cv.onRuntimeInitialized === 'function') {
+                if (window.cvReady) {
+                    resolve(window.cv);
+                } else {
+                    window.cv.onRuntimeInitialized = function() {
+                        window.cvReady = true;
+                        resolve(window.cv);
+                    };
+                }
+            } else {
+                var checkInterval = setInterval(function() {
+                    if (window.cv && typeof window.cv.onRuntimeInitialized === 'function') {
+                        clearInterval(checkInterval);
+                        if (window.cvReady) {
+                            resolve(window.cv);
+                        } else {
+                            window.cv.onRuntimeInitialized = function() {
+                                window.cvReady = true;
+                                resolve(window.cv);
+                            };
+                        }
+                    }
+                }, 50);
+            }
+        });
+    }
+
+    waitForCv().then(function(cv) {
+        initApp(cv);
+    }).catch(function(err) {
+        console.error('OpenCV failed to load:', err);
+        var statusEl = document.getElementById('ds-status');
+        if (statusEl) {
+            statusEl.textContent = 'OpenCV failed to load. Please refresh the page.';
+            statusEl.className = 'status error';
+        }
+    });
+
+    function initApp(cv) {
     var fileInput = document.getElementById('ds-file-input');
     var fileList = document.getElementById('ds-file-list');
     var uploadPreview = document.getElementById('ds-upload-preview');
@@ -1019,13 +1059,9 @@
         URL.revokeObjectURL(url);
     }
 
-    cv['onRuntimeInitialized'] = function() {
-        cvReady = true;
-        showStatus('Document scanner ready', 'success');
-    };
-
     updatePageCount();
     renderPages();
+}
 })();
     </script>
 </body>
