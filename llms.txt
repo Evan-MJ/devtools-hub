@@ -1,12 +1,12 @@
 # DevTools Hub
 
-> 415 free browser-based developer tools across 11 categories. No signup, no tracking.
+> 416 free browser-based developer tools across 11 categories. No signup, no tracking.
 
 > Each tool has a markdown mirror at /tools/<slug>/.md. Full catalog at [/llms-full.txt](/llms-full.txt).
 
 ## Site
 
-- [Homepage](/): Browse all 415 free developer tools
+- [Homepage](/): Browse all 416 free developer tools
 - [Tools index](/tools/): All tools grouped by category
 - [Feedback & Bug Reports](/tools/feedback/): Submit feedback, report bugs, request features
 
@@ -324,6 +324,7 @@
 - [Online SQL Playground - Run SQLite in Browser](/tools/sql-playground/.md) [HTML](/tools/sql-playground/)
 - [System Design Interview Simulator](/tools/system-design-interview/.md) [HTML](/tools/system-design-interview/)
 - [Code Complexity Analyzer](/tools/code-complexity-analyzer/.md) [HTML](/tools/code-complexity-analyzer/)
+- [SQL Query Advisor - Explain & Optimize Slow Queries](/tools/sql-query-advisor/.md) [HTML](/tools/sql-query-advisor/)
 
 ## PDF Tools
 - [PDF Editor - Edit, Rotate, Delete, Annotate PDF Pages](/tools/pdf-editor/.md) [HTML](/tools/pdf-editor/)
