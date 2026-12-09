@@ -217,8 +217,7 @@
         var STORAGE_KEY = 'adv-tabs';
         var DB_SOURCES = {
             chinook: 'https://cdn.jsdelivr.net/gh/lerocha/chinook-database@master/ChinookDatabase/DataSources/Chinook_Sqlite.sql',
-            northwind: 'https://raw.githubusercontent.com/jpwhite3/northwind-SQLite3/main/src/create.sql',
-            employee: 'https://cdn.jsdelivr.net/gh/lerocha/chinook-database@master/ChinookDatabase/DataSources/Chinook_Sqlite.sql'
+            northwind: 'https://raw.githubusercontent.com/jpwhite3/northwind-SQLite3/main/src/create.sql'
         };
         var state = { SQL: null, db: null, currentDb: 'chinook', suggestions: [], baseMs: null };
 
@@ -395,6 +394,16 @@
             setStatus('Applied ' + applied + ' index(es) to the in-browser database. Re-run Advise to see the new plan.', 'success');
         }
 
+        function onDbChanged() {
+            var map = {
+                chinook: "SELECT a.Name, COUNT(t.TrackId) AS Tracks, SUM(il.UnitPrice * il.Quantity) AS Revenue\nFROM Artist a\nJOIN Album al ON al.ArtistId = a.ArtistId\nJOIN Track t ON t.AlbumId = al.AlbumId\nJOIN InvoiceLine il ON il.TrackId = t.TrackId\nGROUP BY a.ArtistId\nORDER BY Revenue DESC\nLIMIT 10;",
+                northwind: "SELECT c.CompanyName, COUNT(o.OrderID) AS Orders, SUM(od.Quantity * od.UnitPrice * (1 - od.Discount)) AS Spent\nFROM Customers c\nLEFT JOIN Orders o ON o.CustomerID = c.CustomerID\nLEFT JOIN [Order Details] od ON od.OrderID = o.OrderID\nGROUP BY c.CustomerID\nORDER BY Spent DESC\nLIMIT 15;",
+                employee: "SELECT * FROM Employee;",
+                empty: "CREATE TABLE demo(id INTEGER PRIMARY KEY, name TEXT, value REAL);\nINSERT INTO demo VALUES (1,'a',10.5),(2,'b',2.5),(3,'a',7.0),(4,'a',99.0);\nSELECT name, SUM(value) FROM demo GROUP BY name;"
+            };
+            if (editor && map[state.currentDb]) editor.setValue(map[state.currentDb]);
+        }
+
         async function loadDatabase(name) {
             setDbStatus('Loading ' + name + '…');
             try {
@@ -405,11 +414,9 @@
                 if (name === 'empty') {
                     db = new state.SQL.Database();
                 } else                 if (name === 'employee') {
-                    var r = await fetch(DB_SOURCES.employee);
-                    var sqlTxt = await r.text();
-                    sqlTxt = sqlTxt.replace(/Artist/g, 'Employee').replace(/Album/g, 'Department').replace(/Track/g, 'Project').replace(/Invoice/g, 'Review');
                     db = new state.SQL.Database();
-                    db.exec(sqlTxt);
+                    db.exec('CREATE TABLE [Employee] ( [EmployeeId] INTEGER NOT NULL, [Department] NVARCHAR(50), [Project] NVARCHAR(80), PRIMARY KEY ([EmployeeId]) );' +
+                        'INSERT INTO [Employee] VALUES (1,\'Sales\',\'Website redrive\'),(2,\'Sales\',\'Q3 close\'),(3,\'Support\',\'Ticket 4411\'),(4,\'Support\',\'Ticket 4522\'),(5,\'Eng\',\'Query perf\'),(6,\'Eng\',\'Index advisor\'),(7,\'Ops\',\'Log rotation\');');
                 } else {
                     var r2 = await fetch(DB_SOURCES[name]);
                     db = new state.SQL.Database();
@@ -420,6 +427,7 @@
                 state.currentDb = name;
                 setDbStatus(name + ' ready');
                 showPlanPlaceholder();
+                onDbChanged();
             } catch (e) {
                 setDbStatus('load failed: ' + e.message);
             }
