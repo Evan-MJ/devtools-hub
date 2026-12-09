@@ -297,10 +297,10 @@
                 var tbl = mScan ? mScan[1] : null;
                 if (!tbl) continue;
                 var onTbl = idx[tbl] || idx[tbl.toLowerCase()];
-                var whereCols = extractWhereColumns(sql);
                 var cols = [];
                 var seen = {};
                 var colRe = new RegExp('\\b' + tbl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\.([A-Za-z_][\\w]*)', 'gi');
+                var mm;
                 while ((mm = colRe.exec(sql)) !== null) { if (!seen[mm[1]]) { seen[mm[1]] = 1; cols.push(mm[1]); } }
                 if (!cols.length) {
                     var aliases = {};
