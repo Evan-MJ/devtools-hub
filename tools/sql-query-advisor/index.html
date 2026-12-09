@@ -412,7 +412,8 @@
                     db.exec(sqlTxt);
                 } else {
                     var r2 = await fetch(DB_SOURCES[name]);
-                    db = new state.SQL.Database(await r2.text());
+                    db = new state.SQL.Database();
+                    db.exec(await r2.text());
                 }
                 if (state.db) state.db.close();
                 state.db = db;
