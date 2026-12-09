@@ -284,6 +284,15 @@
             return cols;
         }
 
+        function resolveTableRef(tbl, sql) {
+            var esc = tbl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            var m1 = sql.match(new RegExp('\\b(?:FROM|JOIN)\\s+(\\[?[A-Za-z_][\\w]*\\]?)\\s+' + esc + '\\b', 'i'));
+            if (m1) return m1[1].replace(/\[|\]/g, '');
+            var m2 = sql.match(new RegExp('\\b(?:FROM|JOIN)\\s+\\[?([A-Za-z_][\\w]*)\\](?:\\s+AS\\s+' + esc + '\\b)', 'i'));
+            if (m2) return m2[1];
+            return tbl;
+        }
+
         function buildSuggestions(plan, db, sql) {
             var idx = existingIndexes(db);
             var out = [];
@@ -325,11 +334,12 @@
                 (onTbl || []).forEach(function(ix) { have[ix.name] = true; });
                 var needs = !onTbl || !onTbl.length;
                 if (needs) {
+                    var realTbl = resolveTableRef(tbl, sql);
                     out.push({
-                        table: tbl,
+                        table: realTbl,
                         columns: cols,
                         reason: 'Step ' + p.id + ': full-table scan of "' + tbl + '" (' + d + '). The engine reads every row, then filters. An index lets it jump to the matching rows.',
-                        sql: cols.length ? "CREATE INDEX idx_" + tbl + "_" + cols.join("_") + " ON " + tbl + " (" + cols.join(", ") + ");" : null,
+                        sql: cols.length ? "CREATE INDEX idx_" + realTbl + "_" + cols.join("_") + " ON " + realTbl + " (" + cols.join(", ") + ");" : null,
                         haveIndex: onTbl && onTbl.length ? onTbl.map(function(x) { return x.name; }).join(', ') : null
                     });
                 }
