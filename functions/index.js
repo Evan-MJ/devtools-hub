@@ -375,7 +375,7 @@ export async function onRequest(context) {
     '<link rel="stylesheet" href="/home.css">' + nl +
     '<link rel="stylesheet" href="/styles.css">' + nl +
     '<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1, ai-train:no, ai-input:no">' + nl +
-    '<title>DevTools Hub - Free Online Developer Tools | JSON Formatter, Image Compressor, QR Generator, AI Chat</title>' + nl +
+    '<title>DevTools Hub | JSON Formatter, Image Compressor</title>' + nl +
     // BUG-172: trimmed to ≤155 chars while preserving 3 probe phrases ("free online developer tools", "JSON formatter online", "image compressor free") for SquirrelScan AI-citability (was 174/158 — Warning 1/17 `core/meta-description`)
     // BUG-571: stronger CTA in meta description per content quality feedback
     // BUG-579: meta description ≤160 chars (was 166)
