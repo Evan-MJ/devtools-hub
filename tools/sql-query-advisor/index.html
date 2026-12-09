@@ -293,7 +293,7 @@
             for (var i = 0; i < plan.length; i++) {
                 var p = plan[i];
                 var d = p.detail;
-                if (/\bSEARCH\b/i.test(d) && /USING INDEX/i.test(d)) continue; // already indexed
+                if (/\bSEARCH\b/i.test(d) && /USING (INDEX|COVERING)/i.test(d)) continue; // already indexed
                 var mScan = d.match(/SCAN\s+(\S+)/i) || d.match(/SCAN\s+([A-Za-z_][\w]*)/i);
                 if (mScan) {
                     var tbl = mScan[1];
@@ -453,6 +453,21 @@
             var sql = (editor ? editor.getValue() : $('adv-editor').value).trim();
             if (!sql) { setStatus('Enter a query first', ''); return; }
             if (!state.db) { setStatus('Database still loading - wait a moment', ''); return; }
+            if (/\bCREATE\b/i.test(sql)) {
+                state.baseMs = null;
+                var tddl = performance.now();
+                state.db.exec(sql);
+                state.ddlMs = performance.now() - tddl;
+                $('adv-plan').textContent = 'No plan for DDL - the statement created objects, then ran. Wall time: ' + state.ddlMs.toFixed(1) + ' ms.';
+                $('adv-diagnosis').innerHTML = '<p style="margin:0;">No query plan to read: your statement created tables and rows instead of selecting. Switch to a SELECT to see plan steps and index suggestions.</p>';
+                $('adv-suggestions').innerHTML = '<div style="background:#1a1a2e;border:1px solid #333;border-radius:8px;padding:14px;color:#888;font-size:0.85rem;">Nothing to advise on DDL. Run a SELECT against the tables you just created.</div>';
+                $('adv-time-before').textContent = state.ddlMs.toFixed(1) + ' ms';
+                $('adv-time-after').textContent = '—';
+                $('adv-time-saved').textContent = '—';
+                $('adv-apply').disabled = true;
+                setStatus('Schema created. Run a SELECT to get advice.', 'success');
+                return;
+            }
             var sel = sql.match(/^\s*(select|with)\b/i);
             if (!sel) { setStatus('This advisor reads SELECT/WITH plans. Paste a read-only query.', 'error'); return; }
             setStatus('Running and reading the plan…', '');
@@ -469,7 +484,7 @@
                 // diagnosis text
                 var diag = [];
                 if (!plan.length) diag.push('The planner returned no steps - usually means the statement was not a SELECT.');
-                var scans = plan.filter(function(p) { return /\bSCAN\b/i.test(p.detail); });
+                var scans = plan.filter(function(p) { return /\bSCAN\b/i.test(p.detail) && !/USING (INDEX|COVERING)/i.test(p.detail); });
                 if (scans.length) {
                     diag.push('The plan performs ' + scans.length + ' full-table scan' + (scans.length > 1 ? 's' : '') + '. Each one reads the entire table and filters rows afterwards.');
                     for (var i = 0; i < scans.length; i++) diag.push('  - Step ' + scans[i].id + ': ' + scans[i].detail);
