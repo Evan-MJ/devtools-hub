@@ -274,15 +274,12 @@
         }
 
         function extractWhereColumns(sql) {
-            // crude: columns referenced in WHERE / ON / HAVING that look like identifiers
             var cols = {};
-            var re = /\b(?:WHERE|ON|HAVING|JOIN)\s+([A-Za-z_][\w]*)\s*([=<>!]+|LIKE|IN|BETWEEN|IS)/gi;
+            var re = /\b(?:WHERE|ON|HAVING)\s+(?:\(\s*)?([A-Za-z_][\w.]*)\s*([=<>!]+|LIKE|IN|BETWEEN|IS)/gi;
             var m;
-            var tableRe = /\b(?:FROM|JOIN)\s+([A-Za-z_][\w]*)/gi;
-            var tables = [];
-            while ((m = tableRe.exec(sql)) !== null) tables.push(m[1]);
             while ((m = re.exec(sql)) !== null) {
-                cols[m[1]] = (cols[m[1]] || 0) + 1;
+                var bare = m[1].split('.').pop();
+                cols[bare] = (cols[bare] || 0) + 1;
             }
             return cols;
         }
@@ -302,11 +299,27 @@
                 var onTbl = idx[tbl] || idx[tbl.toLowerCase()];
                 var whereCols = extractWhereColumns(sql);
                 var cols = [];
+                var seen = {};
                 var colRe = new RegExp('\\b' + tbl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\.([A-Za-z_][\\w]*)', 'gi');
-                var mm, seen = {};
                 while ((mm = colRe.exec(sql)) !== null) { if (!seen[mm[1]]) { seen[mm[1]] = 1; cols.push(mm[1]); } }
                 if (!cols.length) {
-                    for (var c in whereCols) { if (!seen[c]) { seen[c] = 1; cols.push(c); if (cols.length >= 4) break; } }
+                    var aliases = {};
+                    var aliasRe = new RegExp('\\b(?:FROM|JOIN)\\s+\\[?([A-Za-z_][\\w]*).*?\\bAS\\s+(\\w+)', 'gi');
+                    var am;
+                    while ((am = aliasRe.exec(sql)) !== null) { aliases[am[1].toLowerCase()] = am[2]; }
+                    var selfRe = new RegExp('\\b' + tbl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s+(\\w+)\\b', 'i');
+                    var selfM = sql.match(selfRe);
+                    var selfAlias = selfM ? selfM[1] : null;
+                    if (selfAlias && /\b(WHERE|ON|HAVING|GROUP BY|ORDER BY)\b/i.test(sql)) {
+                        var bareRe = new RegExp('\\b([A-Za-z_][\\w]*)\\s*(?:=|<|>|LIKE|IN|BETWEEN|IS)\\b', 'gi');
+                        var bm;
+                        while ((bm = bareRe.exec(sql)) !== null) {
+                            var c2 = bm[1];
+                            if (c2.toLowerCase() === selfAlias.toLowerCase() || c2.toLowerCase() === tbl.toLowerCase()) continue;
+                            if (/^(AND|OR|NOT|NULL|TRUE|FALSE|SELECT|FROM|WHERE|ON|THEN|ELSE|CASE|END|IS|IN|LIKE|BETWEEN|EXISTS|DISTINCT)$/.test(c2.toUpperCase())) continue;
+                            if (!seen[c2]) { seen[c2] = 1; cols.push(c2); if (cols.length >= 4) break; }
+                        }
+                    }
                 }
                 var have = {};
                 (onTbl || []).forEach(function(ix) { have[ix.name] = true; });
