@@ -438,7 +438,7 @@
                 matchBrackets: true, autoCloseBrackets: true, indentUnit: 2,
                 extraKeys: { 'Ctrl-Enter': advise, 'Cmd-Enter': advise }
             });
-            editor.setValue("SELECT a.Name, COUNT(t.TrackId) AS Tracks, SUM(il.UnitPrice * il.Quantity) AS Revenue\nFROM Artist a\nJOIN Album al ON al.ArtistId = a.ArtistId\nJOIN Track t ON t.AlbumId = al.AlbumId\nJOIN InvoiceLine il ON il.TrackId = t.TrackId\nWHERE il.UnitPrice > 0.99\nGROUP BY a.ArtistId\nORDER BY Revenue DESC\nLIMIT 10;");
+            editor.setValue("SELECT a.Name, COUNT(t.TrackId) AS Tracks, SUM(il.UnitPrice * il.Quantity) AS Revenue\nFROM Artist a\nJOIN Album al ON al.ArtistId = a.ArtistId\nJOIN Track t ON t.AlbumId = al.AlbumId\nJOIN InvoiceLine il ON il.TrackId = t.TrackId\nGROUP BY a.ArtistId\nORDER BY Revenue DESC\nLIMIT 10;");
         }
 
         async function advise() {
