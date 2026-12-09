@@ -3,7 +3,7 @@
   "description": "Free collection of browser-based developer tools. No signup, no tracking, all client-side.",
   "version": "1.0.0",
   "homepage": "https://tools.scoreroute.com/",
-  "tool_count": 415,
+  "tool_count": 416,
   "categories": [
     "ai-language",
     "calculators",
@@ -2925,6 +2925,13 @@
       "category": "ai-language",
       "markdown_url": "https://tools.scoreroute.com/tools/ai-pdf-summarizer/.md",
       "description": "Free AI PDF summarizer. Upload a PDF and get an instant AI-powered summary with key points. No upload limits, no sign..."
+    },
+    {
+      "name": "SQL Query Advisor - Explain & Optimize Slow Queries",
+      "url": "https://tools.scoreroute.com/tools/sql-query-advisor/",
+      "category": "code-testing",
+      "markdown_url": "https://tools.scoreroute.com/tools/sql-query-advisor/.md",
+      "description": "Free online SQL query advisor. Paste a slow query, read its execution plan in plain English, and get index suggestion..."
     }
   ],
   "skills": [
@@ -5832,6 +5839,13 @@
       "category": "ai-language",
       "markdown_url": "https://tools.scoreroute.com/tools/ai-pdf-summarizer/.md",
       "description": "Free AI PDF summarizer. Upload a PDF and get an instant AI-powered summary with key points. No upload limits, no sign..."
+    },
+    {
+      "name": "SQL Query Advisor - Explain & Optimize Slow Queries",
+      "url": "https://tools.scoreroute.com/tools/sql-query-advisor/",
+      "category": "code-testing",
+      "markdown_url": "https://tools.scoreroute.com/tools/sql-query-advisor/.md",
+      "description": "Free online SQL query advisor. Paste a slow query, read its execution plan in plain English, and get index suggestion..."
     }
   ]
 }

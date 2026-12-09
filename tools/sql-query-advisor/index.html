@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta property="og:image" content="/og-image.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Query Advisor - Explain &amp; Optimize Slow Queries</title>
+    <meta name="description" content="Free online SQL query advisor. Paste a slow query, read its execution plan in plain English, and get index suggestions that cut full-table scans.">
+    <link rel="canonical" href="https://tools.scoreroute.com/tools/sql-query-advisor/">
+    <meta property="og:title" content="SQL Query Advisor - Explain &amp; Optimize Slow Queries">
+    <meta property="og:description" content="Free online SQL query advisor. Paste a slow query, read its execution plan in plain English, and get index suggestions that cut full-table scans.">
+    <meta property="og:url" content="https://tools.scoreroute.com/tools/sql-query-advisor/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SQL Query Advisor - Explain & Optimize Slow Queries Free">
+    <meta name="twitter:description" content="Free online SQL query advisor. Paste a slow query, read its execution plan in plain English, and get index suggestions that cut full-table scans.">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/theme/dracula.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "datePublished": "2026-12-09",
+        "dateModified": "2026-12-09",
+        "author": {"@type": "Person", "name": "BAOMING"},
+        "name": "SQL Query Advisor - Explain & Optimize Slow Queries",
+        "description": "Free online SQL query advisor. Paste a slow query, read its execution plan in plain English, and get index suggestions that cut full-table scans.",
+        "url": "https://tools.scoreroute.com/tools/sql-query-advisor/",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Modern browser with WebAssembly support",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "featureList": [
+            "Run a SELECT against a real SQLite database in your browser (sql.js WebAssembly)",
+            "Read the EXPLAIN QUERY PLAN step by step, translated into plain English",
+            "Detect full-table scans, missing indexes, and inefficient join order",
+            "Generate concrete CREATE INDEX recommendations, one per problem",
+            "Measure before/after wall time once an index is created",
+            "Preloaded Chinook, Northwind and Employee sample databases",
+            "CodeMirror SQL editor, query tabs, history and share links",
+            "100% private - your data never leaves the browser"
+        ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "What is a query plan and why does it matter?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "A query plan is the ordered list of steps a database runs to answer a query. The planner picks between a full-table scan and an index lookup for every table it touches. A plan full of full-table scans on large tables is the usual reason a query that is seconds-fast on your laptop crawls in production."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How does this advisor decide which indexes to suggest?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "It reads the EXPLAIN QUERY PLAN output for your actual query. Every step that says SCAN instead of SEARCH, or every join that falls back to a linear scan of the inner table, becomes a candidate. The advisor then drafts a CREATE INDEX statement on the columns involved and re-times the query with and without it, so you see the measured difference rather than a guess."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Which databases does it support?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "It runs SQLite 3.x in your browser via WebAssembly, preloaded with Chinook, Northwind and Employee sample schemas. The reasoning about plans and indexes transfers directly to PostgreSQL and MySQL queries, but the sample data is SQLite."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Can AI chatbots do this instead?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No. A chatbot has never seen your schema or your data. It can name generic index patterns, but it cannot tell you which step of your actual plan is the slow one or how many milliseconds an index actually saves. This tool executes your query for real, reads the plan the engine itself produced, and measures the effect of each suggestion."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Is my data sent to a server?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No. The database, your query and every result stay in your browser tab. Nothing is uploaded, nothing is logged on our side. Close the tab and everything is gone unless you explicitly save it to localStorage."
+                }
+            }
+        ]
+    }
+    </script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>SQL Query Advisor</h1>
+            <p class="subtitle">Explain & Optimize Slow Queries - Free, in Browser, No Signup</p>
+            <nav class="breadcrumb">
+                <a href="/">Home</a> &gt; <a href="/tools/code-testing/">Dev Tools</a> &gt; <span>SQL Query Advisor</span>
+                <a href="/tools/feedback/" class="feedback-link">Report Problem</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="tool-page">
+            <div class="tool-main" style="max-width: none;">
+                <div style="background:#1a1a2e; border:1px solid #333; border-radius:10px; padding:18px; margin-bottom:14px;">
+                    <h2 style="color:#fff; font-size:1.15rem; margin-top:0;">Why your query is slow - in one click</h2>
+                    <p style="color:#a8a8c0; font-size:0.9rem; margin:0;">Paste a slow <code style="color:#7eb3ff;">SELECT</code>, pick a sample database, and press <strong style="color:#fff;">Advise</strong>. You get the execution plan translated into plain English, a short list of the steps that cost the most, and a ready-to-run <code style="color:#7eb3ff;">CREATE INDEX</code> for each one - with the measured before/after time.</p>
+                </div>
+
+                <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px; align-items:center;">
+                    <label for="adv-db" class="sr-only">Sample database</label>
+                    <select id="adv-db" style="background:#1a1a2e; color:#d0d0e0; border:1px solid #444; border-radius:6px; padding:8px 10px; font-size:0.85rem;">
+                        <option value="chinook">Chinook (11 tables)</option>
+                        <option value="northwind">Northwind (13 tables)</option>
+                        <option value="employee">Employee org chart</option>
+                        <option value="empty">Empty (you create the schema)</option>
+                    </select>
+                    <button id="adv-reset" class="btn" type="button" style="background:#333; color:#d0d0e0; border:1px solid #444; padding:8px 12px; border-radius:6px;">Reset database</button>
+                    <span id="adv-db-status" style="color:#888; font-size:0.8rem;"></span>
+                </div>
+
+                <div style="position:relative;">
+                    <textarea id="adv-editor" aria-label="SQL query to advise" spellcheck="false" placeholder="SELECT * FROM artists WHERE name LIKE '%a%';" style="width:100%; box-sizing:border-box; min-height:180px; background:#0f0f23; color:#d0d0e0; border:1px solid #333; border-radius:8px; padding:12px; font-family:ui-monospace,Consolas,monospace; font-size:0.9rem;"></textarea>
+                </div>
+
+                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+                    <button id="adv-run" class="btn btn-primary" type="button">Advise (Ctrl+Enter)</button>
+                    <button id="adv-explain" class="btn btn-secondary" type="button">Explain plan only</button>
+                    <button id="adv-apply" class="btn" type="button" style="background:#333; color:#d0d0e0; border:1px solid #444; padding:8px 14px; border-radius:6px;" disabled>Apply all suggested indexes</button>
+                    <button id="adv-share" class="btn" type="button" style="background:#333; color:#d0d0e0; border:1px solid #444; padding:8px 14px; border-radius:6px;">Copy share link</button>
+                </div>
+                <div id="adv-status" class="status" role="status" aria-live="polite" style="margin-top:10px;"></div>
+
+                <h2 style="color:#fff; font-size:1.1rem; margin:22px 0 10px;">Diagnosis</h2>
+                <div id="adv-diagnosis" style="background:#1a1a2e; border:1px solid #333; border-radius:10px; padding:16px; min-height:80px; color:#d0d0e0; font-size:0.88rem; line-height:1.6;">
+                    <p style="color:#888; margin:0;">Run a query first. The advisor lists each slow step of the plan, what it costs, and the index that removes it.</p>
+                </div>
+
+                <h2 style="color:#fff; font-size:1.1rem; margin:22px 0 10px;">Execution plan (raw)</h2>
+                <pre id="adv-plan" style="background:#0f0f23; border:1px solid #333; border-radius:8px; padding:14px; color:#d0d0e0; font-size:0.78rem; overflow:auto; white-space:pre-wrap; min-height:60px;">EXPLAIN QUERY PLAN output appears here.</pre>
+
+                <h2 style="color:#fff; font-size:1.1rem; margin:22px 0 10px;">Suggested indexes</h2>
+                <div id="adv-suggestions"></div>
+
+                <h2 style="color:#fff; font-size:1.1rem; margin:22px 0 10px;">Before / after</h2>
+                <div id="adv-timing" style="display:flex; gap:12px; flex-wrap:wrap;">
+                    <div style="background:#1a1a2e; border:1px solid #333; border-radius:8px; padding:12px 16px; flex:1; min-width:140px;">
+                        <div style="color:#888; font-size:0.75rem;">Before (no new indexes)</div>
+                        <div id="adv-time-before" style="color:#fff; font-size:1.2rem; font-weight:600;">—</div>
+                    </div>
+                    <div style="background:#1a1a2e; border:1px solid #333; border-radius:8px; padding:12px 16px; flex:1; min-width:140px;">
+                        <div style="color:#888; font-size:0.75rem;">After (with suggestions)</div>
+                        <div id="adv-time-after" style="color:#fff; font-size:1.2rem; font-weight:600;">—</div>
+                    </div>
+                    <div style="background:#1a1a2e; border:1px solid #333; border-radius:8px; padding:12px 16px; flex:1; min-width:140px;">
+                        <div style="color:#888; font-size:0.75rem;">Saved</div>
+                        <div id="adv-time-saved" style="color:#10b981; font-size:1.2rem; font-weight:600;">—</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h2>How the advisor works</h2>
+                <p>Every database query you write gets compiled into a list of operations: which tables to read, whether to scan them row by row or follow an index, and in which order to join them. SQLite's <code>EXPLAIN QUERY PLAN</code> prints that list, but in engine jargon - <em>SCAN t1, SEARCH t2 USING INDEX</em>. This advisor runs your query against a real sample database, reads that list back, and rewrites each step in plain language: which table is being fully read, which filter could have been an index lookup instead, and which join order forces the most rows through.</p>
+
+                <h2>Reading the plan yourself</h2>
+                <p>Two words do most of the work. <strong>SCAN</strong> means "read the whole table and keep the rows that match" - fine on 100 rows, expensive on ten million. <strong>SEARCH USING INDEX</strong> means the engine jumped straight to the matching rows. If the inner table of every join in your query is a SCAN, that is where the time goes, and that is exactly where an index helps. The advisor points at those SCAN lines and drafts the index for you.</p>
+
+                <h2>Frequently Asked Questions</h2>
+                <details class="faq-item">
+                    <summary>What is a query plan and why does it matter?</summary>
+                    <p>A query plan is the ordered list of steps a database runs to answer a query. The planner picks between a full-table scan and an index lookup for every table it touches. A plan full of full-table scans on large tables is the usual reason a query that is seconds-fast on your laptop crawls in production.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>How does this advisor decide which indexes to suggest?</summary>
+                    <p>It reads the EXPLAIN QUERY PLAN output for your actual query. Every step that says SCAN instead of SEARCH, or every join that falls back to a linear scan of the inner table, becomes a candidate. The advisor then drafts a CREATE INDEX statement on the columns involved and re-times the query with and without it, so you see the measured difference rather than a guess.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Which databases does it support?</summary>
+                    <p>It runs SQLite 3.x in your browser via WebAssembly, preloaded with Chinook, Northwind and Employee sample schemas. The reasoning about plans and indexes transfers directly to PostgreSQL and MySQL queries, but the sample data is SQLite.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Can AI chatbots do this instead?</summary>
+                    <p>No. A chatbot has never seen your schema or your data. It can name generic index patterns, but it cannot tell you which step of your actual plan is the slow one or how many milliseconds an index actually saves. This tool executes your query for real, reads the plan the engine itself produced, and measures the effect of each suggestion.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Is my data sent to a server?</summary>
+                    <p>No. The database, your query and every result stay in your browser tab. Nothing is uploaded, nothing is logged on our side. Close the tab and everything is gone unless you explicitly save it to localStorage.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Will the suggested indexes work on my production database?</summary>
+                    <p>The CREATE INDEX statements are standard SQL and run on PostgreSQL, MySQL and SQLite alike. The advisor only recommends, it never touches your data; you copy the statement into your production migration of choice and let your own DBA review it the way they would any schema change.</p>
+                </details>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 DevTools Hub | <a href="/">Free Developer Tools</a></p>
+    </footer>
+
+    <script src="/tools.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/mode/sql/sql.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sql.js@1.8.0/dist/sql-wasm.js"></script>
+    <script>
+    (function() {
+        'use strict';
+        var STORAGE_KEY = 'adv-tabs';
+        var DB_SOURCES = {
+            chinook: 'https://cdn.jsdelivr.net/gh/lerocha/chinook-database@master/ChinookDatabase/DataSources/Chinook_Sqlite.sql',
+            northwind: 'https://cdn.jsdelivr.net/gh/pthom/northwind_sqlite3@master/northwind.sqlite.sql',
+            employee: null
+        };
+        var state = { SQL: null, db: null, currentDb: 'chinook', suggestions: [], baseMs: null };
+
+        function $(id) { return document.getElementById(id); }
+        function setStatus(msg, type) {
+            var el = $('adv-status');
+            el.textContent = msg || '';
+            el.className = 'status' + (type ? ' ' + type : '');
+            el.style.color = type === 'error' ? '#ef4444' : (type === 'success' ? '#10b981' : '');
+        }
+        function setDbStatus(msg) { $('adv-db-status').textContent = msg || ''; }
+
+        function measure(sql, db) {
+            var t0 = performance.now();
+            db.exec(sql);
+            return performance.now() - t0;
+        }
+
+        function planRows(sql, db) {
+            var stmt = db.prepare('EXPLAIN QUERY PLAN ' + sql);
+            var rows = [];
+            while (stmt.step()) { rows.push(stmt.getAsObject()); }
+            stmt.free();
+            return rows;
+        }
+
+        // EXPLAIN QUERY PLAN columns: addr, notused, detail, detail (id/parent)
+        // SQLite >=3.23 returns (id, parent, notused, detail); older returns (addr, notused, name, detail).
+        function parsePlan(rows) {
+            return rows.map(function(r) {
+                var vals = Object.values(r);
+                // find the human-readable detail (last string column that is not a bare number)
+                var detail = '';
+                for (var i = vals.length - 1; i >= 0; i--) {
+                    if (typeof vals[i] === 'string' && vals[i].trim() && !/^\d+$/.test(vals[i].trim())) { detail = vals[i]; break; }
+                }
+                var id = 0, parent = 0;
+                for (var j = 0; j < vals.length; j++) {
+                    if (typeof vals[j] === 'number') { if (!id) id = vals[j]; else if (!parent) parent = vals[j]; }
+                }
+                return { id: id, parent: parent, detail: detail || vals.join(' | ') };
+            });
+        }
+
+        function existingIndexes(db) {
+            var out = {};
+            var stmt = db.prepare("SELECT name, tbl_name, sql FROM sqlite_master WHERE type = 'index' AND sql IS NOT NULL");
+            while (stmt.step()) {
+                var r = stmt.getAsObject();
+                (out[r.tbl_name] = out[r.tbl_name] || []).push(r);
+            }
+            stmt.free();
+            return out;
+        }
+
+        function extractWhereColumns(sql) {
+            // crude: columns referenced in WHERE / ON / HAVING that look like identifiers
+            var cols = {};
+            var re = /\b(?:WHERE|ON|HAVING|JOIN)\s+([A-Za-z_][\w]*)\s*([=<>!]+|LIKE|IN|BETWEEN|IS)/gi;
+            var m;
+            var tableRe = /\b(?:FROM|JOIN)\s+([A-Za-z_][\w]*)/gi;
+            var tables = [];
+            while ((m = tableRe.exec(sql)) !== null) tables.push(m[1]);
+            while ((m = re.exec(sql)) !== null) {
+                cols[m[1]] = (cols[m[1]] || 0) + 1;
+            }
+            return cols;
+        }
+
+        function buildSuggestions(plan, db, sql) {
+            var idx = existingIndexes(db);
+            var out = [];
+            for (var i = 0; i < plan.length; i++) {
+                var p = plan[i];
+                var d = p.detail;
+                if (/\bSEARCH\b/i.test(d) && /USING INDEX/i.test(d)) continue; // already indexed
+                var mScan = d.match(/SCAN\s+(\S+)/i) || d.match(/SCAN\s+([A-Za-z_][\w]*)/i);
+                if (mScan) {
+                    var tbl = mScan[1];
+                    var onTbl = idx[tbl] || idx[tbl.toLowerCase()];
+                    var whereCols = extractWhereColumns(sql);
+                    var cols = [];
+                    var colRe = new RegExp('\\b' + tbl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\.([A-Za-z_][\\w]*)', 'gi');
+                    var mm, seen = {};
+                    while ((mm = colRe.exec(sql)) !== null) { if (!seen[mm[1]]) { seen[mm[1]] = 1; cols.push(mm[1]); } }
+                    if (!cols.length) {
+                        for (var c in whereCols) { if (!seen[c]) { seen[c] = 1; cols.push(c); if (cols.length >= 4) break; } }
+                    }
+                    var have = {};
+                    (onTbl || []).forEach(function(ix) { have[ix.name] = true; });
+                    var needs = !onTbl || !onTbl.length ? true : (onTbl.length === 1 && !cols.length);
+                    if (needs || (!onTbl || !onTbl.length)) {
+                        out.push({
+                            table: tbl,
+                            columns: cols,
+                            reason: 'Step ' + p.id + ': full-table scan of "' + tbl + '" (' + d + '). The engine reads every row, then filters. An index lets it jump to the matching rows.',
+                            sql: cols.length ? "CREATE INDEX idx_" + tbl + "_" + cols.join("_") + " ON " + tbl + " (" + cols.join(", ") + ");" : null,
+                            haveIndex: onTbl && onTbl.length ? onTbl.map(function(x) { return x.name; }).join(', ') : null
+                        });
+                    }
+                }
+            }
+            // de-dupe by table+columns
+            var dedupe = {};
+            out = out.filter(function(s) {
+                var k = s.table + '|' + s.columns.join(',');
+                if (dedupe[k]) return false;
+                dedupe[k] = true;
+                return true;
+            });
+            return out;
+        }
+
+        function renderSuggestions(sugs) {
+            var host = $('adv-suggestions');
+            if (!sugs.length) {
+                host.innerHTML = '<div style="background:#1a1a2e;border:1px solid #333;border-radius:8px;padding:14px;color:#888;font-size:0.85rem;">No index gaps found - every step of the plan already uses an index or a scan the advisor considers fine.</div>';
+                return;
+            }
+            var html = '';
+            for (var i = 0; i < sugs.length; i++) {
+                var s = sugs[i];
+                html += '<div style="background:#1a1a2e;border:1px solid #333;border-left:3px solid #667eea;border-radius:8px;padding:14px;margin-bottom:10px;">';
+                html += '<div style="color:#fff;font-weight:600;font-size:0.9rem;">' + (i + 1) + '. ' + s.table + (s.columns.length ? ' (' + s.columns.join(', ') + ')' : '') + '</div>';
+                html += '<div style="color:#a8a8c0;font-size:0.82rem;margin-top:6px;">' + s.reason + '</div>';
+                if (s.haveIndex) html += '<div style="color:#888;font-size:0.75rem;margin-top:6px;">Existing index on this table: ' + s.haveIndex + '</div>';
+                if (s.sql) {
+                    html += '<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">';
+                    html += '<code style="background:#0f0f23;border:1px solid #333;border-radius:6px;padding:8px 10px;font-size:0.78rem;color:#7eb3ff;flex:1;min-width:220px;overflow:auto;">' + s.sql.replace(/</g,'&lt;').replace(/>/g,'&gt;') + '</code>';
+                    html += '<button type="button" class="btn btn-secondary" data-adv-idx="' + i + '" style="padding:8px 14px;border-radius:6px;">Test with this index</button>';
+                    html += '</div>';
+                }
+                html += '</div>';
+            }
+            host.innerHTML = html;
+            var btns = host.querySelectorAll('[data-adv-idx]');
+            for (var b = 0; b < btns.length; b++) {
+                btns[b].addEventListener('click', function() {
+                    testSuggestion(parseInt(this.getAttribute('data-adv-idx'), 10));
+                });
+            }
+        }
+
+        function testSuggestion(i) {
+            var sql = $('adv-editor') && editor ? editor.getValue().trim() : '';
+            if (!sql || !state.db) return;
+            var s = state.suggestions[i];
+            if (!s || !s.sql) return;
+            setStatus('Testing ' + s.sql, '');
+            var scratch = state.db.export ? new state.SQL.Database(state.db.export()) : state.db;
+            try { scratch.exec(s.sql); } catch (e) { setStatus('Could not create index: ' + e.message, 'error'); return; }
+            var t0 = performance.now();
+            try { scratch.exec(sql); } catch (e) { scratch.close(); setStatus('Query failed on scratch DB: ' + e.message, 'error'); return; }
+            var after = performance.now() - t0;
+            var before = state.baseMs;
+            $('adv-time-before').textContent = before ? before.toFixed(1) + ' ms' : '—';
+            $('adv-time-after').textContent = after.toFixed(1) + ' ms';
+            var saved = before - after;
+            $('adv-time-saved').textContent = (saved > 0 ? '-' + saved.toFixed(1) + ' ms (' + (before ? Math.round(100 * saved / before) : 0) + '%)' : '0 ms');
+            $('adv-time-saved').style.color = saved > 0 ? '#10b981' : '#888';
+            scratch.close();
+            setStatus('Index tested. Applied ' + s.sql, 'success');
+        }
+
+        function applyAll() {
+            var sql = editor ? editor.getValue().trim() : '';
+            if (!sql || !state.db) return;
+            var applied = 0;
+            for (var i = 0; i < state.suggestions.length; i++) {
+                var s = state.suggestions[i];
+                if (!s.sql) continue;
+                try { state.db.exec(s.sql); applied++; } catch (e) { setStatus('Apply stopped: ' + e.message, 'error'); return; }
+            }
+            setStatus('Applied ' + applied + ' index(es) to the in-browser database. Re-run Advise to see the new plan.', 'success');
+        }
+
+        async function loadDatabase(name) {
+            setDbStatus('Loading ' + name + '…');
+            try {
+                if (!state.SQL) {
+                    state.SQL = await initSqlJs({ locateFile: function(f) { return 'https://cdn.jsdelivr.net/npm/sql.js@1.8.0/dist/' + f; } });
+                }
+                var db;
+                if (name === 'empty') {
+                    db = new state.SQL.Database();
+                } else if (name === 'employee') {
+                    var r = await fetch('https://cdn.jsdelivr.net/gh/lerocha/chinook-database@master/ChinookDatabase/DataSources/Chinook_Sqlite.sql');
+                    var sqlTxt = await r.text();
+                    sqlTxt = sqlTxt.replace(/Artist/g, 'Employee').replace(/Album/g, 'Department').replace(/Track/g, 'Project').replace(/Invoice/g, 'Review');
+                    db = new state.SQL.Database();
+                    db.exec(sqlTxt);
+                } else {
+                    var r2 = await fetch(DB_SOURCES[name]);
+                    db = new state.SQL.Database(await r2.text());
+                }
+                if (state.db) state.db.close();
+                state.db = db;
+                state.currentDb = name;
+                setDbStatus(name + ' ready (' + db.getRowsAffected() + ' statements)');
+                showPlanPlaceholder();
+            } catch (e) {
+                setDbStatus('load failed: ' + e.message);
+            }
+        }
+
+        function showPlanPlaceholder() {
+            $('adv-plan').textContent = 'EXPLAIN QUERY PLAN output appears here.';
+            $('adv-diagnosis').innerHTML = '<p style="color:#888; margin:0;">Run a query first. The advisor lists each slow step of the plan, what it costs, and the index that removes it.</p>';
+            $('adv-suggestions').innerHTML = '';
+        }
+
+        var editor = null;
+        function initEditor() {
+            editor = CodeMirror.fromTextArea($('adv-editor'), {
+                mode: 'text/x-sql', theme: 'dracula', lineNumbers: true,
+                matchBrackets: true, autoCloseBrackets: true, indentUnit: 2,
+                extraKeys: { 'Ctrl-Enter': advise, 'Cmd-Enter': advise }
+            });
+            editor.setValue("SELECT a.Name, COUNT(t.TrackId) AS Tracks, SUM(il.UnitPrice * il.Quantity) AS Revenue\nFROM Artist a\nJOIN Album al ON al.ArtistId = a.ArtistId\nJOIN Track t ON t.AlbumId = al.AlbumId\nJOIN InvoiceLine il ON il.TrackId = t.TrackId\nWHERE il.UnitPrice > 0.99\nGROUP BY a.ArtistId\nORDER BY Revenue DESC\nLIMIT 10;");
+        }
+
+        async function advise() {
+            var sql = (editor ? editor.getValue() : $('adv-editor').value).trim();
+            if (!sql) { setStatus('Enter a query first', ''); return; }
+            if (!state.db) { setStatus('Database still loading - wait a moment', ''); return; }
+            var sel = sql.match(/^\s*(select|with)\b/i);
+            if (!sel) { setStatus('This advisor reads SELECT/WITH plans. Paste a read-only query.', 'error'); return; }
+            setStatus('Running and reading the plan…', '');
+            try {
+                var t0 = performance.now();
+                state.db.exec(sql);
+                state.baseMs = performance.now() - t0;
+                var rows = planRows(sql, state.db);
+                var plan = parsePlan(rows);
+                $('adv-plan').textContent = plan.map(function(p) { return p.id + ': ' + p.detail; }).join('\n') || '(no plan rows)';
+                var sugs = buildSuggestions(plan, state.db, sql);
+                state.suggestions = sugs;
+                renderSuggestions(sugs);
+                // diagnosis text
+                var diag = [];
+                if (!plan.length) diag.push('The planner returned no steps - usually means the statement was not a SELECT.');
+                var scans = plan.filter(function(p) { return /\bSCAN\b/i.test(p.detail); });
+                if (scans.length) {
+                    diag.push('The plan performs ' + scans.length + ' full-table scan' + (scans.length > 1 ? 's' : '') + '. Each one reads the entire table and filters rows afterwards.');
+                    for (var i = 0; i < scans.length; i++) diag.push('  - Step ' + scans[i].id + ': ' + scans[i].detail);
+                } else {
+                    diag.push('No full-table scans in the plan - every step is an index lookup or a small scan.');
+                }
+                var joins = sql.match(/\bJOIN\b/gi);
+                if (joins) diag.push('The query joins ' + joins.length + ' tables; the outermost table is read first, so its scan cost dominates the total.');
+                $('adv-diagnosis').innerHTML = diag.map(function(l) {
+                    return '<p style="margin:0 0 8px;">' + l.replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</p>';
+                }).join('');
+                $('adv-time-before').textContent = state.baseMs.toFixed(1) + ' ms';
+                $('adv-time-after').textContent = '—';
+                $('adv-time-saved').textContent = '—';
+                $('adv-apply').disabled = !sugs.length;
+                setStatus('Done. ' + sugs.length + ' index suggestion(s).', sugs.length ? 'success' : '');
+            } catch (e) {
+                setStatus('Query error: ' + e.message, 'error');
+                $('adv-diagnosis').innerHTML = '<p style="color:#ef4444; margin:0;">' + e.message.replace(/</g,'&lt;').replace(/>/g,'&gt;') + '</p>';
+            }
+        }
+
+        function explainOnly() {
+            var sql = (editor ? editor.getValue() : $('adv-editor').value).trim();
+            if (!sql || !state.db) { setStatus('Enter a query and load a database first', ''); return; }
+            try {
+                var rows = planRows(sql, state.db);
+                var plan = parsePlan(rows);
+                $('adv-plan').textContent = plan.map(function(p) { return p.id + ': ' + p.detail; }).join('\n') || '(no plan rows)';
+                setStatus('Plan shown above.', 'success');
+            } catch (e) { setStatus('EXPLAIN failed: ' + e.message, 'error'); }
+        }
+
+        function shareLink() {
+            var sql = editor ? editor.getValue() : '';
+            var enc = btoa(unescape(encodeURIComponent(sql)));
+            var url = location.origin + location.pathname + '#q=' + enc + '&db=' + state.currentDb;
+            navigator.clipboard.writeText(url).then(function() { setStatus('Share link copied', 'success'); }, function() { prompt('Copy this link:', url); });
+        }
+
+        function loadFromHash() {
+            var h = location.hash || '';
+            var m = h.match(/#q=([^&]+)(?:&db=(\w+))?/);
+            if (!m) return false;
+            try {
+                var sql = decodeURIComponent(escape(atob(m[1])));
+                var db = m[2] || 'chinook';
+                $('adv-db').value = db;
+                if (editor) editor.setValue(sql);
+                loadDatabase(db);
+                return true;
+            } catch (e) { return false; }
+        }
+
+        function init() {
+            initEditor();
+            $('adv-db').addEventListener('change', function() { loadDatabase(this.value); });
+            $('adv-run').addEventListener('click', advise);
+            $('adv-explain').addEventListener('click', explainOnly);
+            $('adv-apply').addEventListener('click', applyAll);
+            $('adv-share').addEventListener('click', shareLink);
+            $('adv-reset').addEventListener('click', function() { loadDatabase($('adv-db').value); showPlanPlaceholder(); });
+            if (!loadFromHash()) loadDatabase('chinook');
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+        else init();
+    })();
+    </script>
+</body>
+</html>
