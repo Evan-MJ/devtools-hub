@@ -293,7 +293,8 @@
             for (var i = 0; i < plan.length; i++) {
                 var p = plan[i];
                 var d = p.detail;
-                if (/\bSEARCH\b/i.test(d) && /USING (INDEX|COVERING)/i.test(d)) continue; // already indexed
+                if (/\bSEARCH\b/i.test(d) && /USING (INDEX|COVERING)/i.test(d)) continue; // index lookup - good
+                if (/\bSCAN\b/i.test(d) && /USING (INDEX|COVERING)/i.test(d)) continue; // scan that still rides an index - not a gap
                 var mScan = d.match(/SCAN\s+(\S+)/i) || d.match(/SCAN\s+([A-Za-z_][\w]*)/i);
                 if (mScan) {
                     var tbl = mScan[1];
@@ -362,28 +363,29 @@
         }
 
         function testSuggestion(i) {
-            var sql = $('adv-editor') && editor ? editor.getValue().trim() : '';
-            if (!sql || !state.db) return;
+            var sql = (editor ? editor.getValue() : $('adv-editor').value).trim();
+            if (!sql || !state.db || !/^SELECT|^WITH/i.test(sql)) { setStatus('Load a SELECT query first', ''); return; }
             var s = state.suggestions[i];
             if (!s || !s.sql) return;
             setStatus('Testing ' + s.sql, '');
-            var scratch = state.db.export ? new state.SQL.Database(state.db.export()) : state.db;
-            try { scratch.exec(s.sql); } catch (e) { setStatus('Could not create index: ' + e.message, 'error'); return; }
+            var scratch;
+            try { scratch = new state.SQL.Database(state.db.export()); } catch (e) { setStatus('Could not clone the database: ' + e.message, 'error'); return; }
+            try { scratch.exec(s.sql); } catch (e) { scratch.close(); setStatus('Index could not be created: ' + e.message, 'error'); return; }
             var t0 = performance.now();
-            try { scratch.exec(sql); } catch (e) { scratch.close(); setStatus('Query failed on scratch DB: ' + e.message, 'error'); return; }
+            try { scratch.exec(sql); } catch (e) { scratch.close(); setStatus('Query failed on the clone: ' + e.message, 'error'); return; }
             var after = performance.now() - t0;
             var before = state.baseMs;
             $('adv-time-before').textContent = before ? before.toFixed(1) + ' ms' : '—';
             $('adv-time-after').textContent = after.toFixed(1) + ' ms';
             var saved = before - after;
-            $('adv-time-saved').textContent = (saved > 0 ? '-' + saved.toFixed(1) + ' ms (' + (before ? Math.round(100 * saved / before) : 0) + '%)' : '0 ms');
+            $('adv-time-saved').textContent = (before && saved > 0 ? '-' + saved.toFixed(1) + ' ms (' + Math.round(100 * saved / before) + '%)' : '0 ms');
             $('adv-time-saved').style.color = saved > 0 ? '#10b981' : '#888';
             scratch.close();
-            setStatus('Index tested. Applied ' + s.sql, 'success');
+            setStatus('Index tested on a clone. ' + s.sql, 'success');
         }
 
         function applyAll() {
-            var sql = editor ? editor.getValue().trim() : '';
+            var sql = (editor ? editor.getValue() : $('adv-editor').value).trim();
             if (!sql || !state.db) return;
             var applied = 0;
             for (var i = 0; i < state.suggestions.length; i++) {
@@ -391,7 +393,8 @@
                 if (!s.sql) continue;
                 try { state.db.exec(s.sql); applied++; } catch (e) { setStatus('Apply stopped: ' + e.message, 'error'); return; }
             }
-            setStatus('Applied ' + applied + ' index(es) to the in-browser database. Re-run Advise to see the new plan.', 'success');
+            if (applied) setStatus('Applied ' + applied + ' index(es) to the in-browser database. Re-run Advise to see the new plan.', 'success');
+            else setStatus('Nothing to apply', '');
         }
 
         function onDbChanged() {
