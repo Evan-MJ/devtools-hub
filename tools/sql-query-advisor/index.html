@@ -295,30 +295,30 @@
                 var d = p.detail;
                 if (/\bSEARCH\b/i.test(d) && /USING (INDEX|COVERING)/i.test(d)) continue; // index lookup - good
                 if (/\bSCAN\b/i.test(d) && /USING (INDEX|COVERING)/i.test(d)) continue; // scan that still rides an index - not a gap
-                var mScan = d.match(/SCAN\s+(\S+)/i) || d.match(/SCAN\s+([A-Za-z_][\w]*)/i);
-                if (mScan) {
-                    var tbl = mScan[1];
-                    var onTbl = idx[tbl] || idx[tbl.toLowerCase()];
-                    var whereCols = extractWhereColumns(sql);
-                    var cols = [];
-                    var colRe = new RegExp('\\b' + tbl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\.([A-Za-z_][\\w]*)', 'gi');
-                    var mm, seen = {};
-                    while ((mm = colRe.exec(sql)) !== null) { if (!seen[mm[1]]) { seen[mm[1]] = 1; cols.push(mm[1]); } }
-                    if (!cols.length) {
-                        for (var c in whereCols) { if (!seen[c]) { seen[c] = 1; cols.push(c); if (cols.length >= 4) break; } }
-                    }
-                    var have = {};
-                    (onTbl || []).forEach(function(ix) { have[ix.name] = true; });
-                    var needs = !onTbl || !onTbl.length ? true : (onTbl.length === 1 && !cols.length);
-                    if (needs || (!onTbl || !onTbl.length)) {
-                        out.push({
-                            table: tbl,
-                            columns: cols,
-                            reason: 'Step ' + p.id + ': full-table scan of "' + tbl + '" (' + d + '). The engine reads every row, then filters. An index lets it jump to the matching rows.',
-                            sql: cols.length ? "CREATE INDEX idx_" + tbl + "_" + cols.join("_") + " ON " + tbl + " (" + cols.join(", ") + ");" : null,
-                            haveIndex: onTbl && onTbl.length ? onTbl.map(function(x) { return x.name; }).join(', ') : null
-                        });
-                    }
+                var mScan = d.match(/SCAN\s+(\S+)/i);
+                if (mScan && /^\d+$/.test(mScan[1])) continue; // "SCAN 7" is a step id, not a table
+                var tbl = mScan ? mScan[1] : null;
+                if (!tbl) continue;
+                var onTbl = idx[tbl] || idx[tbl.toLowerCase()];
+                var whereCols = extractWhereColumns(sql);
+                var cols = [];
+                var colRe = new RegExp('\\b' + tbl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\.([A-Za-z_][\\w]*)', 'gi');
+                var mm, seen = {};
+                while ((mm = colRe.exec(sql)) !== null) { if (!seen[mm[1]]) { seen[mm[1]] = 1; cols.push(mm[1]); } }
+                if (!cols.length) {
+                    for (var c in whereCols) { if (!seen[c]) { seen[c] = 1; cols.push(c); if (cols.length >= 4) break; } }
+                }
+                var have = {};
+                (onTbl || []).forEach(function(ix) { have[ix.name] = true; });
+                var needs = !onTbl || !onTbl.length;
+                if (needs) {
+                    out.push({
+                        table: tbl,
+                        columns: cols,
+                        reason: 'Step ' + p.id + ': full-table scan of "' + tbl + '" (' + d + '). The engine reads every row, then filters. An index lets it jump to the matching rows.',
+                        sql: cols.length ? "CREATE INDEX idx_" + tbl + "_" + cols.join("_") + " ON " + tbl + " (" + cols.join(", ") + ");" : null,
+                        haveIndex: onTbl && onTbl.length ? onTbl.map(function(x) { return x.name; }).join(', ') : null
+                    });
                 }
             }
             // de-dupe by table+columns
