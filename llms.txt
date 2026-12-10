@@ -1,12 +1,12 @@
 # DevTools Hub
 
-> 417 free browser-based developer tools across 11 categories. No signup, no tracking.
+> 418 free browser-based developer tools across 11 categories. No signup, no tracking.
 
 > Each tool has a markdown mirror at /tools/<slug>/.md. Full catalog at [/llms-full.txt](/llms-full.txt).
 
 ## Site
 
-- [Homepage](/): Browse all 417 free developer tools
+- [Homepage](/): Browse all 418 free developer tools
 - [Tools index](/tools/): All tools grouped by category
 - [Feedback & Bug Reports](/tools/feedback/): Submit feedback, report bugs, request features
 
@@ -182,7 +182,7 @@
 - [SVG to PNG Converter - Free Online SVG Rasterizer](/tools/svg-to-png/.md) [HTML](/tools/svg-to-png/)
 - [Text Cleaner - Remove Line Breaks, Spaces & HTML Tags](/tools/text-cleaner/.md) [HTML](/tools/text-cleaner/)
 - [Text to EPUB Converter - Free Online TXT MD HTML to eBook](/tools/text-to-epub/.md) [HTML](/tools/text-to-epub/)
-- [Size Converter - Shoe, Ring & Apparel Sizes](/tools/size-converter/.md) [HTML](/tools/size-converter/)
+- [Size Converter - Shoe, Ring, Bra & Clothing Sizes](/tools/size-converter/.md) [HTML](/tools/size-converter/)
 - [APCA Contrast Checker - WCAG 3 Lc Calculator](/tools/apca-contrast-checker/.md) [HTML](/tools/apca-contrast-checker/)
 - [Resistor Color Code Calculator - 4 & 5 Band](/tools/resistor-color-code-calculator/.md) [HTML](/tools/resistor-color-code-calculator/)
 - [CSV to SQL INSERT Generator - DDL, Batches, Upserts](/tools/csv-to-sql/.md) [HTML](/tools/csv-to-sql/)
@@ -326,6 +326,7 @@
 - [System Design Interview Simulator](/tools/system-design-interview/.md) [HTML](/tools/system-design-interview/)
 - [Code Complexity Analyzer](/tools/code-complexity-analyzer/.md) [HTML](/tools/code-complexity-analyzer/)
 - [SQL Query Advisor - Explain & Optimize Slow Queries](/tools/sql-query-advisor/.md) [HTML](/tools/sql-query-advisor/)
+- [GraphQL Playground - Online Query Explorer](/tools/graphql-playground/.md) [HTML](/tools/graphql-playground/)
 
 ## PDF Tools
 - [PDF Editor - Edit, Rotate, Delete, Annotate PDF Pages](/tools/pdf-editor/.md) [HTML](/tools/pdf-editor/)

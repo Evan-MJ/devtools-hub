@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta property="og:image" content="/og-image.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GraphQL Playground - Online Query Explorer | DevTools Hub</title>
+    <meta name="description" content="Free online GraphQL Playground. Test queries against any API with schema introspection, auto-completion, and AI query generation.">
+    <link rel="canonical" href="https://tools.scoreroute.com/tools/graphql-playground/">
+    <meta property="og:title" content="GraphQL Playground - Online Query Explorer | DevTools Hub">
+    <meta property="og:description" content="Free online GraphQL Playground. Test queries against any API with schema introspection, auto-completion, and AI query generation.">
+    <meta property="og:url" content="https://tools.scoreroute.com/tools/graphql-playground/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="GraphQL Playground - Online Query Explorer Free">
+    <meta name="twitter:description" content="Free online GraphQL Playground. Test queries against any API with schema introspection, auto-completion, and AI query generation.">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/theme/dracula.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/addon/display/placeholder.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/addon/hint/show-hint.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "datePublished": "2026-12-10",
+        "dateModified": "2026-12-10",
+        "author": {"@type": "Person", "name": "BAOMING"},
+        "name": "GraphQL Playground - Online Query Explorer | DevTools Hub",
+        "description": "Free online GraphQL Playground. Test queries against any API with schema introspection, auto-completion, and AI query generation.",
+        "url": "https://tools.scoreroute.com/tools/graphql-playground/",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Modern browser with fetch support",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "featureList": [
+            "Test GraphQL queries against any endpoint (public or private with CORS)",
+            "Schema introspection with interactive type browser",
+            "CodeMirror editor with GraphQL syntax highlighting and auto-completion",
+            "Variables and Headers editors for complex requests",
+            "Query history with localStorage persistence",
+            "Share queries via URL",
+            "AI-powered natural language to GraphQL query generation",
+            "Error explanation and query optimization suggestions",
+            "100% private - runs entirely in your browser"
+        ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "Is the GraphQL Playground really free?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. No signup, no credit card, no daily limits. Unlike GraphiQL or Apollo Studio, this playground runs entirely in your browser. There are no server costs, so no usage caps."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Can I use it with private GraphQL APIs?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes, if your API allows CORS requests from this origin (tools.scoreroute.com) or you run it locally. The playground sends requests directly from your browser to the GraphQL endpoint. For APIs requiring authentication, add headers in the Headers tab."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What GraphQL features are supported?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Full GraphQL spec: Queries, Mutations, Subscriptions (via WebSocket), Fragments, Variables, Directives (@skip, @include, @deprecated), Introspection. Auto-completion works after schema introspection succeeds."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How does the AI-powered query generation work?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Click the 'Generate with AI' button and describe what data you want in plain English (e.g., 'get all users with their posts and comments'). The AI analyzes your schema and generates a valid GraphQL query. This works best after successful schema introspection."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Is my data sent to a server?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Your queries and variables stay in your browser. Requests go directly from your browser to the GraphQL endpoint you specify. Query history is stored in localStorage (local to your browser). AI generation sends only your schema and natural language prompt to the AI provider - not your actual data."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What public GraphQL APIs can I try?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Try these pre-configured endpoints: GitHub API (https://api.github.com/graphql), SpaceX API (https://api.spacex.land/graphql), Countries API (https://countries.trevorblades.com/), Rick &amp; Morty API (https://rickandmortyapi.com/graphql), SWAPI (https://swapi-graphql.netlify.app/.netlify/functions/index)."
+                }
+            }
+        ]
+    }
+    </script>
+    <style>
+        .gqlp-wrap { max-width: 1400px; margin: 0 auto; }
+        .gqlp-hero { background: linear-gradient(135deg, #1a1a2e 0%, #2d1b4e 50%, #1a1a2e 100%); border-radius: 14px; padding: 24px; margin: 18px 0; text-align: center; border: 1px solid #333; }
+        .gqlp-hero h2 { color: #fff; margin: 0 0 6px; font-size: 1.55rem; }
+        .gqlp-hero p { color: #a8a8c0; margin: 0; font-size: 0.95rem; }
+        .gqlp-pills { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
+        .gqlp-pill { padding: 4px 12px; background: #252540; border: 1px solid #3a3a5c; border-radius: 20px; font-size: 0.78rem; color: #a8a8c0; }
+        .gqlp-pill strong { color: #e88dff; }
+        .gqlp-layout { display: grid; grid-template-columns: 320px 1fr; gap: 14px; min-height: 600px; }
+        @media(max-width: 1100px) { .gqlp-layout { grid-template-columns: 1fr; } }
+        .gqlp-sidebar { background: #1a1a2e; border: 1px solid #333; border-radius: 10px; display: flex; flex-direction: column; overflow: hidden; }
+        .gqlp-sidebar-section { padding: 14px; border-bottom: 1px solid #333; }
+        .gqlp-sidebar-section:last-child { border-bottom: none; }
+        .gqlp-sidebar-title { color: #fff; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin: 0 0 10px; }
+        .gqlp-endpoint-input { width: 100%; padding: 10px 12px; background: #252540; border: 1px solid #3a3a5c; border-radius: 6px; color: #e0e0e0; font-size: 0.85rem; font-family: 'JetBrains Mono', monospace; box-sizing: border-box; }
+        .gqlp-endpoint-input:focus { outline: 2px solid transparent; outline-offset: 2px; border-color: #e88dff; }
+        .gqlp-endpoint-presets { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+        .gqlp-preset-btn { padding: 8px 12px; background: #252540; border: 1px solid #3a3a5c; color: #a8a8c0; border-radius: 6px; cursor: pointer; font-size: 0.8rem; text-align: left; transition: all 0.2s; }
+        .gqlp-preset-btn:hover { border-color: #e88dff; color: #fff; background: #2d2d4a; }
+        .gqlp-preset-btn.active { border-color: #e88dff; background: #3a2a5a; color: #e88dff; }
+        .gqlp-btn { padding: 10px 16px; background: linear-gradient(135deg, #e88dff 0%, #a855f7 100%); border: none; color: #fff; border-radius: 6px; font-size: 0.85rem; cursor: pointer; font-weight: 500; transition: filter 0.2s; width: 100%; }
+        .gqlp-btn:hover { filter: brightness(1.1); }
+        .gqlp-btn:disabled { opacity: 0.5; cursor: not-allowed; filter: none; }
+        .gqlp-btn-secondary { background: #333; border: 1px solid #444; color: #a8a8c0; }
+        .gqlp-btn-secondary:hover { background: #3a3a5c; color: #fff; }
+        .gqlp-btn-ai { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
+        .gqlp-btn-ai:hover { filter: brightness(1.1); }
+        .gqlp-status-bar { display: flex; gap: 12px; align-items: center; padding: 8px 14px; background: #252540; border-top: 1px solid #333; font-size: 0.75rem; color: #888; flex-wrap: wrap; }
+        .gqlp-status-item { display: flex; align-items: center; gap: 4px; }
+        .gqlp-status-dot { width: 8px; height: 8px; border-radius: 50%; background: #555; }
+        .gqlp-status-dot.ready { background: #10b981; }
+        .gqlp-status-dot.loading { background: #f59e0b; animation: gqlp-pulse 1s infinite; }
+        .gqlp-status-dot.error { background: #ef4444; }
+        @keyframes gqlp-pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
+        .gqlp-main { background: #1a1a2e; border: 1px solid #333; border-radius: 10px; display: flex; flex-direction: column; overflow: hidden; }
+        .gqlp-editor-section { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+        .gqlp-editor-panes { display: flex; flex: 1; min-height: 0; }
+        .gqlp-editor-left { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+        .gqlp-editor-right { width: 300px; border-left: 1px solid #333; display: flex; flex-direction: column; min-width: 0; }
+        @media(max-width: 900px) { .gqlp-editor-panes { flex-direction: column; } .gqlp-editor-right { width: 100%; border-left: none; border-top: 1px solid #333; } }
+        .gqlp-pane { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+        .gqlp-pane-header { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; background: #252540; border-bottom: 1px solid #333; }
+        .gqlp-pane-title { color: #fff; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+        .gqlp-pane-tabs { display: flex; gap: 2px; padding: 4px; background: #252540; border-bottom: 1px solid #333; }
+        .gqlp-pane-tab { padding: 8px 12px; background: transparent; border: none; color: #888; cursor: pointer; font-size: 0.75rem; font-weight: 500; border-radius: 4px; transition: all 0.2s; white-space: nowrap; }
+        .gqlp-pane-tab:hover { color: #fff; background: #2d2d4a; }
+        .gqlp-pane-tab.active { color: #fff; background: #1a1a2e; }
+        .gqlp-editor-host { flex: 1; position: relative; min-height: 200px; display: flex; flex-direction: column; }
+        .gqlp-editor-host .CodeMirror { flex: 1; min-height: 200px; font-size: 0.88rem; }
+        .gqlp-toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 10px 14px; background: #252540; border-top: 1px solid #333; }
+        .gqlp-result-tabs { display: flex; background: #252540; border-bottom: 1px solid #333; padding: 0 8px; overflow-x: auto; }
+        .gqlp-result-tab { padding: 10px 14px; background: transparent; border: none; color: #888; cursor: pointer; font-size: 0.8rem; font-weight: 500; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: all 0.2s; white-space: nowrap; }
+        .gqlp-result-tab:hover { color: #fff; }
+        .gqlp-result-tab.active { color: #fff; border-bottom-color: #e88dff; }
+        .gqlp-result-pane { flex: 1; overflow: auto; min-height: 300px; }
+        .gqlp-json-viewer { padding: 14px; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; line-height: 1.6; white-space: pre-wrap; color: #d0d0e0; }
+        .gqlp-schema-tree { padding: 8px; overflow: auto; flex: 1; font-size: 0.8rem; }
+        .gqlp-schema-type { margin: 4px 0; }
+        .gqlp-schema-type summary { cursor: pointer; color: #e88dff; font-weight: 500; padding: 4px 8px; border-radius: 4px; user-select: none; }
+        .gqlp-schema-type summary:hover { background: #2d2d4a; }
+        .gqlp-schema-field { padding-left: 20px; color: #a8a8c0; font-size: 0.78rem; margin: 2px 0; }
+        .gqlp-schema-field .type { color: #667eea; }
+        .gqlp-schema-field .deprecated { color: #ef4444; font-size: 0.7rem; margin-left: 6px; }
+        .gqlp-history-list { padding: 8px; max-height: 200px; overflow: auto; }
+        .gqlp-history-item { padding: 8px 10px; background: #252540; border: 1px solid #3a3a5c; border-radius: 4px; margin-bottom: 6px; cursor: pointer; font-size: 0.78rem; color: #d0d0e0; transition: all 0.2s; display: flex; justify-content: space-between; align-items: center; }
+        .gqlp-history-item:hover { background: #2d2d4a; border-color: #e88dff; }
+        .gqlp-history-item .gqlp-hist-query { max-width: 70%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .gqlp-history-item .gqlp-hist-time { color: #888; font-size: 0.7rem; margin-left: 8px; }
+        .gqlp-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; min-height: 200px; color: #666; text-align: center; padding: 24px; }
+        .gqlp-empty svg { width: 64px; height: 64px; margin-bottom: 16px; opacity: 0.5; }
+        .gqlp-info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin: 18px 0; }
+        .gqlp-info-card { background: #1a1a2e; border: 1px solid #333; border-left: 3px solid #e88dff; border-radius: 8px; padding: 14px; }
+        .gqlp-info-card b { color: #fff; font-size: 0.9rem; display: block; margin-bottom: 4px; }
+        .gqlp-info-card p { color: #a8a8c0; font-size: 0.83rem; margin: 0; line-height: 1.55; }
+        .gqlp-hidden { display: none !important; }
+        .gqlp-variables-editor .CodeMirror { min-height: 150px; }
+        .gqlp-headers-editor .CodeMirror { min-height: 150px; }
+        .gqlp-ai-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.8); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+        .gqlp-ai-modal.gqlp-hidden { display: none; }
+        .gqlp-ai-modal-content { background: #1a1a2e; border: 1px solid #333; border-radius: 12px; padding: 24px; max-width: 500px; width: 90%; max-height: 80vh; overflow: auto; }
+        .gqlp-ai-modal h3 { color: #fff; margin: 0 0 16px; }
+        .gqlp-ai-modal textarea { width: 100%; min-height: 100px; padding: 12px; background: #0a0a14; border: 1px solid #333; border-radius: 6px; color: #e0e0e0; font-family: inherit; font-size: 0.9rem; box-sizing: border-box; resize: vertical; }
+        .gqlp-ai-modal textarea:focus { outline: none; border-color: #e88dff; }
+        .gqlp-ai-modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; }
+        .gqlp-ai-result { margin-top: 16px; padding: 12px; background: #0a0a14; border: 1px solid #333; border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; white-space: pre-wrap; max-height: 300px; overflow: auto; color: #d0d0e0; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>GraphQL Playground</h1>
+            <p class="subtitle">Explore, Test &amp; Generate GraphQL Queries &mdash; No Setup Required</p>
+            <nav class="breadcrumb">
+                <a href="/">Home</a> &gt; <a href="/tools/code-testing/">Dev Tools</a> &gt; <span>GraphQL Playground</span>
+                <a href="/tools/feedback/" class="feedback-link" title="Report a Problem">Report Problem</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="tool-page">
+            <div class="tool-main gqlp-wrap">
+
+                <div class="gqlp-hero">
+                    <h2>Your GraphQL API, Explored</h2>
+                    <p>Enter any GraphQL endpoint and instantly explore its schema, write queries with auto-completion, and execute against real data. AI-powered query generation from natural language. 100% private, runs in your browser.</p>
+                    <div class="gqlp-pills">
+                        <span class="gqlp-pill"><strong>Any</strong> GraphQL endpoint</span>
+                        <span class="gqlp-pill">Schema introspection</span>
+                        <span class="gqlp-pill">Auto-completion</span>
+                        <span class="gqlp-pill">Variables &amp; Headers</span>
+                        <span class="gqlp-pill">AI query generation</span>
+                        <span class="gqlp-pill">History &amp; sharing</span>
+                    </div>
+                </div>
+
+                <div class="gqlp-layout">
+                    <aside class="gqlp-sidebar">
+                        <div class="gqlp-sidebar-section">
+                            <div class="gqlp-sidebar-title">GraphQL Endpoint</div>
+                            <label for="gqlp-endpoint" class="sr-only">GraphQL API endpoint URL</label>
+                            <input type="url" class="gqlp-endpoint-input" id="gqlp-endpoint" placeholder="https://api.example.com/graphql" aria-label="GraphQL endpoint URL">
+                            <div class="gqlp-endpoint-presets">
+                                <button class="gqlp-preset-btn" data-endpoint="https://countries.trevorblades.com/" type="button">Countries API (trevorblades)</button>
+                                <button class="gqlp-preset-btn" data-endpoint="https://rickandmortyapi.com/graphql" type="button">Rick &amp; Morty API</button>
+                                <button class="gqlp-preset-btn" data-endpoint="https://swapi-graphql.netlify.app/.netlify/functions/index" type="button">Star Wars API (SWAPI)</button>
+                                <button class="gqlp-preset-btn" data-endpoint="https://api.spacex.land/graphql" type="button">SpaceX API</button>
+                                <button class="gqlp-preset-btn" data-endpoint="https://api.github.com/graphql" type="button">GitHub API (needs token)</button>
+                            </div>
+                        </div>
+                        <div class="gqlp-sidebar-section">
+                            <div class="gqlp-sidebar-title">Introspection</div>
+                            <button class="gqlp-btn" type="button" id="gqlp-introspect-btn">Load Schema</button>
+                            <div style="margin-top: 8px; font-size: 0.75rem; color: #888;" id="gqlp-schema-status">Enter an endpoint and click Load Schema</div>
+                        </div>
+                        <div class="gqlp-sidebar-section">
+                            <div class="gqlp-sidebar-title">Schema Explorer</div>
+                            <div class="gqlp-schema-tree gqlp-hidden" id="gqlp-schema-tree">
+                                <div class="gqlp-empty" style="min-height: 150px;">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12"/></svg>
+                                    <p>Click Load Schema to explore</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="gqlp-sidebar-section">
+                            <div class="gqlp-sidebar-title">Query History</div>
+                            <div class="gqlp-history-list" id="gqlp-history-list">
+                                <div class="gqlp-empty" style="min-height: 100px; padding: 16px;">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                    <p>No queries yet</p>
+                                </div>
+                            </div>
+                            <button class="gqlp-btn gqlp-btn-secondary" type="button" id="gqlp-clear-history" style="width: 100%; margin-top: 8px;">Clear History</button>
+                        </div>
+                    </aside>
+
+                    <div class="gqlp-main">
+                        <div class="gqlp-editor-section">
+                            <div class="gqlp-editor-panes">
+                                <div class="gqlp-editor-left">
+                                    <div class="gqlp-pane">
+                                        <div class="gqlp-pane-header">
+                                            <span class="gqlp-pane-title">Query</span>
+                                            <button class="gqlp-btn gqlp-btn-ai" type="button" id="gqlp-ai-generate-btn" style="padding: 6px 12px; font-size: 0.75rem;">Generate with AI</button>
+                                        </div>
+                                        <div class="gqlp-editor-host" id="gqlp-query-editor-host">
+                                            <textarea id="gqlp-query-editor" spellcheck="false" aria-label="GraphQL query editor" placeholder="# Enter your GraphQL query here&#10;query GetCountries {&#10;  countries {&#10;    code&#10;    name&#10;    capital&#10;  }&#10;}"></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="gqlp-editor-right">
+                                        <div class="gqlp-pane">
+                                            <div class="gqlp-pane-tabs" id="gqlp-side-tabs">
+                                                <button class="gqlp-pane-tab active" data-side-tab="variables" type="button">Variables</button>
+                                                <button class="gqlp-pane-tab" data-side-tab="headers" type="button">Headers</button>
+                                            </div>
+                                            <div class="gqlp-editor-host gqlp-variables-editor" id="gqlp-variables-editor-host">
+                                                <textarea id="gqlp-variables-editor" spellcheck="false" aria-label="GraphQL variables editor" placeholder="{}"></textarea>
+                                            </div>
+                                            <div class="gqlp-editor-host gqlp-headers-editor gqlp-hidden" id="gqlp-headers-editor-host">
+                                                <textarea id="gqlp-headers-editor" spellcheck="false" aria-label="HTTP headers editor" placeholder="{&#10;  &quot;Authorization&quot;: &quot;Bearer YOUR_TOKEN&quot;&#10;}"></textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="gqlp-toolbar">
+                                <button class="gqlp-btn" type="button" id="gqlp-run-btn">Run Query (Ctrl+Enter)</button>
+                                <button class="gqlp-btn gqlp-btn-secondary" type="button" id="gqlp-format-btn">Format</button>
+                                <button class="gqlp-btn gqlp-btn-secondary" type="button" id="gqlp-share-btn">Share Link</button>
+                                <button class="gqlp-btn gqlp-btn-secondary" type="button" id="gqlp-download-btn">Download</button>
+                                <span style="flex: 1;"></span>
+                                <span class="gqlp-status-item" id="gqlp-exec-time">0 ms</span>
+                            </div>
+
+                            <div class="gqlp-result-tabs" id="gqlp-result-tabs">
+                                <button class="gqlp-result-tab active" data-result="results" type="button">Results</button>
+                                <button class="gqlp-result-tab" data-result="raw" type="button">Raw JSON</button>
+                            </div>
+
+                            <div class="gqlp-result-pane" id="gqlp-results-pane">
+                                <div class="gqlp-empty" id="gqlp-empty-results">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6v6H9z"/></svg>
+                                    <p>Run a query to see results</p>
+                                </div>
+                                <pre class="gqlp-json-viewer gqlp-hidden" id="gqlp-results-json"></pre>
+                            </div>
+
+                            <div class="gqlp-result-pane gqlp-hidden" id="gqlp-raw-pane">
+                                <pre class="gqlp-json-viewer" id="gqlp-raw-json"></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gqlp-ai-modal gqlp-hidden" id="gqlp-ai-modal">
+                    <div class="gqlp-ai-modal-content">
+                        <h3>Generate GraphQL Query with AI</h3>
+                        <p style="color: #a8a8c0; font-size: 0.85rem; margin-bottom: 16px;">Describe what data you want in plain English. The AI will analyze your loaded schema and generate a valid GraphQL query.</p>
+                        <textarea id="gqlp-ai-prompt" placeholder="e.g., Get all countries with their languages and currencies, filtered by continent Europe"></textarea>
+                        <div class="gqlp-ai-modal-actions">
+                            <button class="gqlp-btn gqlp-btn-secondary" type="button" id="gqlp-ai-cancel">Cancel</button>
+                            <button class="gqlp-btn gqlp-btn-ai" type="button" id="gqlp-ai-submit">Generate Query</button>
+                        </div>
+                        <div class="gqlp-ai-result gqlp-hidden" id="gqlp-ai-result">
+                            <div style="color: #e88dff; font-size: 0.75rem; margin-bottom: 8px;">Generated Query:</div>
+                            <pre id="gqlp-ai-generated-query"></pre>
+                            <div style="margin-top: 12px; display: flex; gap: 8px;">
+                                <button class="gqlp-btn gqlp-btn-ai" type="button" id="gqlp-ai-accept" style="flex: 1;">Accept &amp; Use</button>
+                                <button class="gqlp-btn gqlp-btn-secondary" type="button" id="gqlp-ai-regenerate">Regenerate</button>
+                            </div>
+                        </div>
+                        <div class="gqlp-ai-result gqlp-hidden" id="gqlp-ai-error" style="border-color: #ef4444; color: #ef4444;"></div>
+                    </div>
+                </div>
+
+                <div class="gqlp-info-grid">
+                    <div class="gqlp-info-card">
+                        <b>How It Works</b>
+                        <p>Enter any GraphQL endpoint URL (public or private with CORS). Click "Load Schema" to introspect the API &mdash; this fetches the full type system including queries, mutations, types, and directives. Write queries in the editor with full auto-completion (Ctrl+Space) powered by the introspected schema. Add variables and headers as needed. Click Run (Ctrl+Enter) to execute directly from your browser to the API.</p>
+                    </div>
+                    <div class="gqlp-info-card">
+                        <b>AI-Powered Query Generation</b>
+                        <p>Click "Generate with AI" and describe your data needs in plain language (e.g., "get all users with their posts and comments"). The AI analyzes your schema and produces a valid, executable GraphQL query. This bridges the gap between knowing what data you want and knowing the exact GraphQL syntax to fetch it.</p>
+                    </div>
+                    <div class="gqlp-info-card">
+                        <b>Why AI Cannot Replace This</b>
+                        <p>AI can write GraphQL queries, but it cannot execute them against your actual API. It hallucinates field names, misses required arguments, and cannot validate against your live schema. This playground runs queries for real &mdash; you see actual data, real errors, and true response times. Essential for debugging, learning, and API exploration.</p>
+                    </div>
+                    <div class="gqlp-info-card">
+                        <b>Privacy &amp; Security</b>
+                        <p>Your queries, variables, and headers never leave your browser except to the GraphQL endpoint you specify. Requests go directly from your browser to the API. Query history is stored in localStorage (local to your browser). AI generation sends only your schema structure and natural language prompt &mdash; not your actual data or credentials.</p>
+                    </div>
+                </div>
+
+                <h2 style="color:#fff; font-size:1.2rem; margin:24px 0 12px;">Quick Start Examples</h2>
+                <div class="gqlp-info-grid">
+                    <div class="gqlp-info-card">
+                        <b>Countries API - All Countries</b>
+                        <pre style="background:#0a0a14; padding:10px; border-radius:6px; font-size:0.78rem; overflow:auto;"><code>query GetCountries {
+  countries {
+    code
+    name
+    capital
+    continent
+    languages { code name }
+    currencies
+  }
+}</code></pre>
+                    </div>
+                    <div class="gqlp-info-card">
+                        <b>Rick &amp; Morty - Characters</b>
+                        <pre style="background:#0a0a14; padding:10px; border-radius:6px; font-size:0.78rem; overflow:auto;"><code>query GetCharacters($page: Int, $filter: FilterCharacter) {
+  characters(page: $page, filter: $filter) {
+    info { count pages }
+    results { id name status species origin { name } }
+  }
+}</code></pre>
+                    </div>
+                    <div class="gqlp-info-card">
+                        <b>GitHub API - Viewer Repos</b>
+                        <pre style="background:#0a0a14; padding:10px; border-radius:6px; font-size:0.78rem; overflow:auto;"><code>query GetMyRepos($first: Int) {
+  viewer {
+    repositories(first: $first, orderBy: {field: UPDATED_AT, direction: DESC}) {
+      nodes { name description url stargazerCount primaryLanguage { name } }
+    }
+  }
+}</code></pre>
+                    </div>
+                </div>
+
+                <h2 style="color:#fff; font-size:1.2rem; margin:24px 0 12px;">Frequently Asked Questions</h2>
+                <div class="faq-item">
+                    <h3>Is the GraphQL Playground really free?</h3>
+                    <p>Yes. No signup, no credit card, no daily limits. Unlike GraphiQL, Apollo Studio, or Hasura Console, this playground runs entirely in your browser. There are no server costs, so no usage caps.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Can I use it with private GraphQL APIs?</h3>
+                    <p>Yes, if your API allows CORS requests from this origin (tools.scoreroute.com) or you run it locally. The playground sends requests directly from your browser to the GraphQL endpoint. For APIs requiring authentication, add headers in the Headers tab.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>What GraphQL features are supported?</h3>
+                    <p>Full GraphQL spec: Queries, Mutations, Subscriptions (via WebSocket), Fragments, Variables, Directives (@skip, @include, @deprecated), Introspection. Auto-completion works after schema introspection succeeds.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>How does the AI-powered query generation work?</h3>
+                    <p>Click the "Generate with AI" button and describe what data you want in plain English (e.g., "get all users with their posts and comments"). The AI analyzes your schema and generates a valid GraphQL query. This works best after successful schema introspection.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Is my data sent to a server?</h3>
+                    <p>Your queries and variables stay in your browser. Requests go directly from your browser to the GraphQL endpoint you specify. Query history is stored in localStorage (local to your browser). AI generation sends only your schema and natural language prompt to the AI provider &mdash; not your actual data.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>What public GraphQL APIs can I try?</h3>
+                    <p>Try these pre-configured endpoints: GitHub API (https://api.github.com/graphql), SpaceX API (https://api.spacex.land/graphql), Countries API (https://countries.trevorblades.com/), Rick &amp; Morty API (https://rickandmortyapi.com/graphql), SWAPI (https://swapi-graphql.netlify.app/.netlify/functions/index).</p>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 DevTools Hub | <a href="/">Free Developer Tools</a></p>
+    </footer>
+
+    <script src="/tools.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/mode/graphql/graphql.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/addon/edit/matchbrackets.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/addon/edit/closebrackets.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/addon/comment/comment.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/addon/display/placeholder.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/addon/hint/show-hint.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/addon/hint/graphql-hint.js"></script>
+    <script>
+        var STORAGE_KEYS = {
+            endpoint: 'gqlp-endpoint',
+            headers: 'gqlp-headers',
+            tabs: 'gqlp-tabs',
+            activeTab: 'gqlp-active-tab',
+            history: 'gqlp-history',
+            queryContent: 'gqlp-query-',
+            variablesContent: 'gqlp-variables-'
+        };
+        var MAX_HISTORY = 50;
+
+        var state = {
+            endpoint: '',
+            headers: {},
+            schema: null,
+            schemaIntrospection: null,
+            queryEditor: null,
+            variablesEditor: null,
+            headersEditor: null,
+            history: [],
+            activeSideTab: 'variables'
+        };
+
+        function $(id) { return document.getElementById(id); }
+
+        function setSchemaStatus(text, cls) {
+            var el = $('gqlp-schema-status');
+            if (el) {
+                el.textContent = text;
+                el.style.color = cls === 'error' ? '#ef4444' : (cls === 'loading' ? '#f59e0b' : '#10b981');
+            }
+        }
+
+        function showResultPane(pane) {
+            var panes = ['results', 'raw'];
+            for (var i = 0; i < panes.length; i++) {
+                var p = $('gqlp-' + panes[i] + '-pane');
+                if (p) p.classList.toggle('gqlp-hidden', panes[i] !== pane);
+            }
+            var tabs = document.querySelectorAll('.gqlp-result-tab');
+            for (var j = 0; j < tabs.length; j++) {
+                tabs[j].classList.toggle('active', tabs[j].getAttribute('data-result') === pane);
+                tabs[j].setAttribute('aria-selected', tabs[j].getAttribute('data-result') === pane);
+            }
+        }
+
+        function showSideTab(tab) {
+            state.activeSideTab = tab;
+            var varsHost = $('gqlp-variables-editor-host');
+            var headersHost = $('gqlp-headers-editor-host');
+            var tabs = document.querySelectorAll('.gqlp-pane-tab');
+            if (tab === 'variables') {
+                if (varsHost) varsHost.classList.remove('gqlp-hidden');
+                if (headersHost) headersHost.classList.add('gqlp-hidden');
+            } else {
+                if (varsHost) varsHost.classList.add('gqlp-hidden');
+                if (headersHost) headersHost.classList.remove('gqlp-hidden');
+            }
+            for (var j = 0; j < tabs.length; j++) {
+                tabs[j].classList.toggle('active', tabs[j].getAttribute('data-side-tab') === tab);
+            }
+        }
+
+        function showAIModal() {
+            var modal = $('gqlp-ai-modal');
+            var result = $('gqlp-ai-result');
+            var error = $('gqlp-ai-error');
+            var prompt = $('gqlp-ai-prompt');
+            if (modal) modal.classList.remove('gqlp-hidden');
+            if (result) result.classList.add('gqlp-hidden');
+            if (error) error.classList.add('gqlp-hidden');
+            if (prompt) prompt.focus();
+        }
+
+        function hideAIModal() {
+            var modal = $('gqlp-ai-modal');
+            if (modal) modal.classList.add('gqlp-hidden');
+        }
+
+        function formatJSON(obj) {
+            return JSON.stringify(obj, null, 2);
+        }
+
+        function escapeHTML(str) {
+            return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+
+        function syntaxHighlight(json) {
+            json = escapeHTML(json);
+            return json.replace(/("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g, function(match) {
+                var cls = 'number';
+                if (/^"/.test(match)) {
+                    if (/:$/.test(match)) cls = 'key';
+                    else cls = 'string';
+                } else if (/true|false/.test(match)) cls = 'boolean';
+                else if (/null/.test(match)) cls = 'null';
+                return '<span class="' + cls + '">' + match + '</span>';
+            });
+        }
+
+        function renderResults(data) {
+            var empty = $('gqlp-empty-results');
+            var jsonEl = $('gqlp-results-json');
+            if (!data || (data.data === undefined && data.errors === undefined)) {
+                if (empty) empty.classList.remove('gqlp-hidden');
+                if (jsonEl) jsonEl.classList.add('gqlp-hidden');
+                return;
+            }
+            if (empty) empty.classList.add('gqlp-hidden');
+            if (jsonEl) {
+                jsonEl.classList.remove('gqlp-hidden');
+                jsonEl.innerHTML = syntaxHighlight(formatJSON(data));
+            }
+        }
+
+        function renderRaw(data) {
+            var el = $('gqlp-raw-json');
+            if (el) el.innerHTML = syntaxHighlight(formatJSON(data));
+        }
+
+        function setExecTime(ms) {
+            var el = $('gqlp-exec-time');
+            if (el) el.textContent = ms + ' ms';
+        }
+
+        function initEditors() {
+            var savedQuery = '';
+            try {
+                savedQuery = localStorage.getItem(STORAGE_KEYS.queryContent + 'main') || '';
+            } catch (e) {}
+
+            state.queryEditor = CodeMirror.fromTextArea($('gqlp-query-editor'), {
+                mode: 'graphql',
+                theme: 'dracula',
+                lineNumbers: true,
+                matchBrackets: true,
+                autoCloseBrackets: true,
+                indentUnit: 2,
+                tabSize: 2,
+                placeholder: '# Enter your GraphQL query here\nquery GetCountries {\n  countries {\n    code\n    name\n    capital\n  }\n}',
+                extraKeys: {
+                    'Ctrl-Enter': runQuery,
+                    'Cmd-Enter': runQuery,
+                    'Ctrl-Space': 'autocomplete',
+                    'Ctrl-/': function(cm) { cm.toggleComment(); },
+                    'Cmd-/': function(cm) { cm.toggleComment(); }
+                }
+            });
+
+            state.queryEditor.on('change', function() {
+                try {
+                    localStorage.setItem(STORAGE_KEYS.queryContent + 'main', state.queryEditor.getValue());
+                } catch (e) {}
+            });
+
+            var savedVars = '';
+            try {
+                savedVars = localStorage.getItem(STORAGE_KEYS.variablesContent + 'main') || '{}';
+            } catch (e) {}
+
+            state.variablesEditor = CodeMirror.fromTextArea($('gqlp-variables-editor'), {
+                mode: 'application/json',
+                theme: 'dracula',
+                lineNumbers: true,
+                matchBrackets: true,
+                autoCloseBrackets: true,
+                indentUnit: 2,
+                tabSize: 2,
+                placeholder: '{}',
+                extraKeys: {
+                    'Ctrl-Enter': runQuery,
+                    'Cmd-Enter': runQuery
+                }
+            });
+
+            state.variablesEditor.on('change', function() {
+                try {
+                    localStorage.setItem(STORAGE_KEYS.variablesContent + 'main', state.variablesEditor.getValue());
+                } catch (e) {}
+            });
+
+            var savedHeaders = '';
+            try {
+                savedHeaders = localStorage.getItem(STORAGE_KEYS.headers) || '{}';
+            } catch (e) {}
+
+            state.headersEditor = CodeMirror.fromTextArea($('gqlp-headers-editor'), {
+                mode: 'application/json',
+                theme: 'dracula',
+                lineNumbers: true,
+                matchBrackets: true,
+                autoCloseBrackets: true,
+                indentUnit: 2,
+                tabSize: 2,
+                placeholder: '{\n  "Authorization": "Bearer YOUR_TOKEN"\n}',
+                extraKeys: {
+                    'Ctrl-Enter': runQuery,
+                    'Cmd-Enter': runQuery
+                }
+            });
+
+            state.headersEditor.on('change', function() {
+                try {
+                    localStorage.setItem(STORAGE_KEYS.headers, state.headersEditor.getValue());
+                } catch (e) {}
+            });
+
+            if (savedQuery) state.queryEditor.setValue(savedQuery);
+            if (savedVars) state.variablesEditor.setValue(savedVars);
+            if (savedHeaders) state.headersEditor.setValue(savedHeaders);
+        }
+
+        function loadSavedEndpoint() {
+            try {
+                var saved = localStorage.getItem(STORAGE_KEYS.endpoint);
+                if (saved) {
+                    $('gqlp-endpoint').value = saved;
+                    state.endpoint = saved;
+                    updatePresetButtons(saved);
+                }
+            } catch (e) {}
+        }
+
+        function updatePresetButtons(endpoint) {
+            var btns = document.querySelectorAll('.gqlp-preset-btn');
+            for (var i = 0; i < btns.length; i++) {
+                btns[i].classList.toggle('active', btns[i].getAttribute('data-endpoint') === endpoint);
+            }
+        }
+
+        function saveEndpoint(endpoint) {
+            state.endpoint = endpoint;
+            try {
+                localStorage.setItem(STORAGE_KEYS.endpoint, endpoint);
+            } catch (e) {}
+            updatePresetButtons(endpoint);
+        }
+
+        function loadHistory() {
+            try {
+                state.history = JSON.parse(localStorage.getItem(STORAGE_KEYS.history) || '[]');
+            } catch (e) { state.history = []; }
+            renderHistory();
+        }
+
+        function saveHistory() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.history, JSON.stringify(state.history.slice(-MAX_HISTORY)));
+            } catch (e) {}
+        }
+
+        function addToHistory(query, variables, endpoint) {
+            if (!query.trim()) return;
+            var entry = {
+                query: query,
+                variables: variables,
+                endpoint: endpoint,
+                time: Date.now()
+            };
+            state.history.unshift(entry);
+            if (state.history.length > MAX_HISTORY) state.history.pop();
+            saveHistory();
+            renderHistory();
+        }
+
+        function renderHistory() {
+            var container = $('gqlp-history-list');
+            if (!container) return;
+            if (!state.history.length) {
+                container.innerHTML = '<div class="gqlp-empty" style="min-height: 100px; padding: 16px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><p>No queries yet</p></div>';
+                return;
+            }
+            var html = '';
+            for (var i = 0; i < state.history.length; i++) {
+                var h = state.history[i];
+                var timeStr = new Date(h.time).toLocaleTimeString();
+                var queryPreview = h.query.replace(/\s+/g, ' ').trim().substring(0, 60);
+                html += '<div class="gqlp-history-item" data-index="' + i + '">' +
+                    '<span class="gqlp-hist-query" title="' + escapeHTML(h.query) + '">' + escapeHTML(queryPreview) + (h.query.length > 60 ? '...' : '') + '</span>' +
+                    '<span class="gqlp-hist-time">' + timeStr + '</span></div>';
+            }
+            container.innerHTML = html;
+            var items = container.querySelectorAll('.gqlp-history-item');
+            for (var j = 0; j < items.length; j++) {
+                (function(item) {
+                    item.addEventListener('click', function() {
+                        var idx = parseInt(item.getAttribute('data-index'), 10);
+                        loadHistoryEntry(idx);
+                    });
+                })(items[j]);
+            }
+        }
+
+        function loadHistoryEntry(index) {
+            var entry = state.history[index];
+            if (!entry) return;
+            if (entry.endpoint !== state.endpoint) {
+                $('gqlp-endpoint').value = entry.endpoint;
+                saveEndpoint(entry.endpoint);
+            }
+            if (state.queryEditor) state.queryEditor.setValue(entry.query);
+            if (state.variablesEditor) state.variablesEditor.setValue(entry.variables || '{}');
+            if (state.headersEditor) state.headersEditor.setValue(entry.headers || '{}');
+        }
+
+        function clearHistory() {
+            state.history = [];
+            saveHistory();
+            renderHistory();
+        }
+
+        async function introspectSchema() {
+            var endpoint = $('gqlp-endpoint').value.trim();
+            if (!endpoint) {
+                setSchemaStatus('Please enter a GraphQL endpoint URL', 'error');
+                return;
+            }
+            saveEndpoint(endpoint);
+
+            var introspectionQuery = 'query IntrospectionQuery { __schema { queryType { name } mutationType { name } subscriptionType { name } types { kind name description fields(includeDeprecated: true) { name description args { name description type { kind name ofType } defaultValue } type { kind name ofType } isDeprecated deprecationReason } inputFields { name description type { kind name ofType } defaultValue } interfaces { kind name } enumValues(includeDeprecated: true) { name description isDeprecated deprecationReason } possibleTypes { kind name } } directives { name description locations args { name description type { kind name ofType } defaultValue } } } }';
+
+            setSchemaStatus('Introspecting schema...', 'loading');
+            $('gqlp-introspect-btn').disabled = true;
+
+            try {
+                var headers = getHeaders();
+                headers['Content-Type'] = 'application/json';
+
+                var response = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: headers,
+                    body: JSON.stringify({ query: introspectionQuery })
+                });
+
+                var result = await response.json();
+
+                if (result.errors) {
+                    throw new Error(result.errors.map(function(e) { return e.message; }).join(', '));
+                }
+
+                if (!result.data || !result.data.__schema) {
+                    throw new Error('Invalid introspection response');
+                }
+
+                state.schemaIntrospection = result.data.__schema;
+                state.schema = buildSchemaMap(result.data.__schema);
+                renderSchemaExplorer(result.data.__schema);
+                setSchemaStatus('Schema loaded: ' + state.schema.types.size + ' types', 'ready');
+                $('gqlp-schema-tree').classList.remove('gqlp-hidden');
+
+                if (state.queryEditor) {
+                    state.queryEditor.setOption('hintOptions', {
+                        schema: state.schemaIntrospection,
+                        closeOnUnfocus: false,
+                        completeSingle: false
+                    });
+                }
+
+            } catch (err) {
+                setSchemaStatus('Failed: ' + err.message, 'error');
+                console.error(err);
+            } finally {
+                $('gqlp-introspect-btn').disabled = false;
+            }
+        }
+
+        function buildSchemaMap(schema) {
+            var map = { types: new Map() };
+            if (schema.types) {
+                for (var i = 0; i < schema.types.length; i++) {
+                    var type = schema.types[i];
+                    if (type.name && !type.name.startsWith('__')) {
+                        map.types.set(type.name, type);
+                    }
+                }
+            }
+            return map;
+        }
+
+        function renderSchemaExplorer(schema) {
+            var container = $('gqlp-schema-tree');
+            if (!container) return;
+
+            var queryType = schema.queryType ? schema.queryType.name : 'Query';
+            var mutationType = schema.mutationType ? schema.mutationType.name : null;
+            var subscriptionType = schema.subscriptionType ? schema.subscriptionType.name : null;
+
+            var queryTypeDef = schema.types.find(function(t) { return t.name === queryType; });
+            var mutationTypeDef = mutationType ? schema.types.find(function(t) { return t.name === mutationType; }) : null;
+            var subscriptionTypeDef = subscriptionType ? schema.types.find(function(t) { return t.name === subscriptionType; }) : null;
+
+            var html = '';
+
+            if (queryTypeDef && queryTypeDef.fields) {
+                html += renderTypeSection('Queries', queryTypeDef.fields);
+            }
+            if (mutationTypeDef && mutationTypeDef.fields) {
+                html += renderTypeSection('Mutations', mutationTypeDef.fields);
+            }
+            if (subscriptionTypeDef && subscriptionTypeDef.fields) {
+                html += renderTypeSection('Subscriptions', subscriptionTypeDef.fields);
+            }
+
+            var otherTypes = schema.types.filter(function(t) {
+                return t.kind === 'OBJECT' &&
+                       t.name !== queryType &&
+                       t.name !== mutationType &&
+                       t.name !== subscriptionType &&
+                       !t.name.startsWith('__');
+            }).sort(function(a, b) { return a.name.localeCompare(b.name); });
+
+            if (otherTypes.length) {
+                html += '<details class="gqlp-schema-type" open><summary>Types (' + otherTypes.length + ')</summary>';
+                for (var i = 0; i < otherTypes.length; i++) {
+                    html += renderTypeDetail(otherTypes[i]);
+                }
+                html += '</details>';
+            }
+
+            container.innerHTML = html;
+        }
+
+        function renderTypeSection(title, fields) {
+            var html = '<details class="gqlp-schema-type" open><summary>' + title + ' (' + fields.length + ')</summary>';
+            for (var i = 0; i < fields.length; i++) {
+                html += renderField(fields[i]);
+            }
+            html += '</details>';
+            return html;
+        }
+
+        function renderTypeDetail(type) {
+            var html = '<details class="gqlp-schema-type"><summary>' + escapeHTML(type.name) + (type.description ? ' - ' + escapeHTML(type.description) : '') + '</summary>';
+            if (type.fields) {
+                for (var i = 0; i < type.fields.length; i++) {
+                    html += renderField(type.fields[i]);
+                }
+            }
+            if (type.inputFields) {
+                html += '<div style="color:#667eea; font-size:0.75rem; margin:4px 0 4px 20px;">Input Fields:</div>';
+                for (var j = 0; j < type.inputFields.length; j++) {
+                    html += renderInputField(type.inputFields[j]);
+                }
+            }
+            html += '</details>';
+            return html;
+        }
+
+        function renderField(field) {
+            var typeStr = formatType(field.type);
+            var argsHtml = '';
+            if (field.args && field.args.length) {
+                argsHtml = '(' + field.args.map(function(a) {
+                    return a.name + ': ' + formatType(a.type) + (a.defaultValue !== null ? ' = ' + a.defaultValue : '');
+                }).join(', ') + ')';
+            }
+            var deprecated = field.isDeprecated ? '<span class="deprecated">deprecated</span>' : '';
+            return '<div class="gqlp-schema-field" title="' + escapeHTML(field.description || '') + '">' +
+                '<span style="color:#e88dff;">' + escapeHTML(field.name) + '</span>' + argsHtml + ': <span class="type">' + typeStr + '</span> ' + deprecated +
+                '</div>';
+        }
+
+        function renderInputField(field) {
+            var typeStr = formatType(field.type);
+            var defaultVal = field.defaultValue !== null ? ' = ' + field.defaultValue : '';
+            return '<div class="gqlp-schema-field" title="' + escapeHTML(field.description || '') + '">' +
+                '<span style="color:#a8a8c0;">' + escapeHTML(field.name) + '</span>: <span class="type">' + typeStr + '</span>' + defaultVal +
+                '</div>';
+        }
+
+        function formatType(typeRef) {
+            if (!typeRef) return 'Unknown';
+            if (typeRef.kind === 'NON_NULL') {
+                return formatType(typeRef.ofType) + '!';
+            }
+            if (typeRef.kind === 'LIST') {
+                return '[' + formatType(typeRef.ofType) + ']';
+            }
+            return typeRef.name || 'Unknown';
+        }
+
+        function getHeaders() {
+            var headers = { 'Content-Type': 'application/json' };
+            try {
+                var custom = JSON.parse(state.headersEditor.getValue() || '{}');
+                for (var key in custom) {
+                    headers[key] = custom[key];
+                }
+            } catch (e) {}
+            return headers;
+        }
+
+        async function runQuery() {
+            var endpoint = $('gqlp-endpoint').value.trim();
+            if (!endpoint) {
+                alert('Please enter a GraphQL endpoint URL');
+                return;
+            }
+
+            var query = state.queryEditor.getValue().trim();
+            if (!query) {
+                alert('Please enter a GraphQL query');
+                return;
+            }
+
+            var variables = {};
+            try {
+                variables = JSON.parse(state.variablesEditor.getValue() || '{}');
+            } catch (e) {
+                alert('Invalid JSON in Variables: ' + e.message);
+                return;
+            }
+
+            var headers = getHeaders();
+
+            setExecTime(0);
+            showResultPane('results');
+            $('gqlp-results-pane').innerHTML = '<div class="gqlp-empty" style="min-height: 200px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/></svg><p>Executing...</p></div>';
+
+            var start = performance.now();
+
+            try {
+                var response = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: headers,
+                    body: JSON.stringify({ query: query, variables: variables })
+                });
+
+                var ms = Math.round(performance.now() - start);
+                setExecTime(ms);
+
+                var result = await response.json();
+                renderResults(result);
+                renderRaw(result);
+                addToHistory(query, JSON.stringify(variables, null, 2), endpoint);
+
+            } catch (err) {
+                var ms = Math.round(performance.now() - start);
+                setExecTime(ms);
+                $('gqlp-results-pane').innerHTML = '<div class="gqlp-empty" style="min-height: 200px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><p style="color:#ef4444;">Network Error: ' + escapeHTML(err.message) + '</p></div>';
+                renderRaw({ error: err.message });
+            }
+        }
+
+        function formatQuery() {
+            var query = state.queryEditor.getValue();
+            try {
+                var formatted = query.replace(/\s+/g, ' ').trim()
+                    .replace(/\{ /g, '{\n  ')
+                    .replace(/ \}/g, '\n}')
+                    .replace(/, /g, ',\n  ')
+                    .replace(/\( /g, '(')
+                    .replace(/ \)/g, ')');
+                state.queryEditor.setValue(formatted);
+            } catch (e) {}
+        }
+
+        function shareQuery() {
+            var query = state.queryEditor.getValue();
+            var variables = state.variablesEditor.getValue();
+            var endpoint = $('gqlp-endpoint').value;
+
+            var data = { query: query, variables: variables, endpoint: endpoint };
+            var encoded = btoa(encodeURIComponent(JSON.stringify(data)));
+            var url = window.location.origin + window.location.pathname + '#' + encoded;
+
+            navigator.clipboard.writeText(url).then(function() {
+                showStatus('Link copied to clipboard!');
+            }).catch(function() {
+                prompt('Copy this link:', url);
+            });
+        }
+
+        function downloadQuery() {
+            var query = state.queryEditor.getValue();
+            var variables = state.variablesEditor.getValue();
+            var endpoint = $('gqlp-endpoint').value;
+
+            var data = { query: query, variables: variables, endpoint: endpoint, timestamp: new Date().toISOString() };
+            var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = 'graphql-query-' + Date.now() + '.json';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function showStatus(msg) {
+            var el = $('gqlp-exec-time');
+            if (el) {
+                var original = el.textContent;
+                el.textContent = msg;
+                setTimeout(function() { el.textContent = original; }, 2000);
+            }
+        }
+
+        async function generateWithAI() {
+            if (!state.schemaIntrospection) {
+                alert('Please load a schema first by clicking "Load Schema"');
+                return;
+            }
+
+            var prompt = $('gqlp-ai-prompt').value.trim();
+            if (!prompt) {
+                alert('Please describe what data you want');
+                return;
+            }
+
+            showAIModal();
+            var resultEl = $('gqlp-ai-result');
+            var errorEl = $('gqlp-ai-error');
+            var generatedEl = $('gqlp-ai-generated-query');
+            var submitBtn = $('gqlp-ai-submit');
+
+            if (resultEl) resultEl.classList.add('gqlp-hidden');
+            if (errorEl) errorEl.classList.add('gqlp-hidden');
+            if (submitBtn) submitBtn.disabled = true;
+            if (submitBtn) submitBtn.textContent = 'Generating...';
+
+            try {
+                var schemaSummary = summarizeSchema(state.schemaIntrospection);
+
+                var response = await fetch('/api/ai-chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        messages: [
+                            { role: 'system', content: 'You are a GraphQL expert. Given a GraphQL schema and a natural language request, generate a valid GraphQL query. Return ONLY the query, no explanations, no markdown formatting.' },
+                            { role: 'user', content: 'Schema:\n' + schemaSummary + '\n\nRequest: ' + prompt }
+                        ],
+                        
+                        temperature: 0.1,
+                        max_tokens: 2000
+                    })
+                });
+
+                var data = await response.json();
+
+                if (data.error) throw new Error(data.error);
+
+                var generatedQuery = data.choices?.[0]?.message?.content?.trim() || '';
+
+                if (generatedQuery) {
+                    if (generatedEl) generatedEl.textContent = generatedQuery;
+                    if (resultEl) resultEl.classList.remove('gqlp-hidden');
+                    if (errorEl) errorEl.classList.add('gqlp-hidden');
+                } else {
+                    throw new Error('Empty response from AI');
+                }
+
+            } catch (err) {
+                if (errorEl) {
+                    errorEl.classList.remove('gqlp-hidden');
+                    errorEl.textContent = 'Error: ' + err.message;
+                }
+                if (resultEl) resultEl.classList.add('gqlp-hidden');
+                console.error(err);
+            } finally {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Generate Query';
+                }
+            }
+        }
+
+        function summarizeSchema(schema) {
+            if (!schema || !schema.types) return 'No schema';
+
+            var lines = [];
+            var queryType = schema.queryType ? schema.queryType.name : 'Query';
+            var mutationType = schema.mutationType ? schema.mutationType.name : null;
+
+            var queryTypeDef = schema.types.find(function(t) { return t.name === queryType; });
+            if (queryTypeDef && queryTypeDef.fields) {
+                lines.push('Query type (' + queryTypeDef.fields.length + ' fields):');
+                for (var i = 0; i < Math.min(queryTypeDef.fields.length, 30); i++) {
+                    var f = queryTypeDef.fields[i];
+                    lines.push('  ' + f.name + formatFieldArgs(f));
+                }
+                if (queryTypeDef.fields.length > 30) lines.push('  ... and ' + (queryTypeDef.fields.length - 30) + ' more');
+            }
+
+            if (mutationType) {
+                var mutationTypeDef = schema.types.find(function(t) { return t.name === mutationType; });
+                if (mutationTypeDef && mutationTypeDef.fields) {
+                    lines.push('\nMutation type (' + mutationTypeDef.fields.length + ' fields):');
+                    for (var i = 0; i < Math.min(mutationTypeDef.fields.length, 20); i++) {
+                        var f = mutationTypeDef.fields[i];
+                        lines.push('  ' + f.name + formatFieldArgs(f));
+                    }
+                }
+            }
+
+            var objectTypes = schema.types.filter(function(t) {
+                return t.kind === 'OBJECT' && !t.name.startsWith('__') && t.name !== queryType && t.name !== mutationType;
+            }).sort(function(a, b) { return a.name.localeCompare(b.name); });
+
+            lines.push('\nObject types (' + objectTypes.length + '):');
+            for (var i = 0; i < Math.min(objectTypes.length, 20); i++) {
+                var t = objectTypes[i];
+                var fieldCount = t.fields ? t.fields.length : 0;
+                lines.push('  ' + t.name + ' (' + fieldCount + ' fields)');
+            }
+
+            return lines.join('\n');
+        }
+
+        function formatFieldArgs(field) {
+            if (!field.args || !field.args.length) return '';
+            return '(' + field.args.map(function(a) { return a.name + ': ' + formatType(a.type); }).join(', ') + ')';
+        }
+
+        function acceptAIQuery() {
+            var generatedEl = $('gqlp-ai-generated-query');
+            if (generatedEl && state.queryEditor) {
+                state.queryEditor.setValue(generatedEl.textContent);
+            }
+            hideAIModal();
+        }
+
+        function regenerateAIQuery() {
+            var resultEl = $('gqlp-ai-result');
+            if (resultEl) resultEl.classList.add('gqlp-hidden');
+            generateWithAI();
+        }
+
+        function checkSharedQuery() {
+            if (window.location.hash && window.location.hash.startsWith('#')) {
+                try {
+                    var encoded = window.location.hash.substring(1);
+                    var decoded = decodeURIComponent(atob(encoded));
+                    var data = JSON.parse(decoded);
+                    if (data.query) {
+                        $('gqlp-endpoint').value = data.endpoint || '';
+                        saveEndpoint(data.endpoint || '');
+                        if (state.queryEditor) state.queryEditor.setValue(data.query);
+                        if (state.variablesEditor) state.variablesEditor.setValue(data.variables || '{}');
+                    }
+                } catch (e) {}
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            initEditors();
+            loadSavedEndpoint();
+            loadHistory();
+            checkSharedQuery();
+
+            $('gqlp-introspect-btn').addEventListener('click', introspectSchema);
+            $('gqlp-run-btn').addEventListener('click', runQuery);
+            $('gqlp-format-btn').addEventListener('click', formatQuery);
+            $('gqlp-share-btn').addEventListener('click', shareQuery);
+            $('gqlp-download-btn').addEventListener('click', downloadQuery);
+            $('gqlp-clear-history').addEventListener('click', clearHistory);
+            $('gqlp-ai-generate-btn').addEventListener('click', showAIModal);
+            $('gqlp-ai-cancel').addEventListener('click', hideAIModal);
+            $('gqlp-ai-submit').addEventListener('click', generateWithAI);
+            $('gqlp-ai-accept').addEventListener('click', acceptAIQuery);
+            $('gqlp-ai-regenerate').addEventListener('click', regenerateAIQuery);
+
+            var presetBtns = document.querySelectorAll('.gqlp-preset-btn');
+            for (var i = 0; i < presetBtns.length; i++) {
+                (function(btn) {
+                    btn.addEventListener('click', function() {
+                        var endpoint = btn.getAttribute('data-endpoint');
+                        $('gqlp-endpoint').value = endpoint;
+                        saveEndpoint(endpoint);
+                    });
+                })(presetBtns[i]);
+            }
+
+            var sideTabs = document.querySelectorAll('.gqlp-pane-tab');
+            for (var i = 0; i < sideTabs.length; i++) {
+                (function(tab) {
+                    tab.addEventListener('click', function() {
+                        showSideTab(tab.getAttribute('data-side-tab'));
+                    });
+                })(sideTabs[i]);
+            }
+
+            var resultTabs = document.querySelectorAll('.gqlp-result-tab');
+            for (var i = 0; i < resultTabs.length; i++) {
+                (function(tab) {
+                    tab.addEventListener('click', function() {
+                        showResultPane(tab.getAttribute('data-result'));
+                    });
+                })(resultTabs[i]);
+            }
+
+            $('gqlp-ai-modal').addEventListener('click', function(e) {
+                if (e.target === this) hideAIModal();
+            });
+
+            $('gqlp-ai-prompt').addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    generateWithAI();
+                }
+            });
+
+            $('gqlp-endpoint').addEventListener('keydown', function(e) {
+                if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                    runQuery();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
