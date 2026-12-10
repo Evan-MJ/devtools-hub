@@ -1,12 +1,12 @@
 # DevTools Hub
 
-> 418 free browser-based developer tools across 11 categories. No signup, no tracking.
+> 419 free browser-based developer tools across 11 categories. No signup, no tracking.
 
 > Each tool has a markdown mirror at /tools/<slug>/.md. Full catalog at [/llms-full.txt](/llms-full.txt).
 
 ## Site
 
-- [Homepage](/): Browse all 418 free developer tools
+- [Homepage](/): Browse all 419 free developer tools
 - [Tools index](/tools/): All tools grouped by category
 - [Feedback & Bug Reports](/tools/feedback/): Submit feedback, report bugs, request features
 
@@ -141,6 +141,7 @@
 - [Keyword Suggestions Generator - Free SEO Keyword Research](/tools/keyword-suggestions/.md) [HTML](/tools/keyword-suggestions/)
 - [Flowchart Maker - Free Drag & Drop Flowchart Creator](/tools/flowchart-maker/.md) [HTML](/tools/flowchart-maker/)
 - [AI Regex Generator - Natural Language to Regex](/tools/regex-generator/.md) [HTML](/tools/regex-generator/)
+- [Font Generator - Create Custom TTF OTF WOFF Fonts Free](/tools/font-generator/.md) [HTML](/tools/font-generator/)
 
 ## Converters
 - [Base64 Encoder/Decoder - Encode Data](/tools/base64-encoder/.md) [HTML](/tools/base64-encoder/)
