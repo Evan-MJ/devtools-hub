@@ -1,6 +1,6 @@
 # DevTools Hub - Full Catalog
 
-> Complete catalog of 417 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
+> Complete catalog of 418 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
 
 ## Site Information
 
@@ -8,9 +8,9 @@
 - URL: https://tools.scoreroute.com/
 - Owner: BAOMING
 - Host: Cloudflare Pages
-- Total tools: 417
+- Total tools: 418
 - Categories: 11
-- Last updated: 2026-12-09
+- Last updated: 2026-12-10
 - License: Free to use, no signup, no tracking, 100% client-side
 
 ## Code Formatters (14 tools)
@@ -1388,7 +1388,7 @@ Free online text cleaner. Remove line breaks, extra spaces, HTML tags, duplicate
 
 Free text to EPUB converter. Turn text, Markdown, or HTML into EPUB 3.0 eBooks in your browser. Custom cover, TOC, 40+ languages. AI cannot make EPUB.
 
-### Size Converter - Shoe, Ring & Apparel Sizes
+### Size Converter - Shoe, Ring, Bra & Clothing Sizes
 
 - URL: https://tools.scoreroute.com/tools/size-converter/
 - Markdown: https://tools.scoreroute.com/tools/size-converter/.md
@@ -2440,7 +2440,7 @@ Free webhook tester. Generate a unique URL to capture and inspect HTTP webhooks 
 
 Free online sitemap generator. Create XML sitemaps from URL lists or crawl websites. No signup, no URL limits. Supports priority, changefreq, lastmod.
 
-## Code Testing (22 tools)
+## Code Testing (23 tools)
 
 Browse all: [Code Testing](https://tools.scoreroute.com/tools/code-testing/.md)
 
@@ -2641,6 +2641,15 @@ Free code complexity analyzer for JS/Python. Cyclomatic, cognitive, maintainabil
 - Tags: sql, query, plan, explain, optimize, index, advisory, database, slow, performance, postgres, mysql
 
 Free online SQL query advisor. Paste a slow query, read its execution plan in plain English, and get index suggestions that cut full-table scans.
+
+### GraphQL Playground - Online Query Explorer
+
+- URL: https://tools.scoreroute.com/tools/graphql-playground/
+- Markdown: https://tools.scoreroute.com/tools/graphql-playground/.md
+- Category: Code Testing
+- Tags: graphql, playground, api, query, schema, introspection, ai
+
+Free online GraphQL Playground. Test queries against any API with schema introspection, auto-completion, and AI query generation.
 
 ## PDF Tools (27 tools)
 
@@ -3812,7 +3821,7 @@ Free AI PDF summarizer. Upload a PDF and get an instant AI-powered summary with 
 
 ## Pages
 
-- [Homepage](https://tools.scoreroute.com/): Browse all 417 tools
+- [Homepage](https://tools.scoreroute.com/): Browse all 418 tools
 - [About](https://tools.scoreroute.com/about/): Mission, technology stack, contact
 - [Privacy Policy](https://tools.scoreroute.com/privacy/): No tracking, no personal data collection
 - [Contact](https://tools.scoreroute.com/contact/): Report a bug, request a tool, or send feedback

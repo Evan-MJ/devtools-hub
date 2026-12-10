@@ -3,7 +3,7 @@
   "description": "Free collection of browser-based developer tools. No signup, no tracking, all client-side.",
   "version": "1.0.0",
   "homepage": "https://tools.scoreroute.com/",
-  "tool_count": 417,
+  "tool_count": 418,
   "categories": [
     "ai-language",
     "calculators",
@@ -2255,7 +2255,7 @@
       "description": "Free YouTube transcript extractor. Pull captions from any YouTube URL as plain text, timestamped text, SRT, or VTT. M..."
     },
     {
-      "name": "Size Converter - Shoe, Ring & Apparel Sizes",
+      "name": "Size Converter - Shoe, Ring, Bra & Clothing Sizes",
       "url": "https://tools.scoreroute.com/tools/size-converter/",
       "category": "converters",
       "markdown_url": "https://tools.scoreroute.com/tools/size-converter/.md",
@@ -2939,6 +2939,13 @@
       "category": "media",
       "markdown_url": "https://tools.scoreroute.com/tools/document-scanner/.md",
       "description": "Free online document scanner. Scan docs, receipts, IDs, whiteboards with camera. Auto edge detection, perspective cor..."
+    },
+    {
+      "name": "GraphQL Playground - Online Query Explorer",
+      "url": "https://tools.scoreroute.com/tools/graphql-playground/",
+      "category": "code-testing",
+      "markdown_url": "https://tools.scoreroute.com/tools/graphql-playground/.md",
+      "description": "Free online GraphQL Playground. Test queries against any API with schema introspection, auto-completion, and AI query..."
     }
   ],
   "skills": [
@@ -5176,7 +5183,7 @@
       "description": "Free YouTube transcript extractor. Pull captions from any YouTube URL as plain text, timestamped text, SRT, or VTT. M..."
     },
     {
-      "name": "Size Converter - Shoe, Ring & Apparel Sizes",
+      "name": "Size Converter - Shoe, Ring, Bra & Clothing Sizes",
       "url": "https://tools.scoreroute.com/tools/size-converter/",
       "category": "converters",
       "markdown_url": "https://tools.scoreroute.com/tools/size-converter/.md",
@@ -5860,6 +5867,13 @@
       "category": "media",
       "markdown_url": "https://tools.scoreroute.com/tools/document-scanner/.md",
       "description": "Free online document scanner. Scan docs, receipts, IDs, whiteboards with camera. Auto edge detection, perspective cor..."
+    },
+    {
+      "name": "GraphQL Playground - Online Query Explorer",
+      "url": "https://tools.scoreroute.com/tools/graphql-playground/",
+      "category": "code-testing",
+      "markdown_url": "https://tools.scoreroute.com/tools/graphql-playground/.md",
+      "description": "Free online GraphQL Playground. Test queries against any API with schema introspection, auto-completion, and AI query..."
     }
   ]
 }
