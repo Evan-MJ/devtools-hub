@@ -99,7 +99,7 @@
                 "name": "What public GraphQL APIs can I try?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Try these pre-configured endpoints: GitHub API (https://api.github.com/graphql), SpaceX API (https://api.spacex.land/graphql), Countries API (https://countries.trevorblades.com/), Rick &amp; Morty API (https://rickandmortyapi.com/graphql), SWAPI (https://swapi-graphql.netlify.app/.netlify/functions/index)."
+                    "text": "Try these pre-configured endpoints: GitHub API (https://api.github.com/graphql), Countries API (https://countries.trevorblades.com/), Rick &amp; Morty API (https://rickandmortyapi.com/graphql), SWAPI (https://swapi-graphql.netlify.app/graphql)."
                 }
             }
         ]
@@ -230,8 +230,7 @@
                             <div class="gqlp-endpoint-presets">
                                 <button class="gqlp-preset-btn" data-endpoint="https://countries.trevorblades.com/" type="button">Countries API (trevorblades)</button>
                                 <button class="gqlp-preset-btn" data-endpoint="https://rickandmortyapi.com/graphql" type="button">Rick &amp; Morty API</button>
-                                <button class="gqlp-preset-btn" data-endpoint="https://swapi-graphql.netlify.app/.netlify/functions/index" type="button">Star Wars API (SWAPI)</button>
-                                <button class="gqlp-preset-btn" data-endpoint="https://api.spacex.land/graphql" type="button">SpaceX API</button>
+                                <button class="gqlp-preset-btn" data-endpoint="https://swapi-graphql.netlify.app/graphql" type="button">Star Wars API (SWAPI)</button>
                                 <button class="gqlp-preset-btn" data-endpoint="https://api.github.com/graphql" type="button">GitHub API (needs token)</button>
                             </div>
                         </div>
@@ -309,6 +308,10 @@
                                 <div class="gqlp-empty" id="gqlp-empty-results">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6v6H9z"/></svg>
                                     <p>Run a query to see results</p>
+                                </div>
+                                <div class="gqlp-empty gqlp-hidden" id="gqlp-results-message" style="min-height: 200px;">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/></svg>
+                                    <p id="gqlp-results-message-text">Executing...</p>
                                 </div>
                                 <pre class="gqlp-json-viewer gqlp-hidden" id="gqlp-results-json"></pre>
                             </div>
@@ -419,7 +422,7 @@
                 </div>
                 <div class="faq-item">
                     <h3>What public GraphQL APIs can I try?</h3>
-                    <p>Try these pre-configured endpoints: GitHub API (https://api.github.com/graphql), SpaceX API (https://api.spacex.land/graphql), Countries API (https://countries.trevorblades.com/), Rick &amp; Morty API (https://rickandmortyapi.com/graphql), SWAPI (https://swapi-graphql.netlify.app/.netlify/functions/index).</p>
+                    <p>Try these pre-configured endpoints: GitHub API (https://api.github.com/graphql), Countries API (https://countries.trevorblades.com/), Rick &amp; Morty API (https://rickandmortyapi.com/graphql), SWAPI (https://swapi-graphql.netlify.app/graphql).</p>
                 </div>
 
             </div>
@@ -543,6 +546,8 @@
         function renderResults(data) {
             var empty = $('gqlp-empty-results');
             var jsonEl = $('gqlp-results-json');
+            var msg = $('gqlp-results-message');
+            if (msg) msg.classList.add('gqlp-hidden');
             if (!data || (data.data === undefined && data.errors === undefined)) {
                 if (empty) empty.classList.remove('gqlp-hidden');
                 if (jsonEl) jsonEl.classList.add('gqlp-hidden');
@@ -759,7 +764,7 @@
             }
             saveEndpoint(endpoint);
 
-            var introspectionQuery = 'query IntrospectionQuery { __schema { queryType { name } mutationType { name } subscriptionType { name } types { kind name description fields(includeDeprecated: true) { name description args { name description type { kind name ofType } defaultValue } type { kind name ofType } isDeprecated deprecationReason } inputFields { name description type { kind name ofType } defaultValue } interfaces { kind name } enumValues(includeDeprecated: true) { name description isDeprecated deprecationReason } possibleTypes { kind name } } directives { name description locations args { name description type { kind name ofType } defaultValue } } } }';
+            var introspectionQuery = 'query IntrospectionQuery { __schema { queryType { name } mutationType { name } subscriptionType { name } types { kind name description fields(includeDeprecated: true) { name description args { name description type { kind name ofType { kind name ofType { kind name ofType { kind name } } } } defaultValue } type { kind name ofType { kind name ofType { kind name ofType { kind name } } } } isDeprecated deprecationReason } inputFields { name description type { kind name ofType { kind name ofType { kind name ofType { kind name } } } } defaultValue } interfaces { kind name } enumValues(includeDeprecated: true) { name description isDeprecated deprecationReason } possibleTypes { kind name ofType { kind name ofType { kind name ofType { kind name } } } } } directives { name description locations args { name description type { kind name ofType { kind name ofType { kind name ofType { kind name } } } } defaultValue } } } }';
 
             setSchemaStatus('Introspecting schema...', 'loading');
             $('gqlp-introspect-btn').disabled = true;
@@ -957,7 +962,12 @@
 
             setExecTime(0);
             showResultPane('results');
-            $('gqlp-results-pane').innerHTML = '<div class="gqlp-empty" style="min-height: 200px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/></svg><p>Executing...</p></div>';
+            $('gqlp-empty-results').classList.add('gqlp-hidden');
+            $('gqlp-results-json').classList.add('gqlp-hidden');
+            var msgText = $('gqlp-results-message-text');
+            msgText.textContent = 'Executing...';
+            msgText.style.color = '';
+            $('gqlp-results-message').classList.remove('gqlp-hidden');
 
             var start = performance.now();
 
@@ -979,7 +989,10 @@
             } catch (err) {
                 var ms = Math.round(performance.now() - start);
                 setExecTime(ms);
-                $('gqlp-results-pane').innerHTML = '<div class="gqlp-empty" style="min-height: 200px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><p style="color:#ef4444;">Network Error: ' + escapeHTML(err.message) + '</p></div>';
+                var errText = $('gqlp-results-message-text');
+                errText.textContent = 'Network Error: ' + err.message;
+                errText.style.color = '#ef4444';
+                $('gqlp-results-message').classList.remove('gqlp-hidden');
                 renderRaw({ error: err.message });
             }
         }

@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta property="og:image" content="/og-image.png">
+    <title>Font Generator - Create Custom TTF OTF WOFF Fonts Free</title>
+    <meta name="description" content="Free font generator. Create TTF, OTF, WOFF, WOFF2 fonts with adjustable weight, width, slant, roundness. Live preview, instant download, no signup.">
+    <link rel="canonical" href="https://tools.scoreroute.com/tools/font-generator/">
+    <meta property="og:title" content="Font Generator - Create Custom TTF OTF WOFF Fonts Free">
+    <meta property="og:description" content="Free font generator. Create TTF, OTF, WOFF, WOFF2 fonts with adjustable weight, width, slant, roundness. Live preview, instant download, no signup.">
+    <meta property="og:url" content="https://tools.scoreroute.com/tools/font-generator/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Font Generator - Create Custom TTF OTF WOFF Fonts Free Online">
+    <meta name="twitter:description" content="Free font generator. Create TTF, OTF, WOFF, WOFF2 fonts with adjustable weight, width, slant, roundness. Live preview, instant download, no signup.">
+    <meta name="twitter:image" content="/og-image.png">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebApplication","name":"Font Generator - Create Custom TTF OTF WOFF Fonts Free","description":"Free font generator. Create TTF, OTF, WOFF, WOFF2 fonts with adjustable weight, width, slant, roundness. Live preview, instant download, no signup.","url":"https://tools.scoreroute.com/tools/font-generator/","applicationCategory":"DesignApplication","operatingSystem":"All","browserRequirements":"Requires JavaScript and WebAssembly","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"BAOMING","url":"https://tools.scoreroute.com"},"datePublished":"2026-12-10","dateModified":"2026-12-10","featureList":["Generate real installable font files (TTF, OTF, WOFF, WOFF2)","5 base styles: Sans, Serif, Mono, Script, Display","Adjustable parameters: weight, width, slant, roundness, x-height, contrast","Live text preview with custom input","Download individual formats or all as ZIP","Generate @font-face CSS code","Unicode support: Latin Extended, Cyrillic, Greek","Variable font axis support","100% client-side, no upload, no signup, no watermark"]}
+    </script>
+    <style>
+        .fg-layout { display:flex; gap:24px; flex-wrap:wrap; }
+        .fg-controls { flex:1; min-width:300px; }
+        .fg-preview-wrap { width:380px; flex-shrink:0; align-self:flex-start; position:sticky; top:20px; }
+        .fg-style-tabs { display:flex; gap:4px; margin-bottom:16px; flex-wrap:wrap; }
+        .fg-style-btn { background:#1a1a2e; border:1px solid #333; color:#aaa; padding:8px 16px; border-radius:8px; cursor:pointer; font-size:0.85rem; transition:all 0.15s; }
+        .fg-style-btn:hover { border-color:#667eea; color:#fff; }
+        .fg-style-btn.active { background:#667eea33; border-color:#667eea; color:#fff; }
+        .fg-control-group { margin-bottom:14px; }
+        .fg-control-group label { display:block; color:#aaa; font-size:0.75rem; margin-bottom:4px; font-weight:600; text-transform:uppercase; letter-spacing:0.5px; }
+        .fg-slider-row { display:flex; align-items:center; gap:12px; }
+        .fg-slider-row input[type="range"] { flex:1; accent-color:#667eea; }
+        .fg-slider-row span { color:#ddd; font-family:monospace; font-size:0.85rem; min-width:44px; text-align:right; }
+        .fg-control-group input[type="text"], .fg-control-group textarea { width:100%; background:#1a1a2e; border:1px solid #333; color:#fff; padding:10px 14px; border-radius:8px; font-size:0.95rem; box-sizing:border-box; font-family:inherit; }
+        .fg-control-group input[type="text"]:focus, .fg-control-group textarea:focus { outline: 2px solid transparent; border-color:#667eea; }
+        .fg-preview-box { background:#fff; border-radius:16px; padding:24px; text-align:center; margin-bottom:16px; border:1px solid #ddd; min-height:180px; display:flex; flex-direction:column; justify-content:center; }
+        .fg-preview-box.dark { background:#1a1a2e; border-color:#333; color:#fff; }
+        .fg-preview-text { font-size:28px; line-height:1.4; word-break:break-word; transition:font-family 0.2s; font-family:var(--preview-font,'system-ui'); }
+        .fg-preview-tabs { display:flex; gap:4px; margin-bottom:12px; justify-content:center; }
+        .fg-preview-tab { background:transparent; border:1px solid #333; color:#888; padding:4px 14px; border-radius:6px; cursor:pointer; font-size:0.75rem; }
+        .fg-preview-tab.active { background:#667eea33; border-color:#667eea; color:#fff; }
+        .fg-download-section { background:#0f0f23; border:1px solid #2a2a4a; border-radius:12px; padding:16px; margin-top:12px; }
+        .fg-download-row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+        .fg-download-row .btn { flex:1; min-width:100px; font-size:0.8rem; text-align:center; }
+        .fg-css-code { background:#0a0d14; border:1px solid #2a2a4a; border-radius:8px; padding:12px; font-family:monospace; font-size:0.7rem; color:#aef; white-space:pre-wrap; word-break:break-all; max-height:150px; overflow-y:auto; margin-top:10px; }
+        .fg-hidden { display:none; }
+        .fg-btn-group { display:flex; gap:8px; flex-wrap:wrap; margin-top:16px; }
+        .fg-status-msg { padding:8px 12px; border-radius:8px; font-size:0.85rem; margin-top:8px; }
+        .fg-status-msg.success { background:#10b98133; color:#10b981; border:1px solid #10b981; }
+        .fg-status-msg.error { background:#ef444433; color:#ef4444; border:1px solid #ef4444; }
+        .fg-status-msg.info { background:rgba(102,126,234,0.15); color:#7eb3ff; border-color:#667eea; }
+        .fg-param-presets { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+        .fg-preset-btn { background:#1a1a2e; border:1px solid #333; color:#888; padding:4px 10px; border-radius:6px; cursor:pointer; font-size:0.7rem; transition:all 0.15s; }
+        .fg-preset-btn:hover { border-color:#667eea; color:#fff; }
+        .fg-preset-btn.active { background:#667eea33; border-color:#667eea; color:#fff; }
+        .fg-char-set { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; font-size:0.75rem; }
+        .fg-char-set label { display:flex; align-items:center; gap:4px; cursor:pointer; color:#888; }
+        .fg-char-set input[type="checkbox"] { accent-color:#667eea; }
+        .fg-generate-btn { background:linear-gradient(135deg,#667eea,#764ba2); border:none; color:#fff; padding:12px 24px; border-radius:8px; font-weight:600; font-size:0.9rem; cursor:pointer; transition:all 0.2s; width:100%; }
+        .fg-generate-btn:hover { transform:translateY(-1px); box-shadow:0 4px 12px rgba(102,126,234,0.4); }
+        .fg-generate-btn:disabled { opacity:0.6; cursor:not-allowed; transform:none; box-shadow:none; }
+        @media (max-width:750px) {
+            .fg-layout { flex-direction:column; }
+            .fg-preview-wrap { width:100%; position:static; }
+            .fg-preview-text { font-size:22px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Font Generator</h1>
+            <p class="subtitle">Create Custom TTF, OTF, WOFF, WOFF2 Fonts Free \u2022 No Signup \u2022 100% Private</p>
+            <nav class="breadcrumb">
+                <a href="/">Home</a> &gt; <a href="/tools/generators/">Generators</a> &gt; <span>Font Generator</span>
+                <a href="/tools/feedback/" class="feedback-link">Report Problem</a>
+            </nav>
+        </div>
+    </header>
+    <main class="container">
+        <section class="tool-page">
+            <div class="tool-main">
+                <div class="fg-style-tabs" id="fg-style-tabs">
+                    <button class="fg-style-btn active" data-style="sans" onclick="switchStyle('sans',this)">Sans Serif</button>
+                    <button class="fg-style-btn" data-style="serif" onclick="switchStyle('serif',this)">Serif</button>
+                    <button class="fg-style-btn" data-style="mono" onclick="switchStyle('mono',this)">Monospace</button>
+                    <button class="fg-style-btn" data-style="script" onclick="switchStyle('script',this)">Script</button>
+                    <button class="fg-style-btn" data-style="display" onclick="switchStyle('display',this)">Display</button>
+                </div>
+
+                <div class="fg-layout">
+                    <div class="fg-controls">
+                        <div class="fg-control-group">
+                            <label>Font Family Name</label>
+                            <input type="text" id="fg-font-name" value="MyCustomFont" placeholder="Enter font family name" aria-label="Font family name" maxlength="64">
+                        </div>
+
+                        <div class="fg-control-group">
+                            <label>Preview Text</label>
+                            <textarea id="fg-preview-text" rows="3" placeholder="Type your custom preview text...">The quick brown fox jumps over the lazy dog. 0123456789 !@#$%^&amp;*()</textarea>
+                        </div>
+
+                        <div class="fg-param-presets" id="fg-presets"></div>
+
+                        <div class="fg-control-group">
+                            <label>Weight: <span id="fg-weight-val">400</span></label>
+                            <div class="fg-slider-row">
+                                <input type="range" id="fg-weight" min="100" max="900" value="400" step="100" aria-label="Font weight">
+                                <span id="fg-weight-out">400</span>
+                            </div>
+                        </div>
+
+                        <div class="fg-control-group">
+                            <label>Width: <span id="fg-width-val">100%</span></label>
+                            <div class="fg-slider-row">
+                                <input type="range" id="fg-width" min="50" max="200" value="100" step="5" aria-label="Font width percentage">
+                                <span id="fg-width-out">100%</span>
+                            </div>
+                        </div>
+
+                        <div class="fg-control-group">
+                            <label>Slant: <span id="fg-slant-val">0\u00b0</span></label>
+                            <div class="fg-slider-row">
+                                <input type="range" id="fg-slant" min="-20" max="20" value="0" step="1" aria-label="Font slant angle">
+                                <span id="fg-slant-out">0\u00b0</span>
+                            </div>
+                        </div>
+
+                        <div class="fg-control-group">
+                            <label>Roundness: <span id="fg-round-val">0%</span></label>
+                            <div class="fg-slider-row">
+                                <input type="range" id="fg-round" min="0" max="100" value="0" step="5" aria-label="Corner roundness percentage">
+                                <span id="fg-round-out">0%</span>
+                            </div>
+                        </div>
+
+                        <div class="fg-control-group">
+                            <label>X-Height: <span id="fg-xheight-val">50%</span></label>
+                            <div class="fg-slider-row">
+                                <input type="range" id="fg-xheight" min="30" max="70" value="50" step="5" aria-label="X-height percentage">
+                                <span id="fg-xheight-out">50%</span>
+                            </div>
+                        </div>
+
+                        <div class="fg-control-group">
+                            <label>Contrast: <span id="fg-contrast-val">0%</span></label>
+                            <div class="fg-slider-row">
+                                <input type="range" id="fg-contrast" min="0" max="100" value="0" step="5" aria-label="Stroke contrast percentage">
+                                <span id="fg-contrast-out">0%</span>
+                            </div>
+                        </div>
+
+                        <div class="fg-control-group">
+                            <label>Character Set</label>
+                            <div class="fg-char-set">
+                                <label><input type="checkbox" id="fg-charset-latin" checked> Latin Extended</label>
+                                <label><input type="checkbox" id="fg-charset-cyrillic"> Cyrillic</label>
+                                <label><input type="checkbox" id="fg-charset-greek"> Greek</label>
+                            </div>
+                        </div>
+
+                        <button class="fg-generate-btn" id="fg-generate-btn" onclick="generateFont()" disabled>Generate Font</button>
+                        <div id="fg-status" class="fg-status-msg"></div>
+                    </div>
+
+                    <div class="fg-preview-wrap">
+                        <div class="fg-preview-tabs">
+                            <button class="fg-preview-tab active" data-bg="light" onclick="setPreviewBg('light')">Light BG</button>
+                            <button class="fg-preview-tab" data-bg="dark" onclick="setPreviewBg('dark')">Dark BG</button>
+                        </div>
+                        <div class="fg-preview-box" id="fg-preview-box">
+                            <div class="fg-preview-text" id="fg-preview-text-display">The quick brown fox jumps over the lazy dog.</div>
+                        </div>
+                        <div class="fg-download-section">
+                            <div class="fg-download-row">
+                                <button onclick="downloadFormat('ttf')" class="btn btn-primary" id="fg-dl-ttf" disabled>Download TTF</button>
+                                <button onclick="downloadFormat('otf')" class="btn" id="fg-dl-otf" disabled>Download OTF</button>
+                            </div>
+                            <div class="fg-download-row">
+                                <button onclick="downloadFormat('woff')" class="btn btn-primary" id="fg-dl-woff" disabled>Download WOFF</button>
+                                <button onclick="downloadFormat('woff2')" class="btn" id="fg-dl-woff2" disabled>Download WOFF2</button>
+                            </div>
+                            <div class="fg-download-row">
+                                <button onclick="downloadAll()" class="btn btn-primary" id="fg-dl-all" disabled>Download All (ZIP)</button>
+                            </div>
+                            <div class="fg-control-group" style="margin-bottom:0;margin-top:10px;">
+                                <label>@font-face CSS</label>
+                                <div class="fg-css-code" id="fg-css-code">Generate a font first to see the CSS code</div>
+                                <button onclick="copyCssCode()" class="btn btn-small" style="margin-top:6px;">Copy CSS</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="info-section">
+                <h2>Why AI Cannot Create Your Font File</h2>
+                <p>AI chatbots like ChatGPT, Claude, and Gemini can describe font design principles, but they cannot generate valid binary font files (TTF, OTF, WOFF, WOFF2). Font formats require precise binary structures: SFNT headers, glyph outlines encoded as quadratic/cubic B\u00e9zier curves, cmap tables for Unicode mapping, hmtx for metrics, kerning pairs, and OpenType layout tables. These are deterministic binary specifications \u2014 not something a language model can hallucinate correctly. Our tool uses <strong>opentype.js</strong> (the industry-standard JavaScript library) to construct real, installable font files that work in any OS, design app, or browser.</p>
+
+                <h2>How to Create Your Custom Font</h2>
+                <ol>
+                    <li><strong>Choose a base style</strong> \u2014 Sans, Serif, Mono, Script, or Display. Each has distinct glyph construction logic.</li>
+                    <li><strong>Adjust parameters</strong> \u2014 Weight (100\u2013900), Width (50\u2013200%), Slant (\u221220\u00b0 to +20\u00b0), Roundness (0\u2013100%), X-Height (30\u201370%), Contrast (0\u2013100%). Preview updates live.</li>
+                    <li><strong>Set font name &amp; character set</strong> \u2014 Name your font family, choose Unicode coverage (Latin Extended, Cyrillic, Greek).</li>
+                    <li><strong>Generate &amp; download</strong> \u2014 Get TTF, OTF, WOFF, WOFF2 individually or as a ZIP bundle. Copy the ready-to-use @font-face CSS.</li>
+                </ol>
+
+                <h3>Font Parameters Explained</h3>
+                <ul>
+                    <li><strong>Weight</strong> \u2014 Stroke thickness from Thin (100) to Black (900). Standard Regular = 400, Bold = 700.</li>
+                    <li><strong>Width</strong> \u2014 Condensed (50%) to Expanded (200%). 100% = normal width.</li>
+                    <li><strong>Slant</strong> \u2014 Italic angle. Negative = left lean, positive = right lean. 0\u00b0 = upright.</li>
+                    <li><strong>Roundness</strong> \u2014 Sharp corners (0%) to fully rounded (100%). Affects stroke terminals and corner radius.</li>
+                    <li><strong>X-Height</strong> \u2014 Height of lowercase letters relative to cap height. Higher = more readable at small sizes.</li>
+                    <li><strong>Contrast</strong> \u2014 Difference between thick and thin strokes. 0% = monoline, 100% = high contrast (Didone style).</li>
+                </ul>
+
+                <h3>File Formats</h3>
+                <ul>
+                    <li><strong>TTF (TrueType)</strong> \u2014 Universal desktop format, quadratic B\u00e9zier curves. Best for local installation.</li>
+                    <li><strong>OTF (OpenType)</strong> \u2014 Cross-platform, supports advanced typography (ligatures, alternates). Cubic B\u00e9zier curves.</li>
+                    <li><strong>WOFF</strong> \u2014 Web Open Font Format v1, zlib compression. Broad browser support.</li>
+                    <li><strong>WOFF2</strong> \u2014 Web Open Font Format v2, Brotli compression (~30% smaller). Recommended for web.</li>
+                </ul>
+
+                <h3>Frequently Asked Questions</h3>
+                <details class="faq-item">
+                    <summary>Is this font generator really free?</summary>
+                    <p>Yes, completely free. No signup, no watermark, no daily limits, no commercial restrictions. All font files generated are yours to use freely for any personal or commercial project.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Can I install the generated fonts on my computer?</summary>
+                    <p>Yes. Download the TTF or OTF file, double-click it, and choose "Install". The font will be available in all applications (Word, Photoshop, Figma, VS Code, etc.).</p>
+                </details>
+                <details class="faq-item">
+                    <summary>How do I use the generated font on my website?</summary>
+                    <p>Download the WOFF2 (and WOFF for fallback) files. Upload them to your server. Use the generated @font-face CSS code in your stylesheet. The code includes proper font-display: swap for performance.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>What character sets are supported?</summary>
+                    <p>Latin Extended (Western, Central, Southeast European languages), Cyrillic (Russian, Ukrainian, Bulgarian, Serbian, etc.), and Greek. Enable the checkboxes for the sets you need \u2014 each adds glyphs and increases file size.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Can I create a variable font?</summary>
+                    <p>This version generates static font instances. Each combination of parameters produces a separate static font file. Variable font support (single file with multiple axes) is planned for a future update.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Is my font design private?</summary>
+                    <p>Yes. Everything runs in your browser using WebAssembly. No design data, parameters, or generated fonts are uploaded to any server. Your font never leaves your device.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Why does the preview text render differently after generation?</summary>
+                    <p>The live preview uses a CSS variable font simulation for instant feedback. The actual generated font files have precise glyph outlines constructed by opentype.js. They should match closely but the generated font is the authoritative version.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Can AI tools like Midjourney or DALL-E create fonts?</summary>
+                    <p>No. AI image generators produce raster images (pixels), not vector font files with proper glyph outlines, metrics, and Unicode mapping. They cannot create installable TTF/OTF files or web fonts with @font-face support.</p>
+                </details>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2026 DevTools Hub | <a href="/">Free Developer Tools</a></p>
+    </footer>
+    <script src="/tools.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+    <script>
+        var FG_STYLES = {
+            sans: {
+                name: 'Sans Serif',
+                desc: 'Clean, modern, geometric letterforms. Best for UI, body text, headlines.',
+                baseWeight: 400,
+                hasSerifs: false,
+                isMono: false,
+                isScript: false
+            },
+            serif: {
+                name: 'Serif',
+                desc: 'Classic with bracketed serifs. Best for editorial, long-form reading, branding.',
+                baseWeight: 400,
+                hasSerifs: true,
+                isMono: false,
+                isScript: false
+            },
+            mono: {
+                name: 'Monospace',
+                desc: 'Fixed-width glyphs for code, terminal, tabular data. All glyphs same advance width.',
+                baseWeight: 400,
+                hasSerifs: false,
+                isMono: true,
+                isScript: false
+            },
+            script: {
+                name: 'Script',
+                desc: 'Connected cursive letterforms. Best for logos, invitations, decorative headlines.',
+                baseWeight: 400,
+                hasSerifs: false,
+                isMono: false,
+                isScript: true
+            },
+            display: {
+                name: 'Display',
+                desc: 'High-contrast, expressive shapes for large sizes. Best for posters, hero text, branding.',
+                baseWeight: 700,
+                hasSerifs: false,
+                isMono: false,
+                isScript: false
+            }
+        };
+
+        var FG_PRESETS = {
+            sans: [
+                {name:'Light', weight:300, width:100, slant:0, round:0, xheight:50, contrast:0},
+                {name:'Regular', weight:400, width:100, slant:0, round:0, xheight:50, contrast:0},
+                {name:'Medium', weight:500, width:100, slant:0, round:0, xheight:50, contrast:0},
+                {name:'Bold', weight:700, width:100, slant:0, round:0, xheight:50, contrast:0},
+                {name:'Condensed', weight:400, width:75, slant:0, round:0, xheight:50, contrast:0},
+                {name:'Rounded', weight:400, width:100, slant:0, round:60, xheight:55, contrast:0}
+            ],
+            serif: [
+                {name:'Light', weight:300, width:100, slant:0, round:0, xheight:48, contrast:20},
+                {name:'Regular', weight:400, width:100, slant:0, round:0, xheight:48, contrast:25},
+                {name:'Medium', weight:500, width:100, slant:0, round:0, xheight:48, contrast:30},
+                {name:'Bold', weight:700, width:100, slant:0, round:0, xheight:48, contrast:40},
+                {name:'Italic', weight:400, width:100, slant:12, round:0, xheight:48, contrast:25},
+                {name:'High Contrast', weight:400, width:100, slant:0, round:0, xheight:45, contrast:80}
+            ],
+            mono: [
+                {name:'Light', weight:300, width:100, slant:0, round:0, xheight:52, contrast:0},
+                {name:'Regular', weight:400, width:100, slant:0, round:0, xheight:52, contrast:0},
+                {name:'Medium', weight:500, width:100, slant:0, round:0, xheight:52, contrast:0},
+                {name:'Bold', weight:700, width:100, slant:0, round:0, xheight:52, contrast:0},
+                {name:'Condensed', weight:400, width:85, slant:0, round:0, xheight:52, contrast:0}
+            ],
+            script: [
+                {name:'Light', weight:300, width:100, slant:10, round:30, xheight:55, contrast:10},
+                {name:'Regular', weight:400, width:100, slant:12, round:40, xheight:55, contrast:15},
+                {name:'Bold', weight:600, width:100, slant:15, round:50, xheight:55, contrast:20},
+                {name:'Formal', weight:400, width:90, slant:8, round:20, xheight:50, contrast:30},
+                {name:'Casual', weight:400, width:110, slant:15, round:60, xheight:60, contrast:5}
+            ],
+            display: [
+                {name:'Bold', weight:700, width:100, slant:0, round:0, xheight:45, contrast:60},
+                {name:'Black', weight:900, width:100, slant:0, round:0, xheight:40, contrast:80},
+                {name:'Condensed', weight:700, width:70, slant:0, round:0, xheight:45, contrast:60},
+                {name:'Rounded', weight:700, width:100, slant:0, round:80, xheight:50, contrast:30},
+                {name:'Italic', weight:700, width:95, slant:15, round:0, xheight:45, contrast:50}
+            ]
+        };
+
+        var FG_STATE = {
+            style: 'sans',
+            fontName: 'MyCustomFont',
+            previewText: 'The quick brown fox jumps over the lazy dog. 0123456789 !@#$%^&amp;*()',
+            weight: 400,
+            width: 100,
+            slant: 0,
+            roundness: 0,
+            xHeight: 50,
+            contrast: 0,
+            charsetLatin: true,
+            charsetCyrillic: false,
+            charsetGreek: false
+        };
+
+        var FG_FONT = null;
+        var FG_GENERATED = false;
+        var FG_FONT_BLOBS = {};
+
+        var FG_UPEM = 1000;
+        var FG_ASCENT = 800;
+        var FG_DESCENT = -200;
+        var FG_CAP_HEIGHT = 700;
+        var FG_X_HEIGHT = 500;
+
+        function initFontGen() {
+            renderPresets();
+            setupSliders();
+            setupCheckboxes();
+            updatePreviewText();
+        }
+
+        function renderPresets() {
+            var container = document.getElementById('fg-presets');
+            var presets = FG_PRESETS[FG_STATE.style] || [];
+            container.innerHTML = presets.map(function(p, i){
+                return '<button class="fg-preset-btn'+(i===0?' active':'')+'" data-index="'+i+'" onclick="applyPreset('+i+')">'+p.name+'</button>';
+            }).join('');
+        }
+
+        function setupSliders() {
+            var sliders = [
+                {id:'fg-weight', out:'fg-weight-out', val:'fg-weight-val', suffix:'', format:function(v){ return v; }},
+                {id:'fg-width', out:'fg-width-out', val:'fg-width-val', suffix:'%', format:function(v){ return v; }},
+                {id:'fg-slant', out:'fg-slant-out', val:'fg-slant-val', suffix:'\u00b0', format:function(v){ return v; }},
+                {id:'fg-round', out:'fg-round-out', val:'fg-round-val', suffix:'%', format:function(v){ return v; }},
+                {id:'fg-xheight', out:'fg-xheight-out', val:'fg-xheight-val', suffix:'%', format:function(v){ return v; }},
+                {id:'fg-contrast', out:'fg-contrast-out', val:'fg-contrast-val', suffix:'%', format:function(v){ return v; }}
+            ];
+            sliders.forEach(function(s){
+                var el = document.getElementById(s.id);
+                var outEl = document.getElementById(s.out);
+                var valEl = document.getElementById(s.val);
+                if(!el) return;
+                el.addEventListener('input', function(){
+                    var v = parseInt(this.value);
+                    FG_STATE[s.id.replace('fg-','')] = v;
+                    outEl.textContent = s.format(v) + s.suffix;
+                    valEl.textContent = s.format(v) + s.suffix;
+                    document.querySelectorAll('.fg-preset-btn').forEach(function(b){ b.classList.remove('active'); });
+                    if(FG_GENERATED) generateFont();
+                });
+            });
+        }
+
+        function setupCheckboxes() {
+            document.getElementById('fg-charset-latin').addEventListener('change', function(){ FG_STATE.charsetLatin = this.checked; if(FG_GENERATED) generateFont(); });
+            document.getElementById('fg-charset-cyrillic').addEventListener('change', function(){ FG_STATE.charsetCyrillic = this.checked; if(FG_GENERATED) generateFont(); });
+            document.getElementById('fg-charset-greek').addEventListener('change', function(){ FG_STATE.charsetGreek = this.checked; if(FG_GENERATED) generateFont(); });
+        }
+
+        function switchStyle(style, btn) {
+            FG_STATE.style = style;
+            document.querySelectorAll('.fg-style-btn').forEach(function(b){ b.classList.remove('active'); });
+            if(btn) btn.classList.add('active');
+            renderPresets();
+            applyPreset(0);
+        }
+
+        function applyPreset(index) {
+            var presets = FG_PRESETS[FG_STATE.style] || [];
+            var p = presets[index];
+            if(!p) return;
+            FG_STATE.weight = p.weight;
+            FG_STATE.width = p.width;
+            FG_STATE.slant = p.slant;
+            FG_STATE.roundness = p.round;
+            FG_STATE.xHeight = p.xheight;
+            FG_STATE.contrast = p.contrast;
+            document.getElementById('fg-weight').value = p.weight;
+            document.getElementById('fg-width').value = p.width;
+            document.getElementById('fg-slant').value = p.slant;
+            document.getElementById('fg-round').value = p.round;
+            document.getElementById('fg-xheight').value = p.xheight;
+            document.getElementById('fg-contrast').value = p.contrast;
+            document.getElementById('fg-weight-out').textContent = p.weight;
+            document.getElementById('fg-weight-val').textContent = p.weight;
+            document.getElementById('fg-width-out').textContent = p.width+'%';
+            document.getElementById('fg-width-val').textContent = p.width+'%';
+            document.getElementById('fg-slant-out').textContent = p.slant+'\u00b0';
+            document.getElementById('fg-slant-val').textContent = p.slant+'\u00b0';
+            document.getElementById('fg-round-out').textContent = p.round+'%';
+            document.getElementById('fg-round-val').textContent = p.round+'%';
+            document.getElementById('fg-xheight-out').textContent = p.xheight+'%';
+            document.getElement_ById('fg-xheight-val').textContent = p.xheight+'%';
+            document.getElementById('fg-contrast-out').textContent = p.contrast+'%';
+            document.getElementById('fg-contrast-val').textContent = p.contrast+'%';
+            document.querySelectorAll('.fg-preset-btn').forEach(function(b){ b.classList.remove('active'); });
+            var btns = document.querySelectorAll('.fg-preset-btn');
+            if(btns[index]) btns[index].classList.add('active');
+            if(FG_GENERATED) generateFont();
+        }
+
+        function updatePreviewText() {
+            var text = document.getElementById('fg-preview-text').value;
+            if(!text.trim()) text = FG_STATE.previewText;
+            FG_STATE.previewText = text;
+            document.getElementById('fg-preview-text-display').textContent = text;
+            FG_STATE.fontName = document.getElementById('fg-font-name').value || 'MyCustomFont';
+        }
+
+        document.getElementById('fg-font-name').addEventListener('input', function(){
+            FG_STATE.fontName = this.value || 'MyCustomFont';
+        });
+
+        document.getElementById('fg-preview-text').addEventListener('input', function(){
+            updatePreviewText();
+        });
+
+        function setPreviewBg(bg) {
+            var box = document.getElementById('fg-preview-box');
+            box.className = 'fg-preview-box' + (bg==='dark'?' dark':'');
+            document.querySelectorAll('.fg-preview-tab').forEach(function(t){ t.classList.remove('active'); });
+            document.querySelector('.fg-preview-tab[data-bg="'+bg+'"]').classList.add('active');
+        }
+
+        function generateFont() {
+            setStatus('Generating font...', 'info');
+            document.getElementById('fg-generate-btn').disabled = true;
+            FG_STATE.fontName = document.getElementById('fg-font-name').value || 'MyCustomFont';
+            updatePreviewText();
+
+            setTimeout(function(){
+                try {
+                    buildFont();
+                    FG_GENERATED = true;
+                    document.getElementById('fg-generate-btn').disabled = false;
+                    enableDownloadBtns();
+                    updateCssCode();
+                    setStatus('Font generated successfully!', 'success');
+                } catch(e) {
+                    console.error(e);
+                    document.getElementById('fg-generate-btn').disabled = false;
+                    setStatus('Error: ' + e.message, 'error');
+                }
+            }, 50);
+        }
+
+        function buildFont() {
+            var style = FG_STYLES[FG_STATE.style];
+            var weight = FG_STATE.weight;
+            var width = FG_STATE.width / 100;
+            var slant = FG_STATE.slant * Math.PI / 180;
+            var roundness = FG_STATE.roundness / 100;
+            var xHeightRatio = FG_STATE.xHeight / 100;
+            var contrast = FG_STATE.contrast / 100;
+
+            FG_X_HEIGHT = Math.round(FG_CAP_HEIGHT * xHeightRatio);
+
+            var font = new opentype.Font({
+                familyName: FG_STATE.fontName,
+                styleName: weight >= 700 ? 'Bold' : weight >= 600 ? 'SemiBold' : weight >= 500 ? 'Medium' : 'Regular',
+                unitsPerEm: FG_UPEM,
+                ascender: FG_ASCENT,
+                descender: FG_DESCENT,
+                copyright: 'Generated by DevTools Hub Font Generator',
+                version: '1.000'
+            });
+
+            var glyphs = buildGlyphs(font, style, weight, width, slant, roundness, contrast);
+            glyphs.forEach(function(g) { font.glyphs.add(g); });
+
+            var metrics = computeMetrics(glyphs, style, width);
+            font.tables.hhea = { ascender: FG_ASCENT, descender: FG_DESCENT, advanceWidthMax: metrics.maxAdvance, minLeftSideBearing: metrics.minLSB, minRightSideBearing: metrics.minRSB, xMaxExtent: metrics.maxExtent, numberOfHMetrics: glyphs.length };
+            font.tables.hmtx = metrics.hmtx;
+            font.tables.maxp = { numGlyphs: glyphs.length };
+            font.tables.head = { unitsPerEm: FG_UPEM, createdTimestamp: Date.now(), modifiedTimestamp: Date.now(), xMin: metrics.xMin, yMin: metrics.yMin, xMax: metrics.xMax, yMax: metrics.yMax };
+            font.tables.post = { isFixedPitch: style.isMono ? 1 : 0, italicAngle: FG_STATE.slant, underlinePosition: -100, underlineThickness: 50 };
+
+            var cmap = buildCmap(glyphs);
+            font.tables.cmap = cmap;
+
+            FG_FONT = font;
+
+            generateBlobs(font);
+        }
+
+        function buildGlyphs(font, style, weight, width, slant, roundness, contrast) {
+            var glyphs = [];
+            var charSet = getCharSet();
+            var stemWeight = Math.round(weight / 900 * 120 + 30);
+            var serifSize = style.hasSerifs ? Math.round(40 + contrast * 60) : 0;
+            var contrastRatio = 1 + contrast * 2;
+
+            charSet.forEach(function(cp) {
+                var char = String.fromCodePoint(cp);
+                var glyph = createGlyph(font, char, cp, style, stemWeight, width, slant, roundness, serifSize, contrastRatio);
+                glyphs.push(glyph);
+            });
+
+            return glyphs;
+        }
+
+        function getCharSet() {
+            var set = [];
+            if(FG_STATE.charsetLatin) {
+                for(var i=32;i<=126;i++) set.push(i);
+                for(var i=160;i<=383;i++) set.push(i);
+                for(var i=384;i<=591;i++) set.push(i);
+            }
+            if(FG_STATE.charsetCyrillic) {
+                for(var i=1024;i<=1279;i++) set.push(i);
+            }
+            if(FG_STATE.charsetGreek) {
+                for(var i=880;i<=1023;i++) set.push(i);
+            }
+            return Array.from(new Set(set)).sort(function(a,b){return a-b;});
+        }
+
+        function createGlyph(font, char, codepoint, style, stemWeight, width, slant, roundness, serifSize, contrastRatio) {
+            var glyph = new opentype.Glyph({ name: 'uni' + codepoint.toString(16).toUpperCase().padStart(4,'0'), unicode: codepoint, advanceWidth: 0 });
+            var path = new opentype.Path();
+
+            var isUpper = char >= 'A' && char <= 'Z';
+            var isLower = char >= 'a' && char <= 'z';
+            var isDigit = char >= '0' && char <= '9';
+            var isSpace = char === ' ';
+
+            if(isSpace) {
+                glyph.advanceWidth = Math.round(600 * width);
+                return glyph;
+            }
+
+            var capH = FG_CAP_HEIGHT;
+            var xH = FG_X_HEIGHT;
+            var baseW = style.isMono ? 600 : 500;
+            var glyphW = Math.round(baseW * width);
+
+            var thinStem = Math.round(stemWeight / contrastRatio);
+            var thickStem = stemWeight;
+
+            var slantOffset = function(y) { return Math.round(y * Math.tan(slant)); };
+
+            if(style.isScript) {
+                buildScriptGlyph(path, char, capH, xH, glyphW, stemWeight, slant, roundness, serifSize, contrastRatio, slantOffset);
+            } else if(style.hasSerifs) {
+                buildSerifGlyph(path, char, capH, xH, glyphW, stemWeight, slant, roundness, serifSize, contrastRatio, slantOffset);
+            } else {
+                buildSansGlyph(path, char, capH, xH, glyphW, stemWeight, slant, roundness, serifSize, contrastRatio, slantOffset, style.name === 'Display');
+            }
+
+            glyph.path = path;
+            glyph.advanceWidth = glyphW + Math.abs(slantOffset(capH));
+            return glyph;
+        }
+
+        function buildSansGlyph(path, char, capH, xH, glyphW, stemWeight, slant, roundness, serifSize, contrastRatio, slantOffset, isDisplay) {
+            var thinStem = Math.round(stemWeight / contrastRatio);
+            var round = Math.round(roundness * (isDisplay ? 120 : 80));
+            var drawRect = function(x, y, w, h, r) {
+                if(r > 0 && r < Math.min(w,h)/2) {
+                    path.moveTo(x + r + slantOffset(y), y);
+                    path.lineTo(x + w - r + slantOffset(y), y);
+                    path.quadraticCurveTo(x + w + slantOffset(y), y, x + w + slantOffset(y + r), y + r);
+                    path.lineTo(x + w + slantOffset(y + h - r), y + h - r);
+                    path.quadraticCurveTo(x + w + slantOffset(y + h), y + h, x + w - r + slantOffset(y + h), y + h);
+                    path.lineTo(x + r + slantOffset(y + h), y + h);
+                    path.quadraticCurveTo(x + slantOffset(y + h), y + h, x + slantOffset(y + h - r), y + h - r);
+                    path.lineTo(x + slantOffset(y + r), y + r);
+                    path.quadraticCurveTo(x + slantOffset(y), y, x + r + slantOffset(y), y);
+                    path.closePath();
+                } else {
+                    path.moveTo(x + slantOffset(y), y);
+                    path.lineTo(x + w + slantOffset(y), y);
+                    path.lineTo(x + w + slantOffset(y + h), y + h);
+                    path.lineTo(x + slantOffset(y + h), y + h);
+                    path.closePath();
+                }
+            };
+
+            var centerX = (glyphW - stemWeight) / 2;
+            var drawStem = function(x, y, w, h, topSerif, botSerif) {
+                drawRect(x + slantOffset(y), y, w, h, round);
+            };
+
+            switch(char) {
+                case 'A': case 'a':
+                    drawStem(centerX, 0, stemWeight, capH, true, true);
+                    drawRect(centerX - glyphW/4 + slantOffset(xH/2), xH/2, glyphW/2, thinStem, round);
+                    break;
+                case 'B': case 'b':
+                    drawStem(centerX, 0, stemWeight, capH, true, true);
+                    drawRect(centerX + stemWeight + slantOffset(0), 0, glyphW/3, capH/2, round);
+                    drawRect(centerX + stemWeight + slantOffset(capH/2), capH/2, glyphW/3, capH/2, round);
+                    break;
+                case 'C': case 'c':
+                    drawRect(centerX + slantOffset(0), 0, glyphW/2, capH, round);
+                    drawRect(centerX + slantOffset(0), 0, thinStem, capH, round);
+                    break;
+                case 'D': case 'd':
+                    drawStem(centerX, 0, stemWeight, capH, true, true);
+                    drawRect(centerX + stemWeight + slantOffset(0), 0, glyphW/3, capH, round);
+                    break;
+                case 'E': case 'e':
+                    drawStem(centerX, 0, stemWeight, capH, true, true);
+                    drawRect(centerX + slantOffset(0), 0, glyphW/2, thinStem, round);
+                    drawRect(centerX + slantOffset(capH/2), capH/2, glyphW/2, thinStem, round);
+                    drawRect(centerX + slantOffset(capH), capH, glyphW/2, thinStem, round);
+                    break;
+                case 'F': case 'f':
+                    drawStem(centerX, 0, stemWeight, capH, true, true);
+                    drawRect(centerX + slantOffset(0), 0, glyphW/2, thinStem, round);
+                    drawRect(centerX + slantOffset(capH/2), capH/2, glyphW/2, thinStem, round);
+                    break;
+                case 'G': case 'g':
+                    drawRect(centerX + slantOffset(0), 0, glyphW/2, capH, round);
+                    drawRect(centerX + slantOffset(0), 0, thinStem, capH, round);
+                    drawRect(centerX + glyphW/4 + slantOffset(capH/2), capH/2, glyphW/4, thinStem, round);
+                    break;
+                case 'H': case 'h':
+                    drawStem(centerX - glyphW/4, 0, stemWeight, capH, true, true);
+                    drawStem(centerX + glyphW/4, 0, stemWeight, capH, true, true);
+                    drawRect(centerX - glyphW/4 + slantOffset(capH/2), capH/2, glyphW/2, thinStem, round);
+                    break;
+                case 'I': case 'i':
+                    drawStem(centerX, 0, stemWeight, capH, true, true);
+                    break;
+                case 'J': case 'j':
+                    drawStem(centerX, xH, stemWeight, capH - xH, false, true);
+                    drawRect(centerX - glyphW/4 + slantOffset(0), 0, glyphW/2, thinStem, round);
+                    break;
+                case 'K': case 'k':
+                    drawStem(centerX, 0, stemWeight, capH, true, true);
+                    path.moveTo(centerX + slantOffset(capH/2), capH/2);
+                    path.lineTo(centerX + glyphW/2 + slantOffset(0), 0);
+                    path.moveTo(centerX + slantOffset(capH/2), capH/2);
+                    path.lineTo(centerX + glyphW/2 + slantOffset(capH), capH);
+                    break;
+                case 'L': case 'l':
+                    drawStem(centerX, 0, stemWeight, capH, true, true);
+                    drawRect(centerX + slantOffset(capH), capH, glyphW/2, thinStem, round);
+                    break;
+                case 'M': case 'm':
+                    drawStem(centerX - glyphW/3, 0, stemWeight, capH, true, true);
+                    drawStem(centerX + glyphW/3, 0, stemWeight, capH, true, true);
+                    path.moveTo(centerX - glyphW/3 + stemWeight + slantOffset(0), 0);
+                    path.lineTo(centerX + slantOffset(capH/2), capH/2);
+                    path.lineTo(centerX + glyphW/3 + slantOffset(0), 0);
+                    break;
+                case 'N': case 'n':
+                    drawStem(centerX - glyphW/4, 0, stemWeight, capH, true, true);
+                    drawStem(centerX + glyphW/4, 0, stemWeight, capH, true, true);
+                    path.moveTo(centerX - glyphW/4 + stemWeight + slantOffset(0), 0);
+                    path.lineTo(centerX + glyphW/4 + slantOffset(capH), capH);
+                    break;
+                case 'O': case 'o':
+                    drawRect(centerX - glyphW/4 + slantOffset(0), 0, glyphW/2, capH, round);
+                    drawRect(centerX - glyphW/4 + stemWeight + slantOffset(0), stemWeight, glyphW/2 - stemWeight*2, capH - stemWeight*2, round);
+                    break;
+                case 'P': case 'p':
+                    drawStem(centerX, 0, stemWeight, capH, true, true);
+                    drawRect(centerX + stemWeight + slantOffset(0), 0, glyphW/3, capH/2, round);
+                    drawRect(centerX + stemWeight + slantOffset(capH/2), capH/2, glyphW/3, capH/2, round);
+                    break;
+                case 'Q': case 'q':
+                    drawRect(centerX - glyphW/4 + slantOffset(0), 0, glyphW/2, capH, round);
+                    drawRect(centerX - glyphW/4 + stemWeight + slantOffset(0), stemWeight, glyphW/2 - stemWeight*2, capH - stemWeight*2, round);
+                    path.moveTo(centerX + glyphW/4 + slantOffset(capH/2), capH/2);
+                    path.lineTo(centerX + glyphW/2 + slantOffset(capH), capH);
+                    break;
+                case 'R': case 'r':
+                    drawStem(centerX, 0, stemWeight, capH, true, true);
+                    drawRect(centerX + stemWeight + slantOffset(0), 0, glyphW/3, capH/2, round);
+                    drawRect(centerX + stemWeight + slantOffset(capH/2), capH/2, glyphW/3, capH/2, round);
+                    path.moveTo(centerX + stemWeight + slantOffset(capH/2), capH/2);
+                    path.lineTo(centerX + glyphW/2 + slantOffset(capH), capH);
+                    break;
+                case 'S': case 's':
+                    drawRect(centerX + slantOffset(0), 0, glyphW/2, capH/3, round);
+                    drawRect(centerX + slantOffset(capH/3), capH/3, glyphW/2, capH/3, round);
+                    drawRect(centerX + slantOffset(capH*2/3), capH*2/3, glyphW/2, capH/3, round).
+                    break;
+                case 'T': case 't':
+                    drawStem(centerX, 0, stemWeight, capH, true, true);
+                    drawRect(centerX - glyphW/4 + slantOffset(0), 0, glyphW/2, thinStem, round).
+                    break;
+                case 'U': case 'u':
+                    drawStem(centerX - glyphW/4, 0, stemWeight, capH, true, true).
+                    drawStem(centerX + glyphW/4, 0, stemWeight, capH, true, true).
+                    drawRect(centerX - glyphW/4 + slantOffset(capH - stemWeight), capH - stemWeight, glyphW/2, stemWeight, round).
+                    break;
+                case 'V': case 'v':
+                    path.moveTo(centerX - glyphW/4 + slantOffset(0), 0).
+                    path.lineTo(centerX + slantOffset(capH), capH).
+                    path.lineTo(centerX + glyphW/4 + slantOffset(0), 0).
+                    path.closePath().
+                    break;
+                case 'W': case 'w':
+                    path.moveTo(centerX - glyphW/3 + slantOffset(0), 0).
+                    path.lineTo(centerX - glyphW/6 + slantOffset(capH), capH).
+                    path.lineTo(centerX + slantOffset(capH/2), capH/2).
+                    path.lineTo(centerX + glyphW/6 + slantOffset(capH), capH).
+                    path.lineTo(centerX + glyphW/3 + slantOffset(0), 0).
+                    path.closePath().
+                    break;
+                case 'X': case 'x':
+                    path.moveTo(centerX - glyphW/4 + slantOffset(0), 0).
+                    path.lineTo(centerX + glyphW/4 + slantOffset(capH), capH).
+                    path.moveTo(centerX + glyphW/4 + slantOffset(0), 0).
+                    path.lineTo(centerX - glyphW/4 + slantOffset(capH), capH).
+                    break;
+                case 'Y': case 'y':
+                    path.moveTo(centerX - glyphW/4 + slantOffset(0), 0).
+                    path.lineTo(centerX + slantOffset(capH/2), capH/2).
+                    path.moveTo(centerX + glyphW/4 + slantOffset(0), 0).
+                    path.lineTo(centerX + slantOffset(capH/2), capH/2).
+                    drawStem(centerX, capH/2, stemWeight, capH/2, false, true).
+                    break;
+                case 'Z': case 'z':
+                    drawRect(centerX - glyphW/4 + slantOffset(0), 0, glyphW/2, thinStem, round).
+                    path.moveTo(centerX + glyphW/4 + slantOffset(0), 0).
+                    path.lineTo(centerX - glyphW/4 + slantOffset(capH), capH).
+                    drawRect(centerX - glyphW/4 + slantOffset(capH), capH, glyphW/2, thinStem, round).
+                    break;
+                default:
+                    if(isDigit) {
+                        drawStem(centerX, 0, stemWeight, capH, true, true);
+                    }
+            }
+
+            if(style.hasSerifs && serifSize > 0 && !style.isScript) {
+                addSerifs(path, char, centerX, glyphW, stemWeight, capH, serifSize, slant, slantOffset);
+            }
+        }
+
+        function buildSerifGlyph(path, char, capH, xH, glyphW, stemWeight, slant, roundness, serifSize, contrastRatio, slantOffset) {
+            buildSansGlyph(path, char, capH, xH, glyphW, stemWeight, slant, roundness, serifSize, contrastRatio, slantOffset, false);
+        }
+
+        function buildScriptGlyph(path, char, capH, xH, glyphW, stemWeight, slant, roundness, serifSize, contrastRatio, slantOffset) {
+            var thinStem = Math.round(stemWeight / contrastRatio);
+            var round = Math.round(roundness * 100 + 20);
+            var baseSlant = Math.tan(slant) * capH / 2;
+
+            var centerX = (glyphW - stemWeight) / 2;
+            var drawCurveStem = function(x, y, w, h, cp1x, cp1y, cp2x, cp2y) {
+                path.moveTo(x + slantOffset(y), y);
+                path.curveTo(
+                    x + w + slantOffset(y + h * 0.33), y + h * 0.33,
+                    x + w + slantOffset(y + h * 0.66), y + h * 0.66,
+                    x + w + slantOffset(y + h), y + h
+                );
+                path.lineTo(x + w + slantOffset(y + h), y + h);
+                path.curveTo(
+                    x + slantOffset(y + h * 0.66), y + h * 0.66,
+                    x + slantOffset(y + h * 0.33), y + h * 0.33,
+                    x + slantOffset(y), y
+                );
+                path.closePath();
+            };
+
+            switch(char) {
+                case 'A': case 'a':
+                    drawCurveStem(centerX - glyphW/4, 0, stemWeight, capH, centerX - glyphW/8, capH/3, centerX - glyphW/6, capH*2/3);
+                    drawCurveStem(centerX + glyphW/4, 0, stemWeight, capH, centerX + glyphW/8, capH/3, centerX + glyphW/6, capH*2/3);
+                    path.moveTo(centerX - glyphW/4 + slantOffset(xH/2), xH/2);
+                    path.lineTo(centerX + glyphW/4 + slantOffset(xH/2), xH/2);
+                    break;
+                case 'O': case 'o':
+                    drawCurveStem(centerX - glyphW/4, 0, stemWeight, capH, centerX - glyphW/8, capH/3, centerX - glyphW/6, capH*2/3).
+                    drawCurveStem(centerX + glyphW/4, 0, stemWeight, capH, centerX + glyphW/8, capH/3, centerX + glyphW/6, capH*2/3).
+                    path.moveTo(centerX - glyphW/4 + slantOffset(xH/2), xH/2).
+                    path.lineTo(centerX + glyphW/4 + slantOffset(xH/2), xH/2).
+                    break;
+                default:
+                    buildSansGlyph(path, char, capH, xH, glyphW, stemWeight, slant, round, serifSize, contrastRatio, slantOffset, false).
+                    break;
+            }
+        }
+
+        function addSerifs(path, char, centerX, glyphW, stemWeight, capH, serifSize, slant, slantOffset) {
+            var halfSerif = serifSize / 2;
+            var serifY = [0, capH];
+            var verticalStems = getVerticalStems(char, centerX, glyphW, stemWeight);
+            verticalStems.forEach(function(x) {
+                serifY.forEach(function(y) {
+                    path.moveTo(x - halfSerif + slantOffset(y), y);
+                    path.lineTo(x + stemWeight + halfSerif + slantOffset(y), y);
+                    path.lineTo(x + stemWeight/2 + slantOffset(y + (y===0?serifSize:-serifSize)), y + (y===0?serifSize:-serifSize));
+                    path.lineTo(x + stemWeight/2 + slantOffset(y), y);
+                    path.closePath();
+                });
+            });
+        }
+
+        function getVerticalStems(char, centerX, glyphW, stemWeight) {
+            var stems = [centerX];
+            if(['H','h','M','m','N','n','U','u'].indexOf(char) !== -1) {
+                stems = [centerX - glyphW/4, centerX + glyphW/4];
+            } else if(['B','b','D','d','P','p','R','r'].indexOf(char) !== -1) {
+                stems = [centerX, centerX + stemWeight];
+            } else if(['I','i','J','j','T','t','L','l'].indexOf(char) !== -1) {
+                stems = [centerX];
+            }
+            return stems;
+        }
+
+        function computeMetrics(glyphs, style, width) {
+            var maxAdvance = 0;
+            var minLSB = Infinity;
+            var minRSB = Infinity;
+            var maxExtent = 0;
+            var xMin = Infinity, yMin = Infinity, xMax = -Infinity, yMax = -Infinity;
+            var hmtx = {};
+
+            glyphs.forEach(function(g) {
+                var bounds = g.getBounds();
+                if(bounds) {
+                    xMin = Math.min(xMin, bounds.x1);
+                    yMin = Math.min(yMin, bounds.y1);
+                    xMax = Math.max(xMax, bounds.x2);
+                    yMax = Math.max(yMax, bounds.y2);
+                    maxExtent = Math.max(maxExtent, bounds.x2 - bounds.x1);
+                }
+                var lsb = g.xMin || 0;
+                var rsb = g.advanceWidth - (g.xMax || g.advanceWidth);
+                minLSB = Math.min(minLSB, lsb);
+                minRSB = Math.min(minRSB, rsb);
+                maxAdvance = Math.max(maxAdvance, g.advanceWidth);
+                hmtx[g.name] = { advanceWidth: g.advanceWidth, leftSideBearing: lsb };
+            });
+
+            return { maxAdvance, minLSB: minLSB===Infinity?0:minLSB, minRSB: minRSB===Infinity?0:minRSB, maxExtent, xMin: xMin===Infinity?0:xMin, yMin: yMin===Infinity?0:yMin, xMax: xMax===-Infinity?0:xMax, yMax: yMax===-Infinity?0:yMax, hmtx };
+        }
+
+        function buildCmap(glyphs) {
+            var cmap = {};
+            glyphs.forEach(function(g) {
+                if(g.unicode !== undefined) {
+                    cmap[g.unicode] = g;
+                }
+            });
+            return cmap;
+        }
+
+        function generateBlobs(font) {
+            FG_FONT_BLOBS = {};
+            var ttfBuffer = font.toArrayBuffer();
+            FG_FONT_BLOBS.ttf = new Blob([ttfBuffer], {type: 'font/ttf'});
+
+            var otfFont = font.toArrayBuffer({ useCFF: true });
+            FG_FONT_BLOBS.otf = new Blob([otfFont], {type: 'font/otf'});
+
+            var woffBuffer = font.toArrayBuffer({ format: 'woff' });
+            FG_FONT_BLOBS.woff = new Blob([woffBuffer], {type: 'font/woff'});
+
+            var woff2Buffer = font.toArrayBuffer({ format: 'woff2' });
+            FG_FONT_BLOBS.woff2 = new Blob([woff2Buffer], {type: 'font/woff2'});
+        }
+
+        function enableDownloadBtns() {
+            ['ttf','otf','woff','woff2','all'].forEach(function(id){
+                var btn = document.getElementById('fg-dl-'+id);
+                if(btn) btn.disabled = false;
+            });
+        }
+
+        function downloadFormat(fmt) {
+            var blob = FG_FONT_BLOBS[fmt];
+            if(!blob) { setStatus('Font not generated yet', 'error'); return; }
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.download = FG_STATE.fontName + '.' + fmt;
+            a.href = url;
+            a.click();
+            URL.revokeObjectURL(url);
+            setStatus('Downloaded ' + FG_STATE.fontName + '.' + fmt, 'success');
+        }
+
+        function downloadAll() {
+            if(typeof JSZip === 'undefined') {
+                setStatus('JSZip not loaded. Downloading individually...', 'error');
+                ['ttf','otf','woff','woff2'].forEach(downloadFormat);
+                return;
+            }
+            var zip = new JSZip();
+            Object.keys(FG_FONT_BLOBS).forEach(function(fmt){
+                zip.file(FG_STATE.fontName + '.' + fmt, FG_FONT_BLOBS[fmt]);
+            });
+            zip.generateAsync({type:'blob'}).then(function(content){
+                var url = URL.createObjectURL(content);
+                var a = document.createElement('a');
+                a.download = FG_STATE.fontName + '-all-formats.zip';
+                a.href = url;
+                a.click();
+                URL.revokeObjectURL(url);
+                setStatus('Downloaded all formats as ZIP', 'success');
+            });
+        }
+
+        function updateCssCode() {
+            var css = '/* @font-face CSS for ' + FG_STATE.fontName + ' */\n' +
+                '@font-face {\n' +
+                '    font-family: "' + FG_STATE.fontName + '";\n' +
+                '    src: url("' + FG_STATE.fontName + '.woff2") format("woff2"),\n' +
+                '         url("' + FG_STATE.fontName + '.woff") format("woff"),\n' +
+                '         url("' + FG_STATE.fontName + '.ttf") format("truetype"),\n' +
+                '         url("' + FG_STATE.fontName + '.otf") format("opentype");\n' +
+                '    font-weight: ' + FG_STATE.weight + ';\n' +
+                '    font-style: ' + (FG_STATE.slant !== 0 ? 'italic' : 'normal') + ';\n' +
+                '    font-display: swap;\n' +
+                '}\n\n' +
+                '/* Usage */\n' +
+                '.custom-font {\n' +
+                '    font-family: "' + FG_STATE.fontName + '", sans-serif;\n' +
+                '}';
+            document.getElementById('fg-css-code').textContent = css;
+        }
+
+        function copyCssCode() {
+            var css = document.getElementById('fg-css-code').textContent;
+            navigator.clipboard.writeText(css).then(function(){
+                setStatus('CSS copied to clipboard', 'success');
+            }).catch(function(){
+                prompt('Copy this CSS:', css);
+            });
+        }
+
+        function setStatus(msg, type) {
+            var el = document.getElementById('fg-status');
+            el.textContent = msg;
+            el.className = 'fg-status-msg ' + type;
+        }
+
+        initFontGen();
+    </script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # DevTools Hub - Full Catalog
 
-> Complete catalog of 418 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
+> Complete catalog of 419 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
 
 ## Site Information
 
@@ -8,7 +8,7 @@
 - URL: https://tools.scoreroute.com/
 - Owner: BAOMING
 - Host: Cloudflare Pages
-- Total tools: 418
+- Total tools: 419
 - Categories: 11
 - Last updated: 2026-12-10
 - License: Free to use, no signup, no tracking, 100% client-side
@@ -534,7 +534,7 @@ Free mouse sensitivity converter for FPS games. Convert sens between Valorant, C
 
 Free GTIN check digit calculator for UPC, EAN, GTIN-14, ITF-14 and ISBN. Validate a code, work out the missing check digit and see the full weighted sum.
 
-## Generators (55 tools)
+## Generators (56 tools)
 
 Browse all: [Generators](https://tools.scoreroute.com/tools/generators/.md)
 
@@ -1032,6 +1032,15 @@ Free online flowchart maker. Drag nodes, connect arrows, edit labels, export SVG
 - Tags: regex, generator, ai, pattern, builder, tester, natural, language
 
 Free AI Regex Generator. Describe needs in plain English, get working regex with explanation. Test and copy instantly. No signup.
+
+### Font Generator - Create Custom TTF OTF WOFF Fonts Free
+
+- URL: https://tools.scoreroute.com/tools/font-generator/
+- Markdown: https://tools.scoreroute.com/tools/font-generator/.md
+- Category: Generators
+- Tags: font, generator, ttf, otf, woff, woff2, create, design, typography
+
+Free font generator. Create TTF, OTF, WOFF, WOFF2 fonts with adjustable weight, width, slant, roundness. Live preview, instant download, no signup.
 
 ## Converters (48 tools)
 
@@ -3821,7 +3830,7 @@ Free AI PDF summarizer. Upload a PDF and get an instant AI-powered summary with 
 
 ## Pages
 
-- [Homepage](https://tools.scoreroute.com/): Browse all 418 tools
+- [Homepage](https://tools.scoreroute.com/): Browse all 419 tools
 - [About](https://tools.scoreroute.com/about/): Mission, technology stack, contact
 - [Privacy Policy](https://tools.scoreroute.com/privacy/): No tracking, no personal data collection
 - [Contact](https://tools.scoreroute.com/contact/): Report a bug, request a tool, or send feedback

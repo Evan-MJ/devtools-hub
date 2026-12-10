@@ -3,7 +3,7 @@
   "description": "Free collection of browser-based developer tools. No signup, no tracking, all client-side.",
   "version": "1.0.0",
   "homepage": "https://tools.scoreroute.com/",
-  "tool_count": 418,
+  "tool_count": 419,
   "categories": [
     "ai-language",
     "calculators",
@@ -2946,6 +2946,13 @@
       "category": "code-testing",
       "markdown_url": "https://tools.scoreroute.com/tools/graphql-playground/.md",
       "description": "Free online GraphQL Playground. Test queries against any API with schema introspection, auto-completion, and AI query..."
+    },
+    {
+      "name": "Font Generator - Create Custom TTF OTF WOFF Fonts Free",
+      "url": "https://tools.scoreroute.com/tools/font-generator/",
+      "category": "generators",
+      "markdown_url": "https://tools.scoreroute.com/tools/font-generator/.md",
+      "description": "Free font generator. Create TTF, OTF, WOFF, WOFF2 fonts with adjustable weight, width, slant, roundness. Live preview..."
     }
   ],
   "skills": [
@@ -5874,6 +5881,13 @@
       "category": "code-testing",
       "markdown_url": "https://tools.scoreroute.com/tools/graphql-playground/.md",
       "description": "Free online GraphQL Playground. Test queries against any API with schema introspection, auto-completion, and AI query..."
+    },
+    {
+      "name": "Font Generator - Create Custom TTF OTF WOFF Fonts Free",
+      "url": "https://tools.scoreroute.com/tools/font-generator/",
+      "category": "generators",
+      "markdown_url": "https://tools.scoreroute.com/tools/font-generator/.md",
+      "description": "Free font generator. Create TTF, OTF, WOFF, WOFF2 fonts with adjustable weight, width, slant, roundness. Live preview..."
     }
   ]
 }
