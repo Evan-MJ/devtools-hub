@@ -189,6 +189,7 @@ const LEDGER = {
   "tools/grade-calculator/index.html": 1,
   "tools/grammar-checker/index.html": 1,
   "tools/graphing-calculator/index.html": 1,
+  "tools/graphql-playground/index.html": 1,
   "tools/habit-tracker/index.html": 1,
   "tools/hashtag-generator/index.html": 1,
   "tools/horoscope/index.html": 1,
