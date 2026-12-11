@@ -3,7 +3,7 @@
   "description": "Free collection of browser-based developer tools. No signup, no tracking, all client-side.",
   "version": "1.0.0",
   "homepage": "https://tools.scoreroute.com/",
-  "tool_count": 419,
+  "tool_count": 420,
   "categories": [
     "ai-language",
     "calculators",
@@ -2953,6 +2953,13 @@
       "category": "generators",
       "markdown_url": "https://tools.scoreroute.com/tools/font-generator/.md",
       "description": "Free font generator. Create TTF, OTF, WOFF, WOFF2 fonts with adjustable weight, width, slant, roundness. Live preview..."
+    },
+    {
+      "name": "WebSocket Tester - Test & Debug WebSocket Connections",
+      "url": "https://tools.scoreroute.com/tools/websocket-tester/",
+      "category": "network",
+      "markdown_url": "https://tools.scoreroute.com/tools/websocket-tester/.md",
+      "description": "Free WebSocket tester. Connect to ws:// or wss:// servers, send messages, inspect frames in real-time, auto-reconnect..."
     }
   ],
   "skills": [
@@ -5888,6 +5895,13 @@
       "category": "generators",
       "markdown_url": "https://tools.scoreroute.com/tools/font-generator/.md",
       "description": "Free font generator. Create TTF, OTF, WOFF, WOFF2 fonts with adjustable weight, width, slant, roundness. Live preview..."
+    },
+    {
+      "name": "WebSocket Tester - Test & Debug WebSocket Connections",
+      "url": "https://tools.scoreroute.com/tools/websocket-tester/",
+      "category": "network",
+      "markdown_url": "https://tools.scoreroute.com/tools/websocket-tester/.md",
+      "description": "Free WebSocket tester. Connect to ws:// or wss:// servers, send messages, inspect frames in real-time, auto-reconnect..."
     }
   ]
 }

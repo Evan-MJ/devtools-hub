@@ -1,12 +1,12 @@
 # DevTools Hub
 
-> 419 free browser-based developer tools across 11 categories. No signup, no tracking.
+> 420 free browser-based developer tools across 11 categories. No signup, no tracking.
 
 > Each tool has a markdown mirror at /tools/<slug>/.md. Full catalog at [/llms-full.txt](/llms-full.txt).
 
 ## Site
 
-- [Homepage](/): Browse all 419 free developer tools
+- [Homepage](/): Browse all 420 free developer tools
 - [Tools index](/tools/): All tools grouped by category
 - [Feedback & Bug Reports](/tools/feedback/): Submit feedback, report bugs, request features
 
@@ -303,6 +303,7 @@
 - [Port Checker - Test Open Ports Online Free](/tools/port-checker/.md) [HTML](/tools/port-checker/)
 - [Webhook Tester - Capture & Inspect HTTP Webhooks](/tools/webhook-tester/.md) [HTML](/tools/webhook-tester/)
 - [Sitemap Generator - Free XML Sitemap Creator](/tools/sitemap-generator/.md) [HTML](/tools/sitemap-generator/)
+- [WebSocket Tester - Test & Debug WebSocket Connections](/tools/websocket-tester/.md) [HTML](/tools/websocket-tester/)
 
 ## Code Testing
 - [Free Grammar Checker - AI Error Explanation](/tools/grammar-checker/.md) [HTML](/tools/grammar-checker/)

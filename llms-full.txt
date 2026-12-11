@@ -1,6 +1,6 @@
 # DevTools Hub - Full Catalog
 
-> Complete catalog of 419 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
+> Complete catalog of 420 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
 
 ## Site Information
 
@@ -8,9 +8,9 @@
 - URL: https://tools.scoreroute.com/
 - Owner: BAOMING
 - Host: Cloudflare Pages
-- Total tools: 419
+- Total tools: 420
 - Categories: 11
-- Last updated: 2026-12-10
+- Last updated: 2026-12-11
 - License: Free to use, no signup, no tracking, 100% client-side
 
 ## Code Formatters (14 tools)
@@ -2202,7 +2202,7 @@ Free AI subtitle translator. Translate SRT and VTT subtitle files to 50+ languag
 
 Free online document scanner. Scan docs, receipts, IDs, whiteboards with camera. Auto edge detection, perspective correction, multi-page PDF. 100% private.
 
-## Network Tools (27 tools)
+## Network Tools (28 tools)
 
 Browse all: [Network Tools](https://tools.scoreroute.com/tools/network/.md)
 
@@ -2448,6 +2448,15 @@ Free webhook tester. Generate a unique URL to capture and inspect HTTP webhooks 
 - Tags: sitemap, generator, xml, seo, crawl, urls, free, online
 
 Free online sitemap generator. Create XML sitemaps from URL lists or crawl websites. No signup, no URL limits. Supports priority, changefreq, lastmod.
+
+### WebSocket Tester - Test & Debug WebSocket Connections
+
+- URL: https://tools.scoreroute.com/tools/websocket-tester/
+- Markdown: https://tools.scoreroute.com/tools/websocket-tester/.md
+- Category: Network Tools
+- Tags: websocket, tester, debug, client, ws, wss, realtime, network
+
+Free WebSocket tester. Connect to ws:// or wss:// servers, send messages, inspect frames in real-time, auto-reconnect, heartbeat. No signup, 100% private.
 
 ## Code Testing (23 tools)
 
@@ -3830,7 +3839,7 @@ Free AI PDF summarizer. Upload a PDF and get an instant AI-powered summary with 
 
 ## Pages
 
-- [Homepage](https://tools.scoreroute.com/): Browse all 419 tools
+- [Homepage](https://tools.scoreroute.com/): Browse all 420 tools
 - [About](https://tools.scoreroute.com/about/): Mission, technology stack, contact
 - [Privacy Policy](https://tools.scoreroute.com/privacy/): No tracking, no personal data collection
 - [Contact](https://tools.scoreroute.com/contact/): Report a bug, request a tool, or send feedback
