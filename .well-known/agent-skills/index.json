@@ -3,7 +3,7 @@
   "description": "Free collection of browser-based developer tools. No signup, no tracking, all client-side.",
   "version": "1.0.0",
   "homepage": "https://tools.scoreroute.com/",
-  "tool_count": 420,
+  "tool_count": 422,
   "categories": [
     "ai-language",
     "calculators",
@@ -2960,6 +2960,20 @@
       "category": "network",
       "markdown_url": "https://tools.scoreroute.com/tools/websocket-tester/.md",
       "description": "Free WebSocket tester. Connect to ws:// or wss:// servers, send messages, inspect frames in real-time, auto-reconnect..."
+    },
+    {
+      "name": "PDF to Markdown Converter - Free Online PDF to MD",
+      "url": "https://tools.scoreroute.com/tools/pdf-to-markdown/",
+      "category": "converters",
+      "markdown_url": "https://tools.scoreroute.com/tools/pdf-to-markdown/.md",
+      "description": "Convert PDF to clean Markdown with headings, code blocks and tables preserved. Runs in your browser, no upload, 100% ..."
+    },
+    {
+      "name": "Excel Formula Generator - Plain English to Working Formula",
+      "url": "https://tools.scoreroute.com/tools/excel-formula-generator/",
+      "category": "generators",
+      "markdown_url": "https://tools.scoreroute.com/tools/excel-formula-generator/.md",
+      "description": "Describe what you need in plain English and get a working Excel or Google Sheets formula, a step-by-step explanation ..."
     }
   ],
   "skills": [
@@ -5902,6 +5916,20 @@
       "category": "network",
       "markdown_url": "https://tools.scoreroute.com/tools/websocket-tester/.md",
       "description": "Free WebSocket tester. Connect to ws:// or wss:// servers, send messages, inspect frames in real-time, auto-reconnect..."
+    },
+    {
+      "name": "PDF to Markdown Converter - Free Online PDF to MD",
+      "url": "https://tools.scoreroute.com/tools/pdf-to-markdown/",
+      "category": "converters",
+      "markdown_url": "https://tools.scoreroute.com/tools/pdf-to-markdown/.md",
+      "description": "Convert PDF to clean Markdown with headings, code blocks and tables preserved. Runs in your browser, no upload, 100% ..."
+    },
+    {
+      "name": "Excel Formula Generator - Plain English to Working Formula",
+      "url": "https://tools.scoreroute.com/tools/excel-formula-generator/",
+      "category": "generators",
+      "markdown_url": "https://tools.scoreroute.com/tools/excel-formula-generator/.md",
+      "description": "Describe what you need in plain English and get a working Excel or Google Sheets formula, a step-by-step explanation ..."
     }
   ]
 }

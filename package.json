@@ -23,13 +23,14 @@
   "homepage": "https://github.com/Evan-MJ/devtools-hub#readme",
   "dependencies": {
     "@cfworker/json-schema": "^3.0.0",
-    "canvas": "^3.2.3"
+    "canvas": "^3.2.3",
+    "xlsx": "^0.18.5"
   },
   "devDependencies": {
     "imap": "^0.8.19",
     "mailparser": "^3.14.3",
     "nodemailer": "^10.5.0",
-    "playwright": "^1.65.1",
+    "playwright": "^1.66.0",
     "wrangler": "^4.160.0"
   },
   "engines": {

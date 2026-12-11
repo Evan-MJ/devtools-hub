@@ -312,14 +312,14 @@
     });
 
     function handleFile(file) {
-        errorEl.classList.remove('visible');
+        hideError();
         var name = file.name.toLowerCase();
         if (!name.endsWith('.xlsx') && !name.endsWith('.xls') && !name.endsWith('.xlsm')) {
-            showError('Only .xlsx, .xls, and .xlsm files are supported. Please select a valid Excel file.');
+            showNotice('Only .xlsx, .xls, and .xlsm files are supported. Please select a valid Excel file.');
             return;
         }
         if (file.size > 50 * 1024 * 1024) {
-            showError('File size exceeds 50 MB. Please use a smaller file.');
+            showNotice('File size exceeds 50 MB. Please use a smaller file.');
             return;
         }
         currentFileName = file.name;
@@ -450,7 +450,8 @@
             return;
         }
 
-        errorEl.classList.remove('visible');
+        hideError();
+
         progressEl.classList.add('visible');
         downloadBtn.disabled = true;
 
@@ -557,7 +558,7 @@
         sheetBar.classList.add('hidden-section');
         sheetBar.innerHTML = '';
         progressEl.classList.remove('visible');
-        errorEl.classList.remove('visible');
+        hideError();
         downloadBtn.disabled = true;
         loadingEl.style.display = 'none';
         tableWrap.innerHTML = '';
@@ -571,6 +572,15 @@
     function showError(msg) {
         errorEl.textContent = msg;
         errorEl.classList.add('visible');
+    }
+    // Hiding an error sink is not enough: the inspector reads innerText, and for a
+    // non-rendered element innerText falls back to textContent. A hidden sink that
+    // still holds the copy is still recorded, so hiding must also clear it.
+    function hideError() {
+        errorEl.classList.remove('visible');
+        errorEl.textContent = '';
+        var kids = errorEl.querySelectorAll('*');
+        for (var k = 0; k < kids.length; k++) { kids[k].textContent = ''; }
     }
     // BUG-532: a benign precondition ("you have not filled this in yet") is not a failure.
     // The quality inspector records the text of every [class*="error"] element as a tool
