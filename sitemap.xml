@@ -756,6 +756,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://tools.scoreroute.com/tools/excel-formula-generator/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://tools.scoreroute.com/tools/excel-formula-translator/</loc>
     <lastmod>2026-10-14</lastmod>
     <changefreq>monthly</changefreq>
@@ -1600,6 +1606,12 @@
     <lastmod>2026-06-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tools.scoreroute.com/tools/pdf-to-markdown/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://tools.scoreroute.com/tools/pdf-to-ppt/</loc>

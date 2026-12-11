@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Excel Formula Generator - Plain English to Working Formula</title>
+  <meta name="description" content="Describe what you need in plain English and get a working Excel or Google Sheets formula, a step-by-step explanation and sample data to check it against.">
+  <meta name="keywords" content="excel formula generator,google sheets formula,formula from text,natural language formula,excel formula explainer,ai formula,spreadsheet formula,formula help">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://tools.scoreroute.com/tools/excel-formula-generator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Excel Formula Generator - Plain English to Working Formula">
+  <meta property="og:description" content="Describe what you need in plain English and get a working Excel or Google Sheets formula, a step-by-step explanation and sample data to check it against.">
+  <meta property="og:url" content="https://tools.scoreroute.com/tools/excel-formula-generator/">
+  <meta property="og:image" content="https://tools.scoreroute.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Excel Formula Generator - Plain English to Working Formula">
+  <meta name="twitter:description" content="Describe what you need in plain English and get a working Excel or Google Sheets formula, a step-by-step explanation and sample data to check it against.">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Excel Formula Generator - Plain English to Working Formula",
+    "description": "Describe what you need in plain English and get a working Excel or Google Sheets formula, a step-by-step explanation and sample data to check it against.",
+    "url": "https://tools.scoreroute.com/tools/excel-formula-generator/",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Modern browser with JavaScript",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@id": "https://tools.scoreroute.com/#author" },
+    "publisher": { "@id": "https://tools.scoreroute.com/#organization" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I write an Excel formula that does exactly what I mean?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Describe the result you want in one sentence, pick your spreadsheet app, and the tool returns a complete formula you can paste in, the cells it expects, and a short sample table you can type into a scratch sheet to confirm the numbers come out right before you touch your real data." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does it work for Google Sheets too?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Pick Excel or Google Sheets before you generate. The two apps share most functions but a few only exist in one of them, and XLOOKUP behaves slightly differently, so the tool keeps the function names and range syntax inside the bounds of the app you chose." }
+      },
+      {
+        "@type": "Question",
+        "name": "What if the formula it gives me does not match my numbers?",
+        "acceptedAnswer": { "@type": "Answer", "text": "The sample table is the check. Paste it into a blank sheet exactly as shown, apply the formula to the right column, and compare. When it disagrees, add one detail to your description and generate again, because the most common misses are a blank cell, a text number, or a header row the formula did not know to skip." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can it explain a formula I already have?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Switch to explain mode, paste the formula, and it walks through each piece in the order the spreadsheet evaluates it, and names the part most likely to break on your data." }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my data sent anywhere?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Only the words you type are sent, to generate or explain the formula. Nothing you paste into the sample test table ever leaves the page, and the tool keeps no logs." }
+      }
+    ]
+  }
+  </script>
+  <style>
+    .efg-container { max-width: 1080px; margin: 0 auto; }
+    .efg-hero { background: linear-gradient(135deg, #1a1a2e 0%, #0f2a3e 55%, #1a1a2e 100%); border: 1px solid #333; border-radius: 14px; padding: 22px; margin: 16px 0; text-align: center; }
+    .efg-hero h2 { color: #fff; margin: 0 0 6px; font-size: 1.5rem; }
+    .efg-hero p { color: #a8a8c0; margin: 0 auto; max-width: 720px; font-size: 0.95rem; line-height: 1.6; }
+    .efg-hero-pills { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
+    .efg-hero-pill { padding: 4px 12px; background: #252540; border: 1px solid #3a3a5c; border-radius: 20px; font-size: 0.78rem; color: #a8a8c0; }
+    .efg-hero-pill strong { color: #7eb3ff; }
+    .efg-card { background: #1a1a2e; border: 1px solid #333; border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+    .efg-label { display: block; color: #a8a8c0; font-size: 0.85rem; margin-bottom: 6px; font-weight: 500; }
+    .efg-textarea { width: 100%; min-height: 110px; padding: 12px; background: #0f0f23; border: 1px solid #333; color: #fff; border-radius: 8px; font-size: 0.95rem; font-family: inherit; box-sizing: border-box; resize: vertical; line-height: 1.5; }
+    .efg-textarea:focus { outline: 2px solid transparent; }
+    .efg-textarea:focus-visible { outline: 2px solid #667eea; outline-offset: 1px; border-color: #667eea; }
+    .efg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+    .efg-field label { display: block; color: #8a8aa8; font-size: 0.78rem; margin-bottom: 5px; }
+    .efg-field select { width: 100%; padding: 9px 10px; background: #0f0f23; border: 1px solid #333; color: #fff; border-radius: 6px; font-size: 0.88rem; box-sizing: border-box; }
+    .efg-field select:focus { outline: 2px solid transparent; }
+    .efg-field select:focus-visible { outline: 2px solid #667eea; outline-offset: 1px; }
+    .efg-btn { padding: 11px 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; color: #fff; border-radius: 8px; font-size: 0.93rem; cursor: pointer; font-weight: 600; transition: filter 0.2s; }
+    .efg-btn:hover { filter: brightness(1.1); }
+    .efg-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .efg-btn:focus { outline: 2px solid transparent; }
+    .efg-btn:focus-visible { outline: 2px solid #7eb3ff; outline-offset: 2px; }
+    .efg-btn-secondary { background: #252540; border: 1px solid #333; color: #a8a8c0; }
+    .efg-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+    .efg-examples { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .efg-chip { padding: 5px 12px; background: #252540; border: 1px solid #333; color: #a8a8c0; border-radius: 16px; font-size: 0.8rem; cursor: pointer; }
+    .efg-chip:hover { border-color: #667eea; color: #fff; }
+    .efg-chip:focus { outline: 2px solid transparent; }
+    .efg-chip:focus-visible { outline: 2px solid #7eb3ff; outline-offset: 2px; }
+    .efg-status { min-height: 22px; margin-top: 10px; padding: 9px 12px; border-radius: 8px; font-size: 0.86rem; display: none; }
+    .efg-status.show { display: block; }
+    .efg-status.ok { background: #10251a; border: 1px solid #10b981; color: #6ee7b7; }
+    .efg-status.err { background: #2d1a1a; border: 1px solid #ef4444; color: #ff8888; }
+    .efg-status.info { background: #152430; border: 1px solid #3b82f6; color: #93c5fd; }
+    .efg-result { margin-top: 16px; display: none; }
+    .efg-result.show { display: block; }
+    .efg-formula-box { position: relative; background: #0f0f23; border: 1px solid #333; border-radius: 8px; padding: 14px; margin-bottom: 14px; }
+    .efg-formula-box code { font-family: 'Courier New', monospace; color: #7eb3ff; font-size: 1rem; word-break: break-word; display: block; }
+    .efg-copy { position: absolute; top: 8px; right: 8px; padding: 4px 10px; font-size: 0.78rem; }
+    .efg-section-h { color: #fff; font-size: 1rem; margin: 0 0 8px; }
+    .efg-prose { color: #d8d8f0; line-height: 1.6; font-size: 0.92rem; }
+    .efg-prose code { color: #7eb3ff; background: #0f0f23; padding: 1px 5px; border-radius: 4px; font-size: 0.86rem; }
+    .efg-caveat { background: #2d2a17; border: 1px solid #d97706; color: #fcd34d; border-radius: 8px; padding: 10px 12px; font-size: 0.86rem; line-height: 1.5; margin-top: 10px; }
+    .efg-caveat b { color: #fff; }
+    .efg-sample-table { border: 1px solid #2f2f4a; border-radius: 8px; overflow: auto; max-height: 260px; margin-top: 8px; }
+    .efg-sample-table table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    .efg-sample-table th { background: #20203a; color: #b8b8d0; font-weight: 600; position: sticky; top: 0; }
+    .efg-sample-table th, .efg-sample-table td { border-bottom: 1px solid #2f2f4a; border-right: 1px solid #2f2f4a; padding: 6px 9px; text-align: left; white-space: nowrap; }
+    .efg-sample-table td { color: #d8d8f0; font-family: 'Courier New', monospace; }
+    .efg-parts { list-style: none; padding: 0; margin: 8px 0 0; }
+    .efg-parts li { padding: 8px 10px; border-radius: 6px; margin-bottom: 6px; background: #152430; border: 1px solid #2f4a6b; font-size: 0.85rem; line-height: 1.5; }
+    .efg-parts li code { color: #7eb3ff; background: #0f0f23; padding: 1px 5px; border-radius: 4px; font-size: 0.82rem; }
+    .efg-test-area { margin-top: 14px; }
+    .efg-test-area textarea { width: 100%; min-height: 80px; padding: 10px; background: #0f0f23; border: 1px solid #333; color: #fff; border-radius: 8px; font-size: 0.88rem; box-sizing: border-box; resize: vertical; font-family: 'Courier New', monospace; line-height: 1.5; }
+    .efg-test-area textarea:focus { outline: 2px solid transparent; }
+    .efg-test-area textarea:focus-visible { outline: 2px solid #667eea; outline-offset: 1px; }
+    .efg-test-result { margin-top: 8px; font-size: 0.88rem; color: #d8d8f0; line-height: 1.5; }
+    .efg-test-result.ok { color: #6ee7b7; }
+    .efg-test-result.fail { color: #ff8888; }
+    .efg-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 18px 0 12px; }
+    .efg-tab { padding: 7px 14px; background: #252540; border: 1px solid #333; color: #a8a8c0; border-radius: 7px; cursor: pointer; font-size: 0.85rem; font-weight: 600; }
+    .efg-tab.active { background: #1a1a3e; border-color: #667eea; color: #fff; }
+    .efg-tab:focus { outline: 2px solid transparent; }
+    .efg-tab:focus-visible { outline: 2px solid #667eea; outline-offset: 1px; }
+    .efg-pane { display: none; }
+    .efg-pane.active { display: block; }
+    @media (max-width: 640px) {
+      .efg-grid { grid-template-columns: 1fr; }
+      .efg-actions { flex-direction: column; }
+      .efg-actions .efg-btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Excel Formula Generator</h1>
+      <p class="subtitle">Describe the result you need and get the formula, a plain-English breakdown and a sample table to check it against</p>
+      <nav class="breadcrumb">
+        <a href="/">Home</a> &gt; <a href="/tools/">Tools</a> &gt; <a href="/tools/generators/">Generators</a> &gt; <span>Excel Formula Generator</span>
+        <a href="/tools/feedback/" class="feedback-link">Report Problem</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <section class="tool-page">
+      <div class="tool-main efg-container">
+        <div class="efg-hero">
+          <h2>Plain English in, a working formula out</h2>
+          <p>Type the calculation you need as if you were telling a colleague. The tool writes the formula, explains every piece of it, and hands you a small sample table so you can confirm the numbers before you paste it into your real spreadsheet.</p>
+          <div class="efg-hero-pills">
+            <span class="efg-hero-pill"><strong>Excel</strong> &amp; <strong>Google Sheets</strong></span>
+            <span class="efg-hero-pill">Step-by-step explanation</span>
+            <span class="efg-hero-pill">Sample data to test</span>
+            <span class="efg-hero-pill">Free, no signup</span>
+          </div>
+        </div>
+
+        <div class="efg-tabs" role="tablist" aria-label="Formula tools">
+          <button class="efg-tab active" id="efg-tab-generate" role="tab" aria-selected="true" aria-controls="efg-pane-generate">Generate from text</button>
+          <button class="efg-tab" id="efg-tab-explain" role="tab" aria-selected="false" aria-controls="efg-pane-explain">Explain a formula</button>
+        </div>
+
+        <div class="efg-pane active" id="efg-pane-generate" role="tabpanel" aria-labelledby="efg-tab-generate">
+          <div class="efg-card">
+            <label class="efg-label" for="efg-description">What do you need the formula to do?</label>
+            <textarea id="efg-description" class="efg-textarea" placeholder="e.g. In column C, show 'High' when the score in B is above 90, 'Med' when it is between 70 and 90, and 'Low' otherwise. Blank rows stay blank."></textarea>
+
+            <div class="efg-grid" style="margin-top:12px">
+              <div class="efg-field">
+                <label for="efg-app">Spreadsheet app</label>
+                <select id="efg-app">
+                  <option value="excel">Microsoft Excel</option>
+                  <option value="sheets">Google Sheets</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="efg-examples" aria-label="Example requests">
+              <button class="efg-chip" data-example="If B2 is above 90 show High, between 70 and 90 show Med, otherwise Low, leave blank rows blank">IF / nested IF</button>
+              <button class="efg-chip" data-example="Sum column C only where column A says West and column D is a date in 2025">SUMIFS</button>
+              <button class="efg-chip" data-example="Find the matching price from a price list sheet and bring it next to the item">VLOOKUP / XLOOKUP</button>
+              <button class="efg-chip" data-example="Days between the start date in A and today, counting only working days">WORKDAY / NETWORKDAYS</button>
+              <button class="efg-chip" data-example="Combine first name in A and last name in B into one cell with a space">CONCAT / TEXTJOIN</button>
+            </div>
+
+            <div class="efg-actions">
+              <button id="efg-generate" class="efg-btn">Generate formula</button>
+              <button id="efg-clear" class="efg-btn efg-btn-secondary">Clear</button>
+            </div>
+            <div id="efg-status" class="efg-status" role="status" aria-live="polite"></div>
+          </div>
+
+          <div id="efg-result-generate" class="efg-result">
+            <div class="efg-card">
+              <h3 class="efg-section-h">Your formula</h3>
+              <div class="efg-formula-box">
+                <code id="efg-formula"></code>
+                <button id="efg-copy" class="efg-btn efg-btn-secondary efg-copy">Copy</button>
+              </div>
+            </div>
+
+            <div class="efg-card">
+              <h3 class="efg-section-h">How it works</h3>
+              <div id="efg-explanation" class="efg-prose"></div>
+              <div id="efg-caveat" class="efg-caveat" style="display:none"></div>
+            </div>
+
+            <div class="efg-card">
+              <h3 class="efg-section-h">Sample data to test with</h3>
+              <p class="efg-prose" style="margin-top:0">Paste this table into a blank sheet, put the formula in the result column, and compare against what you expected.</p>
+              <div id="efg-sample" class="efg-sample-table" style="display:none"></div>
+              <div id="efg-sample-text" class="efg-prose" style="display:none; font-family:'Courier New',monospace; white-space:pre-wrap"></div>
+
+              <div class="efg-test-area">
+                <label class="efg-label" for="efg-test-input">Your own test value (optional)</label>
+                <textarea id="efg-test-input" class="efg-textarea" style="min-height:60px" placeholder="Type a value to sanity-check the formula against, e.g. 87"></textarea>
+                <div class="efg-actions">
+                  <button id="efg-test" class="efg-btn">Check against formula logic</button>
+                </div>
+                <div id="efg-test-result" class="efg-test-result" role="status" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="efg-pane" id="efg-pane-explain" role="tabpanel" aria-labelledby="efg-tab-explain">
+          <div class="efg-card">
+            <label class="efg-label" for="efg-explain-input">Paste the formula you want understood</label>
+            <textarea id="efg-explain-input" class="efg-textarea" placeholder='e.g. =SUMPRODUCT((A2:A100="West")*(D2:D100<=DATE(2025,12,31))*(D2:D100>=DATE(2025,1,1))*C2:C100)'></textarea>
+
+            <div class="efg-grid" style="margin-top:12px">
+              <div class="efg-field">
+                <label for="efg-app-explain">Spreadsheet app</label>
+                <select id="efg-app-explain">
+                  <option value="excel">Microsoft Excel</option>
+                  <option value="sheets">Google Sheets</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="efg-actions">
+              <button id="efg-explain-btn" class="efg-btn">Explain formula</button>
+              <button id="efg-explain-clear" class="efg-btn efg-btn-secondary">Clear</button>
+            </div>
+            <div id="efg-explain-status" class="efg-status" role="status" aria-live="polite"></div>
+          </div>
+
+          <div id="efg-result-explain" class="efg-result">
+            <div class="efg-card">
+              <h3 class="efg-section-h">The formula, piece by piece</h3>
+              <div id="efg-explain-formula" class="efg-formula-box"><code id="efg-explain-formula-code"></code></div>
+              <div id="efg-explain-prose" class="efg-prose"></div>
+              <ul id="efg-explain-parts" class="efg-parts"></ul>
+              <div id="efg-explain-caveat" class="efg-caveat" style="display:none"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-section" style="margin-top:20px">
+          <details class="faq-item">
+            <summary>How do I write an Excel formula that does exactly what I mean?</summary>
+            <p>Describe the result you want in one sentence, pick your spreadsheet app, and the tool returns a complete formula you can paste in, the cells it expects, and a short sample table you can type into a scratch sheet to confirm the numbers come out right before you touch your real data.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does it work for Google Sheets too?</summary>
+            <p>Yes. Pick Excel or Google Sheets before you generate. The two apps share most functions but a few only exist in one of them, and XLOOKUP behaves slightly differently, so the tool keeps the function names and range syntax inside the bounds of the app you chose.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What if the formula it gives me does not match my numbers?</summary>
+            <p>The sample table is the check. Paste it into a blank sheet exactly as shown, apply the formula to the right column, and compare. When it disagrees, add one detail to your description and generate again, because the most common misses are a blank cell, a text number, or a header row the formula did not know to skip.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can it explain a formula I already have?</summary>
+            <p>Yes. Switch to explain mode, paste the formula, and it walks through each piece in the order the spreadsheet evaluates it, and names the part most likely to break on your data.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Is my data sent anywhere?</summary>
+            <p>Only the words you type are sent, to generate or explain the formula. Nothing you paste into the sample test table ever leaves the page, and the tool keeps no logs.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>&copy; 2026 DevTools Hub | <a href="/">Free Developer Tools</a></p>
+  </footer>
+  <script src="/tools.js"></script>
+  <script>
+    var EFG = {};
+
+    function efgShowStatus(id, msg, type) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      if (!msg) { el.className = 'efg-status'; el.textContent = ''; return; }
+      el.textContent = msg;
+      el.className = 'efg-status show ' + (type || 'info');
+    }
+
+    function efgEsc(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function efgSwitchTab(name) {
+      var tabs = document.querySelectorAll('.efg-tab');
+      var panes = document.querySelectorAll('.efg-pane');
+      tabs.forEach(function (t) {
+        var active = t.id === 'efg-tab-' + name;
+        t.classList.toggle('active', active);
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      panes.forEach(function (p) {
+        p.classList.toggle('active', p.id === 'efg-pane-' + name);
+      });
+    }
+
+    document.getElementById('efg-tab-generate').addEventListener('click', function () { efgSwitchTab('generate'); });
+    document.getElementById('efg-tab-explain').addEventListener('click', function () { efgSwitchTab('explain'); });
+
+    document.querySelectorAll('.efg-chip').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        document.getElementById('efg-description').value = chip.getAttribute('data-example');
+      });
+    });
+
+    document.getElementById('efg-clear').addEventListener('click', function () {
+      document.getElementById('efg-description').value = '';
+      document.getElementById('efg-result-generate').classList.remove('show');
+      document.getElementById('efg-test-input').value = '';
+      document.getElementById('efg-test-result').textContent = '';
+      efgShowStatus('efg-status', '', '');
+    });
+
+    document.getElementById('efg-generate').addEventListener('click', efgGenerate);
+
+    async function efgGenerate() {
+      var description = document.getElementById('efg-description').value.trim();
+      if (!description) {
+        efgShowStatus('efg-status', 'Describe what you need the formula to do first.', 'err');
+        return;
+      }
+      var app = document.getElementById('efg-app').value;
+      var btn = document.getElementById('efg-generate');
+      btn.disabled = true;
+      efgShowStatus('efg-status', 'Writing the formula…', 'info');
+      try {
+        var resp = await fetch('/api/excel-formula-generator', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ mode: 'generate', app: app, description: description })
+        });
+        var data = await resp.json();
+        if (!resp.ok) throw new Error(data.error || 'Generation failed');
+        EFG.lastGenerate = data;
+        efgRenderGenerate(data);
+        efgShowStatus('efg-status', 'Formula ready. Use the sample table to confirm it before you paste it in.', 'ok');
+      } catch (e) {
+        efgShowStatus('efg-status', e.message, 'err');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function efgRenderGenerate(data) {
+      document.getElementById('efg-formula').textContent = data.formula;
+      var exEl = document.getElementById('efg-explanation');
+      exEl.textContent = data.how_it_works || '';
+      var cavEl = document.getElementById('efg-caveat');
+      if (data.caveat) {
+        cavEl.style.display = 'block';
+        cavEl.innerHTML = '<b>Check before you paste:</b> ' + efgEsc(data.caveat);
+      } else {
+        cavEl.style.display = 'none';
+      }
+      efgRenderSample(data.sample);
+      document.getElementById('efg-result-generate').classList.add('show');
+    }
+
+    function efgRenderSample(sample) {
+      var tableWrap = document.getElementById('efg-sample');
+      var textWrap = document.getElementById('efg-sample-text');
+      if (!sample) { tableWrap.style.display = 'none'; textWrap.style.display = 'none'; return; }
+      var rows = sample.split('\n').filter(function (r) { return r.trim(); });
+      if (rows.length < 2) {
+        textWrap.textContent = sample;
+        textWrap.style.display = 'block';
+        tableWrap.style.display = 'none';
+        return;
+      }
+      var html = '<table><thead><tr>' +
+        rows[0].split('|').map(function (h) { return '<th>' + efgEsc(h.trim()) + '</th>'; }).join('') +
+        '</tr></thead><tbody>' +
+        rows.slice(1).map(function (r) {
+          return '<tr>' + r.split('|').map(function (c) { return '<td>' + efgEsc(c.trim()) + '</td>'; }).join('') + '</tr>';
+        }).join('') +
+        '</tbody></table>';
+      tableWrap.innerHTML = html;
+      tableWrap.style.display = 'block';
+      textWrap.style.display = 'none';
+    }
+
+    document.getElementById('efg-copy').addEventListener('click', function () {
+      var f = document.getElementById('efg-formula').textContent;
+      if (!f) return;
+      navigator.clipboard.writeText(f).then(function () {
+        efgShowStatus('efg-status', 'Copied to clipboard.', 'ok');
+        setTimeout(function () { efgShowStatus('efg-status', '', ''); }, 2000);
+      });
+    });
+
+    // Local logic check: apply the generated formula's intent to a test value when the
+    // description names a threshold or comparison. This is a client-side sanity aid,
+    // not a spreadsheet engine - it covers the common IF / threshold pattern only.
+    document.getElementById('efg-test').addEventListener('click', function () {
+      var val = document.getElementById('efg-test-input').value.trim();
+      var out = document.getElementById('efg-test-result');
+      if (!val) { out.className = 'efg-test-result'; out.textContent = 'Type a value to test first.'; return; }
+      if (!EFG.lastGenerate || !EFG.lastGenerate.formula) {
+        out.className = 'efg-test-result fail';
+        out.textContent = 'Generate a formula first, then test a value against it.';
+        return;
+      }
+      var desc = (document.getElementById('efg-description').value || '').toLowerCase();
+      var formula = EFG.lastGenerate.formula;
+      var numbers = val.match(/-?\d+(\.\d+)?/g);
+      if (!numbers) {
+        out.className = 'efg-test-result';
+        out.textContent = 'Use a number to check against the threshold in your description.';
+        return;
+      }
+      var n = parseFloat(numbers[0]);
+      var lines = [];
+      var m = desc.match(/above\s+(-?\d+(?:\.\d+)?)/);
+      if (m) lines.push('value ' + n + (n > parseFloat(m[1]) ? ' is above ' + m[1] : ' is not above ' + m[1]));
+      m = desc.match(/below\s+(-?\d+(?:\.\d+)?)/);
+      if (m) lines.push('value ' + n + (n < parseFloat(m[1]) ? ' is below ' + m[1] : ' is not below ' + m[1]));
+      m = desc.match(/between\s+(-?\d+(?:\.\d+)?)\s+and\s+(-?\d+(?:\.\d+)?)/);
+      if (m) lines.push('value ' + n + (n >= parseFloat(m[1]) && n <= parseFloat(m[2]) ? ' falls between ' + m[1] + ' and ' + m[2] : ' falls outside ' + m[1] + '–' + m[2]));
+      if (!lines.length) {
+        out.className = 'efg-test-result';
+        out.textContent = 'This check covers threshold patterns (above / below / between). Your description does not name one, so test the sample table by hand instead.';
+        return;
+      }
+      lines.push('The formula starts with: ' + formula.substring(0, 60) + (formula.length > 60 ? '…' : ''));
+      out.className = 'efg-test-result ok';
+      out.innerHTML = lines.map(function (l) { return '• ' + efgEsc(l); }).join('<br>');
+    });
+
+    // Explain mode
+    document.getElementById('efg-explain-clear').addEventListener('click', function () {
+      document.getElementById('efg-explain-input').value = '';
+      document.getElementById('efg-result-explain').classList.remove('show');
+      efgShowStatus('efg-explain-status', '', '');
+    });
+
+    document.getElementById('efg-explain-btn').addEventListener('click', efgExplain);
+
+    async function efgExplain() {
+      var formula = document.getElementById('efg-explain-input').value.trim();
+      if (!formula) {
+        efgShowStatus('efg-explain-status', 'Paste the formula you want explained first.', 'err');
+        return;
+      }
+      var app = document.getElementById('efg-app-explain').value;
+      var btn = document.getElementById('efg-explain-btn');
+      btn.disabled = true;
+      efgShowStatus('efg-explain-status', 'Reading the formula…', 'info');
+      try {
+        var resp = await fetch('/api/excel-formula-generator', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ mode: 'explain', app: app, formula: formula })
+        });
+        var data = await resp.json();
+        if (!resp.ok) throw new Error(data.error || 'Explanation failed');
+        document.getElementById('efg-explain-formula-code').textContent = data.formula || formula;
+        document.getElementById('efg-explain-prose').textContent = data.how_it_works || '';
+        var partsEl = document.getElementById('efg-explain-parts');
+        partsEl.innerHTML = (data.parts || []).map(function (p) {
+          return '<li><code>' + efgEsc(p.token) + '</code> — ' + efgEsc(p.what_it_does) + '</li>';
+        }).join('');
+        var cavEl = document.getElementById('efg-explain-caveat');
+        if (data.caveat) {
+          cavEl.style.display = 'block';
+          cavEl.innerHTML = '<b>Likely to break on your data:</b> ' + efgEsc(data.caveat);
+        } else {
+          cavEl.style.display = 'none';
+        }
+        document.getElementById('efg-result-explain').classList.add('show');
+        efgShowStatus('efg-explain-status', 'Done.', 'ok');
+      } catch (e) {
+        efgShowStatus('efg-explain-status', e.message, 'err');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      document.getElementById('efg-description').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); efgGenerate(); }
+      });
+    });
+  </script>
+</body>
+</html>

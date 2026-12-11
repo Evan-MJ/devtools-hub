@@ -1,6 +1,6 @@
 # DevTools Hub - Full Catalog
 
-> Complete catalog of 420 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
+> Complete catalog of 422 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
 
 ## Site Information
 
@@ -8,7 +8,7 @@
 - URL: https://tools.scoreroute.com/
 - Owner: BAOMING
 - Host: Cloudflare Pages
-- Total tools: 420
+- Total tools: 422
 - Categories: 11
 - Last updated: 2026-12-11
 - License: Free to use, no signup, no tracking, 100% client-side
@@ -534,7 +534,7 @@ Free mouse sensitivity converter for FPS games. Convert sens between Valorant, C
 
 Free GTIN check digit calculator for UPC, EAN, GTIN-14, ITF-14 and ISBN. Validate a code, work out the missing check digit and see the full weighted sum.
 
-## Generators (56 tools)
+## Generators (57 tools)
 
 Browse all: [Generators](https://tools.scoreroute.com/tools/generators/.md)
 
@@ -1042,7 +1042,16 @@ Free AI Regex Generator. Describe needs in plain English, get working regex with
 
 Free font generator. Create TTF, OTF, WOFF, WOFF2 fonts with adjustable weight, width, slant, roundness. Live preview, instant download, no signup.
 
-## Converters (48 tools)
+### Excel Formula Generator - Plain English to Working Formula
+
+- URL: https://tools.scoreroute.com/tools/excel-formula-generator/
+- Markdown: https://tools.scoreroute.com/tools/excel-formula-generator/.md
+- Category: Generators
+- Tags: excel, formula, generator, google, sheets, spreadsheet, natural, language, explain, ai, helper
+
+Describe what you need in plain English and get a working Excel or Google Sheets formula, a step-by-step explanation and sample data to check it against.
+
+## Converters (49 tools)
 
 Browse all: [Converters](https://tools.scoreroute.com/tools/converters/.md)
 
@@ -1477,6 +1486,15 @@ Free online date format converter. Convert between ISO, US, EU, Chinese, RFC2822
 - Tags: json, code, generator, typescript, go, rust, java, python, csharp, swift, kotlin, dart, convert, types
 
 Free JSON to Code converter. Generate TypeScript, Go, Rust, Java, Python, C#, Swift, Kotlin, Dart types from JSON. Deterministic output, no hallucination.
+
+### PDF to Markdown Converter - Free Online PDF to MD
+
+- URL: https://tools.scoreroute.com/tools/pdf-to-markdown/
+- Markdown: https://tools.scoreroute.com/tools/pdf-to-markdown/.md
+- Category: Converters
+- Tags: pdf, markdown, converter, extract, text, convert
+
+Convert PDF to clean Markdown with headings, code blocks and tables preserved. Runs in your browser, no upload, 100% private.
 
 ## Media Tools (80 tools)
 
@@ -3839,7 +3857,7 @@ Free AI PDF summarizer. Upload a PDF and get an instant AI-powered summary with 
 
 ## Pages
 
-- [Homepage](https://tools.scoreroute.com/): Browse all 420 tools
+- [Homepage](https://tools.scoreroute.com/): Browse all 422 tools
 - [About](https://tools.scoreroute.com/about/): Mission, technology stack, contact
 - [Privacy Policy](https://tools.scoreroute.com/privacy/): No tracking, no personal data collection
 - [Contact](https://tools.scoreroute.com/contact/): Report a bug, request a tool, or send feedback

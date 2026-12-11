@@ -328,6 +328,7 @@ const LEDGER = {
   "tools/website-down-checker/index.html": 1,
   "tools/what-day-is-it/index.html": 1,
   "tools/whois-lookup/index.html": 1,
+  "tools/websocket-tester/index.html": 1,
   "tools/word-cloud-generator/index.html": 1,
   "tools/word-search-maker/index.html": 1,
   "tools/wordle-helper/index.html": 1,

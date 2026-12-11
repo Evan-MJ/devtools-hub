@@ -1,12 +1,12 @@
 # DevTools Hub
 
-> 420 free browser-based developer tools across 11 categories. No signup, no tracking.
+> 422 free browser-based developer tools across 11 categories. No signup, no tracking.
 
 > Each tool has a markdown mirror at /tools/<slug>/.md. Full catalog at [/llms-full.txt](/llms-full.txt).
 
 ## Site
 
-- [Homepage](/): Browse all 420 free developer tools
+- [Homepage](/): Browse all 422 free developer tools
 - [Tools index](/tools/): All tools grouped by category
 - [Feedback & Bug Reports](/tools/feedback/): Submit feedback, report bugs, request features
 
@@ -142,6 +142,7 @@
 - [Flowchart Maker - Free Drag & Drop Flowchart Creator](/tools/flowchart-maker/.md) [HTML](/tools/flowchart-maker/)
 - [AI Regex Generator - Natural Language to Regex](/tools/regex-generator/.md) [HTML](/tools/regex-generator/)
 - [Font Generator - Create Custom TTF OTF WOFF Fonts Free](/tools/font-generator/.md) [HTML](/tools/font-generator/)
+- [Excel Formula Generator - Plain English to Working Formula](/tools/excel-formula-generator/.md) [HTML](/tools/excel-formula-generator/)
 
 ## Converters
 - [Base64 Encoder/Decoder - Encode Data](/tools/base64-encoder/.md) [HTML](/tools/base64-encoder/)
@@ -192,6 +193,7 @@
 - [Docker Run to Docker Compose Converter - Free Online Tool](/tools/docker-run-to-compose/.md) [HTML](/tools/docker-run-to-compose/)
 - [Date Format Converter - Convert Dates Between Formats](/tools/date-format-converter/.md) [HTML](/tools/date-format-converter/)
 - [JSON to Code Generator - Multi-Language Types from JSON](/tools/json-to-code/.md) [HTML](/tools/json-to-code/)
+- [PDF to Markdown Converter - Free Online PDF to MD](/tools/pdf-to-markdown/.md) [HTML](/tools/pdf-to-markdown/)
 
 ## Media Tools
 - [Audio Cutter & Trimmer](/tools/audio-cutter/.md) [HTML](/tools/audio-cutter/)

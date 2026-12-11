@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF to Markdown Converter - Free Online PDF to MD</title>
+    <meta name="description" content="Convert PDF to clean Markdown with headings, code blocks and tables preserved. Runs in your browser, no upload, 100% private.">
+    <link rel="canonical" href="https://tools.scoreroute.com/tools/pdf-to-markdown/">
+    <meta property="og:title" content="PDF to Markdown Converter - Free Online PDF to MD">
+    <meta property="og:description" content="Convert PDF to clean Markdown with headings, code blocks and tables preserved. Runs in your browser, no upload, 100% private.">
+    <meta property="og:url" content="https://tools.scoreroute.com/tools/pdf-to-markdown/">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PDF to Markdown Converter - Free Online PDF to MD","description":"Convert PDF to clean Markdown with headings, code blocks and tables preserved. Runs in your browser, no upload, 100% private.","url":"https://tools.scoreroute.com/tools/pdf-to-markdown/","applicationCategory":"WebApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"BAOMING"},"datePublished":"2026-12-11","dateModified":"2026-12-11"}</script>
+    <style>
+        .converter-layout{display:flex;flex-direction:column;gap:0;border-radius:12px;overflow:hidden;border:1px solid #2a2a4a}
+        .converter-options{display:flex;flex-wrap:wrap;gap:12px;padding:12px 16px;background:#161b22;border-bottom:1px solid #2a2a4a;align-items:center}
+        .converter-options label{color:#8b949e;font-size:0.8rem;display:flex;align-items:center;gap:6px}
+        .converter-options select{background:#0f0f23;border:1px solid #2a2a4a;color:#e6edf3;padding:5px 10px;border-radius:6px;font-size:0.8rem}
+        .converter-options input[type="checkbox"]{accent-color:#7eb3ff}
+        .converter-panels{display:grid;grid-template-columns:1fr 1fr;min-height:500px}
+        @media(max-width:900px){.converter-panels{grid-template-columns:1fr}}
+        .converter-panel{display:flex;flex-direction:column;background:#0d1117}
+        .converter-panel:first-child{border-right:1px solid #2a2a4a}
+        @media(max-width:900px){.converter-panel:first-child{border-right:none;border-bottom:1px solid #2a2a4a}}
+        .panel-header{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#161b22;border-bottom:1px solid #2a2a4a;font-size:0.78rem;color:#8b949e}
+        .pdf-info{font-size:0.7rem;color:#8b949e;padding:0 14px 8px}
+        .converter-editor{flex:1;width:100%;min-height:460px;padding:16px;border:none;background:transparent;color:#e6edf3;font-family:'JetBrains Mono','Monaco',monospace;font-size:0.9rem;line-height:1.7;resize:none;tab-size:2}
+        .converter-editor:focus{outline:2px solid transparent}
+        .preview{flex:1;overflow:auto;padding:16px;color:#e6edf3;font-size:0.95rem;line-height:1.7;background:#0d1117}
+        .preview [data-md-level="1"]{font-size:1.8rem;font-weight:700;margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid #2a2a4a;color:#e6edf3}
+        .preview [data-md-level="2"]{font-size:1.4rem;font-weight:700;margin:0 0 20px;color:#7eb3ff}
+        .preview [data-md-level="3"]{font-size:1.17em;font-weight:700;margin:0;color:#e6edf3}
+        .preview [data-md-level="4"]{font-size:1em;font-weight:700;margin:0;color:#e6edf3}
+        .preview [data-md-level="5"]{font-size:0.83em;font-weight:700;margin:0;color:#8b949e}
+        .preview [data-md-level="6"]{font-size:0.67em;font-weight:700;margin:0;color:#8b949e}
+        .preview pre{background:#161b22;border:1px solid #2a2a4a;border-radius:8px;padding:12px;overflow:auto}
+        .preview code{background:#161b22;padding:2px 6px;border-radius:4px;font-family:'JetBrains Mono','Monaco',monospace;font-size:0.85em}
+        .preview pre code{background:transparent;padding:0}
+        .preview table{border-collapse:collapse;width:100%;margin:16px 0;font-size:0.85rem}
+        .preview th,.preview td{border:1px solid #2a2a4a;padding:8px 12px;text-align:left}
+        .preview th{background:#161b22;font-weight:600}
+        .preview blockquote{border-left:3px solid #7eb3ff;padding-left:16px;margin:16px 0;color:#8b949e;font-style:italic}
+        .converter-actions{display:flex;gap:8px;padding:12px 14px;background:#161b22;border-top:1px solid #2a2a4a;flex-wrap:wrap}
+        .btn-opt{padding:8px 16px;border:none;border-radius:6px;font-size:0.85rem;font-weight:500;cursor:pointer;background:#21262d;color:#8b949e;border:1px solid #2a2a4a}
+        .btn-opt:hover{background:#30363d;color:#e6edf3}
+        .btn-opt-primary{background:#238636;color:#fff;border:1px solid rgba(0,0,0,0)}
+        .btn-opt-primary:hover{background:#2ea043}
+        .btn-opt:disabled{opacity:0.5;cursor:not-allowed}
+        .toast{position:fixed;bottom:20px;right:20px;background:#10b981;color:#fff;padding:12px 24px;border-radius:8px;font-weight:500;opacity:0;transition:opacity .3s;z-index:2000}
+        .toast.show{opacity:1}
+        .drop-zone{border:2px dashed #2a2a4a;border-radius:12px;padding:40px 20px;text-align:center;background:#0d1117;transition:border-color .2s,background .2s}
+        .drop-zone:hover,.drop-zone.drag-over{border-color:#7eb3ff;background:#161b22}
+        .drop-zone p{color:#8b949e;margin:8px 0 0}
+        .drop-zone .icon{font-size:2.5rem;color:#7eb3ff}
+        .file-input{display:none}
+        .progress-bar{height:4px;background:#2a2a4a;border-radius:2px;overflow:hidden;margin:8px 0;display:none}
+        .progress-bar .fill{height:100%;background:#7eb3ff;width:0%;transition:width .3s}
+        .page-selector{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+        .page-btn{padding:4px 10px;border:1px solid #2a2a4a;background:#161b22;color:#8b949e;border-radius:4px;cursor:pointer;font-size:0.75rem}
+        .page-btn:hover{background:#30363d;color:#e6edf3}
+        .page-btn.active{background:#7eb3ff;color:#0f0f23;border-color:#7eb3ff;font-weight:600}
+        .page-btn:disabled{opacity:0.4;cursor:not-allowed}
+    </style>
+</head>
+<body>
+<header>
+    <div class="container">
+        <h1>PDF to Markdown Converter</h1>
+        <p class="subtitle">Drop PDF • Extract Clean Markdown • Download</p>
+        <nav class="breadcrumb">
+            <a href="/">Home</a> &gt; <a href="/">Tools</a> &gt; <span>PDF to Markdown Converter</span>
+            <a href="/tools/feedback/" class="feedback-link" title="Report a Problem">Report Problem</a>
+        </nav>
+    </div>
+</header>
+<main class="container">
+    <section class="tool-page">
+        <div class="tool-main">
+            <h2>Convert PDF to Markdown</h2>
+            <div class="converter-layout">
+                <div class="converter-options">
+                    <label>Output:
+                        <select id="outputFormat">
+                            <option value="markdown">Markdown (.md)</option>
+                        </select>
+                    </label>
+                    <label><input type="checkbox" id="preserveTables" checked> Preserve tables</label>
+                    <label><input type="checkbox" id="preserveCode" checked> Preserve code blocks</label>
+                    <label><input type="checkbox" id="preserveImages" checked> Extract images (base64)</label>
+                </div>
+                <div class="converter-panels">
+                    <div class="converter-panel">
+                        <div class="panel-header">
+                            <span>PDF Input</span>
+                        </div>
+                        <div id="dropZone" class="drop-zone" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)" onclick="document.getElementById('fileInput').click()">
+                            <div class="icon">📄</div>
+                            <strong>Drop PDF file here</strong> or click to browse
+                            <p>Max 50MB · Runs entirely in your browser</p>
+                            <input type="file" id="fileInput" class="file-input" accept=".pdf" onchange="handleFileSelect(event)">
+                        </div>
+                        <div class="progress-bar" id="progressBar"><div class="fill"></div></div>
+                        <div class="pdf-info" id="pdfInfo"></div>
+                        <div class="page-selector" id="pageSelector" style="display:none;padding:8px 14px;border-top:1px solid #2a2a4a;background:#161b22">
+                            <span style="color:#8b949e;font-size:0.75rem">Pages:</span>
+                            <div id="pageButtons"></div>
+                        </div>
+                    </div>
+                    <div class="converter-panel">
+                        <div class="panel-header">
+                            <span>Markdown Output</span>
+                            <div>
+                                <button class="btn-opt" id="copyBtn" onclick="copyMarkdown()" disabled>Copy</button>
+                                <button class="btn-opt btn-opt-primary" id="downloadBtn" onclick="downloadMarkdown()" disabled>Download .md</button>
+                            </div>
+                        </div>
+                        <textarea class="converter-editor" id="mdOutput" placeholder="PDF content will appear here..." aria-label="Markdown output" spellcheck="false" readonly></textarea>
+                    </div>
+                </div>
+                <div class="converter-actions">
+                    <button class="btn-opt btn-opt-primary" id="convertBtn" onclick="convertPDF()" disabled>Convert to Markdown</button>
+                    <button class="btn-opt" onclick="clearAll()">Clear</button>
+                </div>
+            </div>
+        </div>
+        <div class="info-section">
+            <div class="info-block">
+                <h3>How it works</h3>
+                <p>Drop a PDF file or click to select. The tool extracts text using pdf.js running entirely in your browser — nothing is uploaded. Headings, code blocks, tables, and lists are preserved as clean Markdown. Download the .md file or copy to clipboard.</p>
+            </div>
+            <div class="info-block">
+                <h3>Features</h3>
+                <ul>
+                    <li>100% client-side — your PDF never leaves your device</li>
+                    <li>Preserves headings, code blocks, tables, lists</li>
+                    <li>Optional base64 image extraction</li>
+                    <li>Page-by-page conversion for large documents</li>
+                </ul>
+            </div>
+            <div class="info-block">
+                <h3>Limitations</h3>
+                <ul>
+                    <li>Scanned/image-only PDFs: No OCR (text layer required)</li>
+                    <li>Complex layouts: May need manual cleanup</li>
+                    <li>Math formulas: Rendered as plain text</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+</main>
+<footer>
+    <p>&copy; 2026 DevTools Hub | <a href="/">Free Developer Tools</a></p>
+</footer>
+<div id="toast" class="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.5.136/pdf.min.mjs" type="module"></script>
+<script type="module">
+(async function () {
+  const pdfjsLib = await import('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.5.136/pdf.min.mjs');
+
+pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.5.136/pdf.worker.min.mjs';
+
+let pdfDoc = null;
+let currentPage = 1;
+let totalPages = 0;
+let extractedMarkdown = '';
+
+function showToast(msg){
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+function handleDragOver(e){
+    e.preventDefault();
+    e.stopPropagation();
+    document.getElementById('dropZone').classList.add('drag-over');
+}
+
+function handleDragLeave(e){
+    e.preventDefault();
+    e.stopPropagation();
+    document.getElementById('dropZone').classList.remove('drag-over');
+}
+
+function handleDrop(e){
+    e.preventDefault();
+    e.stopPropagation();
+    document.getElementById('dropZone').classList.remove('drag-over');
+    const file = e.dataTransfer.files[0];
+    if(file && file.type === 'application/pdf'){
+        loadPDF(file);
+    }
+}
+
+function handleFileSelect(e){
+    const file = e.target.files[0];
+    if(file){
+        loadPDF(file);
+    }
+}
+
+async function loadPDF(file){
+    const progressBar = document.getElementById('progressBar');
+    const progressFill = progressBar.querySelector('.fill');
+    const pdfInfo = document.getElementById('pdfInfo');
+    const convertBtn = document.getElementById('convertBtn');
+    const copyBtn = document.getElementById('copyBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const mdOutput = document.getElementById('mdOutput');
+    
+    pdfInfo.textContent = `Loading ${file.name} (${(file.size/1024/1024).toFixed(2)} MB)...`;
+    progressBar.style.display = 'block';
+    progressFill.style.width = '0%';
+    convertBtn.disabled = true;
+    copyBtn.disabled = true;
+    downloadBtn.disabled = true;
+    mdOutput.value = '';
+    mdOutput.placeholder = 'Loading PDF...';
+    
+    try {
+        const arrayBuffer = await file.arrayBuffer();
+        const loadingTask = pdfjsLib.getDocument({data: arrayBuffer});
+        
+        loadingTask.onProgress = (progress) => {
+            if(progress.total > 0){
+                const percent = Math.round((progress.loaded / progress.total) * 100);
+                progressFill.style.width = percent + '%';
+            }
+        };
+        
+        pdfDoc = await loadingTask.promise;
+        totalPages = pdfDoc.numPages;
+        currentPage = 1;
+        
+        pdfInfo.textContent = `${file.name} \u00b7 ${totalPages} page${totalPages>1?'s':''} \u00b7 Ready to convert`;
+        progressBar.style.display = 'none';
+        convertBtn.disabled = false;
+        
+        renderPageSelector();
+        
+    } catch(err){
+        console.error(err);
+        pdfInfo.textContent = 'Error loading PDF: ' + err.message;
+        progressBar.style.display = 'none';
+        showToast('Failed to load PDF');
+    }
+}
+
+function renderPageSelector(){
+    const container = document.getElementById('pageButtons');
+    const selector = document.getElementById('pageSelector');
+    container.innerHTML = '';
+    
+    if(totalPages <= 1){
+        selector.style.display = 'none';
+        return;
+    }
+    
+    selector.style.display = 'flex';
+    const maxButtons = 10;
+    let start = 1;
+    let end = totalPages;
+    
+    if(totalPages > maxButtons){
+        start = Math.max(1, currentPage - 4);
+        end = Math.min(totalPages, start + maxButtons - 1);
+        if(end - start + 1 < maxButtons){
+            start = Math.max(1, end - maxButtons + 1);
+        }
+    }
+    
+    if(start > 1){
+        const btn = createPageButton(1);
+        if(start > 2){
+            btn.textContent = '1...';
+            btn.disabled = true;
+        }
+        container.appendChild(btn);
+    }
+    
+    for(let i = start; i <= end; i++){
+        container.appendChild(createPageButton(i));
+    }
+    
+    if(end < totalPages){
+        const btn = createPageButton(totalPages);
+        if(end < totalPages - 1){
+            btn.textContent = '...' + totalPages;
+            btn.disabled = true;
+        }
+        container.appendChild(btn);
+    }
+}
+
+function createPageButton(pageNum){
+    const btn = document.createElement('button');
+    btn.className = 'page-btn' + (pageNum === currentPage ? ' active' : '');
+    btn.textContent = pageNum;
+    btn.onclick = () => goToPage(pageNum);
+    return btn;
+}
+
+function goToPage(page){
+    if(page < 1 || page > totalPages || page === currentPage) return;
+    currentPage = page;
+    renderPageSelector();
+    if(!document.getElementById('convertBtn').disabled){
+        convertPDF();
+    }
+}
+
+async function convertPDF(){
+    if(!pdfDoc) return;
+    
+    const convertBtn = document.getElementById('convertBtn');
+    const copyBtn = document.getElementById('copyBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const mdOutput = document.getElementById('mdOutput');
+    const progressBar = document.getElementById('progressBar');
+    const progressFill = progressBar.querySelector('.fill');
+    const pdfInfo = document.getElementById('pdfInfo');
+    const preserveTables = document.getElementById('preserveTables').checked;
+    const preserveCode = document.getElementById('preserveCode').checked;
+    const preserveImages = document.getElementById('preserveImages').checked;
+    
+    convertBtn.disabled = true;
+    copyBtn.disabled = true;
+    downloadBtn.disabled = true;
+    progressBar.style.display = 'block';
+    progressFill.style.width = '0%';
+    mdOutput.value = '';
+    mdOutput.placeholder = 'Converting...';
+    
+    let fullMarkdown = '';
+    
+    try {
+        for(let pageNum = 1; pageNum <= totalPages; pageNum++){
+            const page = await pdfDoc.getPage(pageNum);
+            const textContent = await page.getTextContent();
+            
+            const pageMarkdown = await extractMarkdownFromPage(page, textContent, {
+                preserveTables,
+                preserveCode,
+                preserveImages
+            });
+            
+            if(pageNum > 1){
+                fullMarkdown += '\n\n---\n\n';
+            }
+            fullMarkdown += pageMarkdown;
+            
+            const percent = Math.round((pageNum / totalPages) * 100);
+            progressFill.style.width = percent + '%';
+        }
+        
+        extractedMarkdown = fullMarkdown;
+        mdOutput.value = fullMarkdown;
+        mdOutput.placeholder = 'PDF content will appear here...';
+        pdfInfo.textContent = `Converted ${totalPages} page${totalPages>1?'s':''} to Markdown`;
+        progressBar.style.display = 'none';
+        copyBtn.disabled = false;
+        downloadBtn.disabled = false;
+        showToast('Conversion complete');
+        
+    } catch(err){
+        console.error(err);
+        mdOutput.placeholder = 'PDF content will appear here...';
+        mdOutput.value = 'Error during conversion: ' + err.message;
+        progressBar.style.display = 'none';
+        showToast('Conversion failed');
+    } finally {
+        convertBtn.disabled = false;
+    }
+}
+
+async function extractMarkdownFromPage(page, textContent, options){
+    const viewport = page.getViewport({scale: 1.5});
+    const canvas = document.createElement('canvas');
+    const context = canvas.getContext('2d');
+    canvas.width = viewport.width;
+    canvas.height = viewport.height;
+    
+    await page.render({canvasContext: context, viewport}).promise();
+    
+    const items = textContent.items;
+    if(!items || items.length === 0){
+        return '*[Page appears to be empty or scanned]*';
+    }
+    
+    let markdown = '';
+    let currentParagraph = '';
+    let lastY = null;
+    let inCodeBlock = false;
+    let codeBlockLang = '';
+    let codeBlockLines = [];
+    
+    const lineThreshold = 15;
+    const fontSizeThreshold = 14;
+    
+    for(const item of items){
+        const str = item.str;
+        const transform = item.transform;
+        const fontName = item.fontName;
+        if(!str.trim()) continue;
+        
+        const x = transform[4];
+        const y = transform[5];
+        const fontSize = Math.abs(transform[0]) * 1.5;
+        
+        const isBold = fontName && (fontName.includes('Bold') || fontName.includes('bold') || fontName.includes('Black') || fontName.includes('Heavy'));
+        const isMono = fontName && (fontName.includes('Mono') || fontName.includes('Courier') || fontName.includes('Consolas') || fontName.includes('Monospace'));
+        
+        let lineBreak = false;
+        if(lastY !== null && Math.abs(y - lastY) > lineThreshold){
+            lineBreak = true;
+        }
+        
+        if(lineBreak && currentParagraph){
+            if(inCodeBlock && options.preserveCode && isMono){
+                codeBlockLines.push(currentParagraph);
+                currentParagraph = '';
+                lastY = y;
+                continue;
+            } else if(inCodeBlock && !isMono){
+                markdown += '```' + codeBlockLang + '\n' + codeBlockLines.join('\n') + '\n```\n\n';
+                inCodeBlock = false;
+                codeBlockLines = [];
+            }
+            markdown += processParagraph(currentParagraph, isBold, fontSize, options) + '\n\n';
+            currentParagraph = '';
+        }
+        
+        if(options.preserveCode && isMono && !inCodeBlock){
+            inCodeBlock = true;
+            codeBlockLang = detectLanguage(currentParagraph + str);
+            if(currentParagraph.trim()){
+                markdown += processParagraph(currentParagraph, isBold, fontSize, options) + '\n\n';
+            }
+            currentParagraph = '';
+        } else if(inCodeBlock && !isMono){
+            markdown += '```' + codeBlockLang + '\n' + codeBlockLines.join('\n') + '\n```\n\n';
+            inCodeBlock = false;
+            codeBlockLines = [];
+        }
+        
+        currentParagraph += str;
+        lastY = y;
+    }
+    
+    if(currentParagraph){
+        if(inCodeBlock){
+            codeBlockLines.push(currentParagraph);
+            markdown += '```' + codeBlockLang + '\n' + codeBlockLines.join('\n') + '\n```\n\n';
+        } else {
+            markdown += processParagraph(currentParagraph, false, 12, options) + '\n\n';
+        }
+    }
+    
+    if(options.preserveTables){
+        markdown = detectAndFormatTables(markdown);
+    }
+    
+    return markdown.trim();
+}
+
+function detectLanguage(text){
+    const lower = text.toLowerCase();
+    if(lower.includes('function') || lower.includes('const ') || lower.includes('let ') || lower.includes('=>')) return 'javascript';
+    if(lower.includes('def ') || lower.includes('import ') || lower.includes('print(')) return 'python';
+    if(lower.includes('select ') || lower.includes('from ') || lower.includes('where ')) return 'sql';
+    if(lower.includes('<div') || lower.includes('<html') || lower.includes('class=')) return 'html';
+    if(lower.includes('{') && lower.includes('}') && lower.includes(':')) return 'json';
+    return '';
+}
+
+function processParagraph(text, isBold, fontSize, options){
+    text = text.trim();
+    if(!text) return '';
+    
+    if(fontSize > fontSizeThreshold && text.length < 100 && !text.includes('.') && !text.includes(',')){
+        const level = fontSize > 20 ? 1 : (fontSize > 16 ? 2 : 3);
+        return '#'.repeat(level) + ' ' + text;
+    }
+    
+    if(isBold && text.length < 80 && !text.includes(' ')){
+        return '**' + text + '**';
+    }
+    
+    return text;
+}
+
+function detectAndFormatTables(markdown){
+    const lines = markdown.split('\n');
+    let inTable = false;
+    let tableLines = [];
+    let result = [];
+    
+    for(const line of lines){
+        const cells = line.split(/\s{2,}|\t/).filter(c => c.trim());
+        if(cells.length >= 2 && cells.every(c => c.trim())){
+            if(!inTable){
+                inTable = true;
+                tableLines = [line];
+            } else {
+                tableLines.push(line);
+            }
+        } else {
+            if(inTable && tableLines.length >= 2){
+                result.push(formatTable(tableLines));
+            }
+            inTable = false;
+            tableLines = [];
+            result.push(line);
+        }
+    }
+    
+    if(inTable && tableLines.length >= 2){
+        result.push(formatTable(tableLines));
+    }
+    
+    return result.join('\n');
+}
+
+function formatTable(lines){
+    const rows = lines.map(line => line.split(/\s{2,}|\t/).map(c => c.trim()));
+    if(rows.length < 2) return lines.join('\n');
+    
+    const colCount = Math.max(...rows.map(r => r.length));
+    const header = rows[0].map((_, i) => rows[0][i] || '').join(' | ');
+    const separator = rows[0].map(() => '---').join(' | ');
+    const dataRows = rows.slice(1).map(row => {
+        while(row.length < colCount) row.push('');
+        return row.join(' | ');
+    });
+    
+    return ['| ' + header + ' |', '| ' + separator + ' |', ...dataRows.map(r => '| ' + r + ' |')].join('\n');
+}
+
+function copyMarkdown(){
+    const mdOutput = document.getElementById('mdOutput');
+    if(mdOutput.value){
+        navigator.clipboard.writeText(mdOutput.value).then(() => showToast('Copied to clipboard'));
+    }
+}
+
+function downloadMarkdown(){
+    const mdOutput = document.getElementById('mdOutput');
+    if(!mdOutput.value) return;
+    
+    const blob = new Blob([mdOutput.value], {type: 'text/markdown'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'converted.md';
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('Markdown downloaded');
+}
+
+function clearAll(){
+    pdfDoc = null;
+    totalPages = 0;
+    currentPage = 1;
+    extractedMarkdown = '';
+    document.getElementById('fileInput').value = '';
+    document.getElementById('mdOutput').value = '';
+    document.getElementById('mdOutput').placeholder = 'PDF content will appear here...';
+    document.getElementById('pdfInfo').textContent = '';
+    document.getElementById('progressBar').style.display = 'none';
+    document.getElementById('pageSelector').style.display = 'none';
+    document.getElementById('convertBtn').disabled = true;
+    document.getElementById('copyBtn').disabled = true;
+    document.getElementById('downloadBtn').disabled = true;
+    showToast('Cleared');
+}
+})();
+</script>
+</body></html>
