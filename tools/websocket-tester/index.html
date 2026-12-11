@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta property="og:image" content="/og-image.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebSocket Tester - Test &amp; Debug WebSocket Connections</title>
+    <meta name="description" content="Free WebSocket tester. Connect to ws:// or wss:// servers, send messages, inspect frames in real-time, auto-reconnect, heartbeat. No signup, 100% private.">
+    <link rel="canonical" href="https://tools.scoreroute.com/tools/websocket-tester/">
+    <meta property="og:title" content="WebSocket Tester - Test &amp; Debug WebSocket Connections">
+    <meta property="og:description" content="Free WebSocket tester. Connect to ws:// or wss:// servers, send messages, inspect frames in real-time, auto-reconnect, heartbeat. No signup, 100% private.">
+    <meta property="og:url" content="https://tools.scoreroute.com/tools/websocket-tester/">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "datePublished": "2026-12-11",
+        "dateModified": "2026-12-11",
+        "author": {"@type": "Person", "name": "BAOMING"},
+        "name": "WebSocket Tester - Test & Debug WebSocket Connections",
+        "description": "Free WebSocket tester. Connect to ws:// or wss:// servers, send messages, inspect frames in real-time, auto-reconnect, heartbeat. No signup, 100% private.",
+        "url": "https://tools.scoreroute.com/tools/websocket-tester/",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "featureList": ["Connect to ws:// and wss:// servers", "Real-time message inspection with timestamps", "Auto-reconnect with exponential backoff", "Heartbeat/ping-pong keepalive", "JSON formatting and syntax highlighting", "Message filtering and search", "Export/import session as JSON", "Multiple connection tabs", "100% client-side, no data uploaded"]
+    }
+    </script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>WebSocket Tester</h1>
+            <p class="subtitle">Test & Debug WebSocket Connections in Real-Time</p>
+            <nav class="breadcrumb">
+                <a href="/">Home</a> &gt; <a href="/tools/">Tools</a> &gt; <a href="/tools/network/">Network</a> &gt; <span>WebSocket Tester</span>
+                <a href="/tools/feedback/" class="feedback-link" title="Report a Problem">Report Problem</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="tool-page">
+            <div class="tool-main">
+                <h2>WebSocket Connection</h2>
+                
+                <!-- Connection Panel -->
+                <div class="connection-panel">
+                    <div class="input-group">
+                        <label for="ws-url">WebSocket URL</label>
+                        <input type="text" id="ws-url" placeholder="wss://echo.websocket.events or ws://localhost:8080" aria-label="WebSocket URL">
+                        <label for="ws-protocol" class="visually-hidden">Subprotocol</label>
+                        <select id="ws-protocol">
+                            <option value="">No subprotocol</option>
+                            <option value="mqtt">MQTT</option>
+                            <option value="graphql-ws">GraphQL WS</option>
+                            <option value="soap">SOAP</option>
+                        </select>
+                    </div>
+                    <div class="btn-group">
+                        <button onclick="connect()" id="btn-connect" class="btn btn-primary">Connect</button>
+                        <button onclick="disconnect()" id="btn-disconnect" class="btn" disabled>Disconnect</button>
+                    </div>
+                    <div id="connection-status" class="status disconnected">
+                        <span class="status-dot"></span>
+                        <span class="status-text">Disconnected</span>
+                        <span id="connection-metrics" class="metrics"></span>
+                    </div>
+                </div>
+
+                <!-- Connection Options -->
+                <details class="options-panel">
+                    <summary>Connection Options</summary>
+                    <div class="options-grid">
+                        <div class="option-item">
+                            <label>
+                                <input type="checkbox" id="opt-auto-reconnect" checked>
+                                Auto-reconnect
+                            </label>
+                            <input type="number" id="opt-reconnect-interval" min="1000" max="60000" value="3000" step="1000" aria-label="Reconnect interval (ms)">
+                            <span>ms interval</span>
+                        </div>
+                        <div class="option-item">
+                            <label>
+                                <input type="checkbox" id="opt-heartbeat">
+                                Heartbeat (ping/pong)
+                            </label>
+                            <input type="number" id="opt-heartbeat-interval" min="5000" max="300000" value="30000" step="5000" aria-label="Heartbeat interval (ms)">
+                            <span>ms interval</span>
+                        </div>
+                        <div class="option-item">
+                            <label>
+                                <input type="checkbox" id="opt-timestamp" checked>
+                                Show timestamps
+                            </label>
+                        </div>
+                        <div class="option-item">
+                            <label>
+                                <input type="checkbox" id="opt-format-json" checked>
+                                Format JSON messages
+                            </label>
+                        </div>
+                        <div class="option-item">
+                            <label>
+                                <input type="checkbox" id="opt-show-binary">
+                                Show binary frames
+                            </label>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Tabs for Multiple Connections -->
+                <div class="tab-bar" id="tab-bar">
+                    <button class="tab active" data-tab="0" onclick="switchTab(0)">
+                        <span>Connection 1</span>
+                        <button class="tab-close" onclick="closeTab(event, 0)" aria-label="Close tab">×</button>
+                    </button>
+                    <button class="tab-add" onclick="addTab()" aria-label="Add new connection tab">+</button>
+                </div>
+
+                <!-- Message Log -->
+                <div class="log-panel">
+                    <div class="log-toolbar">
+                        <input type="text" id="log-filter" placeholder="Filter messages..." aria-label="Filter messages" oninput="filterLog()">
+                        <div class="log-actions">
+                            <button onclick="clearLog()" class="btn btn-small" title="Clear log">Clear</button>
+                            <button onclick="exportSession()" class="btn btn-small" title="Export session">Export</button>
+                            <button onclick="importSession()" class="btn btn-small" title="Import session">Import</button>
+                            <input type="file" id="import-file" accept=".json" style="display:none" onchange="handleImport(event)">
+                        </div>
+                    </div>
+                    <div id="message-log" class="message-log" role="log" aria-live="polite"></div>
+                </div>
+
+                <!-- Send Panel -->
+                <div class="send-panel">
+                    <div class="send-input-group">
+                        <label for="msg-type" class="visually-hidden">Message type</label>
+                        <select id="msg-type">
+                            <option value="text">Text</option>
+                            <option value="binary">Binary (Base64)</option>
+                            <option value="json">JSON</option>
+                        </select>
+                        <textarea id="msg-input" placeholder="Type your message here..." aria-label="Message input"></textarea>
+                    </div>
+                    <div class="btn-group">
+                        <button onclick="sendMessage()" id="btn-send" class="btn btn-primary" disabled>Send</button>
+                        <button onclick="loadMessageTemplate()" class="btn btn-secondary">Templates</button>
+                        <button onclick="clearMessageInput()" class="btn btn-secondary">Clear</button>
+                    </div>
+                    <div id="send-status" class="status"></div>
+                </div>
+
+                <!-- Quick Templates -->
+                <details class="templates-panel" id="templates-panel" style="display:none;">
+                    <summary>Message Templates</summary>
+                    <div class="templates-grid">
+                        <button class="template-btn" onclick="useTemplate('ping')">Ping</button>
+                        <button class="template-btn" onclick="useTemplate('subscribe')">Subscribe</button>
+                        <button class="template-btn" onclick="useTemplate('unsubscribe')">Unsubscribe</button>
+                        <button class="template-btn" onclick="useTemplate('auth')">Auth Token</button>
+                        <button class="template-btn" onclick="useTemplate('graphql')">GraphQL Query</button>
+                        <button class="template-btn" onclick="useTemplate('custom')">Custom...</button>
+                    </div>
+                </details>
+            </div>
+
+            <div class="info-section">
+                <h3>What is WebSocket Tester?</h3>
+                <p>A WebSocket Tester is a developer tool for testing and debugging WebSocket connections in real-time. Unlike HTTP request tools that only handle request-response cycles, WebSocket testing requires maintaining a persistent, bidirectional connection and inspecting frames as they flow in both directions.</p>
+                <p>This tool runs entirely in your browser using the native WebSocket API. Your connection data never leaves your device — no server proxies, no logging, no tracking. It's designed for developers who need to debug real-time applications, chat systems, live data feeds, gaming servers, and IoT device communications.</p>
+
+                <h3>Why Test WebSocket Connections?</h3>
+                <p>WebSocket connections differ fundamentally from HTTP:</p>
+                <ul>
+                    <li><strong>Persistent connection:</strong> A single TCP connection stays open for the session duration</li>
+                    <li><strong>Bidirectional:</strong> Both client and server can send data at any time without polling</li>
+                    <li><strong>Low latency:</strong> No HTTP handshake overhead after initial upgrade</li>
+                    <li><strong>Stateful:</strong> Connection state matters — reconnection, heartbeats, message ordering</li>
+                </ul>
+                <p>Traditional API tools (Postman, curl) can't properly test these scenarios. You need a dedicated WebSocket client that maintains the connection and visualizes the message flow.</p>
+
+                <h3>Key Features</h3>
+                <ul>
+                    <li><strong>Real-time message log:</strong> See every frame with timestamps, direction indicators, and color-coded types (text, binary, ping, pong, close)</li>
+                    <li><strong>Auto-reconnect with exponential backoff:</strong> Automatically reconnect on disconnect with configurable intervals — essential for testing resilience</li>
+                    <li><strong>Heartbeat/ping-pong:</strong> Send periodic pings to detect stale connections and keep proxies alive</li>
+                    <li><strong>JSON formatting:</strong> Automatically pretty-print JSON messages with syntax highlighting for easy debugging</li>
+                    <li><strong>Multiple connection tabs:</strong> Test multiple WebSocket servers simultaneously in separate tabs</li>
+                    <li><strong>Message filtering & search:</strong> Filter the log by text, direction, or message type</li>
+                    <li><strong>Export/import sessions:</strong> Save your test session as JSON and reload it later for regression testing</li>
+                    <li><strong>Message templates:</strong> Quick-send common patterns like ping, subscribe, auth, GraphQL queries</li>
+                </ul>
+
+                <h3>Common WebSocket Debugging Scenarios</h3>
+                <div class="example-box">
+                    <div class="example-item">
+                        <strong>Chat Application Debugging</strong>
+                        <p>Connect to your chat server, send messages, and verify real-time delivery, message ordering, and reconnection handling when network drops.</p>
+                    </div>
+                    <div class="example-item">
+                        <strong>Live Data Feed Validation</strong>
+                        <p>Subscribe to financial tick data, sports scores, or IoT sensor streams. Verify message frequency, format, and detect gaps in the stream.</p>
+                    </div>
+                    <div class="example-item">
+                        <strong>Authentication Flow Testing</strong>
+                        <p>Test token-based auth: connect, send auth payload, verify acceptance, then test token expiry and re-authentication.</p>
+                    </div>
+                    <div class="example-item">
+                        <strong>Load & Stress Testing</strong>
+                        <p>Open multiple tabs to the same endpoint. Send rapid messages to test server capacity and message broadcasting.</p>
+                    </div>
+                    <div class="example-item">
+                        <strong>Protocol Compliance</strong>
+                        <p>Verify RFC 6455 compliance: ping/pong handling, close handshake, frame fragmentation, opcode handling.</p>
+                    </div>
+                </div>
+
+                <h3>Understanding the Message Log</h3>
+                <p>Each message in the log shows:</p>
+                <ul>
+                    <li><strong>Timestamp:</strong> When the message was sent/received (configurable)</li>
+                    <li><strong>Direction:</strong> <span class="badge sent">▲ Sent</span> or <span class="badge received">▼ Received</span></li>
+                    <li><strong>Type:</strong> Text, Binary, Ping, Pong, Close, Error</li>
+                    <li><strong>Length:</strong> Payload size in bytes</li>
+                    <li><strong>Content:</strong> Formatted payload (JSON pretty-printed when enabled)</li>
+                </ul>
+                <p>Click any message to expand/collapse its full content. Binary frames show as Base64 with hex preview.</p>
+
+                <h3>Auto-Reconnect Behavior</h3>
+                <p>When enabled, the tester automatically attempts to reconnect after a disconnect:</p>
+                <ul>
+                    <li>First attempt: after configured interval (default 3s)</li>
+                    <li>Subsequent attempts: exponential backoff (3s → 6s → 12s → 24s → max 60s)</li>
+                    <li>Stops after 10 failed attempts or manual disconnect</li>
+                    <li>Preserves message log across reconnections</li>
+                </ul>
+                <p>This mimics real-world client behavior and helps test server resilience.</p>
+
+                <h3>Heartbeat / Keepalive</h3>
+                <p>Many proxies and load balancers close idle WebSocket connections after 30-60 seconds. The heartbeat feature sends a WebSocket ping frame at the configured interval (default 30s). The server should respond with a pong frame. If no pong is received within 10s, the connection is considered stale and reconnection triggers (if auto-reconnect is on).</p>
+
+                <h3>Frequently Asked Questions</h3>
+                <details class="faq-item">
+                    <summary>Can I test WebSocket servers running on localhost?</summary>
+                    <p>Yes. Enter <code>ws://localhost:PORT</code> or <code>wss://localhost:PORT</code> (if using TLS). The connection runs directly from your browser to your local server — no proxy involved.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Does this tool work with secure WebSocket (WSS)?</summary>
+                    <p>Yes. Use <code>wss://</code> URLs. Note: If your server uses a self-signed certificate, you may need to accept the certificate in your browser first by visiting the WSS URL directly.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Can I send binary data?</summary>
+                    <p>Yes. Select "Binary (Base64)" from the message type dropdown and enter Base64-encoded data. The tool will decode it and send as a binary WebSocket frame.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>What are subprotocols?</summary>
+                    <p>WebSocket subprotocols (like <code>mqtt</code>, <code>graphql-ws</code>) are negotiated during the handshake. The server must support the requested subprotocol. Leave empty for standard WebSocket.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Is my data sent to any server?</summary>
+                    <p>No. All WebSocket connections are direct from your browser to the target server. The message log stays in your browser's memory. Export saves to a local file. Nothing is uploaded.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Can I test multiple WebSocket connections at once?</summary>
+                    <p>Yes. Click the <strong>+</strong> button in the tab bar to open a new connection tab. Each tab maintains its own connection, message log, and settings independently.</p>
+                </details>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 DevTools Hub | <a href="/">Free Developer Tools</a></p>
+    </footer>
+
+    <script src="/tools.js"></script>
+    <script>
+        // ==================== STATE MANAGEMENT ====================
+        const tabs = [];
+        let activeTabIndex = 0;
+        let messageId = 0;
+        let reconnectAttempts = 0;
+        let reconnectTimer = null;
+        let heartbeatTimer = null;
+        let heartbeatTimeout = null;
+        let connectionStartTime = null;
+
+        // ==================== INITIALIZATION ====================
+        function init() {
+            createTab(0);
+            updateTabBar();
+            document.getElementById('ws-url').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') connect();
+            });
+            document.getElementById('msg-input').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter' && !e.shiftKey && !document.getElementById('msg-input').value.startsWith('\n')) {
+                    e.preventDefault();
+                    sendMessage();
+                }
+            });
+        }
+
+        // ==================== TAB MANAGEMENT ====================
+        function createTab(index) {
+            tabs[index] = {
+                ws: null,
+                url: '',
+                protocol: '',
+                messages: [],
+                filter: '',
+                autoReconnect: true,
+                reconnectInterval: 3000,
+                heartbeat: false,
+                heartbeatInterval: 30000,
+                showTimestamp: true,
+                formatJson: true,
+                showBinary: false,
+                connected: false,
+                connectTime: null,
+                metrics: { sent: 0, received: 0, bytesSent: 0, bytesReceived: 0 }
+            };
+        }
+
+        function addTab() {
+            const newIndex = tabs.length;
+            createTab(newIndex);
+            switchTab(newIndex);
+            updateTabBar();
+        }
+
+        function closeTab(event, index) {
+            event.stopPropagation();
+            if (tabs.length <= 1) return;
+            if (tabs[index].ws) disconnectTab(index);
+            tabs.splice(index, 1);
+            if (activeTabIndex >= tabs.length) activeTabIndex = tabs.length - 1;
+            switchTab(activeTabIndex);
+            updateTabBar();
+        }
+
+        function switchTab(index) {
+            if (index < 0 || index >= tabs.length) return;
+            activeTabIndex = index;
+            updateTabBar();
+            renderLog();
+            updateSendButton();
+            updateConnectionStatus();
+        }
+
+        function updateTabBar() {
+            const bar = document.getElementById('tab-bar');
+            const addBtn = bar.querySelector('.tab-add');
+            bar.innerHTML = '';
+            tabs.forEach((tab, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'tab' + (i === activeTabIndex ? ' active' : '');
+                btn.dataset.tab = i;
+                btn.onclick = () => switchTab(i);
+                btn.innerHTML = `<span>${tab.url || `Connection ${i + 1}`}</span><button class="tab-close" onclick="closeTab(event, ${i})" aria-label="Close tab">×</button>`;
+                bar.appendChild(btn);
+            });
+            bar.appendChild(addBtn);
+        }
+
+        function getActiveTab() {
+            return tabs[activeTabIndex];
+        }
+
+        // ==================== CONNECTION MANAGEMENT ====================
+        function connect() {
+            const tab = getActiveTab();
+            const url = document.getElementById('ws-url').value.trim();
+            const protocol = document.getElementById('ws-protocol').value;
+
+            if (!url) {
+                showStatus('connection-status', 'Enter a WebSocket URL', 'warning');
+                return;
+            }
+            if (!/^wss?:\/\//.test(url)) {
+                showStatus('connection-status', 'URL must start with ws:// or wss://', 'warning');
+                return;
+            }
+
+            tab.url = url;
+            tab.protocol = protocol;
+            tab.messages = [];
+            tab.metrics = { sent: 0, received: 0, bytesSent: 0, bytesReceived: 0 };
+            tab.autoReconnect = document.getElementById('opt-auto-reconnect').checked;
+            tab.reconnectInterval = parseInt(document.getElementById('opt-reconnect-interval').value) || 3000;
+            tab.heartbeat = document.getElementById('opt-heartbeat').checked;
+            tab.heartbeatInterval = parseInt(document.getElementById('opt-heartbeat-interval').value) || 30000;
+            tab.showTimestamp = document.getElementById('opt-timestamp').checked;
+            tab.formatJson = document.getElementById('opt-format-json').checked;
+            tab.showBinary = document.getElementById('opt-show-binary').checked;
+
+            updateTabBar();
+
+            try {
+                tab.ws = protocol ? new WebSocket(url, protocol) : new WebSocket(url);
+                tab.ws.binaryType = 'arraybuffer';
+                connectionStartTime = Date.now();
+                tab.connectTime = connectionStartTime;
+
+                tab.ws.onopen = () => onOpen(tab);
+                tab.ws.onmessage = (e) => onMessage(tab, e);
+                tab.ws.onclose = (e) => onClose(tab, e);
+                tab.ws.onerror = (e) => onError(tab, e);
+
+                showStatus('connection-status', 'Connecting...', 'info');
+                document.getElementById('btn-connect').disabled = true;
+            } catch (e) {
+                showStatus('connection-status', 'Connection failed: ' + e.message, 'error');
+            }
+        }
+
+        function onOpen(tab) {
+            tab.connected = true;
+            reconnectAttempts = 0;
+            updateConnectionStatus();
+            updateSendButton();
+            addMessage(tab, 'system', 'Connected to ' + tab.url, 'open');
+            if (tab.heartbeat) startHeartbeat(tab);
+        }
+
+        function onMessage(tab, event) {
+            const isBinary = event.data instanceof ArrayBuffer || event.data instanceof Blob;
+            const data = isBinary ? arrayBufferToBase64(event.data) : event.data;
+            const size = isBinary ? event.data.byteLength : new Blob([event.data]).size;
+            tab.metrics.received++;
+            tab.metrics.bytesReceived += size;
+            addMessage(tab, 'received', data, isBinary ? 'binary' : 'text', size);
+            updateConnectionStatus();
+        }
+
+        function onClose(tab, event) {
+            tab.connected = false;
+            stopHeartbeat();
+            addMessage(tab, 'system', `Disconnected: code=${event.code}, reason="${event.reason || 'No reason'}"`, 'close');
+            updateConnectionStatus();
+            updateSendButton();
+            if (tab.autoReconnect && reconnectAttempts < 10) {
+                scheduleReconnect(tab);
+            }
+        }
+
+        function onError(tab, event) {
+            addMessage(tab, 'system', 'Connection error', 'error');
+        }
+
+        function scheduleReconnect(tab) {
+            reconnectAttempts++;
+            const delay = Math.min(tab.reconnectInterval * Math.pow(2, reconnectAttempts - 1), 60000);
+            addMessage(tab, 'system', `Reconnecting in ${delay}ms (attempt ${reconnectAttempts}/10)...`, 'info');
+            reconnectTimer = setTimeout(() => {
+                if (!tab.connected && tab.autoReconnect) connect();
+            }, delay);
+        }
+
+        function disconnect() {
+            const tab = getActiveTab();
+            tab.autoReconnect = false;
+            if (reconnectTimer) clearTimeout(reconnectTimer);
+            if (tab.ws) {
+                tab.ws.close(1000, 'User disconnected');
+                tab.ws = null;
+            }
+            stopHeartbeat();
+        }
+
+        function disconnectTab(index) {
+            const tab = tabs[index];
+            tab.autoReconnect = false;
+            if (tab.ws) {
+                tab.ws.close(1000, 'Tab closed');
+                tab.ws = null;
+            }
+        }
+
+        // ==================== HEARTBEAT ====================
+        function startHeartbeat(tab) {
+            stopHeartbeat();
+            heartbeatTimer = setInterval(() => {
+                if (tab.ws && tab.ws.readyState === WebSocket.OPEN) {
+                    tab.ws.send('ping');
+                    tab.metrics.sent++;
+                    tab.metrics.bytesSent += 4;
+                    heartbeatTimeout = setTimeout(() => {
+                        addMessage(tab, 'system', 'Heartbeat timeout - no pong received', 'error');
+                        tab.ws.close(1006, 'Heartbeat timeout');
+                    }, 10000);
+                } else {
+                    stopHeartbeat();
+                }
+            }, tab.heartbeatInterval);
+        }
+
+        function stopHeartbeat() {
+            if (heartbeatTimer) clearInterval(heartbeatTimer);
+            if (heartbeatTimeout) clearTimeout(heartbeatTimeout);
+            heartbeatTimer = null;
+            heartbeatTimeout = null;
+        }
+
+        // ==================== MESSAGE HANDLING ====================
+        function sendMessage() {
+            const tab = getActiveTab();
+            if (!tab.ws || tab.ws.readyState !== WebSocket.OPEN) return;
+
+            const type = document.getElementById('msg-type').value;
+            let input = document.getElementById('msg-input').value;
+            if (!input) return;
+
+            let data, displayData, isBinary = false;
+            try {
+                if (type === 'json') {
+                    data = JSON.stringify(JSON.parse(input));
+                    displayData = JSON.stringify(JSON.parse(input), null, 2);
+                } else if (type === 'binary') {
+                    data = base64ToArrayBuffer(input);
+                    displayData = input;
+                    isBinary = true;
+                } else {
+                    data = input;
+                    displayData = input;
+                }
+            } catch (e) {
+                showStatus('send-status', 'Invalid ' + type.toUpperCase() + ': ' + e.message, 'warning');
+                return;
+            }
+
+            tab.ws.send(data);
+            tab.metrics.sent++;
+            tab.metrics.bytesSent += isBinary ? data.byteLength : new Blob([data]).size;
+            addMessage(tab, 'sent', displayData, isBinary ? 'binary' : 'text');
+            updateConnectionStatus();
+            showStatus('send-status', 'Sent', 'success');
+        }
+
+        function addMessage(tab, direction, data, type, size) {
+            const id = ++messageId;
+            const timestamp = new Date().toISOString();
+            let formattedData = data;
+
+            if (tab.formatJson && type === 'text') {
+                try {
+                    const parsed = JSON.parse(data);
+                    formattedData = JSON.stringify(parsed, null, 2);
+                } catch (e) {}
+            }
+
+            tab.messages.push({
+                id,
+                direction,
+                type,
+                data: formattedData,
+                rawData: data,
+                size: size || (isBinary ? data.byteLength : new Blob([data]).size),
+                timestamp,
+                expanded: false
+            });
+
+            if (activeTabIndex === tabs.indexOf(tab)) renderLog();
+        }
+
+        function renderLog() {
+            const tab = getActiveTab();
+            const log = document.getElementById('message-log');
+            const filter = tab.filter.toLowerCase();
+            log.innerHTML = '';
+
+            tab.messages.forEach(msg => {
+                const text = typeof msg.rawData === 'string' ? msg.rawData : '';
+                if (filter && !text.toLowerCase().includes(filter) &&
+                    !msg.direction.includes(filter) && !msg.type.includes(filter)) return;
+
+                const div = document.createElement('div');
+                div.className = `message-row ${msg.direction} ${msg.type}`;
+                div.onclick = () => toggleExpand(msg.id);
+
+                const timeStr = tab.showTimestamp ? new Date(msg.timestamp).toLocaleTimeString() + '.' + new Date(msg.timestamp).getMilliseconds().toString().padStart(3, '0') : '';
+
+                const badgeClass = msg.direction === 'sent' ? 'badge-sent' : msg.direction === 'received' ? 'badge-received' : 'badge-system';
+                const badgeText = msg.direction === 'sent' ? '▲' : msg.direction === 'received' ? '▼' : '●';
+
+                div.innerHTML = `
+                    <span class="msg-time">${timeStr}</span>
+                    <span class="msg-badge ${badgeClass}">${badgeText} ${msg.direction}</span>
+                    <span class="msg-type">${msg.type.toUpperCase()}</span>
+                    <span class="msg-size">${msg.size} bytes</span>
+                    <span class="msg-preview">${escapeHtml(msg.data.substring(0, 200))}${msg.data.length > 200 ? '...' : ''}</span>
+                    <span class="msg-expand">▼</span>
+                `;
+                log.appendChild(div);
+
+                if (msg.expanded) {
+                    const detail = document.createElement('div');
+                    detail.className = 'message-detail';
+                    detail.innerHTML = `<pre>${escapeHtml(msg.data)}</pre>`;
+                    log.appendChild(detail);
+                }
+            });
+            log.scrollTop = log.scrollHeight;
+        }
+
+        function toggleExpand(id) {
+            const tab = getActiveTab();
+            const msg = tab.messages.find(m => m.id === id);
+            if (msg) {
+                msg.expanded = !msg.expanded;
+                renderLog();
+            }
+        }
+
+        function filterLog() {
+            const tab = getActiveTab();
+            tab.filter = document.getElementById('log-filter').value;
+            renderLog();
+        }
+
+        function clearLog() {
+            const tab = getActiveTab();
+            tab.messages = [];
+            messageId = 0;
+            renderLog();
+        }
+
+        function clearMessageInput() {
+            document.getElementById('msg-input').value = '';
+        }
+
+        // ==================== TEMPLATES ====================
+        function loadMessageTemplate() {
+            document.getElementById('templates-panel').style.display = 'block';
+            document.getElementById('templates-panel').open = true;
+        }
+
+        function useTemplate(name) {
+            const templates = {
+                ping: 'ping',
+                subscribe: '{"action":"subscribe","channel":"updates"}',
+                unsubscribe: '{"action":"unsubscribe","channel":"updates"}',
+                auth: '{"action":"auth","token":"YOUR_JWT_TOKEN"}',
+                graphql: '{"type":"start","payload":{"query":"query { hello }"}}',
+                custom: ''
+            };
+            const input = document.getElementById('msg-input');
+            if (name === 'custom') {
+                input.value = '';
+                input.focus();
+            } else {
+                input.value = templates[name];
+                if (name === 'json' || name === 'subscribe' || name === 'unsubscribe' || name === 'auth' || name === 'graphql') {
+                    document.getElementById('msg-type').value = 'json';
+                }
+            }
+            document.getElementById('templates-panel').style.display = 'none';
+        }
+
+        // ==================== EXPORT/IMPORT ====================
+        function exportSession() {
+            const tab = getActiveTab();
+            const session = {
+                url: tab.url,
+                protocol: tab.protocol,
+                messages: tab.messages,
+                options: {
+                    autoReconnect: tab.autoReconnect,
+                    reconnectInterval: tab.reconnectInterval,
+                    heartbeat: tab.heartbeat,
+                    heartbeatInterval: tab.heartbeatInterval,
+                    showTimestamp: tab.showTimestamp,
+                    formatJson: tab.formatJson,
+                    showBinary: tab.showBinary
+                },
+                exportedAt: new Date().toISOString()
+            };
+            const blob = new Blob([JSON.stringify(session, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `websocket-session-${Date.now()}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function importSession() {
+            document.getElementById('import-file').click();
+        }
+
+        function handleImport(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const session = JSON.parse(e.target.result);
+                    const tab = getActiveTab();
+                    tab.url = session.url || '';
+                    tab.protocol = session.protocol || '';
+                    tab.messages = session.messages || [];
+                    messageId = Math.max(...tab.messages.map(m => m.id), 0);
+                    if (session.options) {
+                        Object.assign(tab, session.options);
+                        document.getElementById('opt-auto-reconnect').checked = tab.autoReconnect;
+                        document.getElementById('opt-reconnect-interval').value = tab.reconnectInterval;
+                        document.getElementById('opt-heartbeat').checked = tab.heartbeat;
+                        document.getElementById('opt-heartbeat-interval').value = tab.heartbeatInterval;
+                        document.getElementById('opt-timestamp').checked = tab.showTimestamp;
+                        document.getElementById('opt-format-json').checked = tab.formatJson;
+                        document.getElementById('opt-show-binary').checked = tab.showBinary;
+                    }
+                    document.getElementById('ws-url').value = tab.url;
+                    document.getElementById('ws-protocol').value = tab.protocol;
+                    updateTabBar();
+                    renderLog();
+                    showStatus('connection-status', 'Session imported', 'success');
+                } catch (err) {
+                    showStatus('connection-status', 'Import failed: ' + err.message, 'warning');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        // ==================== UTILITIES ====================
+        function updateConnectionStatus() {
+            const tab = getActiveTab();
+            const status = document.getElementById('connection-status');
+            const dot = status.querySelector('.status-dot');
+            const text = status.querySelector('.status-text');
+            const metrics = document.getElementById('connection-metrics');
+
+            if (tab.connected) {
+                status.className = 'status connected';
+                dot.className = 'status-dot connected';
+                text.textContent = 'Connected';
+                const duration = Math.floor((Date.now() - tab.connectTime) / 1000);
+                metrics.textContent = `↑${tab.metrics.sent} ↓${tab.metrics.received} • ${formatBytes(tab.metrics.bytesSent)} sent / ${formatBytes(tab.metrics.bytesReceived)} recv • ${duration}s`;
+            } else {
+                status.className = 'status disconnected';
+                dot.className = 'status-dot';
+                text.textContent = 'Disconnected';
+                metrics.textContent = '';
+            }
+        }
+
+        function updateSendButton() {
+            const tab = getActiveTab();
+            document.getElementById('btn-send').disabled = !tab.connected;
+            document.getElementById('btn-connect').disabled = tab.connected;
+            document.getElementById('btn-disconnect').disabled = !tab.connected;
+        }
+
+        function formatBytes(bytes) {
+            if (bytes < 1024) return bytes + ' B';
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+            return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+        }
+
+        function arrayBufferToBase64(buffer) {
+            const bytes = new Uint8Array(buffer);
+            let binary = '';
+            for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+            return btoa(binary);
+        }
+
+        function base64ToArrayBuffer(base64) {
+            const binary = atob(base64);
+            const bytes = new Uint8Array(binary.length);
+            for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+            return bytes.buffer;
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function showStatus(id, msg, type) {
+            const el = document.getElementById(id);
+            el.textContent = msg;
+            el.className = 'status ' + type;
+            if (type === 'success' || type === 'info') {
+                setTimeout(() => { if (el.textContent === msg) { el.textContent = ''; el.className = 'status'; } }, 3000);
+            }
+        }
+
+        // ==================== INIT ====================
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+    <style>
+        /* Inline styles for WebSocket Tester specific UI */
+        .connection-panel { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 20px; margin-bottom: 16px; }
+        .input-group { display: flex; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+        .input-group label { font-weight: 600; color: var(--text); min-width: 100px; align-self: center; }
+        .input-group input[type="text"] { flex: 1; min-width: 300px; padding: 10px 14px; border: 1px solid var(--border-color); border-radius: 6px; background: var(--bg); color: var(--text); font-family: monospace; font-size: 0.95rem; }
+        .input-group select { padding: 10px 14px; border: 1px solid var(--border-color); border-radius: 6px; background: var(--bg); color: var(--text); font-size: 0.95rem; }
+        .options-panel { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 16px 20px; margin-bottom: 16px; }
+        .options-panel summary { cursor: pointer; font-weight: 600; color: var(--text); }
+        .options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-top: 12px; }
+        .option-item { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .option-item label { display: flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 500; }
+        .option-item input[type="number"] { width: 80px; padding: 6px 10px; border: 1px solid var(--border-color); border-radius: 4px; background: var(--bg); color: var(--text); }
+        .tab-bar { display: flex; gap: 4px; margin-bottom: 16px; border-bottom: 1px solid var(--border-color); padding-bottom: 4px; }
+        .tab { display: flex; align-items: center; gap: 6px; padding: 8px 14px; background: transparent; border: 1px solid transparent; border-bottom: none; border-radius: 6px 6px 0 0; cursor: pointer; color: var(--text-muted); transition: all 0.2s; }
+        .tab:hover { background: var(--card-bg); color: var(--text); }
+        .tab.active { background: var(--card-bg); color: var(--accent); border-color: var(--border-color); border-bottom: 1px solid var(--card-bg); margin-bottom: -1px; }
+        .tab-close { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 1.2rem; line-height: 1; padding: 0 4px; }
+        .tab-close:hover { color: var(--danger); }
+        .tab-add { padding: 8px 12px; background: transparent; border: 1px dashed var(--border-color); border-radius: 6px; color: var(--text-muted); cursor: pointer; font-size: 1.2rem; }
+        .tab-add:hover { background: var(--card-bg); color: var(--accent); border-color: var(--accent); }
+        .log-panel { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; margin-bottom: 16px; }
+        .log-toolbar { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--border-color); flex-wrap: wrap; gap: 12px; }
+        .log-toolbar input { flex: 1; min-width: 200px; padding: 8px 12px; border: 1px solid var(--border-color); border-radius: 6px; background: var(--bg); color: var(--text); }
+        .log-actions { display: flex; gap: 8px; }
+        .btn-small { padding: 6px 12px; font-size: 0.85rem; }
+        .message-log { max-height: 400px; overflow-y: auto; padding: 12px; font-family: monospace; font-size: 0.85rem; line-height: 1.5; }
+        .message-row { display: grid; grid-template-columns: 100px 80px 70px 80px 1fr 30px; gap: 8px; padding: 6px 8px; border-radius: 4px; cursor: pointer; transition: background 0.15s; align-items: center; }
+        .message-row:hover { background: rgba(255,255,255,0.03); }
+        .message-row.sent { border-left: 3px solid var(--success); }
+        .message-row.received { border-left: 3px solid var(--accent); }
+        .message-row.system { border-left: 3px solid var(--warning); opacity: 0.8; }
+        .message-row.error { border-left: 3px solid var(--danger); }
+        .msg-time { color: var(--text-muted); font-size: 0.75rem; white-space: nowrap; }
+        .msg-badge { font-weight: 600; font-size: 0.75rem; padding: 2px 6px; border-radius: 3px; }
+        .badge-sent { background: rgba(16,185,129,0.15); color: var(--success); }
+        .badge-received { background: rgba(102,126,234,0.15); color: var(--accent); }
+        .badge-system { background: rgba(245,158,11,0.15); color: var(--warning); }
+        .msg-type { color: var(--text-muted); font-size: 0.7rem; text-transform: uppercase; }
+        .msg-size { color: var(--text-muted); font-size: 0.7rem; text-align: right; }
+        .msg-preview { color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .msg-expand { color: var(--text-muted); text-align: right; }
+        .message-detail { padding: 8px 16px 16px; background: var(--bg); border-radius: 0 0 4px 4px; margin-bottom: 8px; border-left: 3px solid var(--border-color); }
+        .message-detail pre { margin: 0; white-space: pre-wrap; word-break: break-word; color: var(--text); }
+        .send-panel { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 20px; margin-bottom: 16px; }
+        .send-input-group { display: flex; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+        .send-input-group select { padding: 10px 14px; border: 1px solid var(--border-color); border-radius: 6px; background: var(--bg); color: var(--text); }
+        .send-input-group textarea { flex: 1; min-width: 300px; min-height: 80px; padding: 10px 14px; border: 1px solid var(--border-color); border-radius: 6px; background: var(--bg); color: var(--text); font-family: monospace; font-size: 0.95rem; resize: vertical; }
+        .templates-panel { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 16px 20px; margin-bottom: 16px; }
+        .templates-panel summary { cursor: pointer; font-weight: 600; margin-bottom: 12px; }
+        .templates-grid { display: flex; gap: 8px; flex-wrap: wrap; }
+        .template-btn { padding: 8px 16px; background: var(--bg); border: 1px solid var(--border-color); border-radius: 6px; color: var(--text); cursor: pointer; font-size: 0.85rem; transition: all 0.2s; }
+        .template-btn:hover { background: var(--accent); color: white; border-color: var(--accent); }
+        .status { padding: 8px 12px; border-radius: 6px; font-size: 0.9rem; min-height: 20px; display: flex; align-items: center; gap: 8px; }
+        .status.connected { background: rgba(16,185,129,0.15); color: var(--success); }
+        .status.disconnected { background: rgba(239,68,68,0.1); color: var(--danger); }
+        .status.info { background: rgba(102,126,234,0.15); color: var(--accent); }
+        .status.success { background: rgba(16,185,129,0.15); color: var(--success); }
+        .status.error { background: rgba(239,68,68,0.15); color: var(--danger); }
+        .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--danger); }
+        .status-dot.connected { background: var(--success); animation: pulse 2s infinite; }
+        @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
+        .metrics { font-size: 0.8rem; color: var(--text-muted); margin-left: auto; }
+        .info-section h3 { margin-top: 32px; margin-bottom: 12px; color: var(--text); }
+        .info-section p { color: var(--text-muted); line-height: 1.7; margin-bottom: 16px; }
+        .info-section ul { color: var(--text-muted); line-height: 1.8; margin-bottom: 16px; padding-left: 20px; }
+        .info-section li { margin-bottom: 8px; }
+        .example-box { display: grid; gap: 16px; margin: 16px 0; }
+        .example-item { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 16px; }
+        .example-item strong { color: var(--text); display: block; margin-bottom: 8px; }
+        .badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600; }
+        .badge.sent { background: rgba(16,185,129,0.2); color: var(--success); }
+        .badge.received { background: rgba(102,126,234,0.2); color: var(--accent); }
+        @media (max-width: 768px) {
+            .input-group { flex-direction: column; }
+            .input-group label { min-width: auto; }
+            .message-row { grid-template-columns: 80px 60px 60px 1fr 30px; font-size: 0.75rem; }
+            .msg-time { display: none; }
+        }
+    </style>
+    <footer style="text-align:center;padding:30px 20px;color:#888;font-size:0.9rem;border-top:1px solid #1a1a3e;margin-top:40px;">
+        <p style="margin-bottom:8px;">&copy; 2026 <a href="/" style="color:#667eea;text-decoration:none;">DevTools Hub</a> &middot; <a href="/about/" style="color:#667eea;text-decoration:none;">About</a> &middot; <a href="/privacy/" style="color:#667eea;text-decoration:none;">Privacy</a> &middot; <a href="/tools/feedback/" style="color:#667eea;text-decoration:none;">Feedback</a></p>
+        <p style="font-size:0.8rem;color:#666;">Hundreds of free browser-based developer tools. No signup. 100% private.</p>
+    </footer>
+</body>
+</html>

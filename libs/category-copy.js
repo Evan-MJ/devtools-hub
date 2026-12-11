@@ -86,6 +86,24 @@ export const CAT_NOUNS = {
     'ai-language': 'AI language tools'
 };
 
+// SEO: Key format/tool keywords to include in category page <title> for long-tail visibility.
+// Each entry is a short comma-separated list of the 2-3 most distinctive formats in that category.
+// Kept concise to keep <title> under ~60 chars. Used by [[catchall]].js to build:
+// "{CAT_LABELS[cat]}: {CAT_TITLE_KEYWORDS[cat]} - {count} Tools | DevTools Hub"
+export const CAT_TITLE_KEYWORDS = {
+  'formatters': 'JSON, HTML, SQL',
+  'calculators': 'Date, Loan, BMI',
+  'generators': 'Password, QR, UUID',
+  'converters': 'Unit, Currency, Color',
+  'media': 'Image, Video, Audio',
+  'network': 'DNS, SSL, WHOIS',
+  'code-testing': 'Regex, JWT, Grammar',
+  'pdf-tools': 'Merge, Split, Convert',
+  'life': 'Weather, Timer',
+  'finance': 'Stock, Crypto',
+  'ai-language': 'Translate, Detect'
+};
+
 // Category order — single source of truth for the 11 categories' display order.
 // Used by index.js (homepage), [[catchall]].js (tools index & category pages),
 // llms.txt.js, and any other surface that lists categories.
