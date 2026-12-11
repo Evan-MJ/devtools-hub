@@ -66,7 +66,8 @@ function buildSystemPrompt(mode, app) {
   const common = `You are a precise ${appName} formula expert. You only use functions that genuinely exist in ${appName}. Never invent a function name. Never reference sheet names or named ranges the user did not mention - use plain cell ranges.
 
 RULES:
-- Output must be strict JSON. No markdown, no code fences, no prose outside the JSON.
+- Return a valid JSON object as the entire reply. No markdown fences, no prose outside the JSON.
+- Use commas as argument separators (the en-US / decimal-point locale).
 - Use commas as argument separators (the en-US / decimal-point locale).
 - Wrap text literals in double quotes, and escape any double quote inside a string as \\\\".
 - Keep formulas under 200 characters where possible.
@@ -118,9 +119,16 @@ async function callAI(env, systemPrompt, userPrompt) {
         model: await resolveModelId(provider, apiKey),
         messages,
         temperature: 0.2,
-        max_tokens: provider.maxTokens,
-        response_format: { type: 'json_object' }
+        max_tokens: provider.maxTokens
       };
+      // Only Groq's gpt-oss build rejects the json_object response_format when the
+      // prompt does not contain the literal word "json" in a recognised slot; the
+      // other three providers (NVIDIA, Agnes) do not implement response_format at all
+      // and would return HTTP 400 on it. So gate it per-provider, mirroring
+      // ai-content-optimizer.js.
+      if (provider.name === 'groq') {
+        body.response_format = { type: 'json_object' };
+      }
       const response = await fetchWithTimeout(provider.url, {
         method: 'POST',
         headers: {
