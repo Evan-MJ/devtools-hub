@@ -116,8 +116,8 @@ export async function onRequest(context) {
     if (items.length === 0) continue;
     out += '## ' + (CAT_NAMES[cat] || cat) + '\n';
     for (const t of items) {
-      // BUG-184: Per-tool entry is the `[Name](URL.md) [HTML](URL/)` PAIR — no
-      // inline description (full text still at /tools/<slug>/.md + /llms-full.txt).
+      // BUG-184: Per-tool entry is the `[Name](URL.md)[HTML](URL/)` PAIR (no space) —
+      // no inline description (full text still at /tools/<slug>/.md + /llms-full.txt).
       // BUG-465: BUG-415 dropped the `.md` half of the pair to stay under 50KB and
       // immediately re-opened the OTHER rule as an ERROR — agentimization/
       // llms-txt-links-markdown ("Only 17/413 llms.txt links point to .md URLs
@@ -130,7 +130,8 @@ export async function onRequest(context) {
       // 23,396 B = 67,639 B = 66.1 KiB, 6,089 B under budget; `.md` link share
       // 4.1% → 50.3% (the historical by-design level).
       // BUG-634: Use relative URLs to reduce file size under 50KB review bot threshold.
-      out += '- [' + t.name + '](/tools/' + t.slug + '/.md) [HTML](/tools/' + t.slug + '/)\n';
+      // BUG-653: Removed space between `.md)` and `[HTML]` to save ~423 bytes (423 tools × 1 byte).
+      out += '- [' + t.name + '](/tools/' + t.slug + '/.md)[HTML](/tools/' + t.slug + '/)\n';
     }
     out += '\n';
   }
@@ -145,11 +146,11 @@ export async function onRequest(context) {
   // sitemap pages with no llms.txt entry at all.
   // BUG-634: Use relative URLs to reduce file size.
   out += '## About\n';
-  out += '- [About DevTools Hub](/about/.md): Mission, technology, and team [HTML](/about/)\n';
-  out += '- [Privacy Policy](/privacy/.md): No tracking, no data collection, browser-only [HTML](/privacy/)\n';
-  out += '- [Contact DevTools Hub](/contact/.md): Report bugs, request tools, send feedback [HTML](/contact/)\n';
-  out += '- [What\'s New](/whats-new/.md): Newest tools, weekly updates [HTML](/whats-new/)\n';
-  out += '- [Subprocessors & Third-Party Services](/subprocessors/.md): Every service that touches user data, and which ones do not [HTML](/subprocessors/)\n';
+  out += '- [About DevTools Hub](/about/.md): Mission, technology, and team[HTML](/about/)\n';
+  out += '- [Privacy Policy](/privacy/.md): No tracking, no data collection, browser-only[HTML](/privacy/)\n';
+  out += '- [Contact DevTools Hub](/contact/.md): Report bugs, request tools, send feedback[HTML](/contact/)\n';
+  out += '- [What\'s New](/whats-new/.md): Newest tools, weekly updates[HTML](/whats-new/)\n';
+  out += '- [Subprocessors & Third-Party Services](/subprocessors/.md): Every service that touches user data, and which ones do not[HTML](/subprocessors/)\n';
 
   const response = new Response(out, {
     headers: {
