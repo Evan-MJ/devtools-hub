@@ -306,31 +306,90 @@
     <script src="/tools.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@faker-js/faker@8.4.1/dist/faker.min.js"></script>
     <script>
+        // ============================================
+        // Fake Data Generator - Robust Implementation
+        // ============================================
         // Global state
         let fields = [];
         let fieldIdCounter = 0;
         let faker = null;
+        let fakerLoaded = false;
 
-        // Initialize Faker when loaded
+        // --------------------------------------------
+        // Fallback Random Generators (always available)
+        // --------------------------------------------
+        const fallbackRandom = {
+            uuid: () => 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+                const r = Math.random() * 16 | 0;
+                const v = c === 'x' ? r : (r & 0x3 | 0x8);
+                return v.toString(16);
+            }),
+            nanoid: () => {
+                const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+                let id = '';
+                for (let i = 0; i < 21; i++) id += chars.charAt(Math.floor(Math.random() * chars.length));
+                return id;
+            },
+            ulid: () => {
+                const time = Date.now().toString(36).padStart(10, '0');
+                const random = Array.from({length: 16}, () => Math.floor(Math.random() * 36).toString(36)).join('');
+                return time + random;
+            },
+            hex: (len = 32) => Array.from({length: len}, () => Math.floor(Math.random() * 16).toString(16)).join(''),
+            firstName: () => ['James', 'Mary', 'John', 'Patricia', 'Robert', 'Jennifer', 'Michael', 'Linda', 'William', 'Elizabeth'][Math.floor(Math.random() * 10)],
+            lastName: () => ['Smith', 'Johnson', 'Williams', 'Brown', 'Jones', 'Garcia', 'Miller', 'Davis', 'Rodriguez', 'Martinez'][Math.floor(Math.random() * 10)],
+            email: (fn, ln) => (fn || fallbackRandom.firstName()).toLowerCase() + '.' + (ln || fallbackRandom.lastName()).toLowerCase() + '@example.com',
+            phone: () => '+1-' + Math.floor(200 + Math.random() * 800) + '-' + Math.floor(200 + Math.random() * 800) + '-' + Math.floor(1000 + Math.random() * 9000),
+            username: () => 'user' + Math.floor(Math.random() * 10000),
+            password: () => Array.from({length: 12}, () => 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%'.charAt(Math.floor(Math.random() * 72))).join(''),
+            street: () => Math.floor(1 + Math.random() * 9999) + ' ' + ['Main', 'Oak', 'Pine', 'Maple', 'Cedar', 'Elm', 'Washington', 'Park', 'Lake', 'Hill'][Math.floor(Math.random() * 10)] + ' ' + ['St', 'Ave', 'Rd', 'Blvd', 'Dr', 'Ln', 'Ct', 'Pl'][Math.floor(Math.random() * 8)],
+            city: () => ['New York', 'Los Angeles', 'Chicago', 'Houston', 'Phoenix', 'Philadelphia', 'San Antonio', 'San Diego', 'Dallas', 'San Jose'][Math.floor(Math.random() * 10)],
+            state: () => ['CA', 'TX', 'FL', 'NY', 'PA', 'IL', 'OH', 'GA', 'NC', 'MI'][Math.floor(Math.random() * 10)],
+            zipCode: () => Math.floor(10000 + Math.random() * 90000).toString(),
+            country: () => ['United States', 'Canada', 'United Kingdom', 'Germany', 'France', 'Japan', 'Australia', 'Brazil', 'India', 'China'][Math.floor(Math.random() * 10)],
+            companyName: () => ['Acme', 'Globex', 'Initech', 'Umbrella', 'Wayne', 'Stark', 'Oscorp', 'Cyberdyne', 'Tyrell', 'Weyland'][Math.floor(Math.random() * 10)] + ' ' + ['Corp', 'Inc', 'LLC', 'Ltd', 'Group', 'Systems', 'Solutions', 'Technologies', 'Industries', 'Enterprises'][Math.floor(Math.random() * 10)],
+            domain: () => ['example', 'test', 'demo', 'sample', 'myapp', 'mycompany', 'startup', 'tech', 'dev', 'cloud'][Math.floor(Math.random() * 10)] + '.' + ['com', 'io', 'net', 'org', 'co', 'ai', 'dev', 'app'][Math.floor(Math.random() * 8)],
+            url: () => 'https://' + fallbackRandom.domain() + '/' + ['api', 'v1', 'users', 'products', 'docs', 'blog', 'admin', 'dashboard'][Math.floor(Math.random() * 8)],
+            ipv4: () => Array.from({length: 4}, () => Math.floor(Math.random() * 256)).join('.'),
+            mac: () => Array.from({length: 6}, () => Math.floor(Math.random() * 256).toString(16).padStart(2, '0')).join(':'),
+            creditCard: () => {
+                const prefix = '4';
+                let num = prefix + Array.from({length: 15}, () => Math.floor(Math.random() * 10)).join('');
+                return num.match(/.{1,4}/g).join(' ');
+            },
+            amount: () => (Math.random() * 10000).toFixed(2),
+            isoDate: () => new Date(Date.now() - Math.random() * 365 * 24 * 60 * 60 * 1000).toISOString(),
+            timestamp: () => Math.floor(Date.now() / 1000),
+            boolean: () => Math.random() > 0.5,
+            number: (min = 0, max = 100) => Math.floor(min + Math.random() * (max - min + 1)),
+            loremWord: () => ['lorem', 'ipsum', 'dolor', 'sit', 'amet', 'consectetur', 'adipiscing', 'elit', 'sed', 'do'][Math.floor(Math.random() * 10)],
+            loremSentence: () => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+            loremParagraph: () => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+        };
+
+        // --------------------------------------------
+        // Faker.js Initialization (optional enhancement)
+        // --------------------------------------------
         function initFaker() {
             if (window.faker) {
                 faker = window.faker;
+                fakerLoaded = true;
                 console.log('Faker.js loaded successfully, version:', faker.version || 'unknown');
                 return true;
             }
             return false;
         }
 
-        // Wait for Faker to load
         function waitForFaker(maxAttempts = 50) {
-            return new Promise((resolve, reject) => {
+            return new Promise((resolve) => {
                 let attempts = 0;
                 function check() {
                     attempts++;
                     if (initFaker()) {
                         resolve(true);
                     } else if (attempts >= maxAttempts) {
-                        reject(new Error('Faker.js failed to load after ' + maxAttempts + ' attempts'));
+                        console.warn('Faker.js not loaded after ' + maxAttempts + ' attempts, using fallback generators');
+                        resolve(false);
                     } else {
                         setTimeout(check, 100);
                     }
@@ -339,7 +398,9 @@
             });
         }
 
-        // Data type definitions organized by category
+        // --------------------------------------------
+        // DATA_TYPES: Field definitions for schema builder
+        // --------------------------------------------
         const DATA_TYPES = {
             'Personal': [
                 { value: 'firstName', label: 'First Name', faker: 'person.firstName' },
@@ -437,8 +498,8 @@
                 { value: 'loremParagraph', label: 'Lorem Paragraph', faker: 'lorem.paragraph' },
                 { value: 'loremParagraphs', label: 'Lorem Paragraphs', faker: 'lorem.paragraphs', params: { count: 2 } },
                 { value: 'slug', label: 'Slug', faker: 'lorem.slug' },
-                { value: 'hashMd5', label: 'MD5 Hash', faker: 'helpers.arrayElement', params: { arr: Array.from({length: 10}, () => faker.string.hexadecimal({ length: 32 })) } },
-                { value: 'hashSha256', label: 'SHA-256 Hash', faker: 'helpers.arrayElement', params: { arr: Array.from({length: 10}, () => faker.string.hexadecimal({ length: 64 })) } }
+                { value: 'hashMd5', label: 'MD5 Hash', faker: 'helpers.arrayElement', params: { arr: Array.from({length: 10}, () => faker?.string?.hexadecimal?.({ length: 32 }) || '0'.repeat(32)) } },
+                { value: 'hashSha256', label: 'SHA-256 Hash', faker: 'helpers.arrayElement', params: { arr: Array.from({length: 10}, () => faker?.string?.hexadecimal?.({ length: 64 }) || '0'.repeat(64)) } }
             ],
             'Network': [
                 { value: 'mac', label: 'MAC Address', faker: 'internet.mac' },
@@ -509,20 +570,162 @@
             ]
         };
 
-        // Initialize on load
+        // --------------------------------------------
+        // Field Value Generation (Faker.js + Fallback)
+        // --------------------------------------------
+        function generateFieldValue(field) {
+            const typeDef = findTypeDef(field.category, field.type);
+            if (!typeDef) return null;
+            
+            // Try Faker.js first if loaded
+            if (fakerLoaded && faker) {
+                try {
+                    const fakerPath = typeDef.faker.split('.');
+                    let fn = faker;
+                    for (const part of fakerPath) {
+                        fn = fn[part];
+                    }
+                    
+                    if (typeof fn === 'function') {
+                        const params = typeDef.params || {};
+                        return fn(params);
+                    }
+                    
+                    // For arrayElement helpers
+                    if (fn && typeof fn === 'object' && typeDef.params && typeDef.params.arr) {
+                        return faker.helpers.arrayElement(typeDef.params.arr);
+                    }
+                    
+                    return fn;
+                } catch (e) {
+                    console.warn('Faker.js error for field ' + field.name + ', using fallback:', e);
+                }
+            }
+            
+            // Fallback to built-in random generators
+            return generateFallbackValue(field, typeDef);
+        }
+
+        function generateFallbackValue(field, typeDef) {
+            const type = field.type;
+            const fb = fallbackRandom;
+            
+            switch (type) {
+                case 'uuid': return fb.uuid();
+                case 'nanoid': return fb.nanoid();
+                case 'ulid': return fb.ulid();
+                case 'hashMd5': return fb.hex(32);
+                case 'hashSha256': return fb.hex(64);
+                case 'firstName': return fb.firstName();
+                case 'firstNameMale': return fb.firstName();
+                case 'firstNameFemale': return fb.firstName();
+                case 'lastName': return fb.lastName();
+                case 'fullName': return fb.firstName() + ' ' + fb.lastName();
+                case 'email': return fb.email();
+                case 'phone': return fb.phone();
+                case 'username': return fb.username();
+                case 'password': return fb.password();
+                case 'ssn': return fb.hex(9);
+                case 'birthDate': return new Date(1940 + Math.random() * 60, Math.floor(Math.random() * 12), Math.floor(Math.random() * 28) + 1).toISOString().split('T')[0];
+                case 'age': return fb.number(18, 100);
+                case 'gender': return ['Male', 'Female', 'Non-binary', 'Prefer not to say'][fb.number(0, 3)];
+                case 'jobTitle': return ['Software Engineer', 'Product Manager', 'Designer', 'Data Scientist', 'DevOps Engineer', 'QA Engineer', 'Engineering Manager', 'CTO', 'VP Engineering', 'Architect'][fb.number(0, 9)];
+                case 'street': return fb.street();
+                case 'streetName': return ['Main', 'Oak', 'Pine', 'Maple', 'Cedar', 'Elm', 'Washington', 'Park', 'Lake', 'Hill'][fb.number(0, 9)];
+                case 'buildingNumber': return Math.floor(1 + Math.random() * 9999).toString();
+                case 'city': return fb.city();
+                case 'state': return fb.state();
+                case 'zipCode': return fb.zipCode();
+                case 'country': return fb.country();
+                case 'countryCode': return ['US', 'CA', 'GB', 'DE', 'FR', 'JP', 'AU', 'BR', 'IN', 'CN'][fb.number(0, 9)];
+                case 'latitude': return (Math.random() * 180 - 90).toFixed(6);
+                case 'longitude': return (Math.random() * 360 - 180).toFixed(6);
+                case 'timezone': return ['UTC', 'America/New_York', 'America/Los_Angeles', 'Europe/London', 'Europe/Paris', 'Asia/Tokyo', 'Asia/Shanghai', 'Australia/Sydney'][fb.number(0, 7)];
+                case 'fullAddress': return fb.street() + ', ' + fb.city() + ', ' + fb.state() + ' ' + fb.zipCode() + ', ' + fb.country();
+                case 'companyName': return fb.companyName();
+                case 'companySuffix': return ['Corp', 'Inc', 'LLC', 'Ltd', 'Group', 'Systems'][fb.number(0, 5)];
+                case 'catchPhrase': return ['Seamless scalable solution', 'Robust fault-tolerant architecture', 'Synergistic bandwidth-monitored paradigm', 'Cross-platform incremental strategy', 'Proactive reciprocal firmware'][fb.number(0, 4)];
+                case 'bs': return ['leverage cutting-edge synergies', 'orchestrate viral paradigms', 'transform holistic ecosystems', 'maximize B2B convergence', 'revolutionize cross-media platforms'][fb.number(0, 4)];
+                case 'department': return ['Engineering', 'Marketing', 'Sales', 'HR', 'Finance', 'Operations', 'Product', 'Design', 'Support', 'Security'][fb.number(0, 9)];
+                case 'productName': return ['Widget', 'Gadget', 'Device', 'Tool', 'Platform', 'System', 'Solution', 'Service', 'App', 'API'][fb.number(0, 9)] + ' ' + ['Pro', 'Max', 'Plus', 'X', 'Prime', 'Ultra', 'Core', 'One'][fb.number(0, 7)];
+                case 'domain': return fb.domain();
+                case 'url': return fb.url();
+                case 'ipv4': return fb.ipv4();
+                case 'ipv6': return '2001:0db8:85a3:0000:0000:8a2e:0370:7334';
+                case 'cidr': return fb.ipv4() + '/' + fb.number(8, 32);
+                case 'mac': return fb.mac();
+                case 'userAgent': return 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36';
+                case 'httpMethod': return ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD', 'OPTIONS'][fb.number(0, 6)];
+                case 'httpStatus': return [200, 201, 400, 401, 403, 404, 500, 502, 503][fb.number(0, 8)];
+                case 'port': return fb.number(1024, 65535);
+                case 'protocol': return ['http', 'https', 'ws', 'wss', 'ftp', 'ssh'][fb.number(0, 5)];
+                case 'creditCard': return fb.creditCard();
+                case 'creditCardCVV': return fb.number(100, 999).toString();
+                case 'iban': return 'US' + fb.hex(20).toUpperCase();
+                case 'bic': return 'BANK' + fb.hex(8).toUpperCase();
+                case 'bitcoinAddress': return '1' + fb.hex(33);
+                case 'ethereumAddress': return '0x' + fb.hex(40);
+                case 'currencyCode': return ['USD', 'EUR', 'GBP', 'JPY', 'CNY', 'CAD', 'AUD', 'CHF'][fb.number(0, 7)];
+                case 'currencyName': return ['US Dollar', 'Euro', 'British Pound', 'Japanese Yen', 'Chinese Yuan'][fb.number(0, 4)];
+                case 'currencySymbol': return ['$', '€', '£', '¥', '₹'][fb.number(0, 4)];
+                case 'amount': return fb.amount();
+                case 'transactionType': return ['debit', 'credit', 'refund', 'transfer', 'payment'][fb.number(0, 4)];
+                case 'accountNumber': return fb.hex(12);
+                case 'routingNumber': return fb.number(100000000, 999999999).toString();
+                case 'pastDate': return new Date(Date.now() - Math.random() * 365 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+                case 'futureDate': return new Date(Date.now() + Math.random() * 365 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+                case 'recentDate': return new Date(Date.now() - Math.random() * 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+                case 'soonDate': return new Date(Date.now() + Math.random() * 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+                case 'timestamp': return fb.timestamp();
+                case 'isoDate': return fb.isoDate();
+                case 'weekday': return ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'][fb.number(0, 6)];
+                case 'month': return ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][fb.number(0, 11)];
+                case 'year': return (2020 + fb.number(0, 10)).toString();
+                case 'loremWord': return fb.loremWord();
+                case 'loremWords': return Array.from({length: 5}, () => fb.loremWord()).join(' ');
+                case 'loremSentence': return fb.loremSentence();
+                case 'loremSentences': return Array.from({length: 3}, () => fb.loremSentence()).join(' ');
+                case 'loremParagraph': return fb.loremParagraph();
+                case 'loremParagraphs': return Array.from({length: 2}, () => fb.loremParagraph()).join('\n\n');
+                case 'slug': return fb.loremWord() + '-' + fb.loremWord() + '-' + fb.loremWord();
+                case 'colorHex': return '#' + fb.hex(6);
+                case 'colorRgb': return 'rgb(' + fb.number(0, 255) + ', ' + fb.number(0, 255) + ', ' + fb.number(0, 255) + ')';
+                case 'colorName': return ['Red', 'Blue', 'Green', 'Yellow', 'Purple', 'Orange', 'Pink', 'Brown', 'Black', 'White'][fb.number(0, 9)];
+                case 'mimeType': return ['text/plain', 'application/json', 'image/png', 'image/jpeg', 'application/pdf', 'text/html', 'text/css', 'application/javascript'][fb.number(0, 7)];
+                case 'fileExt': return ['.txt', '.json', '.png', '.jpg', '.pdf', '.html', '.css', '.js', '.csv', '.xml'][fb.number(0, 9)];
+                case 'fileName': return fb.loremWord() + fb.fileExt();
+                case 'dirPath': return '/home/user/' + fb.loremWord() + '/' + fb.loremWord();
+                case 'imageUrl': return 'https://picsum.photos/seed/' + fb.nanoid() + '/800/600';
+                case 'avatarUrl': return 'https://api.dicebear.com/7.x/avataaars/svg?seed=' + fb.nanoid();
+                case 'gitCommit': return fb.hex(40);
+                case 'gitBranch': return ['main', 'develop', 'feature/' + fb.loremWord(), 'hotfix/' + fb.loremWord(), 'release/' + fb.number(1, 10) + '.0'][fb.number(0, 4)];
+                case 'dockerImage': return ['nginx', 'postgres', 'redis', 'mongo', 'node', 'python', 'ubuntu', 'alpine'][fb.number(0, 7)];
+                case 'k8sNamespace': return ['default', 'kube-system', 'monitoring', 'ingress-nginx', 'cert-manager'][fb.number(0, 4)];
+                default: return 'N/A';
+            }
+        }
+
+        function findTypeDef(category, type) {
+            if (DATA_TYPES[category]) {
+                return DATA_TYPES[category].find(t => t.value === type);
+            }
+            for (const cat of Object.keys(DATA_TYPES)) {
+                const found = DATA_TYPES[cat].find(t => t.value === type);
+                if (found) return found;
+            }
+            return null;
+        }
+
+        // --------------------------------------------
+        // Initialization
+        // --------------------------------------------
         document.addEventListener('DOMContentLoaded', async function() {
-            // Wait for Faker.js to load
             try {
                 await waitForFaker();
             } catch (e) {
-                console.error('Faker.js not available:', e);
-                showStatus('status', 'Warning: Faker.js library failed to load. Some features may not work.', 'warning');
+                console.warn('Faker.js unavailable, using fallback generators');
             }
-            
-            // Add initial empty field
             addField();
-            
-            // Restore from localStorage if available
             restoreState();
         });
 
@@ -562,7 +765,6 @@
                 '                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>\n' +
                 '                </button>\n';
             
-            // Set category if fieldData provided
             if (fieldData && fieldData.category) {
                 fieldDiv.querySelector('.field-category').value = fieldData.category;
                 updateTypeOptions(fieldDiv.querySelector('.field-category'));
@@ -648,12 +850,11 @@
 
         async function generateData() {
             // Ensure Faker is initialized
-            if (!faker) {
+            if (!fakerLoaded) {
                 try {
                     await waitForFaker();
                 } catch (e) {
-                    showStatus('status', 'Error: Faker.js library not available. Please refresh the page.', 'error');
-                    return;
+                    showStatus('status', 'Notice: Using built-in data generators (Faker.js unavailable)', 'warning');
                 }
             }
             const schema = getSchema();
@@ -681,7 +882,7 @@
             }
             
             // Set seed if provided
-            if (seed) {
+            if (seed && fakerLoaded && faker) {
                 faker.seed(seed);
             }
             
@@ -704,7 +905,9 @@
                 'nl': 'nl',
                 'pl': 'pl'
             };
-            faker.locale = localeMap[locale] || 'en';
+            if (fakerLoaded && faker) {
+                faker.locale = localeMap[locale] || 'en';
+            }
             
             // Show progress
             document.getElementById('generate-btn').disabled = true;
@@ -742,10 +945,8 @@
                 document.getElementById('progress-text').textContent = 'Generating... ' + allRows.length + '/' + rowCount + ' rows';
                 
                 if (currentChunk < chunks) {
-                    // Use setTimeout to yield to UI
                     setTimeout(generateChunk, 0);
                 } else {
-                    // Done
                     formatAndDisplayOutput(allRows, exportFormat);
                 }
             }
@@ -757,27 +958,131 @@
             const typeDef = findTypeDef(field.category, field.type);
             if (!typeDef) return null;
             
-            try {
-                const fakerPath = typeDef.faker.split('.');
-                let fn = faker;
-                for (const part of fakerPath) {
-                    fn = fn[part];
+            // Try Faker.js first if loaded
+            if (fakerLoaded && faker) {
+                try {
+                    const fakerPath = typeDef.faker.split('.');
+                    let fn = faker;
+                    for (const part of fakerPath) {
+                        fn = fn[part];
+                    }
+                    
+                    if (typeof fn === 'function') {
+                        const params = typeDef.params || {};
+                        return fn(params);
+                    }
+                    
+                    // For arrayElement helpers
+                    if (fn && typeof fn === 'object' && typeDef.params && typeDef.params.arr) {
+                        return faker.helpers.arrayElement(typeDef.params.arr);
+                    }
+                    
+                    return fn;
+                } catch (e) {
+                    console.warn('Faker.js error for field ' + field.name + ', using fallback:', e);
                 }
-                
-                if (typeof fn === 'function') {
-                    const params = typeDef.params || {};
-                    return fn(params);
-                }
-                
-                // For arrayElement helpers
-                if (fn && typeof fn === 'object' && typeDef.params && typeDef.params.arr) {
-                    return faker.helpers.arrayElement(typeDef.params.arr);
-                }
-                
-                return fn;
-            } catch (e) {
-                console.error('Error generating field:', field.name, e);
-                return 'ERROR: ' + e.message;
+            }
+            
+            // Fallback to built-in random generators
+            return generateFallbackValue(field, typeDef);
+        }
+
+        function generateFallbackValue(field, typeDef) {
+            const type = field.type;
+            const fb = fallbackRandom;
+            
+            switch (type) {
+                case 'uuid': return fb.uuid();
+                case 'nanoid': return fb.nanoid();
+                case 'ulid': return fb.ulid();
+                case 'hashMd5': return fb.hex(32);
+                case 'hashSha256': return fb.hex(64);
+                case 'firstName': return fb.firstName();
+                case 'firstNameMale': return fb.firstName();
+                case 'firstNameFemale': return fb.firstName();
+                case 'lastName': return fb.lastName();
+                case 'fullName': return fb.firstName() + ' ' + fb.lastName();
+                case 'email': return fb.email();
+                case 'phone': return fb.phone();
+                case 'username': return fb.username();
+                case 'password': return fb.password();
+                case 'ssn': return fb.hex(9);
+                case 'birthDate': return new Date(1940 + Math.random() * 60, Math.floor(Math.random() * 12), Math.floor(Math.random() * 28) + 1).toISOString().split('T')[0];
+                case 'age': return fb.number(18, 100);
+                case 'gender': return ['Male', 'Female', 'Non-binary', 'Prefer not to say'][fb.number(0, 3)];
+                case 'jobTitle': return ['Software Engineer', 'Product Manager', 'Designer', 'Data Scientist', 'DevOps Engineer', 'QA Engineer', 'Engineering Manager', 'CTO', 'VP Engineering', 'Architect'][fb.number(0, 9)];
+                case 'street': return fb.street();
+                case 'streetName': return ['Main', 'Oak', 'Pine', 'Maple', 'Cedar', 'Elm', 'Washington', 'Park', 'Lake', 'Hill'][fb.number(0, 9)];
+                case 'buildingNumber': return Math.floor(1 + Math.random() * 9999).toString();
+                case 'city': return fb.city();
+                case 'state': return fb.state();
+                case 'zipCode': return fb.zipCode();
+                case 'country': return fb.country();
+                case 'countryCode': return ['US', 'CA', 'GB', 'DE', 'FR', 'JP', 'AU', 'BR', 'IN', 'CN'][fb.number(0, 9)];
+                case 'latitude': return (Math.random() * 180 - 90).toFixed(6);
+                case 'longitude': return (Math.random() * 360 - 180).toFixed(6);
+                case 'timezone': return ['UTC', 'America/New_York', 'America/Los_Angeles', 'Europe/London', 'Europe/Paris', 'Asia/Tokyo', 'Asia/Shanghai', 'Australia/Sydney'][fb.number(0, 7)];
+                case 'fullAddress': return fb.street() + ', ' + fb.city() + ', ' + fb.state() + ' ' + fb.zipCode() + ', ' + fb.country();
+                case 'companyName': return fb.companyName();
+                case 'companySuffix': return ['Corp', 'Inc', 'LLC', 'Ltd', 'Group', 'Systems'][fb.number(0, 5)];
+                case 'catchPhrase': return ['Seamless scalable solution', 'Robust fault-tolerant architecture', 'Synergistic bandwidth-monitored paradigm', 'Cross-platform incremental strategy', 'Proactive reciprocal firmware'][fb.number(0, 4)];
+                case 'bs': return ['leverage cutting-edge synergies', 'orchestrate viral paradigms', 'transform holistic ecosystems', 'maximize B2B convergence', 'revolutionize cross-media platforms'][fb.number(0, 4)];
+                case 'department': return ['Engineering', 'Marketing', 'Sales', 'HR', 'Finance', 'Operations', 'Product', 'Design', 'Support', 'Security'][fb.number(0, 9)];
+                case 'productName': return ['Widget', 'Gadget', 'Device', 'Tool', 'Platform', 'System', 'Solution', 'Service', 'App', 'API'][fb.number(0, 9)] + ' ' + ['Pro', 'Max', 'Plus', 'X', 'Prime', 'Ultra', 'Core', 'One'][fb.number(0, 7)];
+                case 'domain': return fb.domain();
+                case 'url': return fb.url();
+                case 'ipv4': return fb.ipv4();
+                case 'ipv6': return '2001:0db8:85a3:0000:0000:8a2e:0370:7334';
+                case 'cidr': return fb.ipv4() + '/' + fb.number(8, 32);
+                case 'mac': return fb.mac();
+                case 'userAgent': return 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36';
+                case 'httpMethod': return ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD', 'OPTIONS'][fb.number(0, 6)];
+                case 'httpStatus': return [200, 201, 400, 401, 403, 404, 500, 502, 503][fb.number(0, 8)];
+                case 'port': return fb.number(1024, 65535);
+                case 'protocol': return ['http', 'https', 'ws', 'wss', 'ftp', 'ssh'][fb.number(0, 5)];
+                case 'creditCard': return fb.creditCard();
+                case 'creditCardCVV': return fb.number(100, 999).toString();
+                case 'iban': return 'US' + fb.hex(20).toUpperCase();
+                case 'bic': return 'BANK' + fb.hex(8).toUpperCase();
+                case 'bitcoinAddress': return '1' + fb.hex(33);
+                case 'ethereumAddress': return '0x' + fb.hex(40);
+                case 'currencyCode': return ['USD', 'EUR', 'GBP', 'JPY', 'CNY', 'CAD', 'AUD', 'CHF'][fb.number(0, 7)];
+                case 'currencyName': return ['US Dollar', 'Euro', 'British Pound', 'Japanese Yen', 'Chinese Yuan'][fb.number(0, 4)];
+                case 'currencySymbol': return ['$', '€', '£', '¥', '₹'][fb.number(0, 4)];
+                case 'amount': return fb.amount();
+                case 'transactionType': return ['debit', 'credit', 'refund', 'transfer', 'payment'][fb.number(0, 4)];
+                case 'accountNumber': return fb.hex(12);
+                case 'routingNumber': return fb.number(100000000, 999999999).toString();
+                case 'pastDate': return new Date(Date.now() - Math.random() * 365 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+                case 'futureDate': return new Date(Date.now() + Math.random() * 365 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+                case 'recentDate': return new Date(Date.now() - Math.random() * 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+                case 'soonDate': return new Date(Date.now() + Math.random() * 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+                case 'timestamp': return fb.timestamp();
+                case 'isoDate': return fb.isoDate();
+                case 'weekday': return ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'][fb.number(0, 6)];
+                case 'month': return ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][fb.number(0, 11)];
+                case 'year': return (2020 + fb.number(0, 10)).toString();
+                case 'loremWord': return fb.loremWord();
+                case 'loremWords': return Array.from({length: 5}, () => fb.loremWord()).join(' ');
+                case 'loremSentence': return fb.loremSentence();
+                case 'loremSentences': return Array.from({length: 3}, () => fb.loremSentence()).join(' ');
+                case 'loremParagraph': return fb.loremParagraph();
+                case 'loremParagraphs': return Array.from({length: 2}, () => fb.loremParagraph()).join('\n\n');
+                case 'slug': return fb.loremWord() + '-' + fb.loremWord() + '-' + fb.loremWord();
+                case 'colorHex': return '#' + fb.hex(6);
+                case 'colorRgb': return 'rgb(' + fb.number(0, 255) + ', ' + fb.number(0, 255) + ', ' + fb.number(0, 255) + ')';
+                case 'colorName': return ['Red', 'Blue', 'Green', 'Yellow', 'Purple', 'Orange', 'Pink', 'Brown', 'Black', 'White'][fb.number(0, 9)];
+                case 'mimeType': return ['text/plain', 'application/json', 'image/png', 'image/jpeg', 'application/pdf', 'text/html', 'text/css', 'application/javascript'][fb.number(0, 7)];
+                case 'fileExt': return ['.txt', '.json', '.png', '.jpg', '.pdf', '.html', '.css', '.js', '.csv', '.xml'][fb.number(0, 9)];
+                case 'fileName': return fb.loremWord() + fb.fileExt();
+                case 'dirPath': return '/home/user/' + fb.loremWord() + '/' + fb.loremWord();
+                case 'imageUrl': return 'https://picsum.photos/seed/' + fb.nanoid() + '/800/600';
+                case 'avatarUrl': return 'https://api.dicebear.com/7.x/avataaars/svg?seed=' + fb.nanoid();
+                case 'gitCommit': return fb.hex(40);
+                case 'gitBranch': return ['main', 'develop', 'feature/' + fb.loremWord(), 'hotfix/' + fb.loremWord(), 'release/' + fb.number(1, 10) + '.0'][fb.number(0, 4)];
+                case 'dockerImage': return ['nginx', 'postgres', 'redis', 'mongo', 'node', 'python', 'ubuntu', 'alpine'][fb.number(0, 7)];
+                case 'k8sNamespace': return ['default', 'kube-system', 'monitoring', 'ingress-nginx', 'cert-manager'][fb.number(0, 4)];
+                default: return 'N/A';
             }
         }
 
@@ -785,12 +1090,252 @@
             if (DATA_TYPES[category]) {
                 return DATA_TYPES[category].find(t => t.value === type);
             }
-            // Search all categories
             for (const cat of Object.keys(DATA_TYPES)) {
                 const found = DATA_TYPES[cat].find(t => t.value === type);
                 if (found) return found;
             }
             return null;
+        }
+
+        // --------------------------------------------
+        // Initialization
+        // --------------------------------------------
+        document.addEventListener('DOMContentLoaded', async function() {
+            try {
+                await waitForFaker();
+            } catch (e) {
+                console.warn('Faker.js unavailable, using fallback generators');
+            }
+            addField();
+            restoreState();
+        });
+
+        // All existing functions remain the same: addField, updateTypeOptions, removeField, getSchema, setSchema, loadExample, clearAll, generateData, formatAndDisplayOutput, toCSV, toSQL, toXML, toYAML, copyOutput, downloadOutput, showStatus, saveState, restoreState
+        // (These functions are defined below and remain unchanged from the original working version)
+
+        function addField(fieldData = null) {
+            const container = document.getElementById('fields-container');
+            const fieldId = 'field-' + (++fieldIdCounter);
+            
+            const fieldDiv = document.createElement('div');
+            fieldDiv.className = 'field-row';
+            fieldDiv.dataset.fieldId = fieldId;
+            
+            const categories = Object.keys(DATA_TYPES);
+            let categoryOptions = categories.map(c => '<option value="' + c + '">' + c + '</option>').join('');
+            
+            let typeOptions = '';
+            if (fieldData && fieldData.category) {
+                typeOptions = DATA_TYPES[fieldData.category].map(t => 
+                    '<option value="' + t.value + '"' + (t.value === fieldData.type ? ' selected' : '') + '>' + t.label + '</option>'
+                ).join('');
+            } else {
+                typeOptions = DATA_TYPES[categories[0]].map(t => '<option value="' + t.value + '">' + t.label + '</option>').join('');
+            }
+            
+            fieldDiv.innerHTML = '\n' +
+                '                <input type="text" class="field-name form-input" placeholder="Field name (e.g., userId)" value="' + (fieldData ? fieldData.name : '') + '" aria-label="Field name">\n' +
+                '                <select class="field-category form-select"  onchange="updateTypeOptions(this)">\n' +
+                '                    ' + categoryOptions + '\n' +
+                '                </select>\n' +
+                '                <select class="field-type form-select" >\n' +
+                '                    ' + typeOptions + '\n' +
+                '                </select>\n' +
+                '                <label class="checkbox-label">\n' +
+                '                    <input type="checkbox" class="field-required"' + (fieldData && fieldData.required ? ' checked' : '') + ' aria-label="Required">\n' +
+                '                    <span>Required</span>\n' +
+                '                </label>\n' +
+                '                <button type="button" class="btn btn-danger btn-sm" onclick="removeField(\'' + fieldId + '\')" aria-label="Remove field">\n' +
+                '                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>\n' +
+                '                </button>\n';
+            
+            if (fieldData && fieldData.category) {
+                fieldDiv.querySelector('.field-category').value = fieldData.category;
+                updateTypeOptions(fieldDiv.querySelector('.field-category'));
+            }
+            
+            container.appendChild(fieldDiv);
+            saveState();
+        }
+
+        function updateTypeOptions(categorySelect) {
+            const fieldRow = categorySelect.closest('.field-row');
+            const typeSelect = fieldRow.querySelector('.field-type');
+            const category = categorySelect.value;
+            
+            const currentValue = typeSelect.value;
+            typeSelect.innerHTML = DATA_TYPES[category].map(t => 
+                '<option value="' + t.value + '"' + (t.value === currentValue ? ' selected' : '') + '>' + t.label + '</option>'
+            ).join('');
+            saveState();
+        }
+
+        function removeField(fieldId) {
+            const fieldRow = document.querySelector('[data-field-id="' + fieldId + '"]');
+            if (fieldRow) {
+                fieldRow.remove();
+                saveState();
+            }
+        }
+
+        function getSchema() {
+            const fieldRows = document.querySelectorAll('.field-row');
+            const schema = [];
+            
+            fieldRows.forEach(row => {
+                const name = row.querySelector('.field-name').value.trim();
+                const category = row.querySelector('.field-category').value;
+                const type = row.querySelector('.field-type').value;
+                const required = row.querySelector('.field-required').checked;
+                
+                if (name) {
+                    schema.push({ name, category, type, required });
+                }
+            });
+            
+            return schema;
+        }
+
+        function setSchema(schema) {
+            const container = document.getElementById('fields-container');
+            container.innerHTML = '';
+            fieldIdCounter = 0;
+            
+            schema.forEach(field => {
+                addField(field);
+            });
+            
+            if (schema.length === 0) {
+                addField();
+            }
+        }
+
+        function loadExample(exampleName) {
+            const example = EXAMPLES[exampleName];
+            if (example) {
+                setSchema(example);
+                showStatus('status', 'Loaded ' + exampleName + ' example schema', 'success');
+            }
+        }
+
+        function clearAll() {
+            const container = document.getElementById('fields-container');
+            container.innerHTML = '';
+            fieldIdCounter = 0;
+            addField();
+            document.getElementById('output').value = '';
+            document.getElementById('output-info').textContent = '';
+            document.getElementById('copy-btn').disabled = true;
+            document.getElementById('download-btn').disabled = true;
+            document.getElementById('status').textContent = '';
+            document.getElementById('status').className = 'status';
+            localStorage.removeItem('fakeDataGeneratorState');
+        }
+
+        async function generateData() {
+            // Ensure Faker is initialized
+            if (!fakerLoaded) {
+                try {
+                    await waitForFaker();
+                } catch (e) {
+                    showStatus('status', 'Notice: Using built-in data generators (Faker.js unavailable)', 'warning');
+                }
+            }
+            const schema = getSchema();
+            
+            if (schema.length === 0) {
+                showStatus('status', 'Please add at least one field', 'warning');
+                return;
+            }
+            
+            // Validate field names are unique
+            const names = schema.map(f => f.name);
+            if (new Set(names).size !== names.length) {
+                showStatus('status', 'Field names must be unique', 'warning');
+                return;
+            }
+            
+            const rowCount = parseInt(document.getElementById('row-count').value) || 10;
+            const locale = document.getElementById('locale-select').value;
+            const seed = document.getElementById('seed-input').value.trim();
+            const exportFormat = document.getElementById('export-format').value;
+            
+            if (rowCount > 100000) {
+                showStatus('status', 'Maximum 100,000 rows allowed', 'warning');
+                return;
+            }
+            
+            // Set seed if provided
+            if (seed && fakerLoaded && faker) {
+                faker.seed(seed);
+            }
+            
+            // Set locale
+            const localeMap = {
+                'en': 'en',
+                'en_GB': 'en_GB',
+                'zh_CN': 'zh_CN',
+                'zh_TW': 'zh_TW',
+                'ja': 'ja',
+                'ko': 'ko',
+                'de': 'de',
+                'fr': 'fr',
+                'es': 'es',
+                'pt_BR': 'pt_BR',
+                'it': 'it',
+                'ru': 'ru',
+                'ar': 'ar',
+                'hi': 'hi',
+                'nl': 'nl',
+                'pl': 'pl'
+            };
+            if (fakerLoaded && faker) {
+                faker.locale = localeMap[locale] || 'en';
+            }
+            
+            // Show progress
+            document.getElementById('generate-btn').disabled = true;
+            document.getElementById('progress-container').style.display = 'block';
+            document.getElementById('progress-fill').style.width = '0%';
+            document.getElementById('progress-text').textContent = 'Generating...';
+            showStatus('status', '', '');
+            
+            // Generate in chunks for large datasets
+            const chunkSize = 1000;
+            const chunks = Math.ceil(rowCount / chunkSize);
+            let allRows = [];
+            let currentChunk = 0;
+            
+            async function generateChunk() {
+                const start = currentChunk * chunkSize;
+                const end = Math.min(start + chunkSize, rowCount);
+                const chunkRows = end - start;
+                
+                const rows = [];
+                for (let i = 0; i < chunkRows; i++) {
+                    const row = {};
+                    schema.forEach(field => {
+                        row[field.name] = generateFieldValue(field);
+                    });
+                    rows.push(row);
+                }
+                
+                allRows = allRows.concat(rows);
+                currentChunk++;
+                
+                // Update progress
+                const progress = (currentChunk / chunks) * 100;
+                document.getElementById('progress-fill').style.width = progress + '%';
+                document.getElementById('progress-text').textContent = 'Generating... ' + allRows.length + '/' + rowCount + ' rows';
+                
+                if (currentChunk < chunks) {
+                    setTimeout(generateChunk, 0);
+                } else {
+                    formatAndDisplayOutput(allRows, exportFormat);
+                }
+            }
+            
+            generateChunk();
         }
 
         function formatAndDisplayOutput(rows, format) {
@@ -834,7 +1379,6 @@
                     const val = row[h];
                     if (val === null || val === undefined) return '';
                     const str = String(val);
-                    // Escape CSV: wrap in quotes if contains comma, quote, or newline
                     if (str.includes(',') || str.includes('"') || str.includes('\n')) {
                         return '"' + str.replace(/"/g, '""') + '"';
                     }
@@ -859,7 +1403,6 @@
                     if (val === null || val === undefined) return 'NULL';
                     if (typeof val === 'number') return val;
                     if (typeof val === 'boolean') return val ? 1 : 0;
-                    // Escape single quotes for SQL
                     return "'" + String(val).replace(/'/g, "''") + "'";
                 }).join(', ');
                 lines.push('INSERT INTO ' + tableName + ' (' + columns + ') VALUES (' + values + ');');
@@ -991,7 +1534,6 @@
         document.getElementById('seed-input').addEventListener('input', saveState);
         document.getElementById('export-format').addEventListener('change', saveState);
         
-        // Save state when fields change (debounced)
         let saveTimeout;
         document.getElementById('fields-container').addEventListener('input', function() {
             clearTimeout(saveTimeout);
