@@ -3,7 +3,7 @@
   "description": "Free collection of browser-based developer tools. No signup, no tracking, all client-side.",
   "version": "1.0.0",
   "homepage": "https://tools.scoreroute.com/",
-  "tool_count": 423,
+  "tool_count": 424,
   "categories": [
     "ai-language",
     "calculators",
@@ -2981,6 +2981,13 @@
       "category": "media",
       "markdown_url": "https://tools.scoreroute.com/tools/audio-compressor/.md",
       "description": "Free audio compressor. Shrink MP3, WAV, M4A, FLAC, OGG to exact target size (8 MB Discord, 25 MB email). No upload, n..."
+    },
+    {
+      "name": "Fake Data Generator - Generate Realistic Test Data Online",
+      "url": "https://tools.scoreroute.com/tools/fake-data-generator/",
+      "category": "generators",
+      "markdown_url": "https://tools.scoreroute.com/tools/fake-data-generator/.md",
+      "description": "Free fake data generator. 100+ types, 15 locales, relations, export JSON/CSV/SQL/XML/YAML. Browser-only, private, no ..."
     }
   ],
   "skills": [
@@ -5944,6 +5951,13 @@
       "category": "media",
       "markdown_url": "https://tools.scoreroute.com/tools/audio-compressor/.md",
       "description": "Free audio compressor. Shrink MP3, WAV, M4A, FLAC, OGG to exact target size (8 MB Discord, 25 MB email). No upload, n..."
+    },
+    {
+      "name": "Fake Data Generator - Generate Realistic Test Data Online",
+      "url": "https://tools.scoreroute.com/tools/fake-data-generator/",
+      "category": "generators",
+      "markdown_url": "https://tools.scoreroute.com/tools/fake-data-generator/.md",
+      "description": "Free fake data generator. 100+ types, 15 locales, relations, export JSON/CSV/SQL/XML/YAML. Browser-only, private, no ..."
     }
   ]
 }

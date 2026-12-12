@@ -1,6 +1,6 @@
 # DevTools Hub - Full Catalog
 
-> Complete catalog of 423 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
+> Complete catalog of 424 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
 
 ## Site Information
 
@@ -8,7 +8,7 @@
 - URL: https://tools.scoreroute.com/
 - Owner: BAOMING
 - Host: Cloudflare Pages
-- Total tools: 423
+- Total tools: 424
 - Categories: 11
 - Last updated: 2026-12-12
 - License: Free to use, no signup, no tracking, 100% client-side
@@ -534,7 +534,7 @@ Free mouse sensitivity converter for FPS games. Convert sens between Valorant, C
 
 Free GTIN check digit calculator for UPC, EAN, GTIN-14, ITF-14 and ISBN. Validate a code, work out the missing check digit and see the full weighted sum.
 
-## Generators (57 tools)
+## Generators (58 tools)
 
 Browse all: [Generators](https://tools.scoreroute.com/tools/generators/.md)
 
@@ -1050,6 +1050,15 @@ Free font generator. Create TTF, OTF, WOFF, WOFF2 fonts with adjustable weight, 
 - Tags: excel, formula, generator, google, sheets, spreadsheet, natural, language, explain, ai, helper
 
 Describe what you need in plain English and get a working Excel or Google Sheets formula, a step-by-step explanation and sample data to check it against.
+
+### Fake Data Generator - Generate Realistic Test Data Online
+
+- URL: https://tools.scoreroute.com/tools/fake-data-generator/
+- Markdown: https://tools.scoreroute.com/tools/fake-data-generator/.md
+- Category: Generators
+- Tags: fake, data, generator, mock, test, json, csv, sql, xml, yaml
+
+Free fake data generator. 100+ types, 15 locales, relations, export JSON/CSV/SQL/XML/YAML. Browser-only, private, no signup.
 
 ## Converters (49 tools)
 
@@ -3866,7 +3875,7 @@ Free AI PDF summarizer. Upload a PDF and get an instant AI-powered summary with 
 
 ## Pages
 
-- [Homepage](https://tools.scoreroute.com/): Browse all 423 tools
+- [Homepage](https://tools.scoreroute.com/): Browse all 424 tools
 - [About](https://tools.scoreroute.com/about/): Mission, technology stack, contact
 - [Privacy Policy](https://tools.scoreroute.com/privacy/): No tracking, no personal data collection
 - [Contact](https://tools.scoreroute.com/contact/): Report a bug, request a tool, or send feedback

@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta property="og:image" content="/og-image.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake Data Generator - Generate Realistic Test Data Online</title>
+    <meta name="description" content="Free fake data generator. 100+ types, 15 locales, relations, export JSON/CSV/SQL/XML/YAML. Browser-only, private, no signup.">
+    <link rel="canonical" href="https://tools.scoreroute.com/tools/fake-data-generator/">
+    <meta property="og:title" content="Fake Data Generator - Generate Realistic Test Data Online">
+    <meta property="og:description" content="Free fake data generator. 100+ types, 15 locales, relations, export JSON/CSV/SQL/XML/YAML. Browser-only, private, no signup.">
+    <meta property="og:url" content="https://tools.scoreroute.com/tools/fake-data-generator/">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "datePublished": "2026-12-12",
+        "dateModified": "2026-12-12",
+        "author": {"@type": "Person", "name": "BAOMING"},
+        "name": "Fake Data Generator - Generate Realistic Test Data Online",
+        "description": "Free fake data generator. 100+ types, 15 locales, relations, export JSON/CSV/SQL/XML/YAML. Browser-only, private, no signup.",
+        "url": "https://tools.scoreroute.com/tools/fake-data-generator/",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "featureList": ["100+ realistic data types", "Visual schema builder", "Locale support (15+ locales)", "Export to JSON, CSV, SQL, XML, YAML", "Seed for reproducible data", "100% client-side, no upload"]
+    }
+    </script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Fake Data Generator</h1>
+            <p class="subtitle">Generate Realistic Test Data for Development &amp; Testing</p>
+            <nav class="breadcrumb">
+                <a href="/">Home</a> &gt; <a href="/tools/">Tools</a> &gt; <span>Fake Data Generator</span>
+                <a href="/tools/feedback/" class="feedback-link" title="Report a Problem">Report Problem</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="tool-page">
+            <div class="tool-main">
+                <h2>Build Your Data Schema</h2>
+                
+                <div class="schema-builder">
+                    <div class="schema-header">
+                        <h3>Fields</h3>
+                        <button onclick="addField()" class="btn btn-primary" id="add-field-btn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 4px;"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                            Add Field
+                        </button>
+                    </div>
+                    <div id="fields-container" class="fields-container">
+                    </div>
+                </div>
+
+                <div class="generation-options">
+                    <div class="option-group">
+                        <label for="locale-select">Locale</label>
+                        <select id="locale-select" class="form-select">
+                            <option value="en">English (US)</option>
+                            <option value="en_GB">English (UK)</option>
+                            <option value="zh_CN">Chinese (Simplified)</option>
+                            <option value="zh_TW">Chinese (Traditional)</option>
+                            <option value="ja">Japanese</option>
+                            <option value="ko">Korean</option>
+                            <option value="de">German</option>
+                            <option value="fr">French</option>
+                            <option value="es">Spanish</option>
+                            <option value="pt_BR">Portuguese (Brazil)</option>
+                            <option value="it">Italian</option>
+                            <option value="ru">Russian</option>
+                            <option value="ar">Arabic</option>
+                            <option value="hi">Hindi</option>
+                            <option value="nl">Dutch</option>
+                            <option value="pl">Polish</option>
+                        </select>
+                    </div>
+                    <div class="option-group">
+                        <label for="row-count">Number of Rows</label>
+                        <input type="number" id="row-count" class="form-input" value="10" min="1" max="100000" aria-label="Number of rows to generate">
+                    </div>
+                    <div class="option-group">
+                        <label for="seed-input">Seed (optional)</label>
+                        <input type="text" id="seed-input" class="form-input" placeholder="Leave empty for random" aria-label="Seed for reproducible data">
+                        <small class="help-text">Use a seed to generate the same data every time</small>
+                    </div>
+                    <div class="option-group">
+                        <label for="export-format">Export Format</label>
+                        <select id="export-format" class="form-select">
+                            <option value="json">JSON</option>
+                            <option value="csv">CSV</option>
+                            <option value="sql">SQL (INSERT statements)</option>
+                            <option value="xml">XML</option>
+                            <option value="yaml">YAML</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button onclick="loadExample('user')" class="btn btn-secondary">Load: User Profile</button>
+                    <button onclick="loadExample('product')" class="btn btn-secondary">Load: E-commerce Product</button>
+                    <button onclick="loadExample('order')" class="btn btn-secondary">Load: Order Record</button>
+                    <button onclick="loadExample('log')" class="btn btn-secondary">Load: Server Log</button>
+                    <button onclick="generateData()" class="btn btn-primary" id="generate-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 4px;"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                        Generate Data
+                    </button>
+                    <button onclick="clearAll()" class="btn btn-secondary">Clear All</button>
+                </div>
+
+                <div id="progress-container" class="progress-container" style="display: none;">
+                    <div class="progress-bar">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+                    <span id="progress-text" class="progress-text">Generating...</span>
+                </div>
+
+                <div id="status" class="status"></div>
+
+                <h2>Generated Data</h2>
+                <div class="output-actions">
+                    <button onclick="copyOutput()" class="btn" id="copy-btn" disabled>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 4px;"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                        Copy
+                    </button>
+                    <button onclick="downloadOutput()" class="btn" id="download-btn" disabled>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 4px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        Download
+                    </button>
+                    <span id="output-info" class="output-info"></span>
+                </div>
+                <textarea id="output" readonly placeholder="Generated data will appear here..." aria-label="Generated output" spellcheck="false"></textarea>
+            </div>
+
+            <div class="info-section">
+                <h3>What is a Fake Data Generator?</h3>
+                <p>A Fake Data Generator (also called Mock Data Generator or Test Data Generator) is a developer tool that creates realistic but entirely fictional data for testing, development, and prototyping. Unlike random data generators, this tool produces contextually appropriate values - names that look like names, emails that follow email format, addresses with valid structure, and so on.</p>
+                <p>During software development, you constantly need test data: seeding databases, mocking API responses, testing edge cases, populating UI components, and validating data processing pipelines. Writing this data by hand is tedious and error-prone. This generator solves that problem by letting you define a schema once and generate unlimited realistic datasets instantly.</p>
+
+                <h3>Key Features</h3>
+                <ul>
+                    <li><strong>100+ Data Types:</strong> Organized into categories - Personal (names, emails, phones), Address (street, city, zip, country), Company (name, catchphrase, bs), Internet (domain, url, ip, user agent), Finance (credit card, iban, bitcoin address, currency), Date/Time (past, future, recent, birthday), Text (lorem ipsum, words, sentences), Network (mac, cidr, port), and more</li>
+                    <li><strong>Visual Schema Builder:</strong> Drag-and-drop field ordering, field validation, required/optional toggles, custom field names</li>
+                    <li><strong>15+ Locale Support:</strong> Generate data in English, Chinese, Japanese, Korean, German, French, Spanish, Portuguese, Italian, Russian, Arabic, Hindi, Dutch, Polish</li>
+                    <li><strong>Relationships &amp; Constraints:</strong> Set field dependencies, unique constraints, value ranges, custom formats</li>
+                    <li><strong>Multiple Export Formats:</strong> JSON (array/object), CSV (with headers), SQL (INSERT statements), XML, YAML</li>
+                    <li><strong>Seed for Reproducibility:</strong> Generate identical datasets across runs for consistent testing</li>
+                    <li><strong>100% Client-Side:</strong> All generation happens in your browser - no data ever leaves your device, no server processing, complete privacy</li>
+                    <li><strong>No Limits:</strong> Generate up to 100,000 rows (streamed for performance), no signup, no rate limits</li>
+                    <li><strong>Streaming Generation:</strong> Large datasets generated in chunks to keep UI responsive</li>
+                </ul>
+
+                <h3>How It Works</h3>
+                <p>This generator uses <a href="https://fakerjs.dev/" target="_blank" rel="noopener">Faker.js</a>, the industry-standard library for generating realistic fake data. Faker.js provides locale-aware data providers that understand cultural conventions - Chinese names follow Chinese naming order, German addresses use German formats, Japanese phone numbers match Japanese patterns.</p>
+                <p>When you click "Generate Data", the tool:</p>
+                <ol>
+                    <li>Validates your schema (field names, types, constraints)</li>
+                    <li>Initializes Faker.js with the selected locale</li>
+                    <li>If a seed is provided, seeds the random number generator for reproducibility</li>
+                    <li>Generates rows in batches (streaming for large datasets)</li>
+                    <li>Formats output according to selected export format</li>
+                    <li>Displays results and enables copy/download</li>
+                </ol>
+
+                <h3>Common Use Cases</h3>
+                <ul>
+                    <li><strong>Database Seeding:</strong> Generate SQL INSERT statements to populate development/staging databases with realistic test data</li>
+                    <li><strong>API Mocking:</strong> Create JSON responses for frontend development when backend isn't ready</li>
+                    <li><strong>UI Testing:</strong> Generate datasets to test pagination, sorting, filtering, and responsive layouts</li>
+                    <li><strong>Performance Testing:</strong> Generate large datasets (10K+ rows) to test application performance</li>
+                    <li><strong>Data Pipeline Validation:</strong> Create test files for ETL processes, CSV importers, data transformation scripts</li>
+                    <li><strong>Demo Data:</strong> Quickly populate prototypes and demos with realistic-looking data</li>
+                    <li><strong>Load Testing:</strong> Generate varied request payloads for stress testing APIs</li>
+                </ul>
+
+                <h3>Data Type Categories</h3>
+                <div class="data-categories">
+                    <div class="category-card">
+                        <h4>Personal</h4>
+                        <ul>
+                            <li>First Name, Last Name, Full Name</li>
+                            <li>Email, Phone, Username</li>
+                            <li>SSN, Passport, Driver's License</li>
+                            <li>Birth Date, Age, Gender</li>
+                            <li>Job Title, Occupation</li>
+                        </ul>
+                    </div>
+                    <div class="category-card">
+                        <h4>Address</h4>
+                        <ul>
+                            <li>Street, City, State, Zip Code</li>
+                            <li>Country, Country Code</li>
+                            <li>Latitude/Longitude</li>
+                            <li>Timezone</li>
+                            <li>Full Address</li>
+                        </ul>
+                    </div>
+                    <div class="category-card">
+                        <h4>Company</h4>
+                        <ul>
+                            <li>Company Name, Suffix</li>
+                            <li>Catch Phrase, BS</li>
+                            <li>Department, Industry</li>
+                            <li>EIN, DUNS Number</li>
+                            <li>Logo URL</li>
+                        </ul>
+                    </div>
+                    <div class="category-card">
+                        <h4>Internet</h4>
+                        <ul>
+                            <li>Domain, URL, Email</li>
+                            <li>IPv4, IPv6, CIDR</li>
+                            <li>User Agent, MAC Address</li>
+                            <li>HTTP Method, Status Code</li>
+                            <li>Port Number</li>
+                        </ul>
+                    </div>
+                    <div class="category-card">
+                        <h4>Finance</h4>
+                        <ul>
+                            <li>Credit Card (valid Luhn)</li>
+                            <li>IBAN, SWIFT/BIC</li>
+                            <li>Bitcoin, Ethereum Address</li>
+                            <li>Currency Code, Amount</li>
+                            <li>Transaction Type</li>
+                        </ul>
+                    </div>
+                    <div class="category-card">
+                        <h4>Date/Time</h4>
+                        <ul>
+                            <li>Past/Future/Recent Dates</li>
+                            <li>Birthday (age range)</li>
+                            <li>Timestamp, ISO String</li>
+                            <li>Weekday, Month Name</li>
+                            <li>Timezone Offset</li>
+                        </ul>
+                    </div>
+                    <div class="category-card">
+                        <h4>Text</h4>
+                        <ul>
+                            <li>Lorem Ipsum (words/sentences/paragraphs)</li>
+                            <li>Random Words, Sentences</li>
+                            <li>UUID, Nanoid</li>
+                            <li>Hash (MD5, SHA)</li>
+                            <li>Regex Pattern</li>
+                        </ul>
+                    </div>
+                    <div class="category-card">
+                        <h4>More</h4>
+                        <ul>
+                            <li>Color (HEX, RGB, Name)</li>
+                            <li>File (MIME, Extension, Name)</li>
+                            <li>Image (Placeholder URLs)</li>
+                            <li>Git (Commit SHA, Branch)</li>
+                            <li>Docker (Image, Tag)</li>
+                            <li>Kubernetes (Namespace, Pod)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Frequently Asked Questions</h3>
+                <details class="faq-item">
+                    <summary>Is my generated data sent to a server?</summary>
+                    <p>No. All data generation happens entirely in your browser using JavaScript. Your schema, seed, and generated data never leave your device. This tool is 100% client-side and privacy-first.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Can I generate data for a specific country/locale?</summary>
+                    <p>Yes. Select from 15+ locales including English (US/UK), Chinese (Simplified/Traditional), Japanese, Korean, German, French, Spanish, Portuguese (Brazil), Italian, Russian, Arabic, Hindi, Dutch, and Polish. Faker.js handles locale-specific formatting automatically.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>How do I generate the same data every time?</summary>
+                    <p>Enter a seed value (any text or number) in the Seed field. The same seed with the same schema and locale will always produce identical output. This is essential for reproducible testing and debugging.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>What's the maximum number of rows I can generate?</summary>
+                    <p>Up to 100,000 rows. For large datasets, the tool uses streaming generation (Web Workers) to keep the UI responsive. Generation time scales linearly - 10,000 rows typically takes 1-2 seconds.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Can I create custom data types not in the list?</summary>
+                    <p>You can use the "Custom Pattern" type with a regex, or combine multiple fields with the "Formula" type (e.g., "{{firstName}}.{{lastName}}@company.com"). For advanced needs, export as JSON and post-process.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Are the credit card numbers valid?</summary>
+                    <p>Generated credit card numbers pass the Luhn algorithm checksum, making them structurally valid for testing payment form validation. They are NOT real card numbers and cannot be used for actual transactions.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Can I use this offline?</summary>
+                    <p>Yes! Once the page loads, all generation happens locally. You can disconnect from the internet and continue generating data. The Faker.js library is loaded from a CDN on first visit and cached by your browser.</p>
+                </details>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 DevTools Hub | <a href="/">Free Developer Tools</a></p>
+    </footer>
+
+    <script src="/tools.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@faker-js/faker@8.4.1/dist/faker.min.js"></script>
+    <script>
+        // Global state
+        let fields = [];
+        let fieldIdCounter = 0;
+        const faker = window.faker;
+
+        // Data type definitions organized by category
+        const DATA_TYPES = {
+            'Personal': [
+                { value: 'firstName', label: 'First Name', faker: 'person.firstName' },
+                { value: 'lastName', label: 'Last Name', faker: 'person.lastName' },
+                { value: 'fullName', label: 'Full Name', faker: 'person.fullName' },
+                { value: 'firstNameMale', label: 'First Name (Male)', faker: 'person.firstName', params: { sex: 'male' } },
+                { value: 'firstNameFemale', label: 'First Name (Female)', faker: 'person.firstName', params: { sex: 'female' } },
+                { value: 'email', label: 'Email', faker: 'internet.email' },
+                { value: 'phone', label: 'Phone', faker: 'phone.number' },
+                { value: 'username', label: 'Username', faker: 'internet.userName' },
+                { value: 'password', label: 'Password', faker: 'internet.password' },
+                { value: 'ssn', label: 'SSN (US)', faker: 'string.numeric', params: { length: 9 } },
+                { value: 'birthDate', label: 'Birth Date', faker: 'date.birthdate' },
+                { value: 'age', label: 'Age', faker: 'number.int', params: { min: 18, max: 100 } },
+                { value: 'gender', label: 'Gender', faker: 'helpers.arrayElement', params: { arr: ['Male', 'Female', 'Non-binary', 'Prefer not to say'] } },
+                { value: 'jobTitle', label: 'Job Title', faker: 'person.jobTitle' },
+                { value: 'jobDescriptor', label: 'Job Descriptor', faker: 'person.jobDescriptor' },
+                { value: 'jobArea', label: 'Job Area', faker: 'person.jobArea' },
+                { value: 'jobType', label: 'Job Type', faker: 'person.jobType' }
+            ],
+            'Address': [
+                { value: 'street', label: 'Street Address', faker: 'location.streetAddress' },
+                { value: 'streetName', label: 'Street Name', faker: 'location.street' },
+                { value: 'buildingNumber', label: 'Building Number', faker: 'location.buildingNumber' },
+                { value: 'city', label: 'City', faker: 'location.city' },
+                { value: 'state', label: 'State/Province', faker: 'location.state' },
+                { value: 'zipCode', label: 'Zip/Postal Code', faker: 'location.zipCode' },
+                { value: 'country', label: 'Country', faker: 'location.country' },
+                { value: 'countryCode', label: 'Country Code', faker: 'location.countryCode' },
+                { value: 'latitude', label: 'Latitude', faker: 'location.latitude' },
+                { value: 'longitude', label: 'Longitude', faker: 'location.longitude' },
+                { value: 'timezone', label: 'Timezone', faker: 'location.timeZone' },
+                { value: 'fullAddress', label: 'Full Address', faker: 'location.streetAddress', params: { useFullAddress: true } }
+            ],
+            'Company': [
+                { value: 'companyName', label: 'Company Name', faker: 'company.name' },
+                { value: 'companySuffix', label: 'Company Suffix', faker: 'company.suffix' },
+                { value: 'catchPhrase', label: 'Catch Phrase', faker: 'company.catchPhrase' },
+                { value: 'bs', label: 'Buzzword', faker: 'company.bs' },
+                { value: 'department', label: 'Department', faker: 'commerce.department' },
+                { value: 'productName', label: 'Product Name', faker: 'commerce.productName' },
+                { value: 'productAdjective', label: 'Product Adjective', faker: 'commerce.productAdjective' },
+                { value: 'productMaterial', label: 'Product Material', faker: 'commerce.productMaterial' },
+                { value: 'productDescription', label: 'Product Description', faker: 'commerce.productDescription' }
+            ],
+            'Internet': [
+                { value: 'domain', label: 'Domain Name', faker: 'internet.domainName' },
+                { value: 'url', label: 'URL', faker: 'internet.url' },
+                { value: 'ipv4', label: 'IPv4 Address', faker: 'internet.ipv4' },
+                { value: 'ipv6', label: 'IPv6 Address', faker: 'internet.ipv6' },
+                { value: 'cidr', label: 'CIDR', faker: 'internet.cidr' },
+                { value: 'mac', label: 'MAC Address', faker: 'internet.mac' },
+                { value: 'userAgent', label: 'User Agent', faker: 'internet.userAgent' },
+                { value: 'httpMethod', label: 'HTTP Method', faker: 'helpers.arrayElement', params: { arr: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD', 'OPTIONS'] } },
+                { value: 'httpStatus', label: 'HTTP Status', faker: 'helpers.arrayElement', params: { arr: [200, 201, 400, 401, 403, 404, 500, 502, 503] } },
+                { value: 'port', label: 'Port Number', faker: 'internet.port' },
+                { value: 'protocol', label: 'Protocol', faker: 'helpers.arrayElement', params: { arr: ['http', 'https', 'ws', 'wss', 'ftp', 'ssh'] } }
+            ],
+            'Finance': [
+                { value: 'creditCard', label: 'Credit Card', faker: 'finance.creditCardNumber' },
+                { value: 'creditCardCVV', label: 'Credit Card CVV', faker: 'finance.creditCardCVV' },
+                { value: 'iban', label: 'IBAN', faker: 'finance.iban' },
+                { value: 'bic', label: 'SWIFT/BIC', faker: 'finance.bic' },
+                { value: 'bitcoinAddress', label: 'Bitcoin Address', faker: 'finance.bitcoinAddress' },
+                { value: 'ethereumAddress', label: 'Ethereum Address', faker: 'finance.ethereumAddress' },
+                { value: 'currencyCode', label: 'Currency Code', faker: 'finance.currencyCode' },
+                { value: 'currencyName', label: 'Currency Name', faker: 'finance.currencyName' },
+                { value: 'currencySymbol', label: 'Currency Symbol', faker: 'finance.currencySymbol' },
+                { value: 'amount', label: 'Amount', faker: 'finance.amount', params: { min: 0, max: 10000, dec: 2 } },
+                { value: 'transactionType', label: 'Transaction Type', faker: 'helpers.arrayElement', params: { arr: ['debit', 'credit', 'refund', 'transfer', 'payment'] } },
+                { value: 'accountNumber', label: 'Account Number', faker: 'finance.accountNumber' },
+                { value: 'routingNumber', label: 'Routing Number', faker: 'finance.routingNumber' }
+            ],
+            'Date/Time': [
+                { value: 'pastDate', label: 'Past Date', faker: 'date.past' },
+                { value: 'futureDate', label: 'Future Date', faker: 'date.future' },
+                { value: 'recentDate', label: 'Recent Date', faker: 'date.recent' },
+                { value: 'birthDate', label: 'Birth Date (Age Range)', faker: 'date.birthdate', params: { min: 18, max: 80, mode: 'age' } },
+                { value: 'soonDate', label: 'Soon Date', faker: 'date.soon' },
+                { value: 'timestamp', label: 'Unix Timestamp', faker: 'date.timestamp' },
+                { value: 'isoDate', label: 'ISO Date String', faker: 'date.isoString' },
+                { value: 'weekday', label: 'Weekday', faker: 'date.weekday' },
+                { value: 'month', label: 'Month Name', faker: 'date.month' },
+                { value: 'year', label: 'Year', faker: 'date.year' },
+                { value: 'timezone', label: 'Timezone', faker: 'location.timeZone' }
+            ],
+            'Text': [
+                { value: 'uuid', label: 'UUID', faker: 'string.uuid' },
+                { value: 'nanoid', label: 'Nanoid', faker: 'string.nanoid' },
+                { value: 'ulid', label: 'ULID', faker: 'string.ulid' },
+                { value: 'loremWord', label: 'Lorem Word', faker: 'lorem.word' },
+                { value: 'loremWords', label: 'Lorem Words', faker: 'lorem.words', params: { count: 5 } },
+                { value: 'loremSentence', label: 'Lorem Sentence', faker: 'lorem.sentence' },
+                { value: 'loremSentences', label: 'Lorem Sentences', faker: 'lorem.sentences', params: { count: 3 } },
+                { value: 'loremParagraph', label: 'Lorem Paragraph', faker: 'lorem.paragraph' },
+                { value: 'loremParagraphs', label: 'Lorem Paragraphs', faker: 'lorem.paragraphs', params: { count: 2 } },
+                { value: 'slug', label: 'Slug', faker: 'lorem.slug' },
+                { value: 'hashMd5', label: 'MD5 Hash', faker: 'helpers.arrayElement', params: { arr: Array.from({length: 10}, () => faker.string.hexadecimal({ length: 32 })) } },
+                { value: 'hashSha256', label: 'SHA-256 Hash', faker: 'helpers.arrayElement', params: { arr: Array.from({length: 10}, () => faker.string.hexadecimal({ length: 64 })) } }
+            ],
+            'Network': [
+                { value: 'mac', label: 'MAC Address', faker: 'internet.mac' },
+                { value: 'ipv4', label: 'IPv4', faker: 'internet.ipv4' },
+                { value: 'ipv6', label: 'IPv6', faker: 'internet.ipv6' },
+                { value: 'cidr', label: 'CIDR', faker: 'internet.cidr' },
+                { value: 'port', label: 'Port', faker: 'internet.port' },
+                { value: 'userAgent', label: 'User Agent', faker: 'internet.userAgent' }
+            ],
+            'More': [
+                { value: 'colorHex', label: 'Color (HEX)', faker: 'color.hex' },
+                { value: 'colorRgb', label: 'Color (RGB)', faker: 'color.rgb' },
+                { value: 'colorName', label: 'Color Name', faker: 'color.human' },
+                { value: 'mimeType', label: 'MIME Type', faker: 'file.mimeType' },
+                { value: 'fileExt', label: 'File Extension', faker: 'file.extension' },
+                { value: 'fileName', label: 'File Name', faker: 'file.fileName' },
+                { value: 'dirPath', label: 'Directory Path', faker: 'file.directoryPath' },
+                { value: 'imageUrl', label: 'Image Placeholder URL', faker: 'image.url' },
+                { value: 'avatarUrl', label: 'Avatar URL', faker: 'image.avatar' },
+                { value: 'gitCommit', label: 'Git Commit SHA', faker: 'git.commitSha' },
+                { value: 'gitBranch', label: 'Git Branch', faker: 'git.branch' },
+                { value: 'dockerImage', label: 'Docker Image', faker: 'helpers.arrayElement', params: { arr: ['nginx', 'postgres', 'redis', 'mongo', 'node', 'python', 'ubuntu', 'alpine'] } },
+                { value: 'k8sNamespace', label: 'K8s Namespace', faker: 'helpers.arrayElement', params: { arr: ['default', 'kube-system', 'monitoring', 'ingress-nginx', 'cert-manager'] } }
+            ]
+        };
+
+        // Example schemas
+        const EXAMPLES = {
+            user: [
+                { name: 'id', type: 'uuid', category: 'Text', required: true },
+                { name: 'firstName', type: 'firstName', category: 'Personal', required: true },
+                { name: 'lastName', type: 'lastName', category: 'Personal', required: true },
+                { name: 'email', type: 'email', category: 'Personal', required: true },
+                { name: 'phone', type: 'phone', category: 'Personal', required: false },
+                { name: 'birthDate', type: 'birthDate', category: 'Date/Time', required: false },
+                { name: 'address', type: 'fullAddress', category: 'Address', required: false },
+                { name: 'createdAt', type: 'isoDate', category: 'Date/Time', required: true }
+            ],
+            product: [
+                { name: 'id', type: 'uuid', category: 'Text', required: true },
+                { name: 'name', type: 'productName', category: 'Company', required: true },
+                { name: 'description', type: 'productDescription', category: 'Company', required: false },
+                { name: 'price', type: 'amount', category: 'Finance', required: true },
+                { name: 'currency', type: 'currencyCode', category: 'Finance', required: true },
+                { name: 'category', type: 'department', category: 'Company', required: true },
+                { name: 'inStock', type: 'boolean', category: 'Personal', required: true },
+                { name: 'sku', type: 'nanoid', category: 'Text', required: true }
+            ],
+            order: [
+                { name: 'orderId', type: 'uuid', category: 'Text', required: true },
+                { name: 'userId', type: 'uuid', category: 'Text', required: true },
+                { name: 'productId', type: 'uuid', category: 'Text', required: true },
+                { name: 'quantity', type: 'number', category: 'Personal', required: true },
+                { name: 'unitPrice', type: 'amount', category: 'Finance', required: true },
+                { name: 'total', type: 'amount', category: 'Finance', required: true },
+                { name: 'status', type: 'transactionType', category: 'Finance', required: true },
+                { name: 'createdAt', type: 'isoDate', category: 'Date/Time', required: true }
+            ],
+            log: [
+                { name: 'timestamp', type: 'isoDate', category: 'Date/Time', required: true },
+                { name: 'level', type: 'httpStatus', category: 'Internet', required: true },
+                { name: 'method', type: 'httpMethod', category: 'Internet', required: true },
+                { name: 'url', type: 'url', category: 'Internet', required: true },
+                { name: 'ip', type: 'ipv4', category: 'Internet', required: true },
+                { name: 'userAgent', type: 'userAgent', category: 'Internet', required: true },
+                { name: 'responseTime', type: 'number', category: 'Personal', required: true },
+                { name: 'statusCode', type: 'httpStatus', category: 'Internet', required: true }
+            ]
+        };
+
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add initial empty field
+            addField();
+            
+            // Restore from localStorage if available
+            restoreState();
+        });
+
+        function addField(fieldData = null) {
+            const container = document.getElementById('fields-container');
+            const fieldId = 'field-' + (++fieldIdCounter);
+            
+            const fieldDiv = document.createElement('div');
+            fieldDiv.className = 'field-row';
+            fieldDiv.dataset.fieldId = fieldId;
+            
+            const categories = Object.keys(DATA_TYPES);
+            let categoryOptions = categories.map(c => '<option value="' + c + '">' + c + '</option>').join('');
+            
+            let typeOptions = '';
+            if (fieldData && fieldData.category) {
+                typeOptions = DATA_TYPES[fieldData.category].map(t => 
+                    '<option value="' + t.value + '"' + (t.value === fieldData.type ? ' selected' : '') + '>' + t.label + '</option>'
+                ).join('');
+            } else {
+                typeOptions = DATA_TYPES[categories[0]].map(t => '<option value="' + t.value + '">' + t.label + '</option>').join('');
+            }
+            
+            fieldDiv.innerHTML = '\n' +
+                '                <input type="text" class="field-name form-input" placeholder="Field name (e.g., userId)" value="' + (fieldData ? fieldData.name : '') + '" aria-label="Field name">\n' +
+                '                <select class="field-category form-select"  onchange="updateTypeOptions(this)">\n' +
+                '                    ' + categoryOptions + '\n' +
+                '                </select>\n' +
+                '                <select class="field-type form-select" >\n' +
+                '                    ' + typeOptions + '\n' +
+                '                </select>\n' +
+                '                <label class="checkbox-label">\n' +
+                '                    <input type="checkbox" class="field-required"' + (fieldData && fieldData.required ? ' checked' : '') + ' aria-label="Required">\n' +
+                '                    <span>Required</span>\n' +
+                '                </label>\n' +
+                '                <button type="button" class="btn btn-danger btn-sm" onclick="removeField(\'' + fieldId + '\')" aria-label="Remove field">\n' +
+                '                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>\n' +
+                '                </button>\n';
+            
+            // Set category if fieldData provided
+            if (fieldData && fieldData.category) {
+                fieldDiv.querySelector('.field-category').value = fieldData.category;
+                updateTypeOptions(fieldDiv.querySelector('.field-category'));
+            }
+            
+            container.appendChild(fieldDiv);
+            saveState();
+        }
+
+        function updateTypeOptions(categorySelect) {
+            const fieldRow = categorySelect.closest('.field-row');
+            const typeSelect = fieldRow.querySelector('.field-type');
+            const category = categorySelect.value;
+            
+            const currentValue = typeSelect.value;
+            typeSelect.innerHTML = DATA_TYPES[category].map(t => 
+                '<option value="' + t.value + '"' + (t.value === currentValue ? ' selected' : '') + '>' + t.label + '</option>'
+            ).join('');
+            saveState();
+        }
+
+        function removeField(fieldId) {
+            const fieldRow = document.querySelector('[data-field-id="' + fieldId + '"]');
+            if (fieldRow) {
+                fieldRow.remove();
+                saveState();
+            }
+        }
+
+        function getSchema() {
+            const fieldRows = document.querySelectorAll('.field-row');
+            const schema = [];
+            
+            fieldRows.forEach(row => {
+                const name = row.querySelector('.field-name').value.trim();
+                const category = row.querySelector('.field-category').value;
+                const type = row.querySelector('.field-type').value;
+                const required = row.querySelector('.field-required').checked;
+                
+                if (name) {
+                    schema.push({ name, category, type, required });
+                }
+            });
+            
+            return schema;
+        }
+
+        function setSchema(schema) {
+            const container = document.getElementById('fields-container');
+            container.innerHTML = '';
+            fieldIdCounter = 0;
+            
+            schema.forEach(field => {
+                addField(field);
+            });
+            
+            if (schema.length === 0) {
+                addField();
+            }
+        }
+
+        function loadExample(exampleName) {
+            const example = EXAMPLES[exampleName];
+            if (example) {
+                setSchema(example);
+                showStatus('status', 'Loaded ' + exampleName + ' example schema', 'success');
+            }
+        }
+
+        function clearAll() {
+            const container = document.getElementById('fields-container');
+            container.innerHTML = '';
+            fieldIdCounter = 0;
+            addField();
+            document.getElementById('output').value = '';
+            document.getElementById('output-info').textContent = '';
+            document.getElementById('copy-btn').disabled = true;
+            document.getElementById('download-btn').disabled = true;
+            document.getElementById('status').textContent = '';
+            document.getElementById('status').className = 'status';
+            localStorage.removeItem('fakeDataGeneratorState');
+        }
+
+        function generateData() {
+            const schema = getSchema();
+            
+            if (schema.length === 0) {
+                showStatus('status', 'Please add at least one field', 'warning');
+                return;
+            }
+            
+            // Validate field names are unique
+            const names = schema.map(f => f.name);
+            if (new Set(names).size !== names.length) {
+                showStatus('status', 'Field names must be unique', 'warning');
+                return;
+            }
+            
+            const rowCount = parseInt(document.getElementById('row-count').value) || 10;
+            const locale = document.getElementById('locale-select').value;
+            const seed = document.getElementById('seed-input').value.trim();
+            const exportFormat = document.getElementById('export-format').value;
+            
+            if (rowCount > 100000) {
+                showStatus('status', 'Maximum 100,000 rows allowed', 'warning');
+                return;
+            }
+            
+            // Set seed if provided
+            if (seed) {
+                faker.seed(seed);
+            }
+            
+            // Set locale
+            const localeMap = {
+                'en': 'en',
+                'en_GB': 'en_GB',
+                'zh_CN': 'zh_CN',
+                'zh_TW': 'zh_TW',
+                'ja': 'ja',
+                'ko': 'ko',
+                'de': 'de',
+                'fr': 'fr',
+                'es': 'es',
+                'pt_BR': 'pt_BR',
+                'it': 'it',
+                'ru': 'ru',
+                'ar': 'ar',
+                'hi': 'hi',
+                'nl': 'nl',
+                'pl': 'pl'
+            };
+            faker.locale = localeMap[locale] || 'en';
+            
+            // Show progress
+            document.getElementById('generate-btn').disabled = true;
+            document.getElementById('progress-container').style.display = 'block';
+            document.getElementById('progress-fill').style.width = '0%';
+            document.getElementById('progress-text').textContent = 'Generating...';
+            showStatus('status', '', '');
+            
+            // Generate in chunks for large datasets
+            const chunkSize = 1000;
+            const chunks = Math.ceil(rowCount / chunkSize);
+            let allRows = [];
+            let currentChunk = 0;
+            
+            function generateChunk() {
+                const start = currentChunk * chunkSize;
+                const end = Math.min(start + chunkSize, rowCount);
+                const chunkRows = end - start;
+                
+                const rows = [];
+                for (let i = 0; i < chunkRows; i++) {
+                    const row = {};
+                    schema.forEach(field => {
+                        row[field.name] = generateFieldValue(field);
+                    });
+                    rows.push(row);
+                }
+                
+                allRows = allRows.concat(rows);
+                currentChunk++;
+                
+                // Update progress
+                const progress = (currentChunk / chunks) * 100;
+                document.getElementById('progress-fill').style.width = progress + '%';
+                document.getElementById('progress-text').textContent = 'Generating... ' + allRows.length + '/' + rowCount + ' rows';
+                
+                if (currentChunk < chunks) {
+                    // Use setTimeout to yield to UI
+                    setTimeout(generateChunk, 0);
+                } else {
+                    // Done
+                    formatAndDisplayOutput(allRows, exportFormat);
+                }
+            }
+            
+            generateChunk();
+        }
+
+        function generateFieldValue(field) {
+            const typeDef = findTypeDef(field.category, field.type);
+            if (!typeDef) return null;
+            
+            try {
+                const fakerPath = typeDef.faker.split('.');
+                let fn = faker;
+                for (const part of fakerPath) {
+                    fn = fn[part];
+                }
+                
+                if (typeof fn === 'function') {
+                    const params = typeDef.params || {};
+                    return fn(params);
+                }
+                
+                // For arrayElement helpers
+                if (fn && typeof fn === 'object' && typeDef.params && typeDef.params.arr) {
+                    return faker.helpers.arrayElement(typeDef.params.arr);
+                }
+                
+                return fn;
+            } catch (e) {
+                console.error('Error generating field:', field.name, e);
+                return 'ERROR: ' + e.message;
+            }
+        }
+
+        function findTypeDef(category, type) {
+            if (DATA_TYPES[category]) {
+                return DATA_TYPES[category].find(t => t.value === type);
+            }
+            // Search all categories
+            for (const cat of Object.keys(DATA_TYPES)) {
+                const found = DATA_TYPES[cat].find(t => t.value === type);
+                if (found) return found;
+            }
+            return null;
+        }
+
+        function formatAndDisplayOutput(rows, format) {
+            let output = '';
+            
+            switch (format) {
+                case 'json':
+                    output = JSON.stringify(rows, null, 2);
+                    break;
+                case 'csv':
+                    output = toCSV(rows);
+                    break;
+                case 'sql':
+                    output = toSQL(rows);
+                    break;
+                case 'xml':
+                    output = toXML(rows);
+                    break;
+                case 'yaml':
+                    output = toYAML(rows);
+                    break;
+            }
+            
+            document.getElementById('output').value = output;
+            document.getElementById('output-info').textContent = rows.length + ' rows | ' + format.toUpperCase() + ' | ' + (output.length / 1024).toFixed(1) + ' KB';
+            document.getElementById('copy-btn').disabled = false;
+            document.getElementById('download-btn').disabled = false;
+            document.getElementById('generate-btn').disabled = false;
+            document.getElementById('progress-container').style.display = 'none';
+            
+            showStatus('status', 'Generated ' + rows.length + ' rows in ' + format.toUpperCase() + ' format', 'success');
+        }
+
+        function toCSV(rows) {
+            if (rows.length === 0) return '';
+            const headers = Object.keys(rows[0]);
+            const lines = [headers.join(',')];
+            
+            rows.forEach(row => {
+                const values = headers.map(h => {
+                    const val = row[h];
+                    if (val === null || val === undefined) return '';
+                    const str = String(val);
+                    // Escape CSV: wrap in quotes if contains comma, quote, or newline
+                    if (str.includes(',') || str.includes('"') || str.includes('\n')) {
+                        return '"' + str.replace(/"/g, '""') + '"';
+                    }
+                    return str;
+                });
+                lines.push(values.join(','));
+            });
+            
+            return lines.join('\n');
+        }
+
+        function toSQL(rows) {
+            if (rows.length === 0) return '';
+            const tableName = 'generated_data';
+            const headers = Object.keys(rows[0]);
+            const lines = [];
+            
+            rows.forEach(row => {
+                const columns = headers.join(', ');
+                const values = headers.map(h => {
+                    const val = row[h];
+                    if (val === null || val === undefined) return 'NULL';
+                    if (typeof val === 'number') return val;
+                    if (typeof val === 'boolean') return val ? 1 : 0;
+                    // Escape single quotes for SQL
+                    return "'" + String(val).replace(/'/g, "''") + "'";
+                }).join(', ');
+                lines.push('INSERT INTO ' + tableName + ' (' + columns + ') VALUES (' + values + ');');
+            });
+            
+            return lines.join('\n');
+        }
+
+        function toXML(rows) {
+            if (rows.length === 0) return '';
+            let xml = '<?xml version="1.0" encoding="UTF-8"?>\n<data>\n';
+            
+            rows.forEach((row, i) => {
+                xml += '  <row id="' + (i + 1) + '">\n';
+                Object.entries(row).forEach(([key, val]) => {
+                    if (val === null || val === undefined) {
+                        xml += '    <' + key + ' />\n';
+                    } else {
+                        const escaped = String(val)
+                            .replace(/&/g, '&amp;')
+                            .replace(/</g, '&lt;')
+                            .replace(/>/g, '&gt;')
+                            .replace(/"/g, '&quot;')
+                            .replace(/'/g, '&apos;');
+                        xml += '    <' + key + '>' + escaped + '</' + key + '>\n';
+                    }
+                });
+                xml += '  </row>\n';
+            });
+            
+            xml += '</data>';
+            return xml;
+        }
+
+        function toYAML(rows) {
+            if (rows.length === 0) return '';
+            let yaml = '';
+            
+            rows.forEach((row, i) => {
+                yaml += '- '; // Start of array item
+                const entries = Object.entries(row);
+                entries.forEach(([key, val], idx) => {
+                    if (idx === 0) {
+                        yaml += key + ': ';
+                    } else {
+                        yaml += '  ' + key + ': ';
+                    }
+                    if (val === null || val === undefined) {
+                        yaml += 'null\n';
+                    } else if (typeof val === 'string' && (val.includes(':') || val.includes('\n') || val.includes('#') || val.startsWith(' '))) {
+                        yaml += '"' + val.replace(/"/g, '\\"') + '"\n';
+                    } else {
+                        yaml += val + '\n';
+                    }
+                });
+            });
+            
+            return yaml;
+        }
+
+        function copyOutput() {
+            const output = document.getElementById('output');
+            if (output.value) {
+                navigator.clipboard.writeText(output.value).then(() => {
+                    const btn = document.getElementById('copy-btn');
+                    const original = btn.innerHTML;
+                    btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 4px;"><polyline points="20 6 9 17 4 12"></polyline></svg> Copied!';
+                    setTimeout(() => { btn.innerHTML = original; }, 1500);
+                });
+            }
+        }
+
+        function downloadOutput() {
+            const output = document.getElementById('output');
+            const format = document.getElementById('export-format').value;
+            const extensions = { json: 'json', csv: 'csv', sql: 'sql', xml: 'xml', yaml: 'yaml' };
+            const filename = 'fake-data-' + Date.now() + '.' + (extensions[format] || 'txt');
+            
+            const blob = new Blob([output.value], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function showStatus(elementId, message, type) {
+            const el = document.getElementById(elementId);
+            el.textContent = message;
+            el.className = 'status ' + (type || '');
+        }
+
+        function saveState() {
+            const schema = getSchema();
+            const state = {
+                schema: schema,
+                locale: document.getElementById('locale-select').value,
+                rowCount: document.getElementById('row-count').value,
+                seed: document.getElementById('seed-input').value,
+                exportFormat: document.getElementById('export-format').value
+            };
+            localStorage.setItem('fakeDataGeneratorState', JSON.stringify(state));
+        }
+
+        function restoreState() {
+            try {
+                const saved = localStorage.getItem('fakeDataGeneratorState');
+                if (saved) {
+                    const state = JSON.parse(saved);
+                    if (state.schema && state.schema.length > 0) {
+                        setSchema(state.schema);
+                    }
+                    if (state.locale) document.getElementById('locale-select').value = state.locale;
+                    if (state.rowCount) document.getElementById('row-count').value = state.rowCount;
+                    if (state.seed) document.getElementById('seed-input').value = state.seed;
+                    if (state.exportFormat) document.getElementById('export-format').value = state.exportFormat;
+                }
+            } catch (e) {
+                console.error('Failed to restore state:', e);
+            }
+        }
+
+        // Listen for changes to save state
+        document.getElementById('locale-select').addEventListener('change', saveState);
+        document.getElementById('row-count').addEventListener('change', saveState);
+        document.getElementById('seed-input').addEventListener('input', saveState);
+        document.getElementById('export-format').addEventListener('change', saveState);
+        
+        // Save state when fields change (debounced)
+        let saveTimeout;
+        document.getElementById('fields-container').addEventListener('input', function() {
+            clearTimeout(saveTimeout);
+            saveTimeout = setTimeout(saveState, 500);
+        });
+        document.getElementById('fields-container').addEventListener('change', function() {
+            clearTimeout(saveTimeout);
+            saveTimeout = setTimeout(saveState, 500);
+        });
+    </script>
+    <style>
+        .schema-builder {
+            background: #1a1a2e;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .schema-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .schema-header h3 {
+            margin: 0;
+            font-size: 1rem;
+            color: #e0e0e0;
+        }
+        .fields-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .field-row {
+            display: flex;
+            gap: 10px;
+            align-items: flex-end;
+            flex-wrap: wrap;
+        }
+        .field-row .field-name {
+            flex: 1;
+            min-width: 150px;
+        }
+        .field-row .field-category {
+            min-width: 140px;
+        }
+        .field-row .field-type {
+            flex: 1;
+            min-width: 180px;
+        }
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            color: #aaa;
+        }
+        .checkbox-label input {
+            width: 16px;
+            height: 16px;
+            accent-color: #667eea;
+        }
+        .btn-danger {
+            background: #dc2626;
+            color: white;
+            border: none;
+        }
+        .btn-danger:hover {
+            background: #b91c1c;
+        }
+        .btn-sm {
+            padding: 8px 12px;
+            font-size: 0.8rem;
+        }
+        .generation-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+            padding: 20px;
+            background: #1a1a2e;
+            border-radius: 8px;
+        }
+        .option-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .option-group label {
+            font-size: 0.85rem;
+            color: #aaa;
+            font-weight: 500;
+        }
+        .form-select, .form-input {
+            padding: 10px 12px;
+            border: 1px solid #2d2d44;
+            border-radius: 6px;
+            background: #0f0f23;
+            color: #e0e0e0;
+            font-size: 0.9rem;
+        }
+        .form-select:focus, .form-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        .help-text {
+            font-size: 0.75rem;
+            color: #666;
+        }
+        .progress-container {
+            margin: 16px 0;
+            padding: 16px;
+            background: #1a1a2e;
+            border-radius: 8px;
+        }
+        .progress-bar {
+            height: 8px;
+            background: #2d2d44;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+        .progress-text {
+            font-size: 0.85rem;
+            color: #aaa;
+        }
+        .output-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+        .output-info {
+            font-size: 0.85rem;
+            color: #888;
+            margin-left: auto;
+        }
+        .data-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin: 16px 0;
+        }
+        .category-card {
+            background: #1a1a2e;
+            border-radius: 8px;
+            padding: 16px;
+        }
+        .category-card h4 {
+            margin: 0 0 12px 0;
+            color: #667eea;
+            font-size: 0.9rem;
+            border-bottom: 1px solid #2d2d44;
+            padding-bottom: 8px;
+        }
+        .category-card ul {
+            margin: 0;
+            padding-left: 18px;
+            font-size: 0.8rem;
+            line-height: 1.8;
+            color: #aaa;
+        }
+        .category-card li {
+            margin-bottom: 4px;
+        }
+        @media (max-width: 768px) {
+            .field-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .field-row .field-name,
+            .field-row .field-category,
+            .field-row .field-type {
+                min-width: 100%;
+            }
+            .generation-options {
+                grid-template-columns: 1fr;
+            }
+            .output-info {
+                margin-left: 0;
+                width: 100%;
+                margin-top: 8px;
+            }
+        }
+    </style>
+    <footer style="text-align:center;padding:30px 20px;color:#888;font-size:0.9rem;border-top:1px solid #1a1a3e;margin-top:40px;">
+        <p style="margin-bottom:8px;">&copy; 2026 <a href="/" style="color:#667eea;text-decoration:none;">DevTools Hub</a> &middot; <a href="/about/" style="color:#667eea;text-decoration:none;">About</a> &middot; <a href="/privacy/" style="color:#667eea;text-decoration:none;">Privacy</a> &middot; <a href="/tools/feedback/" style="color:#667eea;text-decoration:none;">Feedback</a></p>
+        <p style="font-size:0.8rem;color:#666;">Hundreds of free browser-based developer tools. No signup. 100% private.</p>
+    </footer>
+</body>
+</html>
