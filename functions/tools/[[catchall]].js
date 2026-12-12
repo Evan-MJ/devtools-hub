@@ -2108,14 +2108,14 @@ const CAT_PRIMARY_TOOL = {
   'calculators': { slug: 'calculator', label: 'Free Online Calculator', note: 'arithmetic, scientific functions, unit conversion, loan payments and BMI' }
 };
 
-function categoryToMarkdown(displayName, total, catDescription, pagedTools, category, faqs, siteCount, enhancedTitle) {
+function categoryToMarkdown(displayName, total, catDescription, pagedTools, category, faqs, siteCount, enhancedH1) {
   const base = 'https://tools.scoreroute.com';
   // BUG-550: the heading separator is the hyphen, the same one the <title> uses (and the same
   // one the homepage h1 uses: "DevTools Hub - 375 Free Online Developer Tools"). It used to be an
   // em dash here while the <title> used a hyphen, so one heading was published two ways — the
   // 2026-11-16 review bot's [CONTENT QUALITY SCORES] named it on 3 of the 11 hubs.
-  // SEO: Use the same enhanced title as the HTML H1 for consistency across surfaces.
-  const enhancedMdTitle = enhancedTitle || displayName + ' - ' + total + ' Free Online Tools';
+  // SEO: Use the same enhanced H1 as the HTML H1 for consistency across surfaces.
+  const enhancedMdTitle = enhancedH1 || displayName + ' \u2014 ' + total + ' Free Online ' + (CAT_NOUNS[category] || displayName.toLowerCase());
   let md = '# ' + enhancedMdTitle + '\n\n';
   md += '> ' + catDescription + '\n\n';
   md += 'Browse all ' + total + ' free online ' + (CAT_NOUNS[category] || displayName.toLowerCase()) + ' on DevTools Hub.\n\n';
@@ -2884,8 +2884,8 @@ const _today = new Date().toISOString().split('T')[0];
             '</nav>' + nl +
             '<div class="nav-swipe-hint" id="nav-swipe-hint" hidden>Swipe left to see more categories \u2192</div>' + nl;
         
-        let _html = '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n<link rel="icon" type="image/x-icon" href="/favicon.ico">\n<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">\n<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">\n<meta property="og:image" content="/og-image.png">\n<link rel="canonical" href="' + _base + '/tools/">\n<link rel="alternate" type="text/markdown" href="' + _base + '/tools/.md">\n<link rel="stylesheet" href="/home.css">\n<link rel="stylesheet" href="/styles.css">\n<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1, ai-train:no, ai-input:no">\n<title>Free Online Developer Tools - ' + _totalCount + ' Tools</title>\n<meta name="description" content="Free online dev tools: ' + _totalCount + ' tools in ' + CAT_ORDER.length + ' categories. JSON formatter, image compressor, calculator, password generator & more. No signup, runs in browser.">\n<meta property="og:title" content="Free Online Developer Tools - ' + _totalCount + ' Tools">\n<meta property="og:description" content="Free online dev tools: ' + _totalCount + ' tools in ' + CAT_ORDER.length + ' categories. JSON formatter, image compressor, calculator, password generator & more. No signup, runs in browser.">\n<meta property="og:url" content="' + _base + '/tools/">\n<meta property="og:type" content="website">\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="Free Online Developer Tools - ' + _totalCount + ' Tools">\n<meta name="twitter:description" content="All ' + _totalCount + ' free online dev tools by category. No signup, no tracking.">\n<meta name="twitter:image" content="/og-image.png">\n<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","datePublished":"2026-05-21","dateModified":"' + _today + '","author":{"@id":"https://tools.scoreroute.com/#author","@type":"Person","name":"BAOMING","url":"https://github.com/Evan-MJ","sameAs":["https://github.com/Evan-MJ","https://github.com/Evan-MJ/devtools-hub"]},"publisher":{"@id":"https://tools.scoreroute.com/#organization","@type":"Organization","name":"DevTools Hub","url":"https://tools.scoreroute.com/"},"name":"Free Online Developer Tools by Category - ' + _totalCount + ' Tools","description":"Free online dev tools: ' + _totalCount + ' tools in ' + CAT_ORDER.length + ' categories. JSON formatter, image compressor, calculator, password generator & more. No signup, runs in browser.","url":"' + _base + '/tools/"}</script>' + _hubSchemaHtml + '</head>\n<body class="hub-page">\n<header class="site-header"><div class="container">\n<a href="/" class="site-logo">All Tools</a>\n<p class="subtitle">DevTools Hub &middot; ' + _totalCount + ' tools</p>\n<nav class="top-nav"><a href="/">Home</a> <a href="/about/">About</a> <a href="/privacy/">Privacy</a> <a href="/subprocessors/">Subprocessors</a> <a href="/sitemap.xml">Sitemap</a></nav>\n<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> > <span>All Tools</span> <a href="/tools/feedback/" class="feedback-link">Report Problem</a></nav>\n</div></header>\n' + _catNavHtml +
-        '<main><div class="container">\n<section class="section-block">\n<h1 style="font-size:2rem;margin:40px 0 8px;letter-spacing:-0.02em;">Free Online Developer Tools - ' + _totalCount + ' Tools</h1>\n<p style="color:#9aa0a6;margin-bottom:16px;line-height:1.6;">Browse by category, or search the index by tool name</p>';
+        let _html = '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n<link rel="icon" type="image/x-icon" href="/favicon.ico">\n<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">\n<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">\n<meta property="og:image" content="/og-image.png">\n<link rel="canonical" href="' + _base + '/tools/">\n<link rel="alternate" type="text/markdown" href="' + _base + '/tools/.md">\n<link rel="stylesheet" href="/home.css">\n<link rel="stylesheet" href="/styles.css">\n<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1, ai-train:no, ai-input:no">\n<title>Free Online Developer Tools - ' + _totalCount + ' Tools | DevTools Hub</title>\n<meta name="description" content="Free online developer tools: ' + _totalCount + ' tools in ' + CAT_ORDER.length + ' categories. JSON formatter, image compressor, calculator, password generator & more. No signup, no upload, no tracking.">\n<meta property="og:title" content="Free Online Developer Tools - ' + _totalCount + ' Tools">\n<meta property="og:description" content="Free online developer tools: ' + _totalCount + ' tools in ' + CAT_ORDER.length + ' categories. JSON formatter, image compressor, calculator, password generator & more. No signup, no upload, no tracking.">\n<meta property="og:url" content="' + _base + '/tools/">\n<meta property="og:type" content="website">\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="Free Online Developer Tools - ' + _totalCount + ' Tools">\n<meta name="twitter:description" content="All ' + _totalCount + ' free online developer tools by category. No signup, no tracking.">\n<meta name="twitter:image" content="/og-image.png">\n<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","datePublished":"2026-05-21","dateModified":"' + _today + '","author":{"@id":"https://tools.scoreroute.com/#author","@type":"Person","name":"BAOMING","url":"https://github.com/Evan-MJ","sameAs":["https://github.com/Evan-MJ","https://github.com/Evan-MJ/devtools-hub"]},"publisher":{"@id":"https://tools.scoreroute.com/#organization","@type":"Organization","name":"DevTools Hub","url":"https://tools.scoreroute.com/"},"name":"Free Online Developer Tools by Category - ' + _totalCount + ' Tools","description":"Free online developer tools: ' + _totalCount + ' tools in ' + CAT_ORDER.length + ' categories. JSON formatter, image compressor, calculator, password generator & more. No signup, no upload, no tracking.","url":"' + _base + '/tools/"}</script>' + _hubSchemaHtml + '</head>\n<body class="hub-page">\n<header class="site-header"><div class="container">\n<a href="/" class="site-logo">All Tools</a>\n<p class="subtitle">DevTools Hub &middot; ' + _totalCount + ' tools</p>\n<nav class="top-nav"><a href="/">Home</a> <a href="/about/">About</a> <a href="/privacy/">Privacy</a> <a href="/subprocessors/">Subprocessors</a> <a href="/sitemap.xml">Sitemap</a></nav>\n<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> > <span>All Tools</span> <a href="/tools/feedback/" class="feedback-link">Report Problem</a></nav>\n</div></header>\n' + _catNavHtml +
+        '<main><div class="container">\n<section class="section-block">\n<h1 style="font-size:2rem;margin:40px 0 8px;letter-spacing:-0.02em;">Free Online Developer Tools \u2014 ' + _totalCount + ' Tools</h1>\n<p style="color:#9aa0a6;margin-bottom:16px;line-height:1.6;">Browse by category, or search the index by tool name</p>';
         // Popular Tools section
         if (_popular.length > 0) {
             _html += '<section class="section-block" id="popular"><div class="section-header"><h2>Popular Tools</h2><span class="section-count">' + _popular.length + ' most-used</span></div><div class="tools-grid">';
@@ -3465,6 +3465,9 @@ const _today = new Date().toISOString().split('T')[0];
   const enhancedOgTitle = catTitleKeywords
     ? displayName + ': ' + catTitleKeywords + ' - ' + total + ' Tools'
     : displayName + ' - ' + total + ' Free Online Tools';
+  // SEO: Separate H1 from title — H1 is user-focused, title is SEO-focused.
+  // H1 format: "Category Name — N Free Online [noun phrase]"
+  const enhancedH1 = displayName + ' \u2014 ' + total + ' Free Online ' + (CAT_NOUNS[category] || displayName.toLowerCase());
 
   // BUG-288: every one of the 11 CAT_FAQS answers below used to hardcode a tool count, and all
   // 11 were wrong (e.g. calculators said "There are 12 free online calculators" when the manifest
@@ -3709,7 +3712,7 @@ const _today = new Date().toISOString().split('T')[0];
     // "ship the character, not the entity" fix — it kept the two HEADING surfaces in step but left
     // the <title> as the third spelling of the same heading.
     // SEO: Use enhanced title with key format keywords for consistency.
-    '<h1 style="font-size:2rem;margin:40px 0 8px;letter-spacing:-0.02em;">' + esc(enhancedTitle) + '</h1>' + nl +
+    '<h1 style="font-size:2rem;margin:40px 0 8px;letter-spacing:-0.02em;">' + esc(enhancedH1) + '</h1>' + nl +
     // BUG-313: the "N free online X. No signup required." line that used to sit between the h1
     // and this paragraph restated the h1 and repeated a no-signup claim that the how-to section,
     // the FAQ and the footer all make again. Two lede paragraphs, each saying one thing.
@@ -3764,7 +3767,7 @@ const _today = new Date().toISOString().split('T')[0];
   const html = head + main;
 
   if (isMd) {
-    const md = categoryToMarkdown(displayName, total, catDescription, pagedCatTools, category, catFaqs, siteToolCount, enhancedTitle);
+    const md = categoryToMarkdown(displayName, total, catDescription, pagedCatTools, category, catFaqs, siteToolCount, enhancedH1);
     const mdResponse = new Response(md, {
       status: 200,
       headers: {
