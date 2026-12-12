@@ -3,7 +3,7 @@
   "description": "Free collection of browser-based developer tools. No signup, no tracking, all client-side.",
   "version": "1.0.0",
   "homepage": "https://tools.scoreroute.com/",
-  "tool_count": 422,
+  "tool_count": 423,
   "categories": [
     "ai-language",
     "calculators",
@@ -2974,6 +2974,13 @@
       "category": "generators",
       "markdown_url": "https://tools.scoreroute.com/tools/excel-formula-generator/.md",
       "description": "Describe what you need in plain English and get a working Excel or Google Sheets formula, a step-by-step explanation ..."
+    },
+    {
+      "name": "Audio Compressor - Reduce MP3 WAV File Size Free",
+      "url": "https://tools.scoreroute.com/tools/audio-compressor/",
+      "category": "media",
+      "markdown_url": "https://tools.scoreroute.com/tools/audio-compressor/.md",
+      "description": "Free audio compressor. Shrink MP3, WAV, M4A, FLAC, OGG to exact target size (8 MB Discord, 25 MB email). No upload, n..."
     }
   ],
   "skills": [
@@ -5930,6 +5937,13 @@
       "category": "generators",
       "markdown_url": "https://tools.scoreroute.com/tools/excel-formula-generator/.md",
       "description": "Describe what you need in plain English and get a working Excel or Google Sheets formula, a step-by-step explanation ..."
+    },
+    {
+      "name": "Audio Compressor - Reduce MP3 WAV File Size Free",
+      "url": "https://tools.scoreroute.com/tools/audio-compressor/",
+      "category": "media",
+      "markdown_url": "https://tools.scoreroute.com/tools/audio-compressor/.md",
+      "description": "Free audio compressor. Shrink MP3, WAV, M4A, FLAC, OGG to exact target size (8 MB Discord, 25 MB email). No upload, n..."
     }
   ]
 }

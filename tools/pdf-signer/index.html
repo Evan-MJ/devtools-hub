@@ -221,9 +221,10 @@
                 </div>
 
                 <div class="btn-group" id="action-buttons" style="display:none;">
-                    <button id="apply-download-btn" name="apply-download" data-testid="apply-download" data-action="apply-download" type="button" aria-label="Apply &amp; Download Signed PDF" class="btn btn-primary"><span aria-hidden="true">⬇</span> Apply &amp; Download Signed PDF</button>
+                    <button id="apply-download-btn" name="apply-download" data-testid="apply-download" data-action="apply-download" type="button" aria-label="Apply &amp; Download Signed PDF" class="btn btn-primary" disabled><span aria-hidden="true">⬇</span> Apply &amp; Download Signed PDF</button>
                     <button id="clear-all-btn" name="clear-all" data-testid="clear-all" data-action="clear-all" type="button" aria-label="Clear all and start over" class="btn btn-secondary"><span aria-hidden="true">↺</span> Start Over</button>
                 </div>
+                <div id="action-hint" class="ps-status info" style="display:none; margin-top: 12px; font-size: 0.85rem;"></div>
                 <div id="ps-status" class="ps-status"></div>
             </div>
 
@@ -443,6 +444,7 @@
             hideProgress();
             showStatus('PDF loaded. Draw your signature, then click each page where it should appear.', 'success');
             sigSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            updateActionButtons();
         } catch (err) {
             hideProgress();
             if (String(err.message || '').toLowerCase().indexOf('encrypt') >= 0) {
@@ -480,7 +482,7 @@
             card.appendChild(cnv);
             pagesGrid.appendChild(card);
             await page.render({ canvasContext: ctx, viewport: viewport, canvas: cnv }).promise;
-            (function(idx, cardEl, dims) {
+                    (function(idx, cardEl, dims) {
                 cardEl.addEventListener('click', function(ev) {
                     var rect = cardEl.getBoundingClientRect();
                     var cx = ev.clientX - rect.left;
@@ -502,6 +504,7 @@
                             cardEl.appendChild(b);
                         }
                     }
+                    updateActionButtons();
                 });
             })(i, card, pageMetadata[i]);
             setProgress('Rendering page previews...', 30 + Math.floor(((i + 1) / pageCount) * 35));
@@ -522,11 +525,14 @@
         sigCanvasWrap.classList.remove('has-strokes');
         var drawing = false;
         var lastX = 0, lastY = 0;
-        var scaleX = sigCanvas.width / sigCanvas.getBoundingClientRect().width;
-        var scaleY = sigCanvas.height / sigCanvas.getBoundingClientRect().height;
 
         function getXY(ev) {
             var rect = sigCanvas.getBoundingClientRect();
+            if (rect.width === 0 || rect.height === 0) {
+                return { x: 0, y: 0 };
+            }
+            var scaleX = sigCanvas.width / rect.width;
+            var scaleY = sigCanvas.height / rect.height;
             var cx, cy;
             if (ev.touches && ev.touches.length > 0) {
                 cx = ev.touches[0].clientX;
@@ -568,6 +574,7 @@
             ev.preventDefault();
             drawing = false;
             refreshSignatureThumbnail();
+            updateActionButtons();
         }
 
         sigCanvas.addEventListener('mousedown', startDraw);
@@ -628,7 +635,32 @@
             sigHasStrokes = false;
             sigCanvasWrap.classList.remove('has-strokes');
             currentSignatureImage = null;
+            updateActionButtons();
         });
+    }
+
+    function updateActionButtons() {
+        var applyBtn = document.getElementById('apply-download-btn');
+        var hintEl = document.getElementById('action-hint');
+        var hasPdf = pdfDoc && pageCount > 0;
+        var hasSignature = sigHasStrokes;
+        var hasPlacement = placements && Object.keys(placements).length > 0;
+
+        if (!hasPdf) {
+            applyBtn.disabled = true;
+            hintEl.style.display = 'none';
+        } else if (!hasSignature) {
+            applyBtn.disabled = true;
+            hintEl.textContent = '✏️ Step 1: Draw your signature above';
+            hintEl.style.display = 'block';
+        } else if (!hasPlacement) {
+            applyBtn.disabled = true;
+            hintEl.textContent = '📄 Step 3: Click on pages to place signature';
+            hintEl.style.display = 'block';
+        } else {
+            applyBtn.disabled = false;
+            hintEl.style.display = 'none';
+        }
     }
 
     function setupDateMode() {
@@ -824,6 +856,7 @@
         customDate.value = '';
         clearStatus();
         hideProgress();
+        updateActionButtons();
     }
 
     function init() {
