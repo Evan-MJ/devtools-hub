@@ -1,6 +1,6 @@
 # DevTools Hub - Full Catalog
 
-> Complete catalog of 422 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
+> Complete catalog of 423 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
 
 ## Site Information
 
@@ -8,9 +8,9 @@
 - URL: https://tools.scoreroute.com/
 - Owner: BAOMING
 - Host: Cloudflare Pages
-- Total tools: 422
+- Total tools: 423
 - Categories: 11
-- Last updated: 2026-12-11
+- Last updated: 2026-12-12
 - License: Free to use, no signup, no tracking, 100% client-side
 
 ## Code Formatters (14 tools)
@@ -1496,7 +1496,7 @@ Free JSON to Code converter. Generate TypeScript, Go, Rust, Java, Python, C#, Sw
 
 Convert PDF to clean Markdown with headings, code blocks and tables preserved. Runs in your browser, no upload, 100% private.
 
-## Media Tools (80 tools)
+## Media Tools (81 tools)
 
 Browse all: [Media Tools](https://tools.scoreroute.com/tools/media/.md)
 
@@ -2219,6 +2219,15 @@ Free AI subtitle translator. Translate SRT and VTT subtitle files to 50+ languag
 - Tags: scanner, document, scan, pdf, camera, receipt, ocr, edge-detection, perspective
 
 Free online document scanner. Scan docs, receipts, IDs, whiteboards with camera. Auto edge detection, perspective correction, multi-page PDF. 100% private.
+
+### Audio Compressor - Reduce MP3 WAV File Size Free
+
+- URL: https://tools.scoreroute.com/tools/audio-compressor/
+- Markdown: https://tools.scoreroute.com/tools/audio-compressor/.md
+- Category: Media Tools
+- Tags: audio, compressor, mp3, wav, reduce, size, free
+
+Free audio compressor. Shrink MP3, WAV, M4A, FLAC, OGG to exact target size (8 MB Discord, 25 MB email). No upload, no watermark, browser-only.
 
 ## Network Tools (28 tools)
 
@@ -3857,7 +3866,7 @@ Free AI PDF summarizer. Upload a PDF and get an instant AI-powered summary with 
 
 ## Pages
 
-- [Homepage](https://tools.scoreroute.com/): Browse all 422 tools
+- [Homepage](https://tools.scoreroute.com/): Browse all 423 tools
 - [About](https://tools.scoreroute.com/about/): Mission, technology stack, contact
 - [Privacy Policy](https://tools.scoreroute.com/privacy/): No tracking, no personal data collection
 - [Contact](https://tools.scoreroute.com/contact/): Report a bug, request a tool, or send feedback

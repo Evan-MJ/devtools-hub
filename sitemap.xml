@@ -234,6 +234,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://tools.scoreroute.com/tools/audio-compressor/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://tools.scoreroute.com/tools/audio-converter/</loc>
     <lastmod>2026-11-10</lastmod>
     <changefreq>monthly</changefreq>
