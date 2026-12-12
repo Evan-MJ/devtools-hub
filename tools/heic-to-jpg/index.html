@@ -28,6 +28,7 @@
 .dropzone { border: 3px dashed #555; border-radius: 12px; padding: 3rem; text-align: center; cursor: pointer; transition: all 0.3s; background: #1a1a3e; }
 .dropzone:hover, .dropzone.dragover { border-color: #667eea; background: #222250; }
 .dropzone.has-file { border-color: #28a745; background: #1a3e2a; }
+.dropzone.has-error { border-color: #dc3545; background: #3e1a1a; }
 .dropzone-icon { font-size: 3rem; margin-bottom: 1rem; }
 .dropzone-text { font-size: 1.1rem; }
 .dropzone-text strong { color: #667eea; }
@@ -125,11 +126,12 @@
 
       <div class="converter-area">
         <div id="dropzone" class="dropzone">
-          <div class="dropzone-icon">&#128247;</div>
-          <div class="dropzone-text">
-            <strong>Click to select HEIC photos</strong> or drag &amp; drop them here
-          </div>
-          <div class="dropzone-hint">Supports .heic and .heif files from iPhone, iPad, and Apple devices</div>
+      <div class="dropzone-icon">&#128247;</div>
+      <div class="dropzone-text">
+        <strong>Click to select HEIC photos</strong> or drag &amp; drop them here
+      </div>
+      <div class="dropzone-hint">Supports .heic and .heif files from iPhone, iPad, and Apple devices</div>
+      <div id="dropzoneError" class="dropzone-error" style="display:none; color:#dc3545; font-size:0.85rem; margin-top:0.5rem;"></div>
           <input aria-label="HEIC file input" type="file" id="fileInput" accept=".heic,.heif,image/heic,image/heif" multiple style="display:none">
         </div>
 
@@ -268,6 +270,7 @@
   var savedPercent = document.getElementById('savedPercent');
   var resultArea = document.getElementById('resultArea');
   var resultInfo = document.getElementById('resultInfo');
+  var dropzoneError = document.getElementById('dropzoneError');
 
   var files = [];
   var heic2anyLoaded = false;
@@ -278,6 +281,20 @@
       showStatus('convertAllBtn', msg, 'error');
     } else {
       alert(msg);
+    }
+  }
+
+  function showDropzoneError(msg) {
+    if (dropzoneError) {
+      dropzoneError.textContent = msg;
+      dropzoneError.style.display = 'block';
+      dz.classList.add('has-error');
+      setTimeout(function() {
+        dropzoneError.style.display = 'none';
+        dz.classList.remove('has-error');
+      }, 5000);
+    } else {
+      showError(msg);
     }
   }
 
@@ -310,12 +327,14 @@
   }
 
   function addFiles(newFiles) {
+    var hasValid = false;
     for (var i = 0; i < newFiles.length; i++) {
       var f = newFiles[i];
       if (!isHeic(f)) {
-        showError(f.name + ' is not a HEIC/HEIF file');
+        showDropzoneError(f.name + ' is not a HEIC/HEIF file. Please select .heic or .heif files from your iPhone, iPad, or Mac.');
         continue;
       }
+      hasValid = true;
       files.push({
         file: f,
         id: Date.now() + '-' + i + '-' + Math.random().toString(36).substr(2, 4),

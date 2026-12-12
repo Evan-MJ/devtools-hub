@@ -460,7 +460,7 @@ Price every appliance on your electric bill from your own kWh rate. Daily, month
 - Category: Calculators
 - Tags: baby percentile, growth chart, WHO, baby weight, head circumference, preemie
 
-Baby Percentile Calculator on WHO growth curves. Weight, length and head circumference percentiles with z-scores, charts and corrected age for preemies.
+Baby percentile calculator on WHO growth curves. Weight, length, and head circumference with z-scores, charts, and corrected age for preemies.
 
 ### PTO Calculator - Accrual & Balance
 
