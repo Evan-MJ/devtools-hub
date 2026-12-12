@@ -309,7 +309,35 @@
         // Global state
         let fields = [];
         let fieldIdCounter = 0;
-        const faker = window.faker;
+        let faker = null;
+
+        // Initialize Faker when loaded
+        function initFaker() {
+            if (window.faker) {
+                faker = window.faker;
+                console.log('Faker.js loaded successfully, version:', faker.version || 'unknown');
+                return true;
+            }
+            return false;
+        }
+
+        // Wait for Faker to load
+        function waitForFaker(maxAttempts = 50) {
+            return new Promise((resolve, reject) => {
+                let attempts = 0;
+                function check() {
+                    attempts++;
+                    if (initFaker()) {
+                        resolve(true);
+                    } else if (attempts >= maxAttempts) {
+                        reject(new Error('Faker.js failed to load after ' + maxAttempts + ' attempts'));
+                    } else {
+                        setTimeout(check, 100);
+                    }
+                }
+                check();
+            });
+        }
 
         // Data type definitions organized by category
         const DATA_TYPES = {
@@ -482,7 +510,15 @@
         };
 
         // Initialize on load
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', async function() {
+            // Wait for Faker.js to load
+            try {
+                await waitForFaker();
+            } catch (e) {
+                console.error('Faker.js not available:', e);
+                showStatus('status', 'Warning: Faker.js library failed to load. Some features may not work.', 'warning');
+            }
+            
             // Add initial empty field
             addField();
             
@@ -610,7 +646,16 @@
             localStorage.removeItem('fakeDataGeneratorState');
         }
 
-        function generateData() {
+        async function generateData() {
+            // Ensure Faker is initialized
+            if (!faker) {
+                try {
+                    await waitForFaker();
+                } catch (e) {
+                    showStatus('status', 'Error: Faker.js library not available. Please refresh the page.', 'error');
+                    return;
+                }
+            }
             const schema = getSchema();
             
             if (schema.length === 0) {
@@ -674,7 +719,7 @@
             let allRows = [];
             let currentChunk = 0;
             
-            function generateChunk() {
+            async function generateChunk() {
                 const start = currentChunk * chunkSize;
                 const end = Math.min(start + chunkSize, rowCount);
                 const chunkRows = end - start;
