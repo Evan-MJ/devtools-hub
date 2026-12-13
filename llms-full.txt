@@ -2678,15 +2678,6 @@ Free online HTML accessibility validator. Test WCAG 2.1 AA/AAA compliance with a
 
 Free online SQL playground. Run SQLite queries in browser with Chinook, Northwind samples. CodeMirror editor, EXPLAIN plan, CSV/JSON export.
 
-### System Design Interview Simulator
-
-- URL: https://tools.scoreroute.com/tools/system-design-interview/
-- Markdown: https://tools.scoreroute.com/tools/system-design-interview/.md
-- Category: Code Testing
-- Tags: system, design, interview, simulator, practice, architecture, preparation
-
-Free system design interview simulator. Practice with realistic questions, timed sessions, and AI-powered feedback. No signup required.
-
 ### Code Complexity Analyzer
 
 - URL: https://tools.scoreroute.com/tools/code-complexity-analyzer/
@@ -2713,6 +2704,15 @@ Free online SQL query advisor. Paste a slow query, read its execution plan in pl
 - Tags: graphql, playground, api, query, schema, introspection, ai
 
 Free online GraphQL Playground. Test queries against any API with schema introspection, auto-completion, and AI query generation.
+
+### System Design Interview Simulator - Practice & Prepare
+
+- URL: https://tools.scoreroute.com/tools/system-design-interview/
+- Markdown: https://tools.scoreroute.com/tools/system-design-interview/.md
+- Category: Code Testing
+- Tags: system, design, interview, simulator, practice, preparation, faang, architecture, scalability
+
+Free system design interview simulator with AI feedback, scoring rubric, and progress tracking. Practice real FAANG questions.
 
 ## PDF Tools (27 tools)
 

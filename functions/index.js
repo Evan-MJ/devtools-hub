@@ -375,7 +375,12 @@ export async function onRequest(context) {
     '<link rel="stylesheet" href="/home.css">' + nl +
     '<link rel="stylesheet" href="/styles.css">' + nl +
     '<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1, ai-train:no, ai-input:no">' + nl +
-    '<title>DevTools Hub - Free Online Developer Tools | JSON Formatter, Image Compressor & More</title>' + nl +
+    // BUG-663: title was 84 chars ("DevTools Hub - Free Online Developer Tools | JSON
+    // Formatter, Image Compressor & More") — SquirrelScan core/title-length wants 30-60.
+    // The brand stays (it is the site's one hard-recognition asset) but the tail feature
+    // list is what pushed it over; the three keywords below are the ones the homepage
+    // actually renders as the first category cards.
+    '<title>Free Dev Tools for JSON, PDF, Image & AI | DevTools Hub</title>' + nl +
     // BUG-172: trimmed to ≤155 chars while preserving 3 probe phrases ("free online developer tools", "JSON formatter online", "image compressor free") for SquirrelScan AI-citability (was 174/158 — Warning 1/17 `core/meta-description`)
     // BUG-571: stronger CTA in meta description per content quality feedback
     // BUG-579: meta description ≤160 chars (was 166)
