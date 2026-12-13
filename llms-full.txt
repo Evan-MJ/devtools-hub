@@ -1,6 +1,6 @@
 # DevTools Hub - Full Catalog
 
-> Complete catalog of 424 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
+> Complete catalog of 425 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
 
 ## Site Information
 
@@ -8,9 +8,9 @@
 - URL: https://tools.scoreroute.com/
 - Owner: BAOMING
 - Host: Cloudflare Pages
-- Total tools: 424
+- Total tools: 425
 - Categories: 11
-- Last updated: 2026-12-12
+- Last updated: 2026-12-13
 - License: Free to use, no signup, no tracking, 100% client-side
 
 ## Code Formatters (14 tools)
@@ -1060,7 +1060,7 @@ Describe what you need in plain English and get a working Excel or Google Sheets
 
 Free fake data generator. 100+ types, 15 locales, relations, export JSON/CSV/SQL/XML/YAML. Browser-only, private, no signup.
 
-## Converters (49 tools)
+## Converters (50 tools)
 
 Browse all: [Converters](https://tools.scoreroute.com/tools/converters/.md)
 
@@ -1504,6 +1504,15 @@ Free JSON to Code converter. Generate TypeScript, Go, Rust, Java, Python, C#, Sw
 - Tags: pdf, markdown, converter, extract, text, convert
 
 Convert PDF to clean Markdown with headings, code blocks and tables preserved. Runs in your browser, no upload, 100% private.
+
+### JSON to Excel Converter - Free JSON CSV to XLSX
+
+- URL: https://tools.scoreroute.com/tools/json-to-excel/
+- Markdown: https://tools.scoreroute.com/tools/json-to-excel/.md
+- Category: Converters
+- Tags: json, excel, csv, xlsx, converter, convert, spreadsheet
+
+Free JSON/CSV to Excel converter. Convert to XLSX with formatting, types, multiple sheets. 100% private, browser-based, no upload.
 
 ## Media Tools (81 tools)
 
@@ -3875,7 +3884,7 @@ Free AI PDF summarizer. Upload a PDF and get an instant AI-powered summary with 
 
 ## Pages
 
-- [Homepage](https://tools.scoreroute.com/): Browse all 424 tools
+- [Homepage](https://tools.scoreroute.com/): Browse all 425 tools
 - [About](https://tools.scoreroute.com/about/): Mission, technology stack, contact
 - [Privacy Policy](https://tools.scoreroute.com/privacy/): No tracking, no personal data collection
 - [Contact](https://tools.scoreroute.com/contact/): Report a bug, request a tool, or send feedback

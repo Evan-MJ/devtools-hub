@@ -1,12 +1,12 @@
 # DevTools Hub
 
-> 424 free browser-based developer tools across 11 categories. No signup, no tracking.
+> 425 free browser-based developer tools across 11 categories. No signup, no tracking.
 
 > Each tool has a markdown mirror at /tools/<slug>/.md. Full catalog at [/llms-full.txt](/llms-full.txt).
 
 ## Site
 
-- [Homepage](/): Browse all 424 free developer tools
+- [Homepage](/): Browse all 425 free developer tools
 - [Tools index](/tools/): All tools grouped by category
 - [Feedback & Bug Reports](/tools/feedback/): Submit feedback, report bugs, request features
 
@@ -195,6 +195,7 @@
 - [Date Format Converter - Convert Dates Between Formats](/tools/date-format-converter/.md)[HTML](/tools/date-format-converter/)
 - [JSON to Code Generator - Multi-Language Types from JSON](/tools/json-to-code/.md)[HTML](/tools/json-to-code/)
 - [PDF to Markdown Converter - Free Online PDF to MD](/tools/pdf-to-markdown/.md)[HTML](/tools/pdf-to-markdown/)
+- [JSON to Excel Converter - Free JSON CSV to XLSX](/tools/json-to-excel/.md)[HTML](/tools/json-to-excel/)
 
 ## Media Tools
 - [Audio Cutter & Trimmer](/tools/audio-cutter/.md)[HTML](/tools/audio-cutter/)

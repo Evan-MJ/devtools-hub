@@ -3,7 +3,7 @@
   "description": "Free collection of browser-based developer tools. No signup, no tracking, all client-side.",
   "version": "1.0.0",
   "homepage": "https://tools.scoreroute.com/",
-  "tool_count": 424,
+  "tool_count": 425,
   "categories": [
     "ai-language",
     "calculators",
@@ -2988,6 +2988,13 @@
       "category": "generators",
       "markdown_url": "https://tools.scoreroute.com/tools/fake-data-generator/.md",
       "description": "Free fake data generator. 100+ types, 15 locales, relations, export JSON/CSV/SQL/XML/YAML. Browser-only, private, no ..."
+    },
+    {
+      "name": "JSON to Excel Converter - Free JSON CSV to XLSX",
+      "url": "https://tools.scoreroute.com/tools/json-to-excel/",
+      "category": "converters",
+      "markdown_url": "https://tools.scoreroute.com/tools/json-to-excel/.md",
+      "description": "Free JSON/CSV to Excel converter. Convert to XLSX with formatting, types, multiple sheets. 100% private, browser-base..."
     }
   ],
   "skills": [
@@ -5958,6 +5965,13 @@
       "category": "generators",
       "markdown_url": "https://tools.scoreroute.com/tools/fake-data-generator/.md",
       "description": "Free fake data generator. 100+ types, 15 locales, relations, export JSON/CSV/SQL/XML/YAML. Browser-only, private, no ..."
+    },
+    {
+      "name": "JSON to Excel Converter - Free JSON CSV to XLSX",
+      "url": "https://tools.scoreroute.com/tools/json-to-excel/",
+      "category": "converters",
+      "markdown_url": "https://tools.scoreroute.com/tools/json-to-excel/.md",
+      "description": "Free JSON/CSV to Excel converter. Convert to XLSX with formatting, types, multiple sheets. 100% private, browser-base..."
     }
   ]
 }

@@ -1206,6 +1206,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://tools.scoreroute.com/tools/json-to-excel/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://tools.scoreroute.com/tools/json-to-typescript/</loc>
     <lastmod>2026-07-26</lastmod>
     <changefreq>monthly</changefreq>
