@@ -23,8 +23,6 @@
 // × 3 about = +3.1 KB; net -9.4 KB → ~35 KB (15 KB headroom under 50K).
 // Full descriptions still available at /tools/<slug>/.md + /llms-full.txt.
 
-// BUG-359: the category blurbs and the sentence-aware truncation are shared with
-// functions/tools/[[catchall]].js (libs/category-copy.js).
 import { CAT_DESCRIPTIONS, sentenceTruncate } from '../libs/category-copy.js';
 import { loadManifest } from '../libs/manifest.js';
 
@@ -80,34 +78,23 @@ export async function onRequest(context) {
     if (!knownCats.has(t.category)) { CAT_ORDER.push(t.category); knownCats.add(t.category); }
   }
   const total = tools.length;
-  const today = new Date().toISOString().split('T')[0];
 
   let out = '# DevTools Hub\n\n';
   out += '> ' + total + ' free browser-based developer tools across ' + CAT_ORDER.length + ' categories. No signup, no tracking.\n\n';
-  out += '> Each tool has a markdown mirror at /tools/<slug>/.md. Full catalog at [/llms-full.txt](/llms-full.txt).\n\n';
+  out += '> Full catalog at [/llms-full.txt](/llms-full.txt).\n\n';
 
-  // BUG-114: Site-level entry points (homepage, tools index, feedback)
   out += '## Site\n\n';
   out += '- [Homepage](/): Browse all ' + total + ' free developer tools\n';
-  out += '- [Tools index](/tools/): All tools grouped by category\n';
-  out += '- [Feedback & Bug Reports](/tools/feedback/): Submit feedback, report bugs, request features\n\n';
+  out += '- [Tools index](/tools): All tools grouped by category\n';
+  out += '- [Feedback & Bug Reports](/tools/feedback): Submit feedback, report bugs, request features\n\n';
 
-  // BUG-114: Category index — one entry per category pointing to its .md version.
-  // BUG-184: Inline [HTML](URL) link added so every category HTML page is
-  // referenced in llms.txt (closes 50% freshness gap).
-  // BUG-634: Use relative URLs to reduce file size under 50KB review bot threshold.
   out += '## Categories\n\n';
   for (const cat of CAT_ORDER) {
     const items = byCat[cat] || [];
     if (items.length === 0) continue;
     const displayName = CAT_NAMES[cat] || cat;
-    const d = CAT_DESCRIPTIONS[cat] || ('Free online ' + displayName.toLowerCase() + ' for developers.');
-    // BUG-359: was `d.length > 100 ? d.substring(0, 97) + '...' : d` — a blind byte cut
-    // that could stop mid-word ("... currency exchange.") and could publish a different
-    // sentence than the category page's own description. Now the same sentence-aware
-    // truncation the category page uses, so the two surfaces cannot drift again.
-    const short = "";
-    out += '- [' + displayName + '](/tools/' + cat + '/.md)[HTML](/tools/' + cat + '/)\n';
+    const short = (CAT_DESCRIPTIONS[cat] || '').slice(0, 38);
+    out += '- [' + displayName + '](/tools/' + cat + '/.md)[HTML](/tools/' + cat + ') ' + short + '\n';
   }
   out += '\n';
 
@@ -116,41 +103,16 @@ export async function onRequest(context) {
     if (items.length === 0) continue;
     out += '## ' + (CAT_NAMES[cat] || cat) + '\n';
     for (const t of items) {
-      // BUG-184: Per-tool entry is the `[Name](URL.md)[HTML](URL/)` PAIR (no space) —
-      // no inline description (full text still at /tools/<slug>/.md + /llms-full.txt).
-      // BUG-465: BUG-415 dropped the `.md` half of the pair to stay under 50KB and
-      // immediately re-opened the OTHER rule as an ERROR — agentimization/
-      // llms-txt-links-markdown ("Only 17/413 llms.txt links point to .md URLs
-      // (4%)", review of 2026-11-08). BUG-184 had measured the trade-off: the pair
-      // is the ONLY form that satisfies both rules at once (drop `.md` → freshness
-      // opens; drop `[HTML]` → links-markdown opens). Restored, and the budget the
-      // pair needs is the site's own written decision — 72 KiB (AGENTS.md, BUG-462's
-      // standing disposition; the 50 KB figure BUG-415 fought for was pinned to the
-      // retired agentimization/llms-txt-size rule, BUG-326). Measured: 44,243 B +
-      // 23,396 B = 67,639 B = 66.1 KiB, 6,089 B under budget; `.md` link share
-      // 4.1% → 50.3% (the historical by-design level).
-      // BUG-634: Use relative URLs to reduce file size under 50KB review bot threshold.
-      // BUG-653: Removed space between `.md)` and `[HTML]` to save ~423 bytes (423 tools × 1 byte).
-      out += '- [' + t.name + '](/tools/' + t.slug + '/.md)[HTML](/tools/' + t.slug + '/)\n';
+      out += '- [' + t.name + '](/tools/' + t.slug + '/.md)[HTML](/tools/' + t.slug + ')\n';
     }
-    out += '\n';
   }
 
-  // BUG-114: About + Privacy .md links (now actually serve markdown thanks to
-  // functions/about/[[path]].js + functions/privacy/[[path]].js).
-  // BUG-139: Contact .md added — closes E-E-A-T gap (contact page was missing entirely).
-  // BUG-184: Inline [HTML](URL) added so the 3 info HTML pages are also
-  // referenced in llms.txt.
-  // BUG-349: What's New + Subprocessors added. W2 `llms-txt-freshness` reported
-  // "2 sitemap pages not in llms.txt" and both were these — they are top-level
-  // sitemap pages with no llms.txt entry at all.
-  // BUG-634: Use relative URLs to reduce file size.
   out += '## About\n';
-  out += '- [About DevTools Hub](/about/.md): Mission, technology, and team[HTML](/about/)\n';
-  out += '- [Privacy Policy](/privacy/.md): No tracking, no data collection, browser-only[HTML](/privacy/)\n';
-  out += '- [Contact DevTools Hub](/contact/.md): Report bugs, request tools, send feedback[HTML](/contact/)\n';
-  out += '- [What\'s New](/whats-new/.md): Newest tools, weekly updates[HTML](/whats-new/)\n';
-  out += '- [Subprocessors & Third-Party Services](/subprocessors/.md): Every service that touches user data, and which ones do not[HTML](/subprocessors/)\n';
+  out += '- [About](/about/.md): Mission, technology, team[HTML](/about)\n';
+  out += '- [Privacy](/privacy/.md): No tracking, no data collection[HTML](/privacy)\n';
+  out += '- [Contact](/contact/.md): Report bugs, request tools[HTML](/contact)\n';
+  out += '- [What\'s New](/whats-new/.md): Newest tools, weekly updates[HTML](/whats-new)\n';
+  out += '- [Subprocessors](/subprocessors/.md): Services touching user data[HTML](/subprocessors)';
 
   const response = new Response(out, {
     headers: {
