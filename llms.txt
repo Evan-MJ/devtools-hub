@@ -324,10 +324,10 @@
 - [Log File Merger - Merge Logs by Timestamp Online](/tools/log-file-merger/.md)[HTML](/tools/log-file-merger)
 - [HTML Accessibility Validator - Free WCAG 2.1 AA/AAA Checker](/tools/accessibility-validator/.md)[HTML](/tools/accessibility-validator)
 - [Online SQL Playground - Run SQLite in Browser](/tools/sql-playground/.md)[HTML](/tools/sql-playground)
-- [System Design Interview Simulator](/tools/system-design-interview/.md)[HTML](/tools/system-design-interview)
 - [Code Complexity Analyzer](/tools/code-complexity-analyzer/.md)[HTML](/tools/code-complexity-analyzer)
 - [SQL Query Advisor - Explain & Optimize Slow Queries](/tools/sql-query-advisor/.md)[HTML](/tools/sql-query-advisor)
 - [GraphQL Playground - Online Query Explorer](/tools/graphql-playground/.md)[HTML](/tools/graphql-playground)
+- [System Design Interview Simulator - Practice & Prepare](/tools/system-design-interview/.md)[HTML](/tools/system-design-interview)
 ## PDF Tools
 - [PDF Editor - Edit, Rotate, Delete, Annotate PDF Pages](/tools/pdf-editor/.md)[HTML](/tools/pdf-editor)
 - [PDF Merger - Combine Multiple PDFs into One](/tools/pdf-merger/.md)[HTML](/tools/pdf-merger)

@@ -2801,13 +2801,6 @@
       "description": "Free treadmill pace calculator. Convert MPH to minutes per mile, km/h to min/km. Get 5K and 10K finish times at each ..."
     },
     {
-      "name": "System Design Interview Simulator",
-      "url": "https://tools.scoreroute.com/tools/system-design-interview/",
-      "category": "code-testing",
-      "markdown_url": "https://tools.scoreroute.com/tools/system-design-interview/.md",
-      "description": "Free system design interview simulator. Practice with realistic questions, timed sessions, and AI-powered feedback. N..."
-    },
-    {
       "name": "HTML Validator - Free Online HTML5 Validation",
       "url": "https://tools.scoreroute.com/tools/html-validator/",
       "category": "formatters",
@@ -2995,6 +2988,13 @@
       "category": "converters",
       "markdown_url": "https://tools.scoreroute.com/tools/json-to-excel/.md",
       "description": "Free JSON/CSV to Excel converter. Convert to XLSX with formatting, types, multiple sheets. 100% private, browser-base..."
+    },
+    {
+      "name": "System Design Interview Simulator - Practice & Prepare",
+      "url": "https://tools.scoreroute.com/tools/system-design-interview/",
+      "category": "code-testing",
+      "markdown_url": "https://tools.scoreroute.com/tools/system-design-interview/.md",
+      "description": "Free system design interview simulator with AI feedback, scoring rubric, and progress tracking. Practice real FAANG q..."
     }
   ],
   "skills": [
@@ -5778,13 +5778,6 @@
       "description": "Free treadmill pace calculator. Convert MPH to minutes per mile, km/h to min/km. Get 5K and 10K finish times at each ..."
     },
     {
-      "name": "System Design Interview Simulator",
-      "url": "https://tools.scoreroute.com/tools/system-design-interview/",
-      "category": "code-testing",
-      "markdown_url": "https://tools.scoreroute.com/tools/system-design-interview/.md",
-      "description": "Free system design interview simulator. Practice with realistic questions, timed sessions, and AI-powered feedback. N..."
-    },
-    {
       "name": "HTML Validator - Free Online HTML5 Validation",
       "url": "https://tools.scoreroute.com/tools/html-validator/",
       "category": "formatters",
@@ -5972,6 +5965,13 @@
       "category": "converters",
       "markdown_url": "https://tools.scoreroute.com/tools/json-to-excel/.md",
       "description": "Free JSON/CSV to Excel converter. Convert to XLSX with formatting, types, multiple sheets. 100% private, browser-base..."
+    },
+    {
+      "name": "System Design Interview Simulator - Practice & Prepare",
+      "url": "https://tools.scoreroute.com/tools/system-design-interview/",
+      "category": "code-testing",
+      "markdown_url": "https://tools.scoreroute.com/tools/system-design-interview/.md",
+      "description": "Free system design interview simulator with AI feedback, scoring rubric, and progress tracking. Practice real FAANG q..."
     }
   ]
 }
