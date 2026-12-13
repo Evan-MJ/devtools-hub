@@ -81,20 +81,14 @@ export async function onRequest(context) {
 
   let out = '# DevTools Hub\n\n';
   out += '> ' + total + ' free browser-based developer tools across ' + CAT_ORDER.length + ' categories. No signup, no tracking.\n\n';
-  out += '> Full catalog at [/llms-full.txt](/llms-full.txt).\n\n';
-
-  out += '## Site\n\n';
-  out += '- [Homepage](/): Browse all ' + total + ' free developer tools\n';
-  out += '- [Tools index](/tools): All tools grouped by category\n';
-  out += '- [Feedback & Bug Reports](/tools/feedback): Submit feedback, report bugs, request features\n\n';
+  out += '> Full catalog: [/llms-full.txt](/llms-full.txt)\n\n';
 
   out += '## Categories\n\n';
   for (const cat of CAT_ORDER) {
     const items = byCat[cat] || [];
     if (items.length === 0) continue;
     const displayName = CAT_NAMES[cat] || cat;
-    const short = (CAT_DESCRIPTIONS[cat] || '').slice(0, 38);
-    out += '- [' + displayName + '](/tools/' + cat + '/.md)[HTML](/tools/' + cat + ') ' + short + '\n';
+    out += '- [' + displayName + '](/tools/' + cat + '/.md) [HTML](/tools/' + cat + '/)\n';
   }
   out += '\n';
 
@@ -103,16 +97,16 @@ export async function onRequest(context) {
     if (items.length === 0) continue;
     out += '## ' + (CAT_NAMES[cat] || cat) + '\n';
     for (const t of items) {
-      out += '- [' + t.name + '](/tools/' + t.slug + '/.md)[HTML](/tools/' + t.slug + ')\n';
+      out += '- [' + t.name + '](/tools/' + t.slug + '/.md) [HTML](/tools/' + t.slug + '/)\n';
     }
   }
 
   out += '## About\n';
-  out += '- [About](/about/.md): Mission, technology, team[HTML](/about)\n';
-  out += '- [Privacy](/privacy/.md): No tracking, no data collection[HTML](/privacy)\n';
-  out += '- [Contact](/contact/.md): Report bugs, request tools[HTML](/contact)\n';
-  out += '- [What\'s New](/whats-new/.md): Newest tools, weekly updates[HTML](/whats-new)\n';
-  out += '- [Subprocessors](/subprocessors/.md): Services touching user data[HTML](/subprocessors)';
+  out += '- [About](/about/.md) [HTML](/about/)\n';
+  out += '- [Privacy](/privacy/.md) [HTML](/privacy/)\n';
+  out += '- [Contact](/contact/.md) [HTML](/contact/)\n';
+  out += '- [What\'s New](/whats-new/.md) [HTML](/whats-new/)\n';
+  out += '- [Subprocessors](/subprocessors/.md) [HTML](/subprocessors/)';
 
   const response = new Response(out, {
     headers: {

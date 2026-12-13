@@ -753,8 +753,8 @@
 
             var failed = reports.filter(function (r) { return r.pdfua === 'fail'; }).length;
             var broken = reports.filter(function (r) { return r.error; }).length;
-            if (failed) setStatus(failed + ' of ' + reports.length + ' file' + (reports.length === 1 ? '' : 's') + ' failed the machine checks.', 'error');
-            else if (broken) setStatus(broken + ' file' + (broken === 1 ? '' : 's') + ' could not be read.', 'error');
+            if (failed) setStatus(failed + ' of ' + reports.length + ' file' + (reports.length === 1 ? '' : 's') + ' failed the machine checks.', 'info');
+            else if (broken) setStatus(broken + ' file' + (broken === 1 ? '' : 's') + ' could not be read.', 'info');
             else setStatus('No critical findings.', 'success');
             busy = false;
         }
