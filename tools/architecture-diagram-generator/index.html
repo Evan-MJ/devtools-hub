@@ -415,6 +415,19 @@
             $('adg-canvas').innerHTML = html;
         }
 
+        // Strip a markdown code fence before the code reaches Mermaid.
+        // Mermaid.js detects the diagram type from the first token, so a fenced body
+        // fails with "No diagram type detected matching given configuration for text: ```mer".
+        // Users paste diagrams from chat assistants into the editor, and the AI's own
+        // answer may be fenced, so the fence is removed at the choke point.
+        // The pattern is the same one the server uses (validateMermaidCode), so a
+        // pasted diagram and a generated one are treated identically.
+        function stripFence(code) {
+            var text = String(code == null ? '' : code).trim();
+            var m = text.match(/```(?:mermaid)?\s*\n?([\s\S]*?)\n?```/);
+            return m ? m[1].trim() : text;
+        }
+
         async function generateDiagram() {
             var desc = $('adg-description').value.trim();
             if (!desc || desc.length < 10) {
@@ -433,16 +446,27 @@
                 var data = await response.json();
 
                 if (data.mermaidCode) {
-                    state.code = data.mermaidCode;
-                    $('adg-code').value = data.mermaidCode;
-                    await renderDiagram(data.mermaidCode);
+                    var generated = stripFence(data.mermaidCode);
+                    state.code = generated;
+                    $('adg-code').value = generated;
+                    var rendered = await renderDiagram(generated);
 
-                    var typeMatch = data.mermaidCode.match(/^(flowchart|graph|sequenceDiagram|classDiagram|stateDiagram|erDiagram|gantt|pie|journey|timeline|gitgraph|mindmap|quadrantChart|requirementDiagram|sankey-beta|block-beta|packet-beta|c4context|c4container)/i);
+                    if (!rendered) {
+                        // The AI's answer is not valid Mermaid. The page promises a
+                        // fallback diagram, so the visitor is never left with a red
+                        // error box and nothing to use.
+                        var fallbackCode = generateLocalFallback(desc, state.template);
+                        state.code = fallbackCode;
+                        $('adg-code').value = fallbackCode;
+                        rendered = await renderDiagram(fallbackCode);
+                    }
+
+                    var typeMatch = generated.match(/^(flowchart|graph|sequenceDiagram|classDiagram|stateDiagram|erDiagram|gantt|pie|journey|timeline|gitgraph|mindmap|quadrantChart|requirementDiagram|sankey-beta|block-beta|packet-beta|C4Context|C4Container)/i);
                     var typeLabel = typeMatch ? typeMatch[1].replace('Diagram-v2','Diagram').replace(/([a-z])([A-Z])/g,'$1 $2') : 'Diagram';
                     $('adg-diagram-type-badge').textContent = typeLabel;
                     $('adg-diagram-type-badge').style.display = 'inline-block';
 
-                    var fallbackMsg = data.fallback ? ' (fallback template used)' : '';
+                    var fallbackMsg = data.fallback || !rendered ? ' (fallback template used)' : '';
                     var humanizedMsg = data.humanizedDescription && data.humanizedDescription !== data.originalDescription ? ' • Description humanized' : '';
                     setStatus('Generated ' + typeLabel + ' from "' + desc.substring(0,60) + '..."' + fallbackMsg + humanizedMsg + '.', 'success');
                 } else {
@@ -462,18 +486,19 @@
             }
         }
 
+        // Returns true when a diagram was actually rendered, false otherwise.
         async function renderDiagram(code) {
-            var codeToRender = code || $('adg-code').value.trim();
+            var codeToRender = stripFence(code || $('adg-code').value);
             if (!codeToRender) {
                 showCanvas('<div class="adg-canvas-empty">Enter Mermaid code and click Render.</div>');
                 setStatus('No code to render.', 'info');
-                return;
+                return false;
             }
 
             if (typeof mermaid === 'undefined') {
                 showCanvas('<div class="adg-canvas-empty">Failed to load Mermaid.js. Check your internet connection and reload.</div>');
                 setStatus('Mermaid.js not loaded.', 'warn');
-                return;
+                return false;
             }
 
             renderCounter++;
@@ -485,7 +510,7 @@
                 var msg = 'Syntax error in diagram code.\n' + (parseErr.message || parseErr.str || String(parseErr));
                 showCanvas('<div class="adg-canvas-error">' + escHtml(msg) + '</div>');
                 setStatus('Syntax error. Check your diagram code.', 'warn');
-                return;
+                return false;
             }
 
             try {
@@ -505,10 +530,12 @@
                 }
                 state.lastSvg = svgCode;
                 setStatus('Diagram rendered. ' + Math.round(svgCode.length / 1024) + 'KB SVG.', 'success');
+                return true;
             } catch (renderErr) {
                 var msg = 'Render error: ' + (renderErr.message || String(renderErr));
                 showCanvas('<div class="adg-canvas-error">' + escHtml(msg) + '</div>');
                 setStatus('Render error. Check your Mermaid syntax.', 'warn');
+                return false;
             }
         }
 
@@ -644,19 +671,19 @@
             var code = 'flowchart TD\n';
 
             if (lower.includes('micro') || template === 'microservices') {
-                code += '  subgraph Client["Client Applications"]\n    Web[Web App]\n    Mobile[Mobile App]\n  end\n\n';
-                code += '  subgraph Gateway["API Gateway"]\n    GW[API Gateway / Load Balancer]\n  end\n\n';
-                code += '  subgraph Services["Microservices"]\n    Auth[Auth Service]\n    User[User Service]\n    Order[Order Service]\n    Payment[Payment Service]\n    Notify[Notification Service]\n  end\n\n';
-                code += '  subgraph Data["Data Layer"]\n    DB[(Primary Database)]\n    Cache[(Redis Cache)]\n    Queue[(Message Queue)]\n  end\n\n';
-                code += '  Web --> GW\n  Mobile --> GW\n  GW --> Auth\n  GW --> User\n  GW --> Order\n  GW --> Payment\n  GW --> Notify\n  Auth --> DB\n  User --> DB\n  Order --> DB\n  Payment --> DB\n  Notify --> Queue\n  User --> Cache\n  Order --> Cache\n';
-                code += '\n  classDef client fill:#e3f2fd,stroke:#1976d2,color:#0d47a1;\n  classDef gateway fill:#fff3e0,stroke:#f57c00,color:#e65100;\n  classDef service fill:#f3e5f5,stroke:#7b1fa2,color:#4a148c;\n  classDef data fill:#e8f5e9,stroke:#388e3c,color:#1b5e20;\n  class Web,Mobile client;\n  class GW gateway;\n  class Auth,User,Order,Payment,Notify service;\n  class DB,Cache,Queue data;';
+                code += '  subgraph Client["Client Applications"]\n    WebApp[Web App]\n    MobileApp[Mobile App]\n  end\n\n';
+                code += '  subgraph Gateway["API Gateway"]\n    APIGateway[API Gateway / Load Balancer]\n  end\n\n';
+                code += '  subgraph Services["Microservices"]\n    AuthService[Auth Service]\n    UserService[User Service]\n    OrderService[Order Service]\n    PaymentService[Payment Service]\n    NotifyService[Notification Service]\n  end\n\n';
+                code += '  subgraph Data["Data Layer"]\n    PrimaryDB[(Primary Database)]\n    RedisCache[(Redis Cache)]\n    MessageQueue[(Message Queue)]\n  end\n\n';
+                code += '  WebApp --> APIGateway\n  MobileApp --> APIGateway\n  APIGateway --> AuthService\n  APIGateway --> UserService\n  APIGateway --> OrderService\n  APIGateway --> PaymentService\n  APIGateway --> NotifyService\n  AuthService --> PrimaryDB\n  UserService --> PrimaryDB\n  OrderService --> PrimaryDB\n  PaymentService --> PrimaryDB\n  NotifyService --> MessageQueue\n  UserService --> RedisCache\n  OrderService --> RedisCache\n';
+                code += '\n  classDef client fill:#e3f2fd,stroke:#1976d2,color:#0d47a1;\n  classDef gateway fill:#fff3e0,stroke:#f57c00,color:#e65100;\n  classDef service fill:#f3e5f5,stroke:#7b1fa2,color:#4a148c;\n  classDef data fill:#e8f5e9,stroke:#388e3c,color:#1b5e20;\n  class WebApp,MobileApp client;\n  class APIGateway gateway;\n  class AuthService,UserService,OrderService,PaymentService,NotifyService service;\n  class PrimaryDB,RedisCache,MessageQueue data;';
             } else if (lower.includes('serverless') || template === 'serverless') {
-                code += '  subgraph Client["Clients"]\n    Web[Web App]\n    Mobile[Mobile App]\n  end\n\n';
-                code += '  subgraph Edge["Edge"]\n    CF[CloudFront / CDN]\n    APIGW[API Gateway]\n  end\n\n';
+                code += '  subgraph Client["Clients"]\n    WebApp[Web App]\n    MobileApp[Mobile App]\n  end\n\n';
+                code += '  subgraph Edge["Edge"]\n    CloudFront[CloudFront / CDN]\n    APIGW[API Gateway]\n  end\n\n';
                 code += '  subgraph Compute["Serverless Functions"]\n    AuthFn[Auth Lambda]\n    APIFn[API Lambda]\n    WorkerFn[Worker Lambda]\n  end\n\n';
                 code += '  subgraph Data["Managed Services"]\n    DDB[(DynamoDB)]\n    S3[(S3 Storage)]\n    EB[EventBridge]\n    Cognito[Cognito Auth]\n  end\n\n';
-                code += '  Web --> CF\n  Mobile --> CF\n  CF --> APIGW\n  APIGW --> AuthFn\n  APIGW --> APIFn\n  APIGW --> WorkerFn\n  AuthFn --> Cognito\n  APIFn --> DDB\n  WorkerFn --> S3\n  APIFn --> EB\n  WorkerFn --> EB\n';
-                code += '\n  classDef client fill:#e3f2fd,stroke:#1976d2,color:#0d47a1;\n  classDef edge fill:#fff3e0,stroke:#f57c00,color:#e65100;\n  classDef compute fill:#f3e5f5,stroke:#7b1fa2,color:#4a148c;\n  classDef data fill:#e8f5e9,stroke:#388e3c,color:#1b5e20;\n  class Web,Mobile client;\n  class CF,APIGW edge;\n  class AuthFn,APIFn,WorkerFn compute;\n  class DDB,S3,EB,Cognito data;';
+                code += '  WebApp --> CloudFront\n  MobileApp --> CloudFront\n  CloudFront --> APIGW\n  APIGW --> AuthFn\n  APIGW --> APIFn\n  APIGW --> WorkerFn\n  AuthFn --> Cognito\n  APIFn --> DDB\n  WorkerFn --> S3\n  APIFn --> EB\n  WorkerFn --> EB\n';
+                code += '\n  classDef client fill:#e3f2fd,stroke:#1976d2,color:#0d47a1;\n  classDef edge fill:#fff3e0,stroke:#f57c00,color:#e65100;\n  classDef compute fill:#f3e5f5,stroke:#7b1fa2,color:#4a148c;\n  classDef data fill:#e8f5e9,stroke:#388e3c,color:#1b5e20;\n  class WebApp,MobileApp client;\n  class CloudFront,APIGW edge;\n  class AuthFn,APIFn,WorkerFn compute;\n  class DDB,S3,EB,Cognito data;';
             } else if (lower.includes('kubernetes') || lower.includes('k8s') || template === 'kubernetes') {
                 code += '  subgraph External["External"]\n    Users[Users]\n    DNS[DNS]\n  end\n\n';
                 code += '  subgraph Cluster["Kubernetes Cluster"]\n    Ingress[Ingress Controller]\n    subgraph Namespace["namespace: production"]\n      SvcWeb[Service: web]\n      SvcAPI[Service: api]\n      DepWeb[Deployment: web]\n      DepAPI[Deployment: api]\n      CM[ConfigMap]\n      Secret[Secrets]\n      PVC[PersistentVolumeClaim]\n    end\n  end\n\n';
@@ -665,11 +692,11 @@
                 code += '\n  classDef ext fill:#f5f5f5,stroke:#757575,color:#424242;\n  classDef ingress fill:#fff3e0,stroke:#f57c00,color:#e65100;\n  classDef k8s fill:#e8f5e9,stroke:#388e3c,color:#1b5e20;\n  classDef svc fill:#e3f2fd,stroke:#1976d2,color:#0d47a1;\n  classDef ext2 fill:#fce4ec,stroke:#c2185b,color:#880e4f;\n  class Users,DNS ext;\n  class Ingress ingress;\n  class SvcWeb,SvcAPI,DepWeb,DepAPI,CM,Secret,PVC k8s;\n  class DB,Cache,MQ ext2;';
             } else if (lower.includes('aws') || template === 'aws') {
                 code += '  subgraph Users["Users"]\n    Client[Client Apps]\n  end\n\n';
-                code += '  subgraph Edge["Edge Network"]\n    CF[CloudFront]\n    WAF[WAF]\n    Route53[Route 53]\n  end\n\n';
+                code += '  subgraph Edge["Edge Network"]\n    CloudFront[CloudFront]\n    WAF[WAF]\n    Route53[Route 53]\n  end\n\n';
                 code += '  subgraph Network["VPC"]\n    ALB[Application Load Balancer]\n    subgraph Public["Public Subnets"]\n      NAT[NAT Gateway]\n    end\n    subgraph Private["Private Subnets"]\n      ECS[ECS Fargate Services]\n      RDS[(RDS PostgreSQL)]\n      ElastiCache[(ElastiCache Redis)]\n    end\n    subgraph Data["Data Services"]\n      S3[S3 Buckets]\n      SQS[SQS Queues]\n      SNS[SNS Topics]\n    end\n  end\n\n';
                 code += '  subgraph Auth["Identity"]\n    Cognito[Cognito User Pools]\n    IAM[IAM Roles]\n  end\n\n';
-                code += '  Client --> Route53\n  Route53 --> CF\n  CF --> WAF\n  WAF --> ALB\n  ALB --> ECS\n  ECS --> RDS\n  ECS --> ElastiCache\n  ECS --> S3\n  ECS --> SQS\n  ECS --> SNS\n  ECS --> Cognito\n  ECS --> IAM\n';
-                code += '\n  classDef user fill:#e3f2fd,stroke:#1976d2,color:#0d47a1;\n  classDef edge fill:#fff3e0,stroke:#f57c00,color:#e65100;\n  classDef net fill:#f3e5f5,stroke:#7b1fa2,color:#4a148c;\n  classDef svc fill:#e8f5e9,stroke:#388e3c,color:#1b5e20;\n  classDef data fill:#fce4ec,stroke:#c2185b,color:#880e4f;\n  classDef auth fill:#ede7f6,stroke:#5e35b1,color:#311b92;\n  class Client user;\n  class CF,WAF,Route53 edge;\n  class ALB,NAT,ECS net;\n  class RDS,ElastiCache svc;\n  class S3,SQS,SNS data;\n  class Cognito,IAM auth;';
+                code += '  Client --> Route53\n  Route53 --> CloudFront\n  CloudFront --> WAF\n  WAF --> ALB\n  ALB --> ECS\n  ECS --> RDS\n  ECS --> ElastiCache\n  ECS --> S3\n  ECS --> SQS\n  ECS --> SNS\n  ECS --> Cognito\n  ECS --> IAM\n';
+                code += '\n  classDef user fill:#e3f2fd,stroke:#1976d2,color:#0d47a1;\n  classDef edge fill:#fff3e0,stroke:#f57c00,color:#e65100;\n  classDef net fill:#f3e5f5,stroke:#7b1fa2,color:#4a148c;\n  classDef svc fill:#e8f5e9,stroke:#388e3c,color:#1b5e20;\n  classDef data fill:#fce4ec,stroke:#c2185b,color:#880e4f;\n  classDef auth fill:#ede7f6,stroke:#5e35b1,color:#311b92;\n  class Client user;\n  class CloudFront,WAF,Route53 edge;\n  class ALB,NAT,ECS net;\n  class RDS,ElastiCache svc;\n  class S3,SQS,SNS data;\n  class Cognito,IAM auth;';
             } else if (lower.includes('gcp') || lower.includes('google cloud') || template === 'gcp') {
                 code += '  subgraph Users["Users"]\n    Client[Client Apps]\n  end\n\n';
                 code += '  subgraph Edge["Edge"]\n    CLB[Cloud Load Balancing]\n    CDN[Cloud CDN]\n    Armor[Cloud Armor]\n  end\n\n';
@@ -687,24 +714,28 @@
                 code += '  Client --> DNS\n  DNS --> FD\n  FD --> WAF\n  WAF --> WebApp\n  WebApp --> SQL\n  WebApp --> Cache\n  WebApp --> SB\n  WebApp --> Blob\n  WebApp --> KV\n  FuncApp --> SB\n  FuncApp --> Blob\n  WebApp --> AAD\n  WebApp --> MSI\n';
                 code += '\n  classDef user fill:#e3f2fd,stroke:#1976d2,color:#0d47a1;\n  classDef edge fill:#fff3e0,stroke:#f57c00,color:#e65100;\n  classDef comp fill:#f3e5f5,stroke:#7b1fa2,color:#4a148c;\n  classDef data fill:#e8f5e9,stroke:#388e3c,color:#1b5e20;\n  classDef auth fill:#ede7f6,stroke:#5e35b1,color:#311b92;\n  class Client user;\n  class FD,WAF,DNS edge;\n  class AS,WebApp,FuncApp comp;\n  class SQL,Cache,SB,Blob data;\n  class KV,AAD,MSI auth;';
             } else if (lower.includes('event') || lower.includes('event-driven') || template === 'event-driven') {
-                code += '  subgraph Producers["Event Producers"]\n    Web[Web App]\n    Mobile[Mobile App]\n    IoT[IoT Devices]\n    Scheduler[Scheduler]\n  end\n\n';
+                code += '  subgraph Producers["Event Producers"]\n    WebApp[Web App]\n    MobileApp[Mobile App]\n    IoT[IoT Devices]\n    Scheduler[Scheduler]\n  end\n\n';
                 code += '  subgraph EventBus["Event Bus"]\n    Kafka[Kafka / EventBridge]\n    DLQ[Dead Letter Queue]\n  end\n\n';
                 code += '  subgraph Consumers["Event Consumers"]\n    OrderProc[Order Processor]\n    PaymentProc[Payment Processor]\n    InventoryProc[Inventory Processor]\n    NotificationProc[Notification Processor]\n    AnalyticsProc[Analytics Processor]\n  end\n\n';
                 code += '  subgraph Stores["Event Stores"]\n    ES[Event Store]\n    ReadModel[Read Models]\n    Warehouse[Data Warehouse]\n  end\n\n';
-                code += '  Web --> Kafka\n  Mobile --> Kafka\n  IoT --> Kafka\n  Scheduler --> Kafka\n  Kafka --> DLQ\n  Kafka --> OrderProc\n  Kafka --> PaymentProc\n  Kafka --> InventoryProc\n  Kafka --> NotificationProc\n  Kafka --> AnalyticsProc\n  OrderProc --> ES\n  PaymentProc --> ES\n  InventoryProc --> ES\n  NotificationProc --> ES\n  AnalyticsProc --> ES\n  ES --> ReadModel\n  ES --> Warehouse\n';
-                code += '\n  classDef prod fill:#e3f2fd,stroke:#1976d2,color:#0d47a1;\n  classDef bus fill:#fff3e0,stroke:#f57c00,color:#e65100;\n  classDef cons fill:#f3e5f5,stroke:#7b1fa2,color:#4a148c;\n  classDef store fill:#e8f5e9,stroke:#388e3c,color:#1b5e20;\n  class Web,Mobile,IoT,Scheduler prod;\n  class Kafka,DLQ bus;\n  class OrderProc,PaymentProc,InventoryProc,NotificationProc,AnalyticsProc cons;\n  class ES,ReadModel,Warehouse store;';
+                code += '  WebApp --> Kafka\n  MobileApp --> Kafka\n  IoT --> Kafka\n  Scheduler --> Kafka\n  Kafka --> DLQ\n  Kafka --> OrderProc\n  Kafka --> PaymentProc\n  Kafka --> InventoryProc\n  Kafka --> NotificationProc\n  Kafka --> AnalyticsProc\n  OrderProc --> ES\n  PaymentProc --> ES\n  InventoryProc --> ES\n  NotificationProc --> ES\n  AnalyticsProc --> ES\n  ES --> ReadModel\n  ES --> Warehouse\n';
+                code += '\n  classDef prod fill:#e3f2fd,stroke:#1976d2,color:#0d47a1;\n  classDef bus fill:#fff3e0,stroke:#f57c00,color:#e65100;\n  classDef cons fill:#f3e5f5,stroke:#7b1fa2,color:#4a148c;\n  classDef store fill:#e8f5e9,stroke:#388e3c,color:#1b5e20;\n  class WebApp,MobileApp,IoT,Scheduler prod;\n  class Kafka,DLQ bus;\n  class OrderProc,PaymentProc,InventoryProc,NotificationProc,AnalyticsProc cons;\n  class ES,ReadModel,Warehouse store;';
             } else if (lower.includes('c4') || lower.includes('context') || template === 'c4-context') {
+                // C4 needs its own diagram keyword: Mermaid.js detects the type from the
+                // first token, and 'flowchart TD' + C4 body is not a diagram at all
+                code = 'C4Context\n';
                 code += '  title System Context Diagram\n\n';
                 code += '  Person(User, "User", "A user of the system")\n  Person(Admin, "Admin", "System administrator")\n  System_Boundary(b1, "E-Commerce System") {\n    System(WebApp, "Web Application", "Customer-facing web app")\n    System(MobileApp, "Mobile App", "iOS and Android apps")\n    System(API, "Backend API", "REST/GraphQL API")\n  }\n  System_Ext(Payment, "Payment Gateway", "External payment processor")\n  System_Ext(Email, "Email Service", "Transactional email provider")\n  System_Ext(Analytics, "Analytics", "Third-party analytics")\n\n  Rel(User, WebApp, "Uses", "HTTPS")\n  Rel(Admin, API, "Manages", "HTTPS")\n  Rel(WebApp, API, "Calls", "JSON/HTTPS")\n  Rel(MobileApp, API, "Calls", "JSON/HTTPS")\n  Rel(API, Payment, "Processes payments", "HTTPS")\n  Rel(API, Email, "Sends emails", "HTTPS")\n  Rel(API, Analytics, "Tracks events", "HTTPS")\n\n  UpdateLayoutConfig($c4ShapeInRow="3", $c4BoundaryInRow="1")';
             } else if (lower.includes('container') || template === 'c4-container') {
+                code = 'C4Container\n';
                 code += '  title Container Diagram\n\n';
                 code += '  Person(User, "User", "A user of the system")\n  System_Boundary(sys, "E-Commerce System") {\n    Container(WebApp, "Web App", "React, TypeScript", "Delivers UI")\n    Container(MobileApp, "Mobile App", "React Native", "Delivers mobile UI")\n    Container(API, "API Gateway", "Node.js, Express", "Routes requests")\n    Container(AuthSvc, "Auth Service", "Go, gRPC", "Authentication")\n    Container(UserSvc, "User Service", "Java, Spring", "User management")\n    Container(OrderSvc, "Order Service", "Python, FastAPI", "Order processing")\n    ContainerDb(DB, "Database", "PostgreSQL", "Stores data")\n    ContainerDb(Cache, "Cache", "Redis", "Caches sessions")\n    ContainerQueue(MQ, "Message Queue", "Kafka", "Async messaging")\n  }\n  System_Ext(Payment, "Payment Gateway", "Stripe", "Payments")\n  System_Ext(Email, "Email Service", "SendGrid", "Emails")\n\n  Rel(User, WebApp, "Uses", "HTTPS")\n  Rel(User, MobileApp, "Uses", "HTTPS")\n  Rel(WebApp, API, "Calls", "JSON/HTTPS")\n  Rel(MobileApp, API, "Calls", "JSON/HTTPS")\n  Rel(API, AuthSvc, "Authenticates", "gRPC")\n  Rel(API, UserSvc, "User ops", "gRPC")\n  Rel(API, OrderSvc, "Order ops", "gRPC")\n  Rel(AuthSvc, DB, "Reads/Writes", "SQL")\n  Rel(UserSvc, DB, "Reads/Writes", "SQL")\n  Rel(OrderSvc, DB, "Reads/Writes", "SQL")\n  Rel(AuthSvc, Cache, "Caches tokens", "Redis")\n  Rel(OrderSvc, MQ, "Publishes events", "Kafka")\n  Rel(UserSvc, Payment, "Charges", "HTTPS")\n  Rel(OrderSvc, Email, "Sends confirmations", "HTTPS")\n\n  UpdateLayoutConfig($c4ShapeInRow="4", $c4BoundaryInRow="1")';
             } else {
-                code += '  subgraph Frontend["Frontend"]\n    Web[Web Application]\n    Mobile[Mobile App]\n  end\n\n';
-                code += '  subgraph Backend["Backend Services"]\n    GW[API Gateway]\n    Auth[Auth Service]\n    API[Business Logic API]\n    Worker[Background Workers]\n  end\n\n';
-                code += '  subgraph Data["Data Layer"]\n    DB[(Primary Database)]\n    Cache[(Cache)]\n    Queue[(Message Queue)]\n    Storage[Object Storage]\n  end\n\n';
-                code += '  Web --> GW\n  Mobile --> GW\n  GW --> Auth\n  GW --> API\n  GW --> Worker\n  Auth --> DB\n  Auth --> Cache\n  API --> DB\n  API --> Cache\n  API --> Queue\n  Worker --> DB\n  Worker --> Queue\n  API --> Storage\n  Worker --> Storage\n';
-                code += '\n  classDef fe fill:#e3f2fd,stroke:#1976d2,color:#0d47a1;\n  classDef be fill:#f3e5f5,stroke:#7b1fa2,color:#4a148c;\n  classDef data fill:#e8f5e9,stroke:#388e3c,color:#1b5e20;\n  class Web,Mobile fe;\n  class GW,Auth,API,Worker be;\n  class DB,Cache,Queue,Storage data;';
+                code += '  subgraph Frontend["Frontend"]\n    WebApp[Web Application]\n    MobileApp[Mobile App]\n  end\n\n';
+                code += '  subgraph Backend["Backend Services"]\n    APIGateway[API Gateway]\n    AuthService[Auth Service]\n    APIService[Business Logic API]\n    WorkerService[Background Workers]\n  end\n\n';
+                code += '  subgraph Data["Data Layer"]\n    PrimaryDB[(Primary Database)]\n    Cache[(Cache)]\n    MessageQueue[(Message Queue)]\n    ObjectStorage[Object Storage]\n  end\n\n';
+                code += '  WebApp --> APIGateway\n  MobileApp --> APIGateway\n  APIGateway --> AuthService\n  APIGateway --> APIService\n  APIGateway --> WorkerService\n  AuthService --> PrimaryDB\n  AuthService --> Cache\n  APIService --> PrimaryDB\n  APIService --> Cache\n  APIService --> MessageQueue\n  WorkerService --> PrimaryDB\n  WorkerService --> MessageQueue\n  APIService --> ObjectStorage\n  WorkerService --> ObjectStorage\n';
+                code += '\n  classDef fe fill:#e3f2fd,stroke:#1976d2,color:#0d47a1;\n  classDef be fill:#f3e5f5,stroke:#7b1fa2,color:#4a148c;\n  classDef data fill:#e8f5e9,stroke:#388e3c,color:#1b5e20;\n  class WebApp,MobileApp fe;\n  class APIGateway,AuthService,APIService,WorkerService be;\n  class PrimaryDB,Cache,MessageQueue,ObjectStorage data;';
             }
 
             return code;
