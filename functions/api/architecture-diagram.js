@@ -35,14 +35,16 @@ export async function onRequest(context) {
     const systemPrompt = `You are an expert software architect. Generate a valid Mermaid.js diagram code from the user's description.
 Return ONLY the Mermaid code block, nothing else.
 
-Rules:
-1. Use proper Mermaid syntax (flowchart, sequenceDiagram, classDiagram, stateDiagram-v2, erDiagram, gantt, pie, journey)
-2. For architecture diagrams, prefer 'flowchart TD' or 'flowchart LR' for system architecture
-3. Use meaningful node IDs (short, descriptive)
+CRITICAL SYNTAX RULES:
+1. Node IDs MUST NOT contain spaces. Use short IDs with labels: APIGateway["API Gateway"] --> AuthService["Auth Service"]
+2. Use proper Mermaid syntax (flowchart, sequenceDiagram, classDiagram, stateDiagram-v2, erDiagram, gantt, pie, journey)
+3. For architecture diagrams, prefer 'flowchart TD' or 'flowchart LR' for system architecture
 4. Use subgraphs for logical grouping (e.g., subgraph "Frontend", subgraph "Backend")
 5. Include common architecture patterns: API Gateway, Load Balancer, Services, Databases, Cache, Message Queues, Auth
 6. Style with classDef for visual hierarchy
 7. Keep it clean and readable - max 30 nodes for clarity
+8. NO spaces in node IDs - this causes parse errors
+9. Use ID["Label"] syntax for all nodes with multi-word labels
 
 Available templates context:
 - microservices: API Gateway, Auth Service, User Service, Order Service, Payment Service, Notification Service, Databases, Cache, Message Queue
@@ -58,7 +60,9 @@ Available templates context:
 
 User template: ${template || 'auto-detect from description'}`;
 
-    const userPrompt = `Generate a Mermaid architecture diagram for: ${description}`;
+    const userPrompt = `Generate a Mermaid architecture diagram for: ${description}
+
+IMPORTANT: Use ID["Label"] syntax for ALL nodes. Example: APIGateway["API Gateway"] --> AuthService["Auth Service"]. Never use bare words with spaces as node IDs.`;
 
     try {
       const result = await aiChat(env, {
@@ -72,17 +76,11 @@ User template: ${template || 'auto-detect from description'}`;
 
       let mermaidCode = result.content.trim();
 
-      // Extract code block if wrapped in markdown
-      const codeBlockMatch = mermaidCode.match(/```(?:mermaid)?\n([\s\S]*?)\n```/);
-      if (codeBlockMatch) {
-        mermaidCode = codeBlockMatch[1].trim();
-      }
+      // Extract the diagram out of the answer and decide whether it is usable.
+      const checked = validateMermaidCode(mermaidCode);
+      mermaidCode = checked.code;
 
-      // Validate it looks like Mermaid
-      const validStarts = ['flowchart', 'graph', 'sequenceDiagram', 'classDiagram', 'stateDiagram', 'erDiagram', 'gantt', 'pie', 'journey', 'timeline', 'gitgraph', 'mindmap', 'quadrantChart', 'requirementDiagram', 'sankey-beta', 'block-beta', 'packet-beta'];
-      const isValid = validStarts.some(start => mermaidCode.trim().startsWith(start));
-
-      if (!isValid) {
+      if (!checked.valid) {
         // Fallback: generate a basic architecture flowchart
         mermaidCode = generateFallbackDiagram(description, template);
       }
@@ -153,6 +151,38 @@ User template: ${template || 'auto-detect from description'}`;
   }
 }
 
+/**
+ * Decide whether the model's answer is usable Mermaid, and return the bare diagram.
+ *
+ * Two failure classes are handled here, both measured against Mermaid.js v11:
+ *
+ *  - a markdown fence. Mermaid detects the diagram type from the first token, so a
+ *    fenced body fails with "No diagram type detected matching given configuration
+ *    for text: ```mermaid" (that message is truncated to five characters).
+ *  - a node id containing a space (`API Gateway --> Auth Service`). Mermaid needs
+ *    `AuthService["Auth Service"]`; the bare form is a parse error.
+ *
+ * The space check is token-level and stays on one line: a newline is a statement
+ * break, so `GW` on one line and `Mobile` on the next are two ids, not one id with
+ * a space. An explicit shape/label (`Auth["Auth Service"]`) is legal and is not
+ * flagged.
+ */
+function validateMermaidCode(raw) {
+  let code = String(raw == null ? '' : raw).trim();
+
+  const codeBlockMatch = code.match(/```(?:mermaid)?\s*\n?([\s\S]*?)\n?```/);
+  if (codeBlockMatch) code = codeBlockMatch[1].trim();
+
+  const validStarts = ['flowchart', 'graph', 'sequenceDiagram', 'classDiagram', 'stateDiagram', 'erDiagram', 'gantt', 'pie', 'journey', 'timeline', 'gitgraph', 'mindmap', 'quadrantChart', 'requirementDiagram', 'sankey-beta', 'block-beta', 'packet-beta'];
+  const isValidStart = validStarts.some(start => code.startsWith(start));
+
+  const hasSpaceInNodeId =
+    /[A-Za-z][A-Za-z0-9]*[ \t]+[A-Za-z][A-Za-z0-9]*[ \t]*(?:-->|---|-\.->|==>)/.test(code) ||
+    /(?:-->|---|-\.->|==>)[ \t]*[A-Za-z][A-Za-z0-9]*[ \t]+[A-Za-z]/.test(code);
+
+  return { code, valid: isValidStart && !hasSpaceInNodeId };
+}
+
 function generateFallbackDiagram(description, template) {
   const lower = description.toLowerCase();
   let code = 'flowchart TD\n';
@@ -208,9 +238,14 @@ function generateFallbackDiagram(description, template) {
     code += '  Web --> Kafka\n  Mobile --> Kafka\n  IoT --> Kafka\n  Scheduler --> Kafka\n  Kafka --> DLQ\n  Kafka --> OrderProc\n  Kafka --> PaymentProc\n  Kafka --> InventoryProc\n  Kafka --> NotificationProc\n  Kafka --> AnalyticsProc\n  OrderProc --> ES\n  PaymentProc --> ES\n  InventoryProc --> ES\n  NotificationProc --> ES\n  AnalyticsProc --> ES\n  ES --> ReadModel\n  ES --> Warehouse\n';
     code += '\n  classDef prod fill:#e3f2fd,stroke:#1976d2,color:#0d47a1;\n  classDef bus fill:#fff3e0,stroke:#f57c00,color:#e65100;\n  classDef cons fill:#f3e5f5,stroke:#7b1fa2,color:#4a148c;\n  classDef store fill:#e8f5e9,stroke:#388e3c,color:#1b5e20;\n  class Web,Mobile,IoT,Scheduler prod;\n  class Kafka,DLQ bus;\n  class OrderProc,PaymentProc,InventoryProc,NotificationProc,AnalyticsProc cons;\n  class ES,ReadModel,Warehouse store;';
   } else if (lower.includes('c4') || lower.includes('context') || template === 'c4-context') {
+    // C4 needs its own diagram keyword: Mermaid.js detects the type from the first
+    // token, and 'flowchart TD' + C4 body is not a diagram at all
+    // ("No diagram type detected matching given configuration for text: title ...").
+    code = 'C4Context\n';
     code += '  title System Context Diagram\n\n';
     code += '  Person(User, "User", "A user of the system")\n  Person(Admin, "Admin", "System administrator")\n  System_Boundary(b1, "E-Commerce System") {\n    System(WebApp, "Web Application", "Customer-facing web app")\n    System(MobileApp, "Mobile App", "iOS and Android apps")\n    System(API, "Backend API", "REST/GraphQL API")\n  }\n  System_Ext(Payment, "Payment Gateway", "External payment processor")\n  System_Ext(Email, "Email Service", "Transactional email provider")\n  System_Ext(Analytics, "Analytics", "Third-party analytics")\n\n  Rel(User, WebApp, "Uses", "HTTPS")\n  Rel(Admin, API, "Manages", "HTTPS")\n  Rel(WebApp, API, "Calls", "JSON/HTTPS")\n  Rel(MobileApp, API, "Calls", "JSON/HTTPS")\n  Rel(API, Payment, "Processes payments", "HTTPS")\n  Rel(API, Email, "Sends emails", "HTTPS")\n  Rel(API, Analytics, "Tracks events", "HTTPS")\n\n  UpdateLayoutConfig($c4ShapeInRow="3", $c4BoundaryInRow="1")';
   } else if (lower.includes('container') || template === 'c4-container') {
+    code = 'C4Container\n';
     code += '  title Container Diagram\n\n';
     code += '  Person(User, "User", "A user of the system")\n  System_Boundary(sys, "E-Commerce System") {\n    Container(WebApp, "Web App", "React, TypeScript", "Delivers UI")\n    Container(MobileApp, "Mobile App", "React Native", "Delivers mobile UI")\n    Container(API, "API Gateway", "Node.js, Express", "Routes requests")\n    Container(AuthSvc, "Auth Service", "Go, gRPC", "Authentication")\n    Container(UserSvc, "User Service", "Java, Spring", "User management")\n    Container(OrderSvc, "Order Service", "Python, FastAPI", "Order processing")\n    ContainerDb(DB, "Database", "PostgreSQL", "Stores data")\n    ContainerDb(Cache, "Cache", "Redis", "Caches sessions")\n    ContainerQueue(MQ, "Message Queue", "Kafka", "Async messaging")\n  }\n  System_Ext(Payment, "Payment Gateway", "Stripe", "Payments")\n  System_Ext(Email, "Email Service", "SendGrid", "Emails")\n\n  Rel(User, WebApp, "Uses", "HTTPS")\n  Rel(User, MobileApp, "Uses", "HTTPS")\n  Rel(WebApp, API, "Calls", "JSON/HTTPS")\n  Rel(MobileApp, API, "Calls", "JSON/HTTPS")\n  Rel(API, AuthSvc, "Authenticates", "gRPC")\n  Rel(API, UserSvc, "User ops", "gRPC")\n  Rel(API, OrderSvc, "Order ops", "gRPC")\n  Rel(AuthSvc, DB, "Reads/Writes", "SQL")\n  Rel(UserSvc, DB, "Reads/Writes", "SQL")\n  Rel(OrderSvc, DB, "Reads/Writes", "SQL")\n  Rel(AuthSvc, Cache, "Caches tokens", "Redis")\n  Rel(OrderSvc, MQ, "Publishes events", "Kafka")\n  Rel(UserSvc, Payment, "Charges", "HTTPS")\n  Rel(OrderSvc, Email, "Sends confirmations", "HTTPS")\n\n  UpdateLayoutConfig($c4ShapeInRow="4", $c4BoundaryInRow="1")';
   } else {
