@@ -173,7 +173,8 @@ function validateMermaidCode(raw) {
   let code = String(raw == null ? '' : raw).trim();
 
   // First try complete fence: ```mermaid\n...\n``` or ```\n...\n```
-  const codeBlockMatch = code.match(/```(?:mermaid)?\s*\n?([\s\S]*?)\n?```/);
+  // Use lookahead (?=\s|$) to avoid matching incomplete "```mer" as "```" + "mer..."
+  const codeBlockMatch = code.match(/```(?:mermaid)?(?=\s|$)\s*\n?([\s\S]*?)\n?```/);
   if (codeBlockMatch) {
     code = codeBlockMatch[1].trim();
   } else {
