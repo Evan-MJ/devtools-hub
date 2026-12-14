@@ -427,7 +427,8 @@
         function stripFence(code) {
             var text = String(code == null ? '' : code).trim();
             // First try complete fence: ```mermaid\n...\n``` or ```\n...\n```
-            var m = text.match(/```(?:mermaid)?\s*\n?([\s\S]*?)\n?```/);
+            // Use lookahead (?=\s|$) to avoid matching incomplete "```mer" as "```" + "mer..."
+            var m = text.match(/```(?:mermaid)?(?=\s|$)\s*\n?([\s\S]*?)\n?```/);
             if (m) return m[1].trim();
             // Fallback: strip any leading incomplete fence like "```mer" or "```"
             // Mermaid only cares about the first token, so remove anything that looks
