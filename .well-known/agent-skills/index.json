@@ -3,7 +3,7 @@
   "description": "Free collection of browser-based developer tools. No signup, no tracking, all client-side.",
   "version": "1.0.0",
   "homepage": "https://tools.scoreroute.com/",
-  "tool_count": 425,
+  "tool_count": 426,
   "categories": [
     "ai-language",
     "calculators",
@@ -2995,6 +2995,13 @@
       "category": "code-testing",
       "markdown_url": "https://tools.scoreroute.com/tools/system-design-interview/.md",
       "description": "Free system design interview simulator with AI feedback, scoring rubric, and progress tracking. Practice real FAANG q..."
+    },
+    {
+      "name": "Architecture Diagram Generator",
+      "url": "https://tools.scoreroute.com/tools/architecture-diagram-generator/",
+      "category": "generators",
+      "markdown_url": "https://tools.scoreroute.com/tools/architecture-diagram-generator/.md",
+      "description": "AI architecture diagram generator. Describe your system, get Mermaid diagrams. Supports microservices, serverless, cl..."
     }
   ],
   "skills": [
@@ -5972,6 +5979,13 @@
       "category": "code-testing",
       "markdown_url": "https://tools.scoreroute.com/tools/system-design-interview/.md",
       "description": "Free system design interview simulator with AI feedback, scoring rubric, and progress tracking. Practice real FAANG q..."
+    },
+    {
+      "name": "Architecture Diagram Generator",
+      "url": "https://tools.scoreroute.com/tools/architecture-diagram-generator/",
+      "category": "generators",
+      "markdown_url": "https://tools.scoreroute.com/tools/architecture-diagram-generator/.md",
+      "description": "AI architecture diagram generator. Describe your system, get Mermaid diagrams. Supports microservices, serverless, cl..."
     }
   ]
 }
