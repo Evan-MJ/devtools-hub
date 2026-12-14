@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta property="og:image" content="/og-image.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Architecture Diagram Generator | DevTools Hub</title>
+    <meta name="description" content="AI architecture diagram generator. Describe your system, get Mermaid diagrams. Supports microservices, serverless, cloud, Kubernetes, C4. Export SVG, PNG.">
+    <link rel="canonical" href="https://tools.scoreroute.com/tools/architecture-diagram-generator/">
+    <meta property="og:title" content="Architecture Diagram Generator | DevTools Hub">
+    <meta property="og:description" content="AI architecture diagram generator. Describe your system, get Mermaid diagrams. Supports microservices, serverless, cloud, Kubernetes, C4. Export SVG, PNG.">
+    <meta property="og:url" content="https://tools.scoreroute.com/tools/architecture-diagram-generator/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Architecture Diagram Generator - Free AI System Design Tool">
+    <meta name="twitter:description" content="AI architecture diagram generator. Describe your system, get Mermaid diagrams. Supports microservices, serverless, cloud, Kubernetes, C4. Export SVG, PNG.">
+    <meta name="twitter:image" content="/og-image.png">
+    <meta name="twitter:url" content="https://tools.scoreroute.com/tools/architecture-diagram-generator/">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebApplication","name":"Architecture Diagram Generator | DevTools Hub","description":"AI architecture diagram generator. Describe your system, get Mermaid diagrams. Supports microservices, serverless, cloud, Kubernetes, C4. Export SVG, PNG.","url":"https://tools.scoreroute.com/tools/architecture-diagram-generator/","applicationCategory":"DesignApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"BAOMING"},"datePublished":"2026-12-14","dateModified":"2026-12-14"}
+    </script>
+    <style>
+        .adg-container { max-width:1400px; margin:0 auto; }
+        .adg-hero { background:linear-gradient(135deg,#1a1a2e 0%,#1e3a5f 50%,#1a1a2e 100%); border-radius:14px; padding:24px; margin:18px 0; text-align:center; border:1px solid #333; }
+        .adg-hero h2 { color:#fff; margin:0 0 8px; font-size:1.5rem; }
+        .adg-hero p { color:#a8a8c0; margin:0 0 16px; font-size:1rem; line-height:1.5; }
+        .adg-hero-pills { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:8px; }
+        .adg-hero-pill { padding:6px 14px; background:#252540; border:1px solid #3a3a5c; border-radius:20px; font-size:0.8rem; color:#a8a8c0; }
+        .adg-hero-pill strong { color:#7eb3ff; }
+
+        .adg-main { display:grid; grid-template-columns:380px 1fr; gap:20px; margin:20px 0; }
+        @media(max-width:1024px) { .adg-main { grid-template-columns:1fr; } }
+
+        .adg-sidebar { background:#1a1a2e; border:1px solid #333; border-radius:12px; padding:18px; max-height:90vh; overflow-y:auto; position:sticky; top:20px; }
+        .adg-sidebar h3 { color:#fff; font-size:0.95rem; margin:0 0 12px; padding-bottom:8px; border-bottom:1px solid #333; }
+        .adg-sidebar h3:not(:first-of-type) { margin-top:20px; }
+
+        .adg-input-group { margin-bottom:14px; }
+        .adg-input-group label { display:block; color:#a8a8c0; font-size:0.8rem; margin-bottom:6px; }
+        .adg-input-group textarea,
+        .adg-input-group select {
+            width:100%; background:#0f0f23; border:1px solid #2a2a45; color:#fff;
+            padding:10px 12px; border-radius:8px; font-family:inherit; font-size:0.85rem;
+            box-sizing:border-box; transition:border-color 0.2s;
+        }
+        .adg-input-group textarea { min-height:100px; resize:vertical; line-height:1.5; }
+        .adg-input-group textarea:focus,
+        .adg-input-group select:focus { outline:none; border-color:#7eb3ff; }
+        .adg-input-group textarea::placeholder { color:#555; }
+
+        .adg-template-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px; }
+        .adg-template-btn {
+            padding:10px 12px; background:#252540; border:1px solid #3a3a5c;
+            color:#a8a8c0; border-radius:8px; cursor:pointer; font-size:0.8rem;
+            text-align:left; transition:all 0.2s; font-family:inherit;
+        }
+        .adg-template-btn:hover { border-color:#7eb3ff; color:#fff; background:#2a2a50; }
+        .adg-template-btn.active { background:#7eb3ff; color:#0a0d14; border-color:#7eb3ff; font-weight:600; }
+        .adg-template-btn strong { color:#fff; display:block; font-size:0.85rem; margin-bottom:3px; }
+        .adg-template-btn span { color:#888; font-size:0.7rem; }
+        .adg-template-btn.active span { color:#0a0d14; }
+
+        .adg-btn-row { display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
+        .adg-btn { padding:10px 18px; background:linear-gradient(135deg,#667eea 0%,#764ba2 100%); border:none; color:#fff; border-radius:8px; font-size:0.85rem; cursor:pointer; font-weight:600; transition:filter 0.2s; font-family:inherit; }
+        .adg-btn:hover { filter:brightness(1.1); }
+        .adg-btn-secondary { background:#252540; border:1px solid #333; color:#a8a8c0; }
+        .adg-btn-secondary:hover { background:#2f2f55; color:#fff; }
+        .adg-btn:disabled { opacity:0.6; cursor:not-allowed; }
+
+        .adg-canvas-wrap { background:#1a1a2e; border:1px solid #333; border-radius:12px; padding:16px; display:flex; flex-direction:column; min-height:600px; }
+        .adg-toolbar { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid #333; align-items:center; }
+        .adg-toolbar-left { display:flex; gap:8px; align-items:center; }
+        .adg-toolbar-spacer { flex:1; }
+        .adg-toolbar-right { display:flex; gap:8px; align-items:center; }
+        .adg-zoom-controls { display:flex; gap:4px; background:#252540; border:1px solid #3a3a5c; border-radius:6px; padding:2px; }
+        .adg-zoom-btn { padding:4px 10px; background:transparent; border:none; color:#a8a8c0; border-radius:4px; cursor:pointer; font-size:0.85rem; }
+        .adg-zoom-btn:hover { background:#3a3a5c; color:#fff; }
+        .adg-zoom-level { padding:0 10px; color:#fff; font-size:0.8rem; display:flex; align-items:center; min-width:50px; justify-content:center; }
+
+        .adg-canvas { flex:1; min-height:500px; display:flex; align-items:center; justify-content:center; background:#0f0f23; border:1px solid #2a2a45; border-radius:8px; padding:14px; overflow:auto; position:relative; }
+        .adg-canvas svg { max-width:100%; height:auto; }
+        .adg-canvas-empty { color:#666; font-size:1rem; text-align:center; padding:60px 20px; }
+        .adg-canvas-error { color:#ef4444; font-size:0.85rem; text-align:left; padding:20px; max-width:100%; overflow-x:auto; white-space:pre-wrap; font-family:'Fira Code',monospace; }
+        .adg-canvas-loading { display:flex; flex-direction:column; align-items:center; gap:12px; color:#888; }
+        .adg-spinner { width:32px; height:32px; border:3px solid #333; border-top-color:#7eb3ff; border-radius:50%; animation:adg-spin 1s linear infinite; }
+        @keyframes adg-spin { to { transform:rotate(360deg); } }
+
+        .adg-status { color:#888; font-size:0.8rem; margin-top:10px; min-height:20px; }
+        .adg-status.success { color:#4ade80; }
+        .adg-status.warn { color:#fbbf24; }
+        .adg-status.info { color:#7eb3ff; }
+
+        .adg-code-section { background:#1a1a2e; border:1px solid #333; border-radius:12px; padding:16px; margin-top:16px; }
+        .adg-code-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+        .adg-code-header h3 { color:#fff; font-size:0.95rem; margin:0; }
+        .adg-code-actions { display:flex; gap:8px; }
+        .adg-code-textarea { width:100%; min-height:200px; background:#0f0f23; border:1px solid #2a2a45; color:#fff; padding:12px; border-radius:8px; font-family:'Fira Code','Monaco','Consolas',monospace; font-size:12px; resize:vertical; line-height:1.5; box-sizing:border-box; }
+        .adg-code-textarea:focus { outline:none; border-color:#7eb3ff; }
+
+        .adg-info { background:#1a1a2e; border:1px solid #333; border-radius:10px; padding:18px; margin-top:20px; }
+        .adg-info h3 { color:#fff; font-size:1rem; margin:0 0 10px; }
+        .adg-info p { color:#a8a8c0; font-size:0.88rem; line-height:1.65; margin:0 0 10px; }
+        .adg-info-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; margin-top:14px; }
+        .adg-info-card { background:#0f0f23; border:1px solid #333; border-left:3px solid #7eb3ff; border-radius:8px; padding:14px; }
+        .adg-info-card b { color:#fff; font-size:0.88rem; display:block; margin-bottom:6px; }
+        .adg-info-card p { color:#a8a8c0; font-size:0.8rem; margin:0; line-height:1.55; }
+
+        .adg-faq { margin-top:24px; }
+        .adg-faq h2 { color:#fff; font-size:1.15rem; margin:0 0 14px; }
+        .adg-faq-item { background:#1a1a2e; border:1px solid #333; border-radius:10px; padding:14px 18px; margin-bottom:10px; }
+        .adg-faq-item h3 { color:#fff; font-size:0.95rem; margin:0 0 6px; }
+        .adg-faq-item p { color:#a8a8c0; font-size:0.88rem; margin:0; line-height:1.6; }
+
+        .adg-related { background:#1a1a2e; border:1px solid #333; border-radius:12px; padding:18px; margin-top:24px; }
+        .adg-related h3 { color:#fff; font-size:1rem; margin:0 0 14px; }
+        .adg-related-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; }
+        .adg-related-link { display:block; padding:12px 14px; background:#252540; border:1px solid #3a3a5c; border-radius:10px; color:#a8a8c0; text-decoration:none; font-size:0.88rem; transition:all 0.2s; }
+        .adg-related-link:hover { border-color:#7eb3ff; color:#fff; background:#2a2a50; }
+        .adg-related-link strong { color:#fff; display:block; margin-bottom:4px; font-size:0.9rem; }
+
+        @media(max-width:600px) {
+            .adg-main { grid-template-columns:1fr; }
+            .adg-template-grid { grid-template-columns:1fr; }
+            .adg-toolbar { flex-direction:column; align-items:stretch; }
+            .adg-toolbar-left, .adg-toolbar-right { width:100%; justify-content:space-between; }
+            .adg-btn-row { flex-direction:column; }
+            .adg-btn { width:100%; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Architecture Diagram Generator</h1>
+            <p class="subtitle">AI-Powered System Design - Describe, Generate, Export</p>
+            <nav class="breadcrumb">
+                <a href="/">Home</a> &gt; <a href="/tools/generators/">Generators</a> &gt; <span>Architecture Diagram Generator</span>
+                <a href="/tools/feedback/" class="feedback-link" title="Report a Problem">Report Problem</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="tool-page">
+            <div class="tool-main adg-container">
+
+                <div class="adg-hero">
+                    <h2>Turn Ideas Into Architecture Diagrams</h2>
+                    <p>Describe your system in plain English — our AI generates professional Mermaid diagrams instantly. Choose from 10 architecture templates or let AI auto-detect. Export as SVG, PNG, or Mermaid code. 100% browser-based, no signup.</p>
+                    <div class="adg-hero-pills">
+                        <span class="adg-hero-pill"><strong>10+</strong> templates</span>
+                        <span class="adg-hero-pill"><strong>AI</strong> powered</span>
+                        <span class="adg-hero-pill">SVG + PNG + Code</span>
+                        <span class="adg-hero-pill">Mermaid.js engine</span>
+                        <span class="adg-hero-pill">no signup</span>
+                        <span class="adg-hero-pill">100% private</span>
+                    </div>
+                </div>
+
+                <div class="adg-main">
+                    <aside class="adg-sidebar" aria-label="Diagram controls">
+                        <h3>1. Describe Your System</h3>
+                        <div class="adg-input-group">
+                            <label for="adg-description">What are you designing? (e.g., "microservices e-commerce with API gateway, auth, orders, payments, PostgreSQL, Redis, Kafka")</label>
+                            <textarea id="adg-description" placeholder="Describe your architecture in plain English...&#10;&#10;Examples:&#10;• Microservices e-commerce with API gateway, user service, order service, payment service, PostgreSQL, Redis cache, Kafka message queue&#10;• Serverless AWS app with API Gateway, Lambda, DynamoDB, S3, Cognito&#10;• Kubernetes deployment with Ingress, services, deployments, ConfigMaps, secrets, Cloud SQL, Redis&#10;• Event-driven system with Kafka, order processor, payment processor, inventory, notifications, event store" aria-label="Architecture description"></textarea>
+                        </div>
+
+                        <h3>2. Choose Template (Optional)</h3>
+                        <p style="color:#888; font-size:0.75rem; margin:0 0 8px;">Auto-detects from description if left on "Auto"</p>
+                        <div class="adg-template-grid" id="adg-templates">
+                            <!-- Templates injected by JS -->
+                        </div>
+
+                        <h3>3. Generate</h3>
+                        <div class="adg-btn-row">
+                            <button class="adg-btn" id="adg-btn-generate" type="button">Generate Diagram</button>
+                            <button class="adg-btn adg-btn-secondary" id="adg-btn-clear" type="button">Clear</button>
+                        </div>
+
+                        <h3>4. Mermaid Code</h3>
+                        <div class="adg-code-section">
+                            <div class="adg-code-header">
+                                <h3>Editable Mermaid Code</h3>
+                                <div class="adg-code-actions">
+                                    <button class="adg-btn adg-btn-secondary" id="adg-btn-copy-code" type="button">Copy</button>
+                                    <button class="adg-btn adg-btn-secondary" id="adg-btn-render-code" type="button">Render</button>
+                                </div>
+                            </div>
+                            <textarea id="adg-code" class="adg-code-textarea" placeholder="Generated Mermaid code appears here. Edit manually and click Render." aria-label="Mermaid diagram code"></textarea>
+                        </div>
+                    </aside>
+
+                    <div class="adg-canvas-wrap" aria-label="Diagram preview">
+                        <div class="adg-toolbar">
+                            <div class="adg-toolbar-left">
+                                <span style="color:#fff;font-size:0.9rem;font-weight:500;">Live Preview</span>
+                                <span id="adg-diagram-type-badge" style="display:none;padding:2px 8px;background:#7eb3ff;color:#0a0d14;border-radius:4px;font-size:0.7rem;font-weight:600;"></span>
+                            </div>
+                            <div class="adg-toolbar-spacer"></div>
+                            <div class="adg-toolbar-right">
+                                <div class="adg-zoom-controls">
+                                    <button class="adg-zoom-btn" id="adg-zoom-out" type="button" aria-label="Zoom out">−</button>
+                                    <span class="adg-zoom-level" id="adg-zoom-level">100%</span>
+                                    <button class="adg-zoom-btn" id="adg-zoom-in" type="button" aria-label="Zoom in">+</button>
+                                    <button class="adg-zoom-btn" id="adg-zoom-reset" type="button" aria-label="Reset zoom">⟲</button>
+                                </div>
+                                <button class="adg-btn adg-btn-secondary" id="adg-btn-svg" type="button">Download SVG</button>
+                                <button class="adg-btn" id="adg-btn-png" type="button">Download PNG</button>
+                                <button class="adg-btn adg-btn-secondary" id="adg-btn-share" type="button">Share Link</button>
+                            </div>
+                        </div>
+                        <div class="adg-canvas" id="adg-canvas">
+                            <div class="adg-canvas-empty">
+                                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#444" stroke-width="1.5" style="margin-bottom:12px;">
+                                    <rect x="3" y="3" width="7" height="7" rx="1"/>
+                                    <rect x="14" y="3" width="7" height="7" rx="1"/>
+                                    <rect x="3" y="14" width="7" height="7" rx="1"/>
+                                    <rect x="14" y="14" width="7" height="7" rx="1"/>
+                                    <path d="M6.5 10 L10.5 10" stroke="#7eb3ff" stroke-width="2"/>
+                                    <path d="M17.5 10 L21.5 10" stroke="#7eb3ff" stroke-width="2"/>
+                                    <path d="M10 6.5 L10 10.5" stroke="#7eb3ff" stroke-width="2"/>
+                                    <path d="M10 17.5 L10 21.5" stroke="#7eb3ff" stroke-width="2"/>
+                                </svg>
+                                Describe your architecture above and click <strong>Generate Diagram</strong> to get started.
+                            </div>
+                        </div>
+                        <div class="adg-status" id="adg-status">Enter a description and click Generate Diagram.</div>
+                    </div>
+                </div>
+
+                <div class="adg-info">
+                    <h3>Why This Architecture Diagram Generator?</h3>
+                    <p>Most diagramming tools force you to drag boxes and draw arrows manually. AI chat tools can only <em>describe</em> diagrams in text — they cannot render actual, exportable SVG diagrams with real layout algorithms. This tool bridges the gap: describe your system in natural language, get a real Mermaid.js diagram rendered in your browser, then edit the code or export it.</p>
+
+                    <div class="adg-info-grid">
+                        <div class="adg-info-card">
+                            <b>AI-Powered Generation</b>
+                            <p>Uses AI model via Groq to convert natural language descriptions into valid Mermaid architecture diagrams. Understands microservices, serverless, cloud platforms, Kubernetes, event-driven, and C4 model patterns.</p>
+                        </div>
+                        <div class="adg-info-card">
+                            <b>10+ Architecture Templates</b>
+                            <p>Pre-built, production-ready templates: Microservices, Monolith, Serverless, Kubernetes, AWS, GCP, Azure, Event-Driven, C4 Context Diagram, C4 Container Diagram. Each includes proper subgraphs, styling, and realistic component names.</p>
+                        </div>
+                        <div class="adg-info-card">
+                            <b>Human-Readable Output</b>
+                            <p>Integrated DeAI service humanizes AI-generated descriptions, removing robotic patterns (em-dashes, "delve", "pivotal") so your documentation reads like a senior architect wrote it.</p>
+                        </div>
+                        <div class="adg-info-card">
+                            <b>Full Export &amp; Sharing</b>
+                            <p>Download SVG (scalable, editable in Figma/Illustrator), PNG (high-res for slides/docs), or raw Mermaid code (embed in GitHub, Notion, GitLab, Markdown). Shareable links encode the diagram in the URL.</p>
+                        </div>
+                        <div class="adg-info-card">
+                            <b>Live Code Editor</b>
+                            <p>Generated Mermaid code is fully editable. Modify node names, add connections, change styling — see changes instantly in the preview. Learn Mermaid syntax by example.</p>
+                        </div>
+                        <div class="adg-info-card">
+                            <b>100% Private &amp; Free</b>
+                            <p>No signup, no credit card, no daily limits, no watermarks. Your descriptions and diagrams never leave your browser — only the generation request hits our API. Close the tab and nothing remains.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="adg-faq">
+                    <h2>Frequently Asked Questions</h2>
+                    <div class="adg-faq-item">
+                        <h3>Is this architecture diagram generator really free?</h3>
+                        <p>Yes, 100% free. No signup, no credit card, no daily limit, no watermark on exports. You can generate unlimited diagrams. The AI generation uses our server-side API (Groq), but your diagram rendering happens entirely in your browser via Mermaid.js.</p>
+                    </div>
+                    <div class="adg-faq-item">
+                        <h3>What architecture patterns are supported?</h3>
+                        <p>10 templates: Microservices, Monolith, Serverless, Kubernetes, AWS, GCP, Azure, Event-Driven, C4 Context Diagram, C4 Container Diagram. The AI also handles custom descriptions and auto-detects the best pattern from your text.</p>
+                    </div>
+                    <div class="adg-faq-item">
+                        <h3>Can I export diagrams for presentations and documentation?</h3>
+                        <p>Yes. SVG exports are clean vector files editable in Figma, Illustrator, or any vector editor. PNG exports are high-resolution (up to 3200px wide) for slides and documents. Mermaid code embeds directly in GitHub, GitLab, Notion, Obsidian, and any Markdown renderer with Mermaid support.</p>
+                    </div>
+                    <div class="adg-faq-item">
+                        <h3>How does the AI generation work?</h3>
+                        <p>Your description is sent to AI model (via Groq) with a specialized system prompt for architecture diagrams. The model returns valid Mermaid syntax. If the AI output is invalid, a comprehensive fallback generator creates a diagram based on your description keywords and selected template.</p>
+                    </div>
+                    <div class="adg-faq-item">
+                        <h3>Can I edit the generated diagram?</h3>
+                        <p>Absolutely. The Mermaid code panel shows the generated code. Edit any node, connection, subgraph, or style — click "Render" to see changes instantly. This is also the best way to learn Mermaid syntax for architecture diagrams.</p>
+                    </div>
+                    <div class="adg-faq-item">
+                        <h3>Are my diagrams and data private?</h3>
+                        <p>Yes. Only the generation request (your description) goes to our API. The diagram renders client-side via Mermaid.js. No diagram content is stored, logged, or tracked. No cookies, no analytics on diagram content. Refresh or close the tab and everything is gone.</p>
+                    </div>
+                    <div class="adg-faq-item">
+                        <h3>What if the AI generates invalid Mermaid syntax?</h3>
+                        <p>The tool validates the AI output. If it's not valid Mermaid, a comprehensive fallback generator creates a diagram based on your description keywords and selected template. You'll see a "fallback" indicator in the response, but the diagram will still be useful and editable.</p>
+                    </div>
+                    <div class="adg-faq-item">
+                        <h3>Can I use exported diagrams commercially?</h3>
+                        <p>Yes. Diagrams you create are yours. Mermaid.js is MIT licensed. You can use exports in client presentations, internal docs, published books, websites, or any commercial context without attribution.</p>
+                    </div>
+                    <div class="adg-faq-item">
+                        <h3>How do shareable links work?</h3>
+                        <p>Click "Share Link" to copy a URL containing your diagram code (compressed). Anyone opening the link sees your diagram instantly — no account needed. The diagram is in the URL fragment, so it never hits our server logs.</p>
+                    </div>
+                </div>
+
+                <div class="adg-related">
+                    <h3>Related Free Tools</h3>
+                    <div class="adg-related-grid">
+                        <a href="/tools/mermaid-diagram-generator/" class="adg-related-link">
+                            <strong>Mermaid Diagram Generator</strong>
+                            General-purpose Mermaid editor
+                        </a>
+                        <a href="/tools/chart-maker/" class="adg-related-link">
+                            <strong>Chart Maker</strong>
+                            Bar, line, pie, radar charts
+                        </a>
+                        <a href="/tools/flowchart-maker/" class="adg-related-link">
+                            <strong>Flowchart Maker</strong>
+                            Drag-and-drop flowcharts
+                        </a>
+                        <a href="/tools/venn-diagram-maker/" class="adg-related-link">
+                            <strong>Venn Diagram Maker</strong>
+                            Set relationships
+                        </a>
+                        <a href="/tools/system-design-interview/" class="adg-related-link">
+                            <strong>System Design Interview</strong>
+                            Practice system design questions
+                        </a>
+                        <a href="/tools/css-grid-generator/" class="adg-related-link">
+                            <strong>CSS Grid Generator</strong>
+                            Visual grid layouts
+                        </a>
+                        <a href="/tools/drawing-board/" class="adg-related-link">
+                            <strong>Drawing Board</strong>
+                            Freehand sketching
+                        </a>
+                        <a href="/tools/mind-map-maker/" class="adg-related-link">
+                            <strong>Mind Map Maker</strong>
+                            Visual brainstorming
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer style="text-align:center;padding:30px 20px;color:#888;font-size:0.9rem;border-top:1px solid #1a1a3e;margin-top:40px;">
+        <p style="margin-bottom:8px;">&copy; 2026 <a href="/" style="color:#7eb3ff;text-decoration:none;">DevTools Hub</a> &middot; <a href="/about/" style="color:#7eb3ff;text-decoration:none;">About</a> &middot; <a href="/privacy/" style="color:#7eb3ff;text-decoration:none;">Privacy</a> &middot; <a href="/contact/" style="color:#7eb3ff;text-decoration:none;">Contact</a> &middot; <a href="/tools/feedback/" style="color:#7eb3ff;text-decoration:none;">Feedback</a></p>
+        <p style="font-size:0.78rem;color:#666;">Powered by Mermaid.js (MIT) &amp; AI model (Groq). 100% browser-based rendering. Your diagrams stay on your device.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+    <script>
+    (function() {
+        'use strict';
+
+        var TEMPLATES = [
+            { id: 'auto', name: 'Auto-Detect', desc: 'AI chooses best template', icon: '🤖' },
+            { id: 'microservices', name: 'Microservices', desc: 'API Gateway, services, DB, cache, queue', icon: '🔧' },
+            { id: 'monolith', name: 'Monolith', desc: 'Web app, business logic, database, jobs', icon: '🏗️' },
+            { id: 'serverless', name: 'Serverless', desc: 'API Gateway, Lambda, DynamoDB, S3, Cognito', icon: '⚡' },
+            { id: 'kubernetes', name: 'Kubernetes', desc: 'Ingress, services, deployments, ConfigMaps', icon: '☸️' },
+            { id: 'aws', name: 'AWS', desc: 'CloudFront, ALB, ECS, RDS, ElastiCache, SQS', icon: '☁️' },
+            { id: 'gcp', name: 'GCP', desc: 'Cloud Run, Cloud SQL, Memorystore, Pub/Sub', icon: '☁️' },
+            { id: 'azure', name: 'Azure', desc: 'Front Door, App Service, Azure SQL, Service Bus', icon: '☁️' },
+            { id: 'event-driven', name: 'Event-Driven', desc: 'Producers, Kafka, consumers, event store, DLQ', icon: '📡' },
+            { id: 'c4-context', name: 'C4 Context', desc: 'System boundary, users, external systems', icon: '📐' },
+            { id: 'c4-container', name: 'C4 Container', desc: 'Containers, databases, queues, external APIs', icon: '📦' }
+        ];
+
+        var state = {
+            template: 'auto',
+            code: '',
+            zoom: 1,
+            lastSvg: ''
+        };
+
+        var $ = function(id) { return document.getElementById(id); };
+        var renderCounter = 0;
+
+        function escHtml(s) {
+            return String(s).replace(/[&<>"']/g, function(c) {
+                return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+            });
+        }
+
+        function renderTemplates() {
+            var c = $('adg-templates');
+            c.innerHTML = '';
+            TEMPLATES.forEach(function(t) {
+                var b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'adg-template-btn' + (t.id === 'auto' ? ' active' : '');
+                b.dataset.template = t.id;
+                b.innerHTML = '<strong>' + t.icon + ' ' + escHtml(t.name) + '</strong><span>' + escHtml(t.desc) + '</span>';
+                b.addEventListener('click', function() {
+                    state.template = t.id;
+                    document.querySelectorAll('.adg-template-btn').forEach(function(btn) {
+                        btn.classList.toggle('active', btn.dataset.template === t.id);
+                    });
+                });
+                c.appendChild(b);
+            });
+        }
+
+        function setStatus(msg, type) {
+            var el = $('adg-status');
+            el.textContent = msg;
+            el.className = 'adg-status' + (type ? ' ' + type : '');
+        }
+
+        function showCanvas(html) {
+            $('adg-canvas').innerHTML = html;
+        }
+
+        async function generateDiagram() {
+            var desc = $('adg-description').value.trim();
+            if (!desc || desc.length < 10) {
+                setStatus('Please enter a description (at least 10 characters).', 'warn');
+                $('adg-description').focus();
+                return;
+            }
+
+            setStatus('Generating diagram with AI...', 'info');
+            $('adg-btn-generate').disabled = true;
+            showCanvas('<div class="adg-canvas-loading"><div class="adg-spinner"></div><span>AI is designing your architecture...</span></div>');
+
+            try {
+                var apiUrl = '/api/architecture-diagram?description=' + encodeURIComponent(desc) + '&template=' + encodeURIComponent(state.template);
+                var response = await fetch(apiUrl);
+                var data = await response.json();
+
+                if (data.mermaidCode) {
+                    state.code = data.mermaidCode;
+                    $('adg-code').value = data.mermaidCode;
+                    await renderDiagram(data.mermaidCode);
+
+                    var typeMatch = data.mermaidCode.match(/^(flowchart|graph|sequenceDiagram|classDiagram|stateDiagram|erDiagram|gantt|pie|journey|timeline|gitgraph|mindmap|quadrantChart|requirementDiagram|sankey-beta|block-beta|packet-beta|c4context|c4container)/i);
+                    var typeLabel = typeMatch ? typeMatch[1].replace('Diagram-v2','Diagram').replace(/([a-z])([A-Z])/g,'$1 $2') : 'Diagram';
+                    $('adg-diagram-type-badge').textContent = typeLabel;
+                    $('adg-diagram-type-badge').style.display = 'inline-block';
+
+                    var fallbackMsg = data.fallback ? ' (fallback template used)' : '';
+                    var humanizedMsg = data.humanizedDescription && data.humanizedDescription !== data.originalDescription ? ' • Description humanized' : '';
+                    setStatus('Generated ' + typeLabel + ' from "' + desc.substring(0,60) + '..."' + fallbackMsg + humanizedMsg + '.', 'success');
+                } else {
+                    throw new Error(data.error || 'No diagram code returned');
+                }
+            } catch (e) {
+                console.error('Generation error:', e);
+                setStatus('Generation failed: ' + e.message + '. Trying fallback...', 'warn');
+                // Try fallback locally
+                var fallbackCode = generateLocalFallback(desc, state.template);
+                state.code = fallbackCode;
+                $('adg-code').value = fallbackCode;
+                await renderDiagram(fallbackCode);
+                setStatus('Generated fallback diagram. Edit code above to customize.', 'info');
+            } finally {
+                $('adg-btn-generate').disabled = false;
+            }
+        }
+
+        async function renderDiagram(code) {
+            var codeToRender = code || $('adg-code').value.trim();
+            if (!codeToRender) {
+                showCanvas('<div class="adg-canvas-empty">Enter Mermaid code and click Render.</div>');
+                setStatus('No code to render.', 'info');
+                return;
+            }
+
+            if (typeof mermaid === 'undefined') {
+                showCanvas('<div class="adg-canvas-empty">Failed to load Mermaid.js. Check your internet connection and reload.</div>');
+                setStatus('Mermaid.js not loaded.', 'warn');
+                return;
+            }
+
+            renderCounter++;
+            var renderId = 'adg-render-' + renderCounter;
+
+            try {
+                await mermaid.parse(codeToRender);
+            } catch (parseErr) {
+                var msg = 'Syntax error in diagram code.\n' + (parseErr.message || parseErr.str || String(parseErr));
+                showCanvas('<div class="adg-canvas-error">' + escHtml(msg) + '</div>');
+                setStatus('Syntax error. Check your diagram code.', 'warn');
+                return;
+            }
+
+            try {
+                var result = await mermaid.render(renderId, codeToRender);
+                var svgCode = result.svg;
+                var bindFunctions = result.bindFunctions;
+                showCanvas(svgCode);
+                var svgEl = $('adg-canvas').querySelector('svg');
+                if (svgEl) {
+                    svgEl.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+                    svgEl.style.maxWidth = '100%';
+                    svgEl.style.height = 'auto';
+                    applyZoom(svgEl);
+                }
+                if (bindFunctions) {
+                    bindFunctions(svgEl);
+                }
+                state.lastSvg = svgCode;
+                setStatus('Diagram rendered. ' + Math.round(svgCode.length / 1024) + 'KB SVG.', 'success');
+            } catch (renderErr) {
+                var msg = 'Render error: ' + (renderErr.message || String(renderErr));
+                showCanvas('<div class="adg-canvas-error">' + escHtml(msg) + '</div>');
+                setStatus('Render error. Check your Mermaid syntax.', 'warn');
+            }
+        }
+
+        function applyZoom(svgEl) {
+            if (!svgEl) return;
+            svgEl.style.transform = 'scale(' + state.zoom + ')';
+            svgEl.style.transformOrigin = 'center center';
+        }
+
+        function updateZoomDisplay() {
+            $('adg-zoom-level').textContent = Math.round(state.zoom * 100) + '%';
+        }
+
+        function zoomIn() { state.zoom = Math.min(3, state.zoom + 0.25); applyZoom($('adg-canvas').querySelector('svg')); updateZoomDisplay(); }
+        function zoomOut() { state.zoom = Math.max(0.25, state.zoom - 0.25); applyZoom($('adg-canvas').querySelector('svg')); updateZoomDisplay(); }
+        function zoomReset() { state.zoom = 1; applyZoom($('adg-canvas').querySelector('svg')); updateZoomDisplay(); }
+
+        function exportSVG() {
+            var svgHtml = state.lastSvg;
+            if (!svgHtml) { alert('Nothing to export yet. Generate a diagram first.'); return; }
+            var blob = new Blob([svgHtml], { type: 'image/svg+xml;charset=utf-8' });
+            triggerDownload(blob, 'architecture-diagram-' + Date.now() + '.svg');
+        }
+
+        function exportPNG() {
+            var svgHtml = state.lastSvg;
+            if (!svgHtml) { alert('Nothing to export yet. Generate a diagram first.'); return; }
+            var W = 2400, H = 1800;
+            var match = svgHtml.match(/viewBox="\d+(?:\.\d+)? \d+(?:\.\d+)? (\d+(?:\.\d+)?) (\d+(?:\.\d+)?)/);
+            if (match) {
+                var srcW = parseFloat(match[1]);
+                var srcH = parseFloat(match[2]);
+                if (srcW > 0 && srcH > 0) {
+                    var ar = srcW / srcH;
+                    if (ar > 4) { W = 3200; H = Math.round(W / ar); }
+                    else if (ar > 2.5) { W = 2800; H = Math.round(W / ar); }
+                    else { W = Math.min(2400, Math.round(1200 * ar)); H = Math.round(W / ar); }
+                }
+            }
+            var blob = new Blob([svgHtml], { type: 'image/svg+xml;charset=utf-8' });
+            var url = URL.createObjectURL(blob);
+            var img = new Image();
+            img.onload = function() {
+                var canvas = document.createElement('canvas');
+                canvas.width = W;
+                canvas.height = H;
+                var ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#0f0f23';
+                ctx.fillRect(0, 0, W, H);
+                ctx.drawImage(img, 0, 0, W, H);
+                URL.revokeObjectURL(url);
+                canvas.toBlob(function(png) {
+                    if (png) triggerDownload(png, 'architecture-diagram-' + Date.now() + '.png');
+                }, 'image/png');
+            };
+            img.onerror = function() { URL.revokeObjectURL(url); alert('PNG export failed. The diagram may be too complex.'); };
+            img.src = url;
+        }
+
+        function triggerDownload(blob, filename) {
+            var a = document.createElement('a');
+            var url = URL.createObjectURL(blob);
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(function() { document.body.removeChild(a); URL.revokeObjectURL(url); }, 100);
+        }
+
+        function copyCode() {
+            var code = $('adg-code').value;
+            if (!code) { alert('Nothing to copy.'); return; }
+            navigator.clipboard.writeText(code).then(function() {
+                setStatus('Code copied to clipboard!', 'success');
+                setTimeout(function() { setStatus('Diagram rendered. ' + Math.round(state.lastSvg.length / 1024) + 'KB SVG.', 'success'); }, 2000);
+            }).catch(function() {
+                alert('Failed to copy. Select the text manually.');
+            });
+        }
+
+        function shareLink() {
+            var code = $('adg-code').value;
+            if (!code) { alert('Nothing to share. Generate a diagram first.'); return; }
+            try {
+                var compressed = btoa(encodeURIComponent(code));
+                var url = window.location.origin + window.location.pathname + '#diagram=' + compressed;
+                navigator.clipboard.writeText(url).then(function() {
+                    setStatus('Shareable link copied!', 'success');
+                    setTimeout(function() { setStatus('Diagram rendered. ' + Math.round(state.lastSvg.length / 1024) + 'KB SVG.', 'success'); }, 2000);
+                }).catch(function() {
+                    prompt('Copy this link:', url);
+                });
+            } catch (e) {
+                alert('Failed to create share link. Diagram may be too large for URL.');
+            }
+        }
+
+        function loadFromHash() {
+            var hash = window.location.hash;
+            if (hash.startsWith('#diagram=')) {
+                try {
+                    var compressed = hash.substring(9);
+                    var code = decodeURIComponent(atob(compressed));
+                    $('adg-code').value = code;
+                    state.code = code;
+                    renderDiagram(code);
+                    setStatus('Loaded diagram from shared link.', 'success');
+                } catch (e) {
+                    console.error('Failed to load from hash:', e);
+                }
+            }
+        }
+
+        function clearAll() {
+            $('adg-description').value = '';
+            $('adg-code').value = '';
+            state.code = '';
+            state.template = 'auto';
+            state.zoom = 1;
+            state.lastSvg = '';
+            document.querySelectorAll('.adg-template-btn').forEach(function(btn) {
+                btn.classList.toggle('active', btn.dataset.template === 'auto');
+            });
+            $('adg-diagram-type-badge').style.display = 'none';
+            updateZoomDisplay();
+            showCanvas('<div class="adg-canvas-empty"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#444" stroke-width="1.5" style="margin-bottom:12px;"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M6.5 10 L10.5 10" stroke="#7eb3ff" stroke-width="2"/><path d="M17.5 10 L21.5 10" stroke="#7eb3ff" stroke-width="2"/><path d="M10 6.5 L10 10.5" stroke="#7eb3ff" stroke-width="2"/><path d="M10 17.5 L10 21.5" stroke="#7eb3ff" stroke-width="2"/></svg>Describe your architecture above and click <strong>Generate Diagram</strong> to get started.</div>');
+            setStatus('Cleared. Enter a new description.', 'info');
+        }
+
+        // Local fallback generator (mirrors server-side logic)
+        function generateLocalFallback(description, template) {
+            var lower = description.toLowerCase();
+            var code = 'flowchart TD\n';
+
+            if (lower.includes('micro') || template === 'microservices') {
+                code += '  subgraph Client["Client Applications"]\n    Web[Web App]\n    Mobile[Mobile App]\n  end\n\n';
+                code += '  subgraph Gateway["API Gateway"]\n    GW[API Gateway / Load Balancer]\n  end\n\n';
+                code += '  subgraph Services["Microservices"]\n    Auth[Auth Service]\n    User[User Service]\n    Order[Order Service]\n    Payment[Payment Service]\n    Notify[Notification Service]\n  end\n\n';
+                code += '  subgraph Data["Data Layer"]\n    DB[(Primary Database)]\n    Cache[(Redis Cache)]\n    Queue[(Message Queue)]\n  end\n\n';
+                code += '  Web --> GW\n  Mobile --> GW\n  GW --> Auth\n  GW --> User\n  GW --> Order\n  GW --> Payment\n  GW --> Notify\n  Auth --> DB\n  User --> DB\n  Order --> DB\n  Payment --> DB\n  Notify --> Queue\n  User --> Cache\n  Order --> Cache\n';
+                code += '\n  classDef client fill:#e3f2fd,stroke:#1976d2,color:#0d47a1;\n  classDef gateway fill:#fff3e0,stroke:#f57c00,color:#e65100;\n  classDef service fill:#f3e5f5,stroke:#7b1fa2,color:#4a148c;\n  classDef data fill:#e8f5e9,stroke:#388e3c,color:#1b5e20;\n  class Web,Mobile client;\n  class GW gateway;\n  class Auth,User,Order,Payment,Notify service;\n  class DB,Cache,Queue data;';
+            } else if (lower.includes('serverless') || template === 'serverless') {
+                code += '  subgraph Client["Clients"]\n    Web[Web App]\n    Mobile[Mobile App]\n  end\n\n';
+                code += '  subgraph Edge["Edge"]\n    CF[CloudFront / CDN]\n    APIGW[API Gateway]\n  end\n\n';
+                code += '  subgraph Compute["Serverless Functions"]\n    AuthFn[Auth Lambda]\n    APIFn[API Lambda]\n    WorkerFn[Worker Lambda]\n  end\n\n';
+                code += '  subgraph Data["Managed Services"]\n    DDB[(DynamoDB)]\n    S3[(S3 Storage)]\n    EB[EventBridge]\n    Cognito[Cognito Auth]\n  end\n\n';
+                code += '  Web --> CF\n  Mobile --> CF\n  CF --> APIGW\n  APIGW --> AuthFn\n  APIGW --> APIFn\n  APIGW --> WorkerFn\n  AuthFn --> Cognito\n  APIFn --> DDB\n  WorkerFn --> S3\n  APIFn --> EB\n  WorkerFn --> EB\n';
+                code += '\n  classDef client fill:#e3f2fd,stroke:#1976d2,color:#0d47a1;\n  classDef edge fill:#fff3e0,stroke:#f57c00,color:#e65100;\n  classDef compute fill:#f3e5f5,stroke:#7b1fa2,color:#4a148c;\n  classDef data fill:#e8f5e9,stroke:#388e3c,color:#1b5e20;\n  class Web,Mobile client;\n  class CF,APIGW edge;\n  class AuthFn,APIFn,WorkerFn compute;\n  class DDB,S3,EB,Cognito data;';
+            } else if (lower.includes('kubernetes') || lower.includes('k8s') || template === 'kubernetes') {
+                code += '  subgraph External["External"]\n    Users[Users]\n    DNS[DNS]\n  end\n\n';
+                code += '  subgraph Cluster["Kubernetes Cluster"]\n    Ingress[Ingress Controller]\n    subgraph Namespace["namespace: production"]\n      SvcWeb[Service: web]\n      SvcAPI[Service: api]\n      DepWeb[Deployment: web]\n      DepAPI[Deployment: api]\n      CM[ConfigMap]\n      Secret[Secrets]\n      PVC[PersistentVolumeClaim]\n    end\n  end\n\n';
+                code += '  subgraph ExternalSvcs["External Services"]\n    DB[(Cloud SQL)]\n    Cache[(Redis)]\n    MQ[Message Queue]\n  end\n\n';
+                code += '  Users --> DNS\n  DNS --> Ingress\n  Ingress --> SvcWeb\n  Ingress --> SvcAPI\n  SvcWeb --> DepWeb\n  SvcAPI --> DepAPI\n  DepWeb --> CM\n  DepWeb --> Secret\n  DepAPI --> CM\n  DepAPI --> Secret\n  DepAPI --> PVC\n  DepAPI --> DB\n  DepAPI --> Cache\n  DepAPI --> MQ\n';
+                code += '\n  classDef ext fill:#f5f5f5,stroke:#757575,color:#424242;\n  classDef ingress fill:#fff3e0,stroke:#f57c00,color:#e65100;\n  classDef k8s fill:#e8f5e9,stroke:#388e3c,color:#1b5e20;\n  classDef svc fill:#e3f2fd,stroke:#1976d2,color:#0d47a1;\n  classDef ext2 fill:#fce4ec,stroke:#c2185b,color:#880e4f;\n  class Users,DNS ext;\n  class Ingress ingress;\n  class SvcWeb,SvcAPI,DepWeb,DepAPI,CM,Secret,PVC k8s;\n  class DB,Cache,MQ ext2;';
+            } else if (lower.includes('aws') || template === 'aws') {
+                code += '  subgraph Users["Users"]\n    Client[Client Apps]\n  end\n\n';
+                code += '  subgraph Edge["Edge Network"]\n    CF[CloudFront]\n    WAF[WAF]\n    Route53[Route 53]\n  end\n\n';
+                code += '  subgraph Network["VPC"]\n    ALB[Application Load Balancer]\n    subgraph Public["Public Subnets"]\n      NAT[NAT Gateway]\n    end\n    subgraph Private["Private Subnets"]\n      ECS[ECS Fargate Services]\n      RDS[(RDS PostgreSQL)]\n      ElastiCache[(ElastiCache Redis)]\n    end\n    subgraph Data["Data Services"]\n      S3[S3 Buckets]\n      SQS[SQS Queues]\n      SNS[SNS Topics]\n    end\n  end\n\n';
+                code += '  subgraph Auth["Identity"]\n    Cognito[Cognito User Pools]\n    IAM[IAM Roles]\n  end\n\n';
+                code += '  Client --> Route53\n  Route53 --> CF\n  CF --> WAF\n  WAF --> ALB\n  ALB --> ECS\n  ECS --> RDS\n  ECS --> ElastiCache\n  ECS --> S3\n  ECS --> SQS\n  ECS --> SNS\n  ECS --> Cognito\n  ECS --> IAM\n';
+                code += '\n  classDef user fill:#e3f2fd,stroke:#1976d2,color:#0d47a1;\n  classDef edge fill:#fff3e0,stroke:#f57c00,color:#e65100;\n  classDef net fill:#f3e5f5,stroke:#7b1fa2,color:#4a148c;\n  classDef svc fill:#e8f5e9,stroke:#388e3c,color:#1b5e20;\n  classDef data fill:#fce4ec,stroke:#c2185b,color:#880e4f;\n  classDef auth fill:#ede7f6,stroke:#5e35b1,color:#311b92;\n  class Client user;\n  class CF,WAF,Route53 edge;\n  class ALB,NAT,ECS net;\n  class RDS,ElastiCache svc;\n  class S3,SQS,SNS data;\n  class Cognito,IAM auth;';
+            } else if (lower.includes('gcp') || lower.includes('google cloud') || template === 'gcp') {
+                code += '  subgraph Users["Users"]\n    Client[Client Apps]\n  end\n\n';
+                code += '  subgraph Edge["Edge"]\n    CLB[Cloud Load Balancing]\n    CDN[Cloud CDN]\n    Armor[Cloud Armor]\n  end\n\n';
+                code += '  subgraph Compute["Serverless Compute"]\n    CR[Cloud Run Services]\n    CFn[Cloud Functions]\n  end\n\n';
+                code += '  subgraph Data["Managed Data"]\n    CSQL[(Cloud SQL)]\n    FS[(Firestore)]\n    Mem[(Memorystore Redis)]\n    PubSub[Pub/Sub]\n    GCS[Cloud Storage]\n  end\n\n';
+                code += '  subgraph Auth["Identity"]\n    IAP[Identity-Aware Proxy]\n    IAM[Cloud IAM]\n  end\n\n';
+                code += '  Client --> CLB\n  CLB --> CDN\n  CDN --> Armor\n  Armor --> CR\n  Armor --> CFn\n  CR --> CSQL\n  CR --> FS\n  CR --> Mem\n  CR --> PubSub\n  CR --> GCS\n  CFn --> PubSub\n  CFn --> GCS\n  CR --> IAP\n  CR --> IAM\n';
+                code += '\n  classDef user fill:#e3f2fd,stroke:#1976d2,color:#0d47a1;\n  classDef edge fill:#fff3e0,stroke:#f57c00,color:#e65100;\n  classDef comp fill:#f3e5f5,stroke:#7b1fa2,color:#4a148c;\n  classDef data fill:#e8f5e9,stroke:#388e3c,color:#1b5e20;\n  classDef auth fill:#ede7f6,stroke:#5e35b1,color:#311b92;\n  class Client user;\n  class CLB,CDN,Armor edge;\n  class CR,CFn comp;\n  class CSQL,FS,Mem,PubSub,GCS data;\n  class IAP,IAM auth;';
+            } else if (lower.includes('azure') || template === 'azure') {
+                code += '  subgraph Users["Users"]\n    Client[Client Apps]\n  end\n\n';
+                code += '  subgraph Edge["Edge Network"]\n    FD[Front Door]\n    WAF[WAF]\n    DNS[Azure DNS]\n  end\n\n';
+                code += '  subgraph Compute["App Services"]\n    AS[App Service Plan]\n    WebApp[Web App]\n    FuncApp[Function App]\n  end\n\n';
+                code += '  subgraph Data["Data Services"]\n    SQL[(Azure SQL)]\n    Cache[(Azure Cache for Redis)]\n    SB[Service Bus]\n    Blob[Blob Storage]\n    KV[Key Vault]\n  end\n\n';
+                code += '  subgraph Auth["Identity"]\n    AAD[Azure AD / Entra ID]\n    MSI[Managed Identity]\n  end\n\n';
+                code += '  Client --> DNS\n  DNS --> FD\n  FD --> WAF\n  WAF --> WebApp\n  WebApp --> SQL\n  WebApp --> Cache\n  WebApp --> SB\n  WebApp --> Blob\n  WebApp --> KV\n  FuncApp --> SB\n  FuncApp --> Blob\n  WebApp --> AAD\n  WebApp --> MSI\n';
+                code += '\n  classDef user fill:#e3f2fd,stroke:#1976d2,color:#0d47a1;\n  classDef edge fill:#fff3e0,stroke:#f57c00,color:#e65100;\n  classDef comp fill:#f3e5f5,stroke:#7b1fa2,color:#4a148c;\n  classDef data fill:#e8f5e9,stroke:#388e3c,color:#1b5e20;\n  classDef auth fill:#ede7f6,stroke:#5e35b1,color:#311b92;\n  class Client user;\n  class FD,WAF,DNS edge;\n  class AS,WebApp,FuncApp comp;\n  class SQL,Cache,SB,Blob data;\n  class KV,AAD,MSI auth;';
+            } else if (lower.includes('event') || lower.includes('event-driven') || template === 'event-driven') {
+                code += '  subgraph Producers["Event Producers"]\n    Web[Web App]\n    Mobile[Mobile App]\n    IoT[IoT Devices]\n    Scheduler[Scheduler]\n  end\n\n';
+                code += '  subgraph EventBus["Event Bus"]\n    Kafka[Kafka / EventBridge]\n    DLQ[Dead Letter Queue]\n  end\n\n';
+                code += '  subgraph Consumers["Event Consumers"]\n    OrderProc[Order Processor]\n    PaymentProc[Payment Processor]\n    InventoryProc[Inventory Processor]\n    NotificationProc[Notification Processor]\n    AnalyticsProc[Analytics Processor]\n  end\n\n';
+                code += '  subgraph Stores["Event Stores"]\n    ES[Event Store]\n    ReadModel[Read Models]\n    Warehouse[Data Warehouse]\n  end\n\n';
+                code += '  Web --> Kafka\n  Mobile --> Kafka\n  IoT --> Kafka\n  Scheduler --> Kafka\n  Kafka --> DLQ\n  Kafka --> OrderProc\n  Kafka --> PaymentProc\n  Kafka --> InventoryProc\n  Kafka --> NotificationProc\n  Kafka --> AnalyticsProc\n  OrderProc --> ES\n  PaymentProc --> ES\n  InventoryProc --> ES\n  NotificationProc --> ES\n  AnalyticsProc --> ES\n  ES --> ReadModel\n  ES --> Warehouse\n';
+                code += '\n  classDef prod fill:#e3f2fd,stroke:#1976d2,color:#0d47a1;\n  classDef bus fill:#fff3e0,stroke:#f57c00,color:#e65100;\n  classDef cons fill:#f3e5f5,stroke:#7b1fa2,color:#4a148c;\n  classDef store fill:#e8f5e9,stroke:#388e3c,color:#1b5e20;\n  class Web,Mobile,IoT,Scheduler prod;\n  class Kafka,DLQ bus;\n  class OrderProc,PaymentProc,InventoryProc,NotificationProc,AnalyticsProc cons;\n  class ES,ReadModel,Warehouse store;';
+            } else if (lower.includes('c4') || lower.includes('context') || template === 'c4-context') {
+                code += '  title System Context Diagram\n\n';
+                code += '  Person(User, "User", "A user of the system")\n  Person(Admin, "Admin", "System administrator")\n  System_Boundary(b1, "E-Commerce System") {\n    System(WebApp, "Web Application", "Customer-facing web app")\n    System(MobileApp, "Mobile App", "iOS and Android apps")\n    System(API, "Backend API", "REST/GraphQL API")\n  }\n  System_Ext(Payment, "Payment Gateway", "External payment processor")\n  System_Ext(Email, "Email Service", "Transactional email provider")\n  System_Ext(Analytics, "Analytics", "Third-party analytics")\n\n  Rel(User, WebApp, "Uses", "HTTPS")\n  Rel(Admin, API, "Manages", "HTTPS")\n  Rel(WebApp, API, "Calls", "JSON/HTTPS")\n  Rel(MobileApp, API, "Calls", "JSON/HTTPS")\n  Rel(API, Payment, "Processes payments", "HTTPS")\n  Rel(API, Email, "Sends emails", "HTTPS")\n  Rel(API, Analytics, "Tracks events", "HTTPS")\n\n  UpdateLayoutConfig($c4ShapeInRow="3", $c4BoundaryInRow="1")';
+            } else if (lower.includes('container') || template === 'c4-container') {
+                code += '  title Container Diagram\n\n';
+                code += '  Person(User, "User", "A user of the system")\n  System_Boundary(sys, "E-Commerce System") {\n    Container(WebApp, "Web App", "React, TypeScript", "Delivers UI")\n    Container(MobileApp, "Mobile App", "React Native", "Delivers mobile UI")\n    Container(API, "API Gateway", "Node.js, Express", "Routes requests")\n    Container(AuthSvc, "Auth Service", "Go, gRPC", "Authentication")\n    Container(UserSvc, "User Service", "Java, Spring", "User management")\n    Container(OrderSvc, "Order Service", "Python, FastAPI", "Order processing")\n    ContainerDb(DB, "Database", "PostgreSQL", "Stores data")\n    ContainerDb(Cache, "Cache", "Redis", "Caches sessions")\n    ContainerQueue(MQ, "Message Queue", "Kafka", "Async messaging")\n  }\n  System_Ext(Payment, "Payment Gateway", "Stripe", "Payments")\n  System_Ext(Email, "Email Service", "SendGrid", "Emails")\n\n  Rel(User, WebApp, "Uses", "HTTPS")\n  Rel(User, MobileApp, "Uses", "HTTPS")\n  Rel(WebApp, API, "Calls", "JSON/HTTPS")\n  Rel(MobileApp, API, "Calls", "JSON/HTTPS")\n  Rel(API, AuthSvc, "Authenticates", "gRPC")\n  Rel(API, UserSvc, "User ops", "gRPC")\n  Rel(API, OrderSvc, "Order ops", "gRPC")\n  Rel(AuthSvc, DB, "Reads/Writes", "SQL")\n  Rel(UserSvc, DB, "Reads/Writes", "SQL")\n  Rel(OrderSvc, DB, "Reads/Writes", "SQL")\n  Rel(AuthSvc, Cache, "Caches tokens", "Redis")\n  Rel(OrderSvc, MQ, "Publishes events", "Kafka")\n  Rel(UserSvc, Payment, "Charges", "HTTPS")\n  Rel(OrderSvc, Email, "Sends confirmations", "HTTPS")\n\n  UpdateLayoutConfig($c4ShapeInRow="4", $c4BoundaryInRow="1")';
+            } else {
+                code += '  subgraph Frontend["Frontend"]\n    Web[Web Application]\n    Mobile[Mobile App]\n  end\n\n';
+                code += '  subgraph Backend["Backend Services"]\n    GW[API Gateway]\n    Auth[Auth Service]\n    API[Business Logic API]\n    Worker[Background Workers]\n  end\n\n';
+                code += '  subgraph Data["Data Layer"]\n    DB[(Primary Database)]\n    Cache[(Cache)]\n    Queue[(Message Queue)]\n    Storage[Object Storage]\n  end\n\n';
+                code += '  Web --> GW\n  Mobile --> GW\n  GW --> Auth\n  GW --> API\n  GW --> Worker\n  Auth --> DB\n  Auth --> Cache\n  API --> DB\n  API --> Cache\n  API --> Queue\n  Worker --> DB\n  Worker --> Queue\n  API --> Storage\n  Worker --> Storage\n';
+                code += '\n  classDef fe fill:#e3f2fd,stroke:#1976d2,color:#0d47a1;\n  classDef be fill:#f3e5f5,stroke:#7b1fa2,color:#4a148c;\n  classDef data fill:#e8f5e9,stroke:#388e3c,color:#1b5e20;\n  class Web,Mobile fe;\n  class GW,Auth,API,Worker be;\n  class DB,Cache,Queue,Storage data;';
+            }
+
+            return code;
+        }
+
+        function init() {
+            mermaid.initialize({ startOnLoad: false, securityLevel: 'loose' });
+
+            renderTemplates();
+            loadFromHash();
+
+            var defaultDesc = 'Microservices e-commerce with API gateway, auth service, user service, order service, payment service, notification service, PostgreSQL database, Redis cache, Kafka message queue';
+            $('adg-description').value = defaultDesc;
+
+            $('adg-btn-generate').addEventListener('click', generateDiagram);
+            $('adg-btn-render-code').addEventListener('click', function() { renderDiagram(); });
+            $('adg-btn-copy-code').addEventListener('click', copyCode);
+            $('adg-btn-clear').addEventListener('click', clearAll);
+            $('adg-btn-svg').addEventListener('click', exportSVG);
+            $('adg-btn-png').addEventListener('click', exportPNG);
+            $('adg-btn-share').addEventListener('click', shareLink);
+            $('adg-zoom-in').addEventListener('click', zoomIn);
+            $('adg-zoom-out').addEventListener('click', zoomOut);
+            $('adg-zoom-reset').addEventListener('click', zoomReset);
+
+            // Auto-render on code change (debounced)
+            var renderDebounce = null;
+            $('adg-code').addEventListener('input', function() {
+                state.code = this.value;
+                clearTimeout(renderDebounce);
+                renderDebounce = setTimeout(function() { renderDiagram(); }, 800);
+            });
+
+            // Enter key in description triggers generate
+            $('adg-description').addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    generateDiagram();
+                }
+            });
+
+            // Initial render with default
+            var initialCode = generateLocalFallback(defaultDesc, 'microservices');
+            state.code = initialCode;
+            $('adg-code').value = initialCode;
+            renderDiagram(initialCode);
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+    })();
+    </script>
+</body>
+</html>

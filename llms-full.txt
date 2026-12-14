@@ -1,6 +1,6 @@
 # DevTools Hub - Full Catalog
 
-> Complete catalog of 425 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
+> Complete catalog of 426 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
 
 ## Site Information
 
@@ -8,9 +8,9 @@
 - URL: https://tools.scoreroute.com/
 - Owner: BAOMING
 - Host: Cloudflare Pages
-- Total tools: 425
+- Total tools: 426
 - Categories: 11
-- Last updated: 2026-12-13
+- Last updated: 2026-12-14
 - License: Free to use, no signup, no tracking, 100% client-side
 
 ## Code Formatters (14 tools)
@@ -534,7 +534,7 @@ Free mouse sensitivity converter for FPS games. Convert sens between Valorant, C
 
 Free GTIN check digit calculator for UPC, EAN, GTIN-14, ITF-14 and ISBN. Validate a code, work out the missing check digit and see the full weighted sum.
 
-## Generators (58 tools)
+## Generators (59 tools)
 
 Browse all: [Generators](https://tools.scoreroute.com/tools/generators/.md)
 
@@ -1059,6 +1059,15 @@ Describe what you need in plain English and get a working Excel or Google Sheets
 - Tags: fake, data, generator, mock, test, json, csv, sql, xml, yaml
 
 Free fake data generator. 100+ types, 15 locales, relations, export JSON/CSV/SQL/XML/YAML. Browser-only, private, no signup.
+
+### Architecture Diagram Generator
+
+- URL: https://tools.scoreroute.com/tools/architecture-diagram-generator/
+- Markdown: https://tools.scoreroute.com/tools/architecture-diagram-generator/.md
+- Category: Generators
+- Tags: architecture, diagram, system-design, mermaid, ai, microservices, serverless, cloud, kubernetes
+
+AI architecture diagram generator. Describe your system, get Mermaid diagrams. Supports microservices, serverless, cloud, Kubernetes, C4. Export SVG, PNG.
 
 ## Converters (50 tools)
 
@@ -3884,7 +3893,7 @@ Free AI PDF summarizer. Upload a PDF and get an instant AI-powered summary with 
 
 ## Pages
 
-- [Homepage](https://tools.scoreroute.com/): Browse all 425 tools
+- [Homepage](https://tools.scoreroute.com/): Browse all 426 tools
 - [About](https://tools.scoreroute.com/about/): Mission, technology stack, contact
 - [Privacy Policy](https://tools.scoreroute.com/privacy/): No tracking, no personal data collection
 - [Contact](https://tools.scoreroute.com/contact/): Report a bug, request a tool, or send feedback
