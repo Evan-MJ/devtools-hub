@@ -159,6 +159,8 @@ IMPORTANT: Use ID["Label"] syntax for ALL nodes. Example: APIGateway["API Gatewa
  *  - a markdown fence. Mermaid detects the diagram type from the first token, so a
  *    fenced body fails with "No diagram type detected matching given configuration
  *    for text: ```mermaid" (that message is truncated to five characters).
+ *    Also handles incomplete/malformed fences like "```mer" (truncated "mermaid")
+ *    which the AI sometimes returns.
  *  - a node id containing a space (`API Gateway --> Auth Service`). Mermaid needs
  *    `AuthService["Auth Service"]`; the bare form is a parse error.
  *
@@ -170,8 +172,19 @@ IMPORTANT: Use ID["Label"] syntax for ALL nodes. Example: APIGateway["API Gatewa
 function validateMermaidCode(raw) {
   let code = String(raw == null ? '' : raw).trim();
 
+  // First try complete fence: ```mermaid\n...\n``` or ```\n...\n```
   const codeBlockMatch = code.match(/```(?:mermaid)?\s*\n?([\s\S]*?)\n?```/);
-  if (codeBlockMatch) code = codeBlockMatch[1].trim();
+  if (codeBlockMatch) {
+    code = codeBlockMatch[1].trim();
+  } else {
+    // Fallback: strip any leading incomplete fence like "```mer" or "```"
+    // Mermaid only cares about the first token, so remove anything that looks
+    // like a fence opener before the actual diagram type keyword.
+    code = code.replace(/^```(?:mermaid|mer|md)?\s*\n?/i, '');
+    // Also strip trailing incomplete fence if present
+    code = code.replace(/\n?```\s*$/i, '');
+    code = code.trim();
+  }
 
   const validStarts = ['flowchart', 'graph', 'sequenceDiagram', 'classDiagram', 'stateDiagram', 'erDiagram', 'gantt', 'pie', 'journey', 'timeline', 'gitgraph', 'mindmap', 'quadrantChart', 'requirementDiagram', 'sankey-beta', 'block-beta', 'packet-beta'];
   const isValidStart = validStarts.some(start => code.startsWith(start));
