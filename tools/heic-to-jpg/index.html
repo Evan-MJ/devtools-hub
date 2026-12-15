@@ -28,7 +28,7 @@
 .dropzone { border: 3px dashed #555; border-radius: 12px; padding: 3rem; text-align: center; cursor: pointer; transition: all 0.3s; background: #1a1a3e; }
 .dropzone:hover, .dropzone.dragover { border-color: #667eea; background: #222250; }
 .dropzone.has-file { border-color: #28a745; background: #1a3e2a; }
-.dropzone.has-error { border-color: #dc3545; background: #3e1a1a; }
+.dropzone.has-invalid { border-color: #dc3545; background: #3e1a1a; }
 .dropzone-icon { font-size: 3rem; margin-bottom: 1rem; }
 .dropzone-text { font-size: 1.1rem; }
 .dropzone-text strong { color: #667eea; }
@@ -288,10 +288,10 @@
     if (dropzoneError) {
       dropzoneError.textContent = msg;
       dropzoneError.style.display = 'block';
-      dz.classList.add('has-error');
+      dz.classList.add('has-invalid');
       setTimeout(function() {
         dropzoneError.style.display = 'none';
-        dz.classList.remove('has-error');
+        dz.classList.remove('has-invalid');
       }, 5000);
     } else {
       showError(msg);
