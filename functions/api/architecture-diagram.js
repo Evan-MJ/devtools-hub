@@ -160,7 +160,8 @@ IMPORTANT: Use ID["Label"] syntax for ALL nodes. Example: APIGateway["API Gatewa
  *    fenced body fails with "No diagram type detected matching given configuration
  *    for text: ```mermaid" (that message is truncated to five characters).
  *    Also handles incomplete/malformed fences like "```mer" (truncated "mermaid")
- *    which the AI sometimes returns.
+ *    which the AI sometimes returns, even when they appear in the MIDDLE of the
+ *    response (e.g., "Here is your diagram:\n```mer\nflowchart TD...").
  *  - a node id containing a space (`API Gateway --> Auth Service`). Mermaid needs
  *    `AuthService["Auth Service"]`; the bare form is a parse error.
  *
@@ -178,10 +179,11 @@ function validateMermaidCode(raw) {
   if (codeBlockMatch) {
     code = codeBlockMatch[1].trim();
   } else {
-    // Fallback: strip any leading incomplete fence like "```mer" or "```"
-    // Mermaid only cares about the first token, so remove anything that looks
-    // like a fence opener before the actual diagram type keyword.
-    code = code.replace(/^```(?:mermaid|mer|md)?\s*\n?/i, '');
+    // Fallback: strip any incomplete fence like "```mer" or "```" ANYWHERE in the
+    // response. The AI may embed the fence mid-text (e.g., "Here's the diagram:\n```mer\n...").
+    // Mermaid only cares about the first token, so remove anything that looks like
+    // a fence opener before the actual diagram type keyword.
+    code = code.replace(/```(?:mermaid|mer|md)?\s*\n?/gi, '');
     // Also strip trailing incomplete fence if present
     code = code.replace(/\n?```\s*$/i, '');
     code = code.trim();

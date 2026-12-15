@@ -423,7 +423,8 @@
         // The pattern is the same one the server uses (validateMermaidCode), so a
         // pasted diagram and a generated one are treated identically.
         // ALSO strips incomplete/malformed fences like "```mer" (truncated "mermaid")
-        // which the AI sometimes returns.
+        // which the AI sometimes returns, even when they appear in the MIDDLE of the
+        // response (e.g., "Here's the diagram:\n```mer\nflowchart TD...").
         function stripFence(code) {
             var text = String(code == null ? '' : code).trim();
             // First try complete fence: ```mermaid\n...\n``` or ```\n...\n```
@@ -433,7 +434,7 @@
             // Fallback: strip any leading incomplete fence like "```mer" or "```"
             // Mermaid only cares about the first token, so remove anything that looks
             // like a fence opener before the actual diagram type keyword.
-            text = text.replace(/^```(?:mermaid|mer|md)?\s*\n?/i, '');
+            text = text.replace(/```(?:mermaid|mer|md)?\s*\n?/gi, '');
             // Also strip trailing incomplete fence if present
             text = text.replace(/\n?```\s*$/i, '');
             return text.trim();
