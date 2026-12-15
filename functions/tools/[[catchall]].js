@@ -103,9 +103,9 @@ import { parseManifest } from '../../libs/manifest.js';
       ' and ',
       ['category:media', 'Media Tools'],
       ' categories answer it — for example ',
-      ['json-formatter', 'JSON Formatter'],
+      ['json-formatter', 'json formatter online'],
       ' for API payloads and config files, or ',
-      ['image-compressor', 'Image Compressor'],
+      ['image-compressor', 'image compressor'],
       ' for oversized assets.'
     ],
     'converters': [
@@ -152,9 +152,9 @@ import { parseManifest } from '../../libs/manifest.js';
       ' and ',
       ['category:media', 'Media Tools'],
       ' categories answer it — for example ',
-      ['json-formatter', 'JSON Formatter'],
+      ['json-formatter', 'json formatter online'],
       ' and ',
-      ['image-compressor', 'Image Compressor'],
+      ['image-compressor', 'image compressor'],
       ' are two of the developer tools that answer that job.'
     ],
     'code-testing': [
@@ -171,9 +171,9 @@ import { parseManifest } from '../../libs/manifest.js';
       ' and ',
       ['category:media', 'Media Tools'],
       ' categories cover those jobs — for example ',
-      ['json-formatter', 'JSON Formatter'],
+      ['json-formatter', 'json formatter online'],
       ' and ',
-      ['image-compressor', 'Image Compressor'],
+      ['image-compressor', 'image compressor'],
       ' are two of the developer tools that cover those jobs.'
     ],
     'pdf-tools': [
@@ -190,9 +190,9 @@ import { parseManifest } from '../../libs/manifest.js';
       ' and ',
       ['category:media', 'Media Tools'],
       ' categories cover those jobs — for example ',
-      ['json-formatter', 'JSON Formatter'],
+      ['json-formatter', 'json formatter online'],
       ' and ',
-      ['image-compressor', 'Image Compressor'],
+      ['image-compressor', 'image compressor'],
       ' are two of the developer tools that cover those jobs.'
     ],
     'life': [
@@ -211,9 +211,9 @@ import { parseManifest } from '../../libs/manifest.js';
       ' and ',
       ['category:media', 'Media Tools'],
       ' categories cover those jobs — for example ',
-      ['json-formatter', 'JSON Formatter'],
+      ['json-formatter', 'json formatter online'],
       ' and ',
-      ['image-compressor', 'Image Compressor'],
+      ['image-compressor', 'image compressor'],
       ' are two of the developer tools for that.'
     ],
     'finance': [
@@ -228,9 +228,9 @@ import { parseManifest } from '../../libs/manifest.js';
       ' and ',
       ['category:media', 'Media Tools'],
       ' categories cover those jobs — for example ',
-      ['json-formatter', 'JSON Formatter'],
+      ['json-formatter', 'json formatter online'],
       ' and ',
-      ['image-compressor', 'Image Compressor'],
+      ['image-compressor', 'image compressor'],
       ' are two of the developer tools for that.'
     ],
     'ai-language': [
@@ -249,9 +249,9 @@ import { parseManifest } from '../../libs/manifest.js';
       ' and ',
       ['category:media', 'Media Tools'],
       ' categories cover those jobs — for example ',
-      ['json-formatter', 'JSON Formatter'],
+      ['json-formatter', 'json formatter online'],
       ' and ',
-      ['image-compressor', 'Image Compressor'],
+      ['image-compressor', 'image compressor'],
       ' are the two pages those jobs belong to.'
     ]
   };

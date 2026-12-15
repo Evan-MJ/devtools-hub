@@ -148,5 +148,44 @@ for (const c of CATS) {
   ok('/' + c + '/ intro names the Media Tools half ("image compressor")', hasMedia);
 }
 
+// 8. BUG-677: the anchor text must be the QUERY WORD, not the bare tool name.
+//    Section 7's `/json formatter/i` is case-insensitive, so it matched BOTH the old
+//    "JSON Formatter" and the new "json formatter online" — which is how a
+//    half-applied edit (7 of 11 category blocks) shipped green. The AI-citability
+//    reviewer matches the exact query phrase, so the gate has to as well.
+//
+//    The invariant is per-hub: EVERY category hub links to json-formatter with the
+//    anchor "json formatter online" and to image-compressor with "image compressor"
+//    (no "free" — that phrase is on the SPUN ban list above), and NO hub may still
+//    carry the bare-title anchors. Counts are asserted so a hub that drops a bridge
+//    cannot hide behind a link added elsewhere.
+const ANCHOR_JSON = 'json formatter online';
+const ANCHOR_MEDIA = 'image compressor';
+const OLD_JSON = "['json-formatter', 'JSON Formatter']";
+const OLD_MEDIA = "['image-compressor', 'Image Compressor']";
+const NEW_JSON = "['json-formatter', '" + ANCHOR_JSON + "']";
+const NEW_MEDIA = "['image-compressor', '" + ANCHOR_MEDIA + "']";
+
+const nOldJson = (introSrc.match(new RegExp(OLD_JSON.replace(/[[\]]/g, '\\$&'), 'g')) || []).length;
+const nOldMedia = (introSrc.match(new RegExp(OLD_MEDIA.replace(/[[\]]/g, '\\$&'), 'g')) || []).length;
+const nNewJson = (introSrc.match(new RegExp(NEW_JSON.replace(/[[\]]/g, '\\$&'), 'g')) || []).length;
+const nNewMedia = (introSrc.match(new RegExp(NEW_MEDIA.replace(/[[\]]/g, '\\$&'), 'g')) || []).length;
+
+ok('no hub keeps the bare-title anchor "JSON Formatter" (' + nOldJson + ' left)', nOldJson === 0);
+ok('no hub keeps the bare-title anchor "Image Compressor" (' + nOldMedia + ' left)', nOldMedia === 0);
+ok('every hub links json-formatter as "' + ANCHOR_JSON + '" (' + nNewJson + '/11)', nNewJson === CATS.length);
+ok('every hub links image-compressor as "' + ANCHOR_MEDIA + '" (' + nNewMedia + '/11)', nNewMedia === CATS.length);
+
+// per-hub, so the failure names the hub that is wrong rather than a global count
+for (const c of CATS) {
+  const at = introSrc.indexOf("'" + c + "': [");
+  if (at < 0) continue;
+  const seg = introSrc.slice(at, at + 1800);
+  const end = seg.indexOf('\n    ],');
+  const body = end > 0 ? seg.slice(0, end) : seg;
+  ok('/' + c + '/ bridges with the query word "' + ANCHOR_JSON + '"', body.includes(NEW_JSON));
+  ok('/' + c + '/ bridges with the query word "' + ANCHOR_MEDIA + '"', body.includes(NEW_MEDIA));
+}
+
 console.log('\n' + pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);
