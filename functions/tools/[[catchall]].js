@@ -2435,23 +2435,6 @@ function injectBreadcrumbSchema(html, tool, slug) {
   return html.replace(/<\/body>/i, script + '\n</body>');
 }
 
-function injectFavoriteButton(html, slug) {
-  const favBtn = '<button class="tool-fav-btn" data-slug="' + slug + '" aria-label="Add to favorites" title="Add to favorites">★</button>';
-  // Try to inject after breadcrumb nav
-  const bcMatch = html.match(/<nav\b[^>]*class="[^"]*\bbreadcrumb\b[^"]*"[^>]*>([\s\S]*?)<\/nav>/i);
-  if (bcMatch) {
-    const favHtml = '\n<div class="fav-history">' + favBtn + '</div>';
-    return html.replace(bcMatch[0], bcMatch[0] + favHtml);
-  }
-  // Fallback: inject before tool-main
-  const tmMatch = html.match(/<div\b[^>]*class="[^"]*\btool-main\b[^"]*"[^>]*>/i);
-  if (tmMatch) {
-    const favHtml = '\n<div class="fav-history" style="text-align:right;margin-bottom:16px;">' + favBtn + '</div>';
-    return html.replace(tmMatch[0], favHtml + tmMatch[0]);
-  }
-  return html;
-}
-
 function patchToolHtml(html, tool, slug, lastMod) {
   const newTitle = esc(smartTitle(tool.name));
   const newDesc = esc(smartDesc(tool.desc));
@@ -2459,8 +2442,6 @@ function patchToolHtml(html, tool, slug, lastMod) {
   const newDescUnesc = smartDesc(tool.desc);
   const canonical = 'https://tools.scoreroute.com/tools/' + slug + '/';
 
-  html = injectBreadcrumb(html, tool, slug);
-  html = injectFavoriteButton(html, slug);
 
   html = html.replace(/<title>[^<]*<\/title>/, '<title>' + newTitle + '</title>');
   html = html.replace(
@@ -2930,7 +2911,7 @@ const _today = new Date().toISOString().split('T')[0];
           '<input type="search" id="cat-tool-search" class="cat-search-input" placeholder="Search all ' + _totalCount + ' tools by name or keyword..." aria-label="Search all ' + _totalCount + ' tools" role="combobox" aria-autocomplete="list" aria-controls="search-results" aria-expanded="false">' + '\n' +
           '<button onclick="catClearSearch()" class="btn btn-secondary" id="cat-clear-search-btn" style="display:none;">Clear</button>' + '\n' +
           '<span id="cat-search-count" class="search-results-count" aria-live="polite"></span>' + '\n' +
-          '<div id="search-results" class="search-results-dropdown" role="listbox" style="display:none;"></div>' + '\n' +
+          '<div id="search-results" class="search-results-dropdown" role="listbox" aria-label="Search results" style="display:none;"></div>' + '\n' +
           '</div>' + '\n' +
           '<div class="tools-grid">';
         for (const t of _slice) {
