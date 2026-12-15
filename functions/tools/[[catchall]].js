@@ -10,7 +10,7 @@ import { htmlToMarkdownBody, stripHtml, BLANK_SUBTREES } from '../../libs/html-m
 // BUG-359: the category blurbs and the sentence-aware truncation now live in one lib,
 // imported here and by functions/llms.txt.js. Two Functions each carried their own copy
 // of the same published strings and had already drifted.
-import { CAT_DESCRIPTIONS, CAT_NOUNS, CAT_LABELS, CAT_META_DESCRIPTIONS, CAT_ORDER, CAT_TITLE_KEYWORDS, sentenceTruncate } from '../../libs/category-copy.js';
+import { CAT_DESCRIPTIONS, CAT_NOUNS, CAT_LABELS, CAT_H1_NOUNS, CAT_META_DESCRIPTIONS, CAT_ORDER, CAT_TITLE_KEYWORDS, sentenceTruncate } from '../../libs/category-copy.js';
 import { parseManifest } from '../../libs/manifest.js';
 
   // 11 tools that do NOT link /styles.css (per AGENTS.md) — they need inline CSS injection
@@ -3488,7 +3488,9 @@ const _today = new Date().toISOString().split('T')[0];
     : displayName + ' - ' + total + ' Free Online Tools';
   // SEO: Separate H1 from title — H1 is user-focused, title is SEO-focused.
   // H1 format: "Category Name — N Free Online [noun phrase]"
-  const enhancedH1 = displayName + ' \u2014 ' + total + ' Free Online ' + (CAT_NOUNS[category] || displayName.toLowerCase());
+  // Use CAT_H1_NOUNS (Title Case) to match CAT_LABELS capitalization and avoid
+  // "Title/H1 keyword capitalization inconsistency" (SquirrelScan content-quality).
+  const enhancedH1 = displayName + ' \u2014 ' + total + ' Free Online ' + (CAT_H1_NOUNS[category] || displayName);
 
   // BUG-288: every one of the 11 CAT_FAQS answers below used to hardcode a tool count, and all
   // 11 were wrong (e.g. calculators said "There are 12 free online calculators" when the manifest

@@ -86,6 +86,23 @@ export const CAT_NOUNS = {
     'ai-language': 'AI language tools'
 };
 
+// Title Case noun phrases for category page H1 — matches CAT_LABELS capitalization
+// to avoid "Title/H1 keyword capitalization inconsistency" (SquirrelScan content-quality).
+// Used by [[catchall]].js for the category page H1: "Category Name — N Free Online [noun phrase]".
+export const CAT_H1_NOUNS = {
+  'formatters': 'Code Formatters',
+  'calculators': 'Calculators',
+  'generators': 'Generators',
+  'converters': 'Converters',
+  'media': 'Media Tools',
+  'network': 'Network Tools',
+  'code-testing': 'Code Testing Tools',
+  'pdf-tools': 'PDF Tools',
+  'life': 'Everyday Utilities',
+  'finance': 'Finance Tools',
+  'ai-language': 'AI Language Tools'
+};
+
 // SEO: Key format/tool keywords to include in category page <title> for long-tail visibility.
 // Each entry is a short comma-separated list of the 2-3 most distinctive formats in that category.
 // Kept concise to keep <title> under ~60 chars. Used by [[catchall]].js to build:
