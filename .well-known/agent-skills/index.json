@@ -3,7 +3,7 @@
   "description": "Free collection of browser-based developer tools. No signup, no tracking, all client-side.",
   "version": "1.0.0",
   "homepage": "https://tools.scoreroute.com/",
-  "tool_count": 426,
+  "tool_count": 427,
   "categories": [
     "ai-language",
     "calculators",
@@ -3002,6 +3002,13 @@
       "category": "generators",
       "markdown_url": "https://tools.scoreroute.com/tools/architecture-diagram-generator/.md",
       "description": "AI architecture diagram generator. Describe your system, get Mermaid diagrams. Supports microservices, serverless, cl..."
+    },
+    {
+      "name": "llms.txt Generator - Free AI Site Index Tool",
+      "url": "https://tools.scoreroute.com/tools/llms-txt-generator/",
+      "category": "generators",
+      "markdown_url": "https://tools.scoreroute.com/tools/llms-txt-generator/.md",
+      "description": "Free llms.txt generator. Build a clean markdown site index with grouped page links, sitemap URL import and live forma..."
     }
   ],
   "skills": [
@@ -5986,6 +5993,13 @@
       "category": "generators",
       "markdown_url": "https://tools.scoreroute.com/tools/architecture-diagram-generator/.md",
       "description": "AI architecture diagram generator. Describe your system, get Mermaid diagrams. Supports microservices, serverless, cl..."
+    },
+    {
+      "name": "llms.txt Generator - Free AI Site Index Tool",
+      "url": "https://tools.scoreroute.com/tools/llms-txt-generator/",
+      "category": "generators",
+      "markdown_url": "https://tools.scoreroute.com/tools/llms-txt-generator/.md",
+      "description": "Free llms.txt generator. Build a clean markdown site index with grouped page links, sitemap URL import and live forma..."
     }
   ]
 }

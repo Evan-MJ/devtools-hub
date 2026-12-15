@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Free llms.txt generator. Build a clean markdown site index with grouped page links, sitemap URL import and live format checks. No signup, browser-only.">
+<title>llms.txt Generator - Free AI Site Index Tool | DevTools Hub</title>
+<link rel="canonical" href="https://tools.scoreroute.com/tools/llms-txt-generator/">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta property="og:image" content="/og-image.png">
+<meta property="og:url" content="https://tools.scoreroute.com/tools/llms-txt-generator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="llms.txt Generator - Free AI Site Index Tool | DevTools Hub">
+<meta property="og:description" content="Free llms.txt generator. Build a clean markdown site index with grouped page links, sitemap URL import and live format checks. No signup, browser-only.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="llms.txt Generator - Free AI Site Index Tool">
+<meta name="twitter:description" content="Free llms.txt generator. Build a clean markdown site index with grouped page links, sitemap URL import and live format checks. No signup, browser-only.">
+<meta name="twitter:image" content="/og-image.png">
+<meta name="twitter:url" content="https://tools.scoreroute.com/tools/llms-txt-generator/">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "llms.txt Generator - Free AI Site Index Tool | DevTools Hub",
+  "description": "Free llms.txt generator. Build a clean markdown site index with grouped page links, sitemap URL import and live format checks. No signup, browser-only.",
+  "url": "https://tools.scoreroute.com/tools/llms-txt-generator/",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript. Runs entirely in your browser; no upload and nothing stored.",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "author": {"@type": "Person", "name": "BAOMING"},
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
+  "featureList": [
+    "Generate a valid llms.txt markdown file from a site profile and grouped page list",
+    "Import URLs from pasted sitemap.xml content",
+    "Presets for documentation, SaaS, blog and online store sites",
+    "Live checks for H1, summary, sections, links, duplicates and file size",
+    "Copy to clipboard or download llms.txt",
+    "Runs entirely in the browser with no signup and no upload"
+  ]
+}
+</script>
+<style>
+.lt-intro { color: #b3b8c0; font-size: 0.95rem; line-height: 1.65; margin-bottom: 16px; }
+.lt-tip { background: #1a1a2e; border-left: 3px solid #667eea; padding: 12px 16px; border-radius: 0 8px 8px 0; margin-bottom: 20px; font-size: 0.88rem; color: #b3b8c0; line-height: 1.6; }
+.lt-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.lt-panel { background: #1a1a2e; border: 1px solid #2a2a4a; border-radius: 12px; padding: 18px; }
+.lt-panel h3 { font-size: 1rem; color: #fff; margin: 0 0 14px; }
+.lt-field { margin-bottom: 14px; }
+.lt-field label { display: block; color: #b3b8c0; font-size: 0.84rem; margin-bottom: 5px; font-weight: 500; }
+.lt-field input, .lt-field select, .lt-field textarea { width: 100%; background: #0f0f23; border: 1px solid #333; color: #fff; padding: 10px 12px; border-radius: 8px; font-size: 0.9rem; box-sizing: border-box; font-family: inherit; }
+.lt-field input:focus, .lt-field select:focus, .lt-field textarea:focus { border-color: #667eea; outline: 2px solid transparent; }
+.lt-field textarea { resize: vertical; min-height: 110px; line-height: 1.5; }
+.lt-field select option { background: #1a1a2e; color: #fff; }
+.lt-help { margin: 0 0 14px; font-size: 0.82rem; color: #999; }
+.lt-help summary { cursor: pointer; color: #7eb3ff; min-height: 28px; }
+.lt-help p { margin: 8px 0 0; line-height: 1.55; color: #999; }
+.lt-help code { color: #9ae6b4; }
+.lt-output-panel { position: sticky; top: 20px; }
+.lt-panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.lt-panel-head h3 { margin: 0; }
+.lt-stats { color: #888; font-size: 0.8rem; }
+.lt-code { background: #0f0f23; border: 1px solid #2a2a4a; border-radius: 10px; padding: 16px; color: #d7e3ff; font-family: 'Courier New', monospace; font-size: 0.82rem; line-height: 1.6; white-space: pre-wrap; word-break: break-word; max-height: 460px; overflow: auto; margin: 0 0 14px; min-height: 220px; }
+.lt-checks { margin-top: 16px; display: grid; gap: 7px; }
+.lt-check { display: flex; gap: 9px; align-items: flex-start; font-size: 0.82rem; line-height: 1.45; color: #b3b8c0; }
+.lt-badge { flex-shrink: 0; min-width: 38px; text-align: center; font-weight: 700; font-size: 0.68rem; border-radius: 10px; padding: 2px 6px; letter-spacing: 0.03em; }
+.lt-badge.ok { background: rgba(16,185,129,0.15); color: #4ade80; }
+.lt-badge.warn { background: rgba(234,179,8,0.15); color: #fbbf24; }
+.lt-badge.err { background: rgba(239,68,68,0.15); color: #f87171; }
+.lt-privacy { margin-top: 14px; color: #888; font-size: 0.8rem; line-height: 1.5; }
+.lt-info p, .lt-info li { color: #b3b8c0; line-height: 1.7; font-size: 0.92rem; }
+.lt-info h3 { margin-top: 26px; }
+.lt-info code { color: #9ae6b4; }
+.lt-info ul { padding-left: 20px; }
+.lt-info li { margin-bottom: 7px; }
+.lt-related { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.lt-related a { display: inline-block; background: #1a1a2e; border: 1px solid #2a2a4a; border-radius: 8px; padding: 9px 13px; color: #7eb3ff; text-decoration: none; font-size: 0.84rem; }
+.lt-related a:hover { border-color: #667eea; }
+@media (max-width: 760px) {
+  .lt-grid { grid-template-columns: 1fr; }
+  .lt-output-panel { position: static; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <h1>llms.txt Generator</h1>
+    <p class="subtitle">Build a clean markdown index of the pages you want AI agents to find</p>
+    <nav class="breadcrumb">
+      <a href="/">Home</a> &gt; <a href="/">Tools</a> &gt; <span>llms.txt Generator</span>
+      <a href="/tools/feedback/" class="feedback-link" title="Report a Problem">Report Problem</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="tool-page">
+    <div class="tool-main">
+      <h2>Build your llms.txt file</h2>
+      <p class="lt-intro">Fill in your site details, add the pages that matter, and get a structured llms.txt file ready to publish at your domain root. The generator runs entirely in your browser, so your page list never leaves your device.</p>
+      <div class="lt-tip">Honest note: llms.txt is a community convention proposed at llmstxt.org, not an official search standard. Google Search says it ignores the file, and public log studies show most AI crawlers rarely request it. It is still a cheap, readable index for coding agents and some tools, but it is not a guaranteed route into AI answers. Treat it as a useful companion to robots.txt and sitemap.xml, not a replacement.</div>
+
+      <div class="lt-grid">
+        <div class="lt-panel">
+          <h3>Site details and pages</h3>
+          <div class="lt-field">
+            <label for="ltPreset">Load an example</label>
+            <select id="ltPreset" onchange="ltLoadPreset()">
+              <option value="">Choose an example...</option>
+              <option value="docs" selected>Documentation site</option>
+              <option value="saas">SaaS product</option>
+              <option value="blog">Blog or publication</option>
+              <option value="shop">Online store</option>
+            </select>
+          </div>
+          <div class="lt-field">
+            <label for="ltName">Site name *</label>
+            <input type="text" id="ltName" placeholder="Example: Acme Docs" oninput="ltRender()">
+          </div>
+          <div class="lt-field">
+            <label for="ltUrl">Site URL</label>
+            <input type="url" id="ltUrl" placeholder="https://example.com/" oninput="ltRender()">
+          </div>
+          <div class="lt-field">
+            <label for="ltSummary">One-sentence summary</label>
+            <textarea id="ltSummary" rows="2" placeholder="What this site offers and who it helps." oninput="ltRender()"></textarea>
+          </div>
+          <div class="lt-field">
+            <label for="ltDetails">Additional details (optional)</label>
+            <textarea id="ltDetails" rows="3" placeholder="Optional context such as ownership, coverage, or usage notes." oninput="ltRender()"></textarea>
+          </div>
+          <div class="lt-field">
+            <label for="ltLinks">Pages (one per line: Section | Title | URL | Description)</label>
+            <textarea id="ltLinks" rows="9" placeholder="Docs | Getting Started | https://example.com/docs/start | Install and configure the product." oninput="ltRender()"></textarea>
+          </div>
+          <details class="lt-help">
+            <summary>How should each page line be written?</summary>
+            <p>Use four pipe-separated fields: <code>Section | Title | URL | Description</code>. Lines that are only a URL are added to a <code>Pages</code> section with a title derived from the URL. Group related pages by repeating the same section name.</p>
+          </details>
+          <div class="lt-field">
+            <label for="ltSitemap">Paste sitemap.xml to import URLs (optional)</label>
+            <textarea id="ltSitemap" rows="4" placeholder="Paste sitemap XML containing &lt;loc&gt; entries, then click Add URLs to Pages."></textarea>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn" onclick="ltImportSitemap()">Add URLs to Pages</button>
+            <button type="button" class="btn btn-secondary" onclick="ltClear()">Clear all</button>
+          </div>
+          <div id="ltStatus" class="status" role="status" style="margin-top:10px;"></div>
+        </div>
+
+        <div class="lt-panel lt-output-panel">
+          <div class="lt-panel-head">
+            <h3>Generated llms.txt</h3>
+            <span id="ltStats" class="lt-stats">0 pages · 0 sections</span>
+          </div>
+          <pre id="ltOutput" class="lt-code" tabindex="0" aria-label="Generated llms.txt output"></pre>
+          <div class="btn-group">
+            <button type="button" class="btn btn-primary" onclick="ltCopy()">Copy markdown</button>
+            <button type="button" class="btn" onclick="ltDownload()">Download llms.txt</button>
+          </div>
+          <div id="ltChecks" class="lt-checks" aria-live="polite"></div>
+          <p class="lt-privacy">Everything happens locally in your browser. No page content is uploaded or stored.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-section lt-info">
+      <h3>What is llms.txt?</h3>
+      <p>llms.txt is a plain markdown file published at the root of a website, usually at https://example.com/llms.txt. It was proposed by Jeremy Howard and documented at llmstxt.org as a concise index for language models and AI agents. Instead of guessing which pages matter, an agent can read a short map of the site: a title, a one-line summary, optional context, and grouped links to key pages. It is a proposal rather than a ratified standard, and adoption varies widely across the web.</p>
+
+      <h3>What this generator does</h3>
+      <p>The tool turns a small site profile and a list of important pages into markdown that follows the llms.txt structure: a single H1 title, a blockquote summary, optional details, and H2 sections containing linked bullet points. You can type pages in a simple pipe-separated format, paste a sitemap.xml file to pull out URLs, or load an example for a documentation site, SaaS product, blog, or store. The preview updates as you type, and the checks panel flags missing fields, incomplete links, duplicate URLs, and very large files before you publish.</p>
+
+      <h3>How to format the page list</h3>
+      <ul>
+        <li><strong>Four fields per line:</strong> <code>Section | Title | URL | Description</code>. The section name groups entries under the same H2 heading.</li>
+        <li><strong>Keep descriptions short:</strong> one sentence that says what the linked page covers. Empty descriptions are allowed but flagged as a warning.</li>
+        <li><strong>Use full URLs:</strong> every link should start with <code>https://</code> or <code>http://</code>. Relative paths are flagged because agents reading the file from another service may not resolve them reliably.</li>
+        <li><strong>Place secondary links last:</strong> the convention uses an <code>Optional</code> section for material an agent can skip when context is limited.</li>
+        <li><strong>Sitemap import:</strong> paste the XML from a sitemap and the tool extracts <code>&lt;loc&gt;</code> values, derives a readable title from each path, and avoids adding URLs that are already listed.</li>
+      </ul>
+
+      <h3>How to publish llms.txt correctly</h3>
+      <p>Download the generated file, name it llms.txt, and upload it to your domain root so it answers at /llms.txt. Serve it as UTF-8 text with a text/plain or text/markdown content type. Do not return your HTML 404 page with a 200 status: an agent would receive markup instead of markdown. Keep the file as a curated index rather than a full dump of every URL, and update it when your main pages change. You can optionally provide a companion llms-full.txt with expanded content and link it from the optional section, but keep the main index small enough to read quickly.</p>
+
+      <h3>What it does not do</h3>
+      <p>This tool does not crawl your website, upload your file, verify that a URL returns 200, or promise that any AI system will read the file. It cannot replace robots.txt, which controls crawler access, or sitemap.xml, which lists indexable URLs for search engines. It also does not guarantee citations or rankings. Publish it because a clear curated index is useful to agents and cheap to maintain, and verify your crawler rules separately.</p>
+
+      <h3>Frequently Asked Questions</h3>
+      <details class="faq-item">
+        <summary>Does llms.txt improve Google rankings or AI citations?</summary>
+        <p>No public study has shown that it does. Google's documentation says Google Search ignores llms.txt, and several 2026 log analyses found that most published files receive no requests from major AI crawlers. Some coding agents and smaller tools do read it, so it can still help those readers find your key pages, but it is not a ranking switch and no one can honestly guarantee citations from it.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is llms.txt an official standard?</summary>
+        <p>No. It is a community proposal published at llmstxt.org in September 2024. The convention is simple and widely discussed, but it has not been adopted as an official standard by Google, Bing, OpenAI, Anthropic, or other major providers. The minimal shape is an H1 title plus an optional blockquote summary and H2 link sections.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What is the difference between llms.txt and robots.txt?</summary>
+        <p>They answer different questions. robots.txt tells crawlers which paths they may request and is widely supported. llms.txt is an optional reading guide that points agents to important pages. A site can allow crawling in robots.txt while still providing a curated llms.txt; blocking a crawler in robots.txt cannot be undone by adding llms.txt.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What belongs in the Optional section?</summary>
+        <p>Use the section named Optional for secondary material such as company background, legal pages, archives, or deeper documentation. The convention treats this section as skippable when a model has a short context window, so keep the most useful pages in the earlier sections.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does the generator upload my URLs or sitemap?</summary>
+        <p>No. All parsing, previewing, copying, and downloading happens inside your browser. The page makes no network request with your entries, and nothing is saved to a server or to local storage by this tool.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Why does my file show a warning about size or duplicates?</summary>
+        <p>The checks are guidance, not hard errors from an official validator. Very large files are harder for an agent to read efficiently, and duplicate URLs waste attention. The tool removes exact duplicate URLs while building the output and reports skipped lines so you can decide what to keep.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Should I create llms.txt for every website?</summary>
+        <p>It is optional. A site with a small, clear set of important pages can benefit from a short curated index even if few crawlers fetch it today. If you do publish one, keep it accurate, keep it small, and do not spend time treating it as a substitute for accessible pages, clean navigation, valid robots.txt, and a working sitemap.</p>
+      </details>
+
+      <h3>Related Tools</h3>
+      <div class="lt-related">
+        <a href="/tools/ai-crawler-checker/">AI Crawler Checker</a>
+        <a href="/tools/seo-checker/">SEO Checker</a>
+        <a href="/tools/sitemap-audit/">Sitemap Audit</a>
+        <a href="/tools/schema-markup-generator/">Schema Markup Generator</a>
+        <a href="/tools/ai-crawler-log-analyzer/">AI Crawler Log Analyzer</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; 2026 DevTools Hub | Free Developer Tools | <a href="/tools/llms-txt-generator/">llms.txt Generator</a> | <a href="/sitemap.xml">Sitemap</a></p>
+</footer>
+
+<script src="/tools.js"></script>
+<script>
+var LT_PRESETS = {
+  docs: {
+    name: 'Acme Docs',
+    url: 'https://docs.example.com/',
+    summary: 'Documentation for the Acme platform, including setup guides and API reference.',
+    details: 'Maintained by the Acme documentation team. Code examples are licensed for reuse in Acme projects.',
+    links: 'Documentation | Getting Started | https://docs.example.com/getting-started | Install the SDK, configure a project and run your first request.\nDocumentation | Guides | https://docs.example.com/guides | Task-based walkthroughs for common workflows.\nReference | API Reference | https://docs.example.com/api | Authentication, endpoints, request fields and response codes.\nOptional | Changelog | https://docs.example.com/changelog | Release notes and migration steps.'
+  },
+  saas: {
+    name: 'Acme Cloud',
+    url: 'https://example.com/',
+    summary: 'Acme Cloud helps small teams automate invoices, subscriptions and customer billing.',
+    details: 'Product information for customers evaluating or using Acme Cloud. Pricing is listed on the public site.',
+    links: 'Product | Features | https://example.com/features | Overview of invoicing, billing automation and reporting.\nProduct | Pricing | https://example.com/pricing | Plans, usage limits and billing questions.\nSupport | Help Center | https://example.com/help | Setup articles, troubleshooting and account guidance.\nOptional | About | https://example.com/about | Company background and contact details.'
+  },
+  blog: {
+    name: 'Northwind Journal',
+    url: 'https://journal.example.com/',
+    summary: 'Independent writing about software engineering, product design and technical teams.',
+    details: 'Articles are written by the editorial team. The site publishes new issues every week.',
+    links: 'Articles | Latest Posts | https://journal.example.com/posts | Chronological archive of published articles.\nTopics | Engineering | https://journal.example.com/engineering | Articles about architecture, reliability and development.\nTopics | Design | https://journal.example.com/design | Articles about interface design and user research.\nOptional | About | https://journal.example.com/about | Editors, submission guidelines and contact information.'
+  },
+  shop: {
+    name: 'Harbor Goods',
+    url: 'https://shop.example.com/',
+    summary: 'Harbor Goods sells durable kitchen tools, storage containers and everyday home essentials.',
+    details: 'Product availability and shipping policies are shown on each product and policy page.',
+    links: 'Shop | All Products | https://shop.example.com/products | Complete product catalogue with prices and availability.\nShop | Best Sellers | https://shop.example.com/bestsellers | Most popular kitchen and home products.\nSupport | Shipping and Returns | https://shop.example.com/shipping | Delivery times, shipping rates and return policy.\nOptional | Contact | https://shop.example.com/contact | Customer support options and business contact details.'
+  }
+};
+
+function ltEscapeHtml(s) {
+  return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function ltClean(value) {
+  return String(value || '').replace(/\s+/g, ' ').trim();
+}
+
+function ltEscapeMarkdownText(s) {
+  return ltClean(s).replace(/([\\\[\]\(\)])/g, '\\$1');
+}
+
+function ltValidUrl(s) {
+  return /^https?:\/\/\S+$/i.test(String(s || '').trim());
+}
+
+function ltTitleFromUrl(url) {
+  try {
+    var u = new URL(url);
+    var parts = u.pathname.split('/').filter(function(p) { return p; });
+    var last = parts.length ? parts[parts.length - 1] : u.hostname;
+    last = decodeURIComponent(last).replace(/\.[a-z0-9]+$/i, '').replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!last || /^index$/i.test(last)) last = u.hostname.replace(/^www\./i, '');
+    return last.replace(/\b\w/g, function(c) { return c.toUpperCase(); });
+  } catch (e) {
+    return 'Untitled page';
+  }
+}
+
+function ltParseLinks(text) {
+  var sections = [];
+  var sectionMap = {};
+  var seen = {};
+  var duplicates = 0;
+  var invalid = [];
+  var lines = String(text || '').split(/\r?\n/);
+  for (var i = 0; i < lines.length; i++) {
+    var raw = lines[i].trim();
+    if (!raw || raw.charAt(0) === '#') continue;
+    var section = '';
+    var title = '';
+    var url = '';
+    var desc = '';
+    if (/^https?:\/\//i.test(raw)) {
+      section = 'Pages';
+      url = raw;
+      title = ltTitleFromUrl(raw);
+    } else {
+      var parts = raw.split('|');
+      if (parts.length < 3) {
+        invalid.push('Line ' + (i + 1) + ': expected at least Section | Title | URL');
+        continue;
+      }
+      section = ltClean(parts[0]);
+      title = ltClean(parts[1]);
+      url = ltClean(parts[2]);
+      desc = ltClean(parts.slice(3).join(' | '));
+      if (!section || !title || !url) {
+        invalid.push('Line ' + (i + 1) + ': section, title and URL are required');
+        continue;
+      }
+    }
+    if (!ltValidUrl(url)) {
+      invalid.push('Line ' + (i + 1) + ': URL must start with http:// or https://');
+      continue;
+    }
+    if (seen[url]) {
+      duplicates++;
+      continue;
+    }
+    seen[url] = true;
+    if (!sectionMap[section]) {
+      sectionMap[section] = { name: section, items: [] };
+      sections.push(sectionMap[section]);
+    }
+    sectionMap[section].items.push({ title: title, url: url, desc: desc });
+  }
+  return { sections: sections, duplicates: duplicates, invalid: invalid };
+}
+
+function ltBuildOutput(parsed) {
+  var name = ltClean(document.getElementById('ltName').value) || 'Your site name';
+  var siteUrl = ltClean(document.getElementById('ltUrl').value);
+  var summary = ltClean(document.getElementById('ltSummary').value);
+  var details = ltClean(document.getElementById('ltDetails').value);
+  var lines = ['# ' + name, ''];
+  if (summary) {
+    lines.push('> ' + summary);
+    lines.push('');
+  }
+  if (siteUrl && ltValidUrl(siteUrl)) {
+    lines.push('Website: ' + siteUrl);
+    lines.push('');
+  }
+  if (details) {
+    lines.push(details);
+    lines.push('');
+  }
+  parsed.sections.forEach(function(sec) {
+    lines.push('## ' + sec.name);
+    lines.push('');
+    sec.items.forEach(function(item) {
+      var line = '- [' + ltEscapeMarkdownText(item.title) + '](' + item.url + ')';
+      if (item.desc) line += ': ' + ltEscapeMarkdownText(item.desc);
+      lines.push(line);
+    });
+    lines.push('');
+  });
+  return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';
+}
+
+function ltCheck(label, status, message) {
+  return { label: label, status: status, message: message };
+}
+
+function ltRender() {
+  var parsed = ltParseLinks(document.getElementById('ltLinks').value);
+  var output = ltBuildOutput(parsed);
+  var outEl = document.getElementById('ltOutput');
+  outEl.textContent = output;
+
+  var pageCount = parsed.sections.reduce(function(total, s) { return total + s.items.length; }, 0);
+  var sectionCount = parsed.sections.length;
+  document.getElementById('ltStats').textContent = pageCount + (pageCount === 1 ? ' page' : ' pages') + ' · ' + sectionCount + (sectionCount === 1 ? ' section' : ' sections');
+
+  var name = ltClean(document.getElementById('ltName').value);
+  var siteUrl = ltClean(document.getElementById('ltUrl').value);
+  var summary = ltClean(document.getElementById('ltSummary').value);
+  var details = ltClean(document.getElementById('ltDetails').value);
+  var checks = [];
+  checks.push(ltCheck('H1 title', name ? 'ok' : 'err', name ? 'Site name present.' : 'Add a site name so the file opens with # Title.'));
+  checks.push(ltCheck('Site URL', !siteUrl ? 'warn' : ltValidUrl(siteUrl) ? 'ok' : 'err', !siteUrl ? 'Optional site URL is empty.' : ltValidUrl(siteUrl) ? 'Site URL is valid and included in the header.' : 'Site URL must start with http:// or https:// — it was left out.'));
+  checks.push(ltCheck('Summary', summary ? 'ok' : 'warn', summary ? 'Blockquote summary present.' : 'Add a one-sentence summary for the blockquote line.'));
+  checks.push(ltCheck('Page list', pageCount ? 'ok' : 'err', pageCount ? pageCount + ' unique page link(s) included.' : 'Add at least one page line.'));
+  checks.push(ltCheck('Sections', sectionCount ? 'ok' : 'warn', sectionCount ? sectionCount + ' section heading(s) generated.' : 'Use a section name to create an H2 heading.'));
+  var badUrls = parsed.invalid.filter(function(x) { return x.indexOf('URL must start') !== -1; });
+  checks.push(ltCheck('Links', badUrls.length ? 'err' : 'ok', badUrls.length ? badUrls.length + ' line(s) with an invalid URL were skipped.' : 'All included URLs use http:// or https://.'));
+  checks.push(ltCheck('Duplicates', parsed.duplicates ? 'warn' : 'ok', parsed.duplicates ? parsed.duplicates + ' duplicate URL(s) were skipped.' : 'No duplicate URLs found.'));
+  if (parsed.invalid.length) {
+    checks.push(ltCheck('Skipped lines', 'warn', parsed.invalid.length + ' line(s) could not be parsed; see the status area after import.'));
+  }
+  var bytes = new Blob([output]).size;
+  checks.push(ltCheck('File size', bytes > 50000 ? 'warn' : 'ok', bytes.toLocaleString() + ' bytes' + (bytes > 50000 ? ' — consider trimming this index for faster reading.' : ' — compact enough for an index file.')));
+  var structureOk = /^# \S/.test(output) && /(^|\n)## \S/.test(output);
+  checks.push(ltCheck('Spec shape', structureOk ? 'ok' : 'warn', structureOk ? 'Starts with an H1 and includes at least one H2 section.' : 'A complete file needs a title and at least one section.'));
+
+  var chex = document.getElementById('ltChecks');
+  var html = '';
+  checks.forEach(function(c) {
+    html += '<div class="lt-check"><span class="lt-badge ' + c.status + '">' + (c.status === 'ok' ? 'OK' : c.status === 'warn' ? 'NOTE' : 'FIX') + '</span><span><strong>' + ltEscapeHtml(c.label) + ':</strong> ' + ltEscapeHtml(c.message) + '</span></div>';
+  });
+  chex.innerHTML = html;
+
+  if (parsed.invalid.length) {
+    document.getElementById('ltStatus').textContent = parsed.invalid.slice(0, 2).join(' · ');
+  }
+  window.ltLastParsed = parsed;
+  window.ltLastOutput = output;
+}
+
+function ltLoadPreset() {
+  var key = document.getElementById('ltPreset').value;
+  if (!key || !LT_PRESETS[key]) return;
+  var p = LT_PRESETS[key];
+  document.getElementById('ltName').value = p.name;
+  document.getElementById('ltUrl').value = p.url;
+  document.getElementById('ltSummary').value = p.summary;
+  document.getElementById('ltDetails').value = p.details;
+  document.getElementById('ltLinks').value = p.links;
+  document.getElementById('ltSitemap').value = '';
+  if (typeof showStatus === 'function') showStatus('ltStatus', 'Example loaded. Edit any field to make it yours.', 'success');
+  ltRender();
+}
+
+function ltClear() {
+  ['ltPreset', 'ltName', 'ltUrl', 'ltSummary', 'ltDetails', 'ltLinks', 'ltSitemap'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  if (typeof showStatus === 'function') showStatus('ltStatus', 'Cleared.', 'info');
+  ltRender();
+}
+
+function ltDecodeXml(s) {
+  return String(s || '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'");
+}
+
+function ltImportSitemap() {
+  var xml = document.getElementById('ltSitemap').value.trim();
+  if (!xml) {
+    if (typeof showStatus === 'function') showStatus('ltStatus', 'Paste sitemap XML first.', 'info');
+    return;
+  }
+  var urls = [];
+  var locRe = /<loc>\s*([^<]+?)\s*<\/loc>/gi;
+  var m;
+  while ((m = locRe.exec(xml)) !== null) {
+    var u = ltDecodeXml(m[1]).trim();
+    if (ltValidUrl(u) && urls.indexOf(u) === -1) urls.push(u);
+  }
+  if (!urls.length) {
+    if (typeof showStatus === 'function') showStatus('ltStatus', 'No http(s) <loc> URLs found in that sitemap.', 'info');
+    return;
+  }
+  var textarea = document.getElementById('ltLinks');
+  var existing = textarea.value;
+  var existingUrls = {};
+  existing.split(/\r?\n/).forEach(function(line) {
+    var trimmed = line.trim();
+    if (!trimmed) return;
+    if (/^https?:\/\//i.test(trimmed)) { existingUrls[trimmed] = true; return; }
+    var parts = trimmed.split('|');
+    if (parts.length >= 3) existingUrls[ltClean(parts[2])] = true;
+  });
+  var added = 0;
+  var skipped = 0;
+  var lines = [];
+  urls.forEach(function(u) {
+    if (existingUrls[u]) { skipped++; return; }
+    existingUrls[u] = true;
+    lines.push('Pages | ' + ltTitleFromUrl(u) + ' | ' + u + ' |');
+    added++;
+  });
+  if (added) {
+    textarea.value = (existing.trim() ? existing.replace(/\s+$/, '') + '\n' : '') + lines.join('\n');
+  }
+  ltRender();
+  if (typeof showStatus === 'function') showStatus('ltStatus', 'Added ' + added + ' URL(s)' + (skipped ? ', skipped ' + skipped + ' duplicate(s)' : '') + '.', added ? 'success' : 'info');
+}
+
+function ltCopy() {
+  var text = window.ltLastOutput || document.getElementById('ltOutput').textContent;
+  if (!text || !text.trim()) {
+    if (typeof showStatus === 'function') showStatus('ltStatus', 'Nothing to copy yet.', 'info');
+    return;
+  }
+  function fallbackCopy() {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', 'readonly');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    if (typeof showStatus === 'function') showStatus('ltStatus', ok ? 'llms.txt copied to clipboard.' : 'Copy failed. Select the preview text and copy it manually.', ok ? 'success' : 'error');
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function() {
+      if (typeof showStatus === 'function') showStatus('ltStatus', 'llms.txt copied to clipboard.', 'success');
+    }).catch(fallbackCopy);
+  } else {
+    fallbackCopy();
+  }
+}
+
+function ltDownload() {
+  var text = window.ltLastOutput || document.getElementById('ltOutput').textContent;
+  if (!text || !text.trim()) {
+    if (typeof showStatus === 'function') showStatus('ltStatus', 'Nothing to download yet.', 'info');
+    return;
+  }
+  var blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = 'llms.txt';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(function() { URL.revokeObjectURL(url); }, 60000);
+  if (typeof showStatus === 'function') showStatus('ltStatus', 'Downloaded llms.txt.', 'success');
+}
+
+ltLoadPreset();
+</script>
+</body>
+</html>
