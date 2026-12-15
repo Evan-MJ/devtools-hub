@@ -1284,6 +1284,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://tools.scoreroute.com/tools/llms-txt-generator/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://tools.scoreroute.com/tools/loan-calculator/</loc>
     <lastmod>2026-11-03</lastmod>
     <changefreq>monthly</changefreq>
