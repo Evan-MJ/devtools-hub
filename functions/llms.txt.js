@@ -83,6 +83,17 @@ export async function onRequest(context) {
   out += '> ' + total + ' free browser-based developer tools across ' + CAT_ORDER.length + ' categories. No signup, no tracking.\n\n';
   out += '> Full catalog: [/llms-full.txt](/llms-full.txt)\n\n';
 
+  // BUG-680: the two entry points were the only sitemap URLs llms.txt never linked.
+  // The SquirrelScan `agentimization/llms-txt-freshness` rule measured it as
+  // "2 sitemap pages not in llms.txt" (the homepage and the tools directory) — and
+  // for an AI agent the directory and the front door are the two most useful
+  // links in the file, because every other link is one level below them.
+  // Paired (.md + HTML) like every other entry, so the BUG-465 pairing rule and the
+  // `.md`-share rule stay satisfied.
+  out += '## Site\n\n';
+  out += '- [Home](/.md)[HTML](/)\n';
+  out += '- [All Tools](/tools/.md)[HTML](/tools/)\n\n';
+
   out += '## Categories\n\n';
   for (const cat of CAT_ORDER) {
     const items = byCat[cat] || [];
