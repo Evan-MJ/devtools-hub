@@ -39,7 +39,7 @@ ACCOUNT_ID_FALLBACK="dfd1444566cc6b76eda1c8a9fabbb6f9"
 
 # The files the build regenerates. Restoring them keeps the tree exactly as the
 # author left it, so the clean-tree check means "no uncommitted edits".
-GENERATED=(llms.txt llms-full.txt sitemap.xml tool-dates.json)
+GENERATED=(llms.txt llms-full.txt sitemap.xml tool-dates.json .well-known/agent-skills/index.json .well-known/mcp/server-card.json)
 
 # The publish path has to write a FRESH tool-dates.json and a sitemap.xml built from
 # it (BUG-469) — the GitHub build is a shallow clone and can only carry the dates that
