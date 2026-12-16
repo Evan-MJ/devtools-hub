@@ -166,13 +166,13 @@
 
 <div class="input-panel active" id="panel-paste">
 <div class="textarea-wrapper">
-<textarea id="htmlInput" placeholder="Paste your HTML code here..." spellcheck="false"></textarea>
+<textarea id="htmlInput" aria-label="HTML code to analyze" placeholder="Paste your HTML code here..." spellcheck="false"></textarea>
 </div>
 </div>
 
 <div class="input-panel" id="panel-url">
 <div class="url-input-group">
-<input type="url" id="urlInput" placeholder="https://example.com" value="">
+<input type="url" id="urlInput" aria-label="Page URL to analyze" placeholder="https://example.com" value="">
 <button class="btn btn-primary" id="fetchUrlBtn" style="height: 48px;">Fetch & Analyze</button>
 </div>
 <p style="font-size: 0.85rem; color: #8888a0; margin-top: 8px;">Note: Some sites block framing. If blocked, view page source and use the Paste HTML tab.</p>
@@ -180,7 +180,7 @@
 
 <div class="input-panel" id="panel-file">
 <div class="file-input-group">
-<input type="file" id="fileInput" accept=".html,.htm,.txt" multiple>
+<input type="file" id="fileInput" accept=".html,.htm,.txt" multiple aria-label="HTML file to analyze">
 <p style="font-size: 0.85rem; color: #8888a0; margin: 0;">Select one or more .html, .htm, or .txt files (max 5MB each)</p>
 </div>
 </div>

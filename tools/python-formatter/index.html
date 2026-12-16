@@ -301,7 +301,7 @@
                         <button class="panel-btn" onclick="loadSample()">Load Sample</button>
                     </div>
                 </div>
-                <textarea id="input-py" placeholder="Paste your Python code here...&#10;&#10;Example:&#10;def hello_world():&#10;    print('Hello, World!')&#10;&#10;if __name__ == '__main__':&#10;    hello_world()"></textarea>
+                <textarea id="input-py" aria-label="Python code to format" placeholder="Paste your Python code here...&#10;&#10;Example:&#10;def hello_world():&#10;    print('Hello, World!')&#10;&#10;if __name__ == '__main__':&#10;    hello_world()"></textarea>
                 <div class="controls">
                     <div class="control-group">
                         <label for="format-mode">Mode:</label>
@@ -356,7 +356,7 @@
                         <button class="panel-btn download-btn" id="downloadBtn" onclick="downloadOutput()">Download .py</button>
                     </div>
                 </div>
-                <textarea id="output-py" readonly placeholder="Formatted Python code will appear here..."></textarea>
+                <textarea id="output-py" readonly aria-label="Formatted Python code" placeholder="Formatted Python code will appear here..."></textarea>
                 <div class="controls">
                     <button class="panel-btn primary" onclick="formatCode()">Format Code</button>
                     <button class="panel-btn" onclick="validateCode()">Validate Syntax</button>

@@ -131,7 +131,7 @@
                             <button onclick="clearLog()" class="btn btn-small" title="Clear log">Clear</button>
                             <button onclick="exportSession()" class="btn btn-small" title="Export session">Export</button>
                             <button onclick="importSession()" class="btn btn-small" title="Import session">Import</button>
-                            <input type="file" id="import-file" accept=".json" style="display:none" onchange="handleImport(event)">
+                            <input type="file" id="import-file" accept=".json" aria-label="Session file to import" style="display:none" onchange="handleImport(event)">
                         </div>
                     </div>
                     <div id="message-log" class="message-log" role="log" aria-live="polite"></div>

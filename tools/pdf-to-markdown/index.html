@@ -103,7 +103,7 @@
                             <div class="icon">📄</div>
                             <strong>Drop PDF file here</strong> or click to browse
                             <p>Max 50MB · Runs entirely in your browser</p>
-                            <input type="file" id="fileInput" class="file-input" accept=".pdf" onchange="handleFileSelect(event)">
+                            <input type="file" id="fileInput" class="file-input" accept=".pdf" aria-label="PDF file to convert" onchange="handleFileSelect(event)">
                         </div>
                         <div class="progress-bar" id="progressBar"><div class="fill"></div></div>
                         <div class="pdf-info" id="pdfInfo"></div>

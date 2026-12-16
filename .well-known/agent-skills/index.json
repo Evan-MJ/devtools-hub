@@ -3,7 +3,7 @@
   "description": "Free collection of browser-based developer tools. No signup, no tracking, all client-side.",
   "version": "1.0.0",
   "homepage": "https://tools.scoreroute.com/",
-  "tool_count": 427,
+  "tool_count": 428,
   "categories": [
     "ai-language",
     "calculators",
@@ -3009,6 +3009,13 @@
       "category": "generators",
       "markdown_url": "https://tools.scoreroute.com/tools/llms-txt-generator/.md",
       "description": "Free llms.txt generator. Build a clean markdown site index with grouped page links, sitemap URL import and live forma..."
+    },
+    {
+      "name": "Security Headers Scanner - Check CSP, HSTS, X-Frame-Options",
+      "url": "https://tools.scoreroute.com/tools/security-headers-scanner/",
+      "category": "network",
+      "markdown_url": "https://tools.scoreroute.com/tools/security-headers-scanner/.md",
+      "description": "Free security headers scanner. Check CSP, HSTS, X-Frame-Options, Referrer-Policy. Get grade with fix tips. No signup,..."
     }
   ],
   "skills": [
@@ -6000,6 +6007,13 @@
       "category": "generators",
       "markdown_url": "https://tools.scoreroute.com/tools/llms-txt-generator/.md",
       "description": "Free llms.txt generator. Build a clean markdown site index with grouped page links, sitemap URL import and live forma..."
+    },
+    {
+      "name": "Security Headers Scanner - Check CSP, HSTS, X-Frame-Options",
+      "url": "https://tools.scoreroute.com/tools/security-headers-scanner/",
+      "category": "network",
+      "markdown_url": "https://tools.scoreroute.com/tools/security-headers-scanner/.md",
+      "description": "Free security headers scanner. Check CSP, HSTS, X-Frame-Options, Referrer-Policy. Get grade with fix tips. No signup,..."
     }
   ]
 }
