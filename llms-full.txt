@@ -1,6 +1,6 @@
 # DevTools Hub - Full Catalog
 
-> Complete catalog of 428 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
+> Complete catalog of 429 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
 
 ## Site Information
 
@@ -8,7 +8,7 @@
 - URL: https://tools.scoreroute.com/
 - Owner: BAOMING
 - Host: Cloudflare Pages
-- Total tools: 428
+- Total tools: 429
 - Categories: 11
 - Last updated: 2026-12-16
 - License: Free to use, no signup, no tracking, 100% client-side
@@ -1078,7 +1078,7 @@ AI architecture diagram generator. Describe your system, get Mermaid diagrams. S
 
 Free llms.txt generator. Build a clean markdown site index with grouped page links, sitemap URL import and live format checks. No signup, browser-only.
 
-## Converters (50 tools)
+## Converters (49 tools)
 
 Browse all: [Converters](https://tools.scoreroute.com/tools/converters/.md)
 
@@ -1297,15 +1297,6 @@ Free CSS to Tailwind converter. Convert CSS properties to Tailwind utility class
 - Tags: excel, viewer, xlsx, view, xls, csv
 
 Free online Excel viewer and converter. View XLSX, XLS, CSV files without Excel. Convert to JSON, CSV format. 100% private browser processing, no upload.
-
-### HEIC to JPG Converter - Free iPhone Photo Converter
-
-- URL: https://tools.scoreroute.com/tools/heic-to-jpg/
-- Markdown: https://tools.scoreroute.com/tools/heic-to-jpg/.md
-- Category: Converters
-- Tags: heic, jpg, iphone, photo, convert, photos
-
-Free online HEIC to JPG converter. Convert iPhone HEIC photos to JPEG instantly in your browser. Batch convert unlimited photos. No upload, 100% private.
 
 ### HTML Entity Encoder/Decoder - Encode Special Characters
 
@@ -1532,7 +1523,7 @@ Convert PDF to clean Markdown with headings, code blocks and tables preserved. R
 
 Free JSON/CSV to Excel converter. Convert to XLSX with formatting, types, multiple sheets. 100% private, browser-based, no upload.
 
-## Media Tools (81 tools)
+## Media Tools (82 tools)
 
 Browse all: [Media Tools](https://tools.scoreroute.com/tools/media/.md)
 
@@ -1913,6 +1904,15 @@ Free GIF to MP4 converter. Convert animated GIFs to MP4 video files online. Redu
 - Tags: guitar, tuner, mic, tune, microphone, real
 
 Free online guitar tuner. Tune by microphone with real-time pitch detection, cent-precision needle, 8 tunings plus Bass, Ukulele, Violin. 100% private.
+
+### HEIC to JPG Converter - Free Online HEIC Photo Converter
+
+- URL: https://tools.scoreroute.com/tools/heic-to-jpg/
+- Markdown: https://tools.scoreroute.com/tools/heic-to-jpg/.md
+- Category: Media Tools
+- Tags: heic, jpg, converter, image, iphone, photo, convert, batch, exif, private
+
+Free HEIC to JPG converter. Convert iPhone HEIC photos to JPG, PNG, WebP or PDF in your browser. Batch conversion, EXIF control, no upload, 100% private.
 
 ### HTML to Image Converter - Free HTML to PNG, JPG, WebP
 
@@ -2530,7 +2530,7 @@ Free WebSocket tester. Connect to ws:// or wss:// servers, send messages, inspec
 
 Free security headers scanner. Check CSP, HSTS, X-Frame-Options, Referrer-Policy. Get grade with fix tips. No signup, private.
 
-## Code Testing (23 tools)
+## Code Testing (24 tools)
 
 Browse all: [Code Testing](https://tools.scoreroute.com/tools/code-testing/.md)
 
@@ -2614,6 +2614,15 @@ Convert curl commands to Python, Node, Go, PHP, or C# code. Deterministic parser
 - Tags: playground, live, code, editor, preview, write
 
 Free HTML playground with live preview. Write and test HTML, CSS, JavaScript code instantly in your browser. No signup, 100% private.
+
+### URL Query String Analyzer
+
+- URL: https://tools.scoreroute.com/tools/query-string-analyzer/
+- Markdown: https://tools.scoreroute.com/tools/query-string-analyzer/.md
+- Category: Code Testing
+- Tags: url, query, string, parser, analyzer, developer, web, marketing
+
+Free online URL query string analyzer and parser. Parse, decode, organize, and analyze query parameters. Identify tracking params and remove them.
 
 ### JavaScript Obfuscator - Protect JS Code Online
 
@@ -3911,7 +3920,7 @@ Free AI PDF summarizer. Upload a PDF and get an instant AI-powered summary with 
 
 ## Pages
 
-- [Homepage](https://tools.scoreroute.com/): Browse all 428 tools
+- [Homepage](https://tools.scoreroute.com/): Browse all 429 tools
 - [About](https://tools.scoreroute.com/about/): Mission, technology stack, contact
 - [Privacy Policy](https://tools.scoreroute.com/privacy/): No tracking, no personal data collection
 - [Contact](https://tools.scoreroute.com/contact/): Report a bug, request a tool, or send feedback

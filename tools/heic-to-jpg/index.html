@@ -7,579 +7,425 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta property="og:image" content="/og-image.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HEIC to JPG Converter - Free iPhone Photo Converter</title>
-<meta name="description" content="Free online HEIC to JPG converter. Convert iPhone HEIC photos to JPEG instantly in your browser. Batch convert unlimited photos. No upload, 100% private.">
+<title>HEIC to JPG Converter - Free Online HEIC Photo Converter</title>
+<meta name="description" content="Free HEIC to JPG converter. Convert iPhone HEIC photos to JPG, PNG, WebP or PDF in your browser. Batch conversion, EXIF control, no upload, 100% private.">
 <link rel="canonical" href="https://tools.scoreroute.com/tools/heic-to-jpg/">
-<meta property="og:title" content="HEIC to JPG Converter - Free iPhone Photo Converter">
-<meta property="og:description" content="Free online HEIC to JPG converter. Convert iPhone HEIC photos to JPEG instantly in your browser. Batch convert unlimited photos. No upload, 100% private.">
+<meta property="og:title" content="HEIC to JPG Converter - Free Online HEIC Photo Converter">
+<meta property="og:description" content="Free HEIC to JPG converter. Convert iPhone HEIC photos to JPG, PNG, WebP or PDF in your browser. Batch conversion, EXIF control, no upload, 100% private.">
 <meta property="og:url" content="https://tools.scoreroute.com/tools/heic-to-jpg/">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="HEIC to JPG Converter - Free Online iPhone Photo Converter">
-<meta name="twitter:description" content="Free online HEIC to JPG converter. Convert iPhone HEIC photos to JPEG instantly in your browser. Batch convert unlimited photos. No upload, 100% private.">
-<meta name="twitter:image" content="/og-image.png">
-<meta name="twitter:url" content="https://tools.scoreroute.com/tools/heic-to-jpg/">
 <meta property="og:type" content="website">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"HEIC to JPG Converter - Free iPhone Photo Converter","url":"https://tools.scoreroute.com/tools/heic-to-jpg/","description":"Free online HEIC to JPG converter. Convert iPhone HEIC photos to JPEG instantly in your browser. Batch convert unlimited photos. No upload, 100% private.","applicationCategory":"Multimedia","operatingSystem":"All","browserRequirements":"Requires JavaScript"}
+{"@context":"https://schema.org","@type":"WebApplication","name":"HEIC to JPG Converter - Free Online HEIC Photo Converter","url":"https://tools.scoreroute.com/tools/heic-to-jpg/","description":"Free HEIC to JPG converter. Convert iPhone HEIC photos to JPG, PNG, WebP or PDF in your browser. Batch conversion, EXIF control, no upload, 100% private.","applicationCategory":"Multimedia","operatingSystem":"All"}
 </script>
 <link rel="stylesheet" href="/styles.css">
 <style>
-.converter-area { max-width: 900px; margin: 2rem auto; }
-.dropzone { border: 3px dashed #555; border-radius: 12px; padding: 3rem; text-align: center; cursor: pointer; transition: all 0.3s; background: #1a1a3e; }
-.dropzone:hover, .dropzone.dragover { border-color: #667eea; background: #222250; }
-.dropzone.has-file { border-color: #28a745; background: #1a3e2a; }
-.dropzone.has-invalid { border-color: #dc3545; background: #3e1a1a; }
-.dropzone-icon { font-size: 3rem; margin-bottom: 1rem; }
-.dropzone-text { font-size: 1.1rem; }
-.dropzone-text strong { color: #667eea; }
-.dropzone-hint { font-size: 0.85rem; color: #888; margin-top: 0.5rem; }
-.file-list { list-style: none; padding: 0; margin: 1.5rem 0; display: flex; flex-direction: column; gap: 0.75rem; }
-.file-item { display: flex; align-items: center; gap: 1rem; padding: 0.75rem 1rem; background: #1a1a3e; border-radius: 8px; border: 1px solid #333; transition: border-color 0.3s; }
-.file-item.done { border-color: #28a745; }
-.file-item.error { border-color: #dc3545; }
-.file-item.processing { border-color: #ffc107; }
-.file-thumb { width: 56px; height: 56px; border-radius: 6px; object-fit: cover; border: 1px solid #444; flex-shrink: 0; background: #0f0f23; }
-.file-thumb-placeholder { width: 56px; height: 56px; border-radius: 6px; background: #333; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: #666; }
-.file-info-area { flex: 1; min-width: 0; }
-.file-name { font-weight: 500; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.file-meta { font-size: 0.8rem; color: #888; margin-top: 0.2rem; }
-.file-status { font-size: 0.8rem; margin-top: 0.2rem; }
-.file-status.converting { color: #ffc107; }
-.file-status.done { color: #28a745; }
-.file-status.error { color: #dc3545; }
-.file-actions { display: flex; gap: 0.5rem; align-items: center; flex-shrink: 0; }
-.file-actions .btn-sm { padding: 0.35rem 0.75rem; font-size: 0.8rem; border: none; border-radius: 4px; cursor: pointer; transition: opacity 0.2s; }
-.file-actions .btn-sm:hover { opacity: 0.85; }
-.file-actions .download-btn { background: #28a745; color: #fff; }
-.file-actions .remove-btn { background: #555; color: #fff; }
-.controls-area { display: none; margin: 1.5rem 0; padding: 1.5rem; background: #1a1a3e; border-radius: 8px; border: 1px solid #333; }
-.controls-area.visible { display: block; }
-.controls-row { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; justify-content: center; }
-.quality-area { display: flex; align-items: center; gap: 1rem; margin: 1rem 0; }
-.quality-area label { color: #888; }
-.quality-slider { flex: 1; accent-color: #667eea; }
-.quality-value { color: #667eea; font-weight: 600; min-width: 40px; }
-.stats-bar { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; margin: 1rem 0; padding: 0.75rem; background: #0f0f23; border-radius: 8px; }
-.stat-item { text-align: center; }
-.stat-value { font-size: 1.3rem; font-weight: 700; color: #667eea; }
-.stat-label { font-size: 0.75rem; color: #888; }
-.save-badge { display: inline-block; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; margin-left: 0.5rem; }
-.save-badge.good { background: #1a3e2a; color: #28a745; }
-.save-badge.bad { background: #3e2a1a; color: #ffc107; }
-.result-area { display: none; margin: 1rem 0; padding: 1.5rem; background: #1a3e2a; border-radius: 8px; text-align: center; border: 1px solid #28a745; }
-.result-area.visible { display: block; }
-.result-area p { color: #fff; margin: 0.5rem 0; }
-.loading-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(15,15,35,0.85); z-index: 9999; align-items: center; justify-content: center; flex-direction: column; }
-.loading-overlay.visible { display: flex; }
-.loading-spinner { width: 48px; height: 48px; border: 4px solid #333; border-top-color: #667eea; border-radius: 50%; animation: spin 0.8s linear infinite; }
-@keyframes spin { to { transform: rotate(360deg); } }
-.loading-text { color: #ccc; margin-top: 1rem; font-size: 1rem; }
-.feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin: 2rem 0; }
-.feature-card { background: #1a1a3e; border-radius: 10px; padding: 1.5rem; border: 1px solid #2a2a4e; }
-.feature-card h3 { color: #667eea; margin: 0 0 0.5rem; font-size: 1.1rem; }
-.feature-card p { color: #999; margin: 0; font-size: 0.9rem; }
-.loading-bar { display: none; height: 4px; background: #333; border-radius: 2px; margin: 1rem 0; overflow: hidden; }
-.loading-bar.visible { display: block; }
-.loading-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #667eea, #764ba2); border-radius: 2px; transition: width 0.3s; }
-.btn { padding: 0.75rem 1.5rem; border: none; border-radius: 6px; font-size: 1rem; cursor: pointer; transition: opacity 0.2s; }
-.btn:hover { opacity: 0.9; }
-.btn-primary { background: linear-gradient(135deg, #667eea, #764ba2); color: #fff; }
-.btn-success { background: #28a745; color: #fff; }
-.btn-secondary { background: #555; color: #fff; }
-.btn:disabled { opacity: 0.4; cursor: not-allowed; }
-.btn-group { display: flex; gap: 1rem; justify-content: center; margin-top: 1rem; flex-wrap: wrap; }
-.formats-list { display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center; margin: 1rem 0; }
-.format-badge { background: #1a1a3e; border: 1px solid #333; border-radius: 20px; padding: 0.25rem 0.75rem; font-size: 0.85rem; color: #ccc; transition: all 0.2s; }
-.format-badge.active { border-color: #667eea; color: #667eea; background: rgba(102,126,234,0.1); }
-.hero-text { text-align: center; color: #999; font-size: 1.1rem; margin-bottom: 2rem; }
-@media (max-width: 600px) {
-  .file-item { flex-wrap: wrap; }
-  .file-actions { width: 100%; justify-content: flex-end; }
-  .controls-row { flex-direction: column; }
-}
+.converter-area{max-width:900px;margin:2rem auto;}
+.converter-area *{color:#ccc;}
+.dropzone{border:3px dashed #555;border-radius:12px;padding:3rem;text-align:center;cursor:pointer;transition:all 0.3s;background:#1a1a3e;}
+.dropzone:hover,.dropzone.dragover{border-color:#667eea;background:#222250;}
+.dropzone.has-file{border-color:#28a745;background:#1a3e2a;}
+.dropzone-icon{font-size:3rem;margin-bottom:1rem;}
+.dropzone-text{font-size:1.1rem;}
+.dropzone-text strong{color:#667eea;}
+.file-info{display:none;margin:1rem 0;padding:1rem;background:#1a1a3e;border-radius:8px;border:1px solid #333;}
+.file-info.visible{display:block;}
+.file-info-row{display:flex;justify-content:space-between;padding:0.3rem 0;}
+.file-info-label{color:#888;}
+.preview-area{display:none;margin:1.5rem 0;text-align:center;}
+.preview-area.visible{display:block;}
+.preview-area img{max-width:100%;max-height:300px;border-radius:8px;border:1px solid #333;}
+.controls-area{display:none;margin:1.5rem 0;padding:1.5rem;background:#1a1a3e;border-radius:8px;border:1px solid #333;}
+.controls-area.visible{display:block;}
+.controls-row{display:flex;gap:1rem;margin:1rem 0;flex-wrap:wrap;align-items:center;justify-content:center;}
+.btn{padding:0.75rem 1.5rem;border:none;border-radius:6px;font-size:1rem;cursor:pointer;transition:opacity 0.2s;}
+.btn:hover{opacity:0.9;}
+.btn-primary{background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;}
+.btn-success{background:#28a745;color:#fff;}
+.btn-secondary{background:#555;color:#fff;}
+.btn:disabled{opacity:0.4;cursor:not-allowed;}
+.format-select{padding:0.75rem 1rem;border-radius:6px;border:1px solid #555;font-size:1rem;background:#1a1a3e;color:#fff;min-width:150px;}
+.format-select option{background:#0f0f23;color:#fff;}
+.quality-area{display:flex;align-items:center;gap:1rem;margin:1rem 0;}
+.quality-area label{color:#888;}
+.quality-slider{flex:1;accent-color:#667eea;}
+.quality-value{color:#667eea;font-weight:600;min-width:40px;}
+.result-area{display:none;margin:1rem 0;padding:1.5rem;background:#1a3e2a;border-radius:8px;text-align:center;border:1px solid #28a745;}
+.result-area.visible{display:block;}
+.result-area p{color:#fff;margin:0.5rem 0;}
+.btn-group{display:flex;gap:1rem;justify-content:center;margin-top:1rem;flex-wrap:wrap;}
+section h2{color:#fff;margin-top:2rem;}
+section p,section li{color:#ccc;}
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem;margin:2rem 0;}
+.feature-card{background:#1a1a3e;padding:1.5rem;border-radius:8px;border-left:4px solid #667eea;}
+.feature-card h3{color:#fff;margin-bottom:0.5rem;}
+.feature-card p{color:#aaa;}
+.hero-text{color:#ccc;font-size:1.1rem;}
+ol li,ul li{margin:0.5rem 0;}
+.supported-formats{display:flex;gap:0.5rem;flex-wrap:wrap;justify-content:center;margin:1rem 0;}
+.format-badge{background:#2a2a4e;padding:0.5rem 1rem;border-radius:20px;font-size:0.85rem;color:#667eea;}
+.problem-box{background:#1a1a3e;border-left:4px solid #ff9800;padding:1.5rem;border-radius:8px;margin:2rem 0;}
+.problem-box h3{color:#ff9800;margin-top:0;}
+.problem-box p{color:#ccc;margin:0.5rem 0;}
+.exif-options{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;margin:1rem 0;}
+.exif-options label{color:#888;cursor:pointer;}
+.exif-options input{accent-color:#667eea;}
+.file-list{max-height:200px;overflow-y:auto;border:1px solid #333;border-radius:6px;padding:0.5rem;margin:1rem 0;background:#0f0f23;}
+.file-item{padding:0.5rem;border-bottom:1px solid #222;display:flex;justify-content:space-between;align-items:center;}
+.file-item:last-child{border-bottom:none;}
+.file-name{color:#fff;flex:1;}
+.file-status{color:#667eea;font-size:0.85rem;}
+.download-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0.75rem;margin:1rem 0;}
+.download-card{border:1px solid #333;border-radius:6px;padding:1rem;background:#1a1a3e;text-align:center;}
+.download-card img{max-width:100%;max-height:150px;border-radius:4px;border:1px solid #333;margin-bottom:0.5rem;}
+.download-card p{color:#ccc;font-size:0.9rem;margin:0.25rem 0;}
+.download-card .btn{width:100%;}
+.progress-bar{width:100%;height:8px;background:#222;border-radius:4px;margin:0.5rem 0;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(135deg,#667eea,#764ba2);width:0%;transition:width 0.3s;}
+#statusMsg{color:#667eea;font-weight:600;margin:0.5rem 0;min-height:1.2rem;}
 </style>
 </head>
 <body>
-<header>
-  <div class="container">
-    <h1>HEIC to JPG Converter</h1>
-    <p class="subtitle">Convert iPhone HEIC Photos to JPEG — Free, Private, Browser-Based</p>
-    <nav class="breadcrumb">
-      <a href="/">Home</a> &gt; <a href="/">Tools</a> &gt; <span>HEIC to JPG Converter</span>
-      <a href="/tools/feedback/" class="feedback-link">Report Problem</a>
-    </nav>
-  </div>
+<header class="site-header">
+<div class="container">
+<a href="/" class="logo">DevTools Hub</a>
+<nav class="main-nav">
+<a href="/">Home</a>
+<a href="/tools/feedback/">Feedback</a>
+</nav>
+</div>
 </header>
 <main class="container">
-  <section class="tool-page">
-    <div class="tool-main">
-      <h2>Convert Your HEIC Photos</h2>
-      <p class="hero-text">Drop your Apple iPhone HEIC photos below and get standard JPEG files instantly. 100% private — your files never leave your device.</p>
+<nav class="breadcrumb" aria-label="Breadcrumb">
+<a href="/">Home</a> &gt; <span aria-current="page">HEIC to JPG Converter</span>
+</nav>
+<h1>HEIC to JPG Converter</h1>
+<p class="hero-text">Convert iPhone HEIC photos to JPG, PNG, WebP or PDF instantly in your browser. No upload, 100% private.</p>
 
-      <div class="formats-list">
-        <span class="format-badge active">HEIC</span>
-        <span class="format-badge active">HEIF</span>
-        <span class="format-badge">&#8594;</span>
-        <span class="format-badge active">JPG</span>
-        <span class="format-badge active">JPEG</span>
-      </div>
+<div class="problem-box">
+<h2>Why convert HEIC to JPG?</h2>
+<p>iPhone and iPad save photos in HEIC format by default, but Windows, Android, and many websites cannot open HEIC files. This tool solves that problem by converting your HEIC photos to JPG, PNG, WebP or PDF directly in your browser—no upload, no account, no watermark.</p>
+</div>
 
-      <div class="converter-area">
-        <div id="dropzone" class="dropzone">
-      <div class="dropzone-icon">&#128247;</div>
-      <div class="dropzone-text">
-        <strong>Click to select HEIC photos</strong> or drag &amp; drop them here
-      </div>
-      <div class="dropzone-hint">Supports .heic and .heif files from iPhone, iPad, and Apple devices</div>
-      <div id="dropzoneError" class="dropzone-error" style="display:none; color:#dc3545; font-size:0.85rem; margin-top:0.5rem;"></div>
-          <input aria-label="HEIC file input" type="file" id="fileInput" accept=".heic,.heif,image/heic,image/heif" multiple style="display:none">
-        </div>
+<div class="supported-formats">
+<span class="format-badge">HEIC / HEIF &rarr; JPG</span>
+<span class="format-badge">HEIC / HEIF &rarr; PNG</span>
+<span class="format-badge">HEIC / HEIF &rarr; WebP</span>
+<span class="format-badge">HEIC / HEIF &rarr; PDF</span>
+</div>
 
-        <div id="loadingBar" class="loading-bar">
-          <div id="loadingBarFill" class="loading-bar-fill"></div>
-        </div>
+<div class="converter-area">
+<div id="dropzone" class="dropzone">
+<div class="dropzone-icon">&#128247;</div>
+<div class="dropzone-text">
+<strong>Select HEIC photos</strong> or drag &amp; drop<br>
+Batch conversion supported &mdash; no upload, stays on your device
+</div>
+<input type="file" id="fileInput" accept="image/heic,image/heif,.heic,.heif" multiple style="display:none" aria-label="Select HEIC files">
+</div>
 
-        <div id="statsBar" class="stats-bar" style="display:none">
-          <div class="stat-item"><div class="stat-value" id="totalCount">0</div><div class="stat-label">Files</div></div>
-          <div class="stat-item"><div class="stat-value" id="convertedCount">0</div><div class="stat-label">Converted</div></div>
-          <div class="stat-item"><div class="stat-value" id="originalSize">0 B</div><div class="stat-label">Original Size</div></div>
-          <div class="stat-item"><div class="stat-value" id="resultSize">0 B</div><div class="stat-label">Result Size</div></div>
-          <div class="stat-item"><div class="stat-value" id="savedPercent">0%</div><div class="stat-label">Saved</div></div>
-        </div>
+<div id="fileInfo" class="file-info">
+<div class="file-info-row"><span class="file-info-label">Files:</span><span id="fileCount">-</span></div>
+<div class="file-info-row"><span class="file-info-label">Total size:</span><span id="totalSize">-</span></div>
+</div>
 
-        <ul id="fileList" class="file-list"></ul>
+<div id="previewArea" class="preview-area">
+<div id="previewGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:0.75rem;"></div>
+</div>
 
-        <div id="controlsArea" class="controls-area">
-          <div class="quality-area">
-            <label for="qualitySlider">JPEG Quality:</label>
-            <input type="range" id="qualitySlider" class="quality-slider" min="50" max="100" value="92">
-            <span id="qualityValue" class="quality-value">92%</span>
-          </div>
-          <div class="btn-group">
-            <button id="convertAllBtn" class="btn btn-primary">Convert All to JPG</button>
-            <button id="downloadAllBtn" class="btn btn-success" style="display:none">Download All as ZIP</button>
-            <button id="clearBtn" class="btn btn-secondary">Clear All</button>
-          </div>
-        </div>
+<div id="controlsArea" class="controls-area">
+<div class="controls-row">
+<label for="outputFormat">Convert to:</label>
+<select id="outputFormat" class="format-select">
+<option value="image/jpeg">JPG</option>
+<option value="image/png">PNG</option>
+<option value="image/webp">WebP</option>
+<option value="application/pdf">PDF</option>
+</select>
+</div>
+<div class="quality-area" id="qualityArea">
+<label for="qualitySlider">Quality:</label>
+<input type="range" id="qualitySlider" class="quality-slider" min="60" max="100" value="90">
+<span id="qualityValue" class="quality-value">90%</span>
+</div>
+<div class="exif-options">
+<label><input type="checkbox" id="keepExif" checked> Keep EXIF metadata (date, camera)</label>
+<label><input type="checkbox" id="stripGps"> Strip GPS location</label>
+</div>
+<div class="btn-group">
+<button id="convertBtn" class="btn btn-primary">Convert All</button>
+<button id="downloadAllBtn" class="btn btn-success" style="display:none">Download All (ZIP)</button>
+<button id="resetBtn" class="btn btn-secondary">Reset</button>
+</div>
+<div id="statusMsg"></div>
+<div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+</div>
 
-        <div id="resultArea" class="result-area">
-          <p>&#10003; Conversion complete!</p>
-          <p id="resultInfo"></p>
-          <div class="btn-group">
-            <button id="downloadAllBtn2" class="btn btn-success">Download All as ZIP</button>
-          </div>
-        </div>
-      </div>
+<div id="resultArea" class="result-area">
+<p id="resultInfo">Conversion complete!</p>
+<p id="resultSize"></p>
+<div id="downloadGrid" class="download-grid"></div>
+</div>
+</div>
 
-      <div class="loading-overlay" id="loadingOverlay">
-        <div class="loading-spinner"></div>
-        <div class="loading-text" id="loadingText">Loading HEIC decoder...</div>
-      </div>
+<section>
+<h2>How to Convert HEIC Photos</h2>
+<ol>
+<li><strong>Add your HEIC files</strong> &mdash; click the dropzone or drag and drop iPhone HEIC/HEIF photos. Batch conversion is supported.</li>
+<li><strong>Choose output format</strong> &mdash; JPG for sharing, PNG for quality, WebP for smaller files, or PDF for documents.</li>
+<li><strong>Set options</strong> &mdash; adjust quality, choose whether to keep EXIF metadata or strip GPS location.</li>
+<li><strong>Convert all</strong> &mdash; processing happens entirely in your browser. Nothing is uploaded.</li>
+<li><strong>Download</strong> &mdash; save individual files or download the whole batch as a ZIP.</li>
+</ol>
+</section>
 
-      <section>
-        <h2>How to Convert HEIC to JPG</h2>
-        <ol>
-          <li><strong>Select your photos</strong> &mdash; click the drop zone or drag &amp; drop HEIC files from your iPhone, iPad, or Mac</li>
-          <li><strong>Adjust quality</strong> &mdash; use the slider to control JPEG quality (92% default balances size and quality)</li>
-          <li><strong>Click "Convert All to JPG"</strong> &mdash; your browser decodes each HEIC image locally using WebAssembly</li>
-          <li><strong>Download</strong> &mdash; save individual JPG files, or download all as a ZIP archive</li>
-        </ol>
-      </section>
-
-      <section>
-        <h2>Why Convert HEIC to JPG?</h2>
-        <div class="feature-grid">
-          <div class="feature-card">
-            <h3>Windows &amp; Android Compatible</h3>
-            <p>HEIC files from iPhones don't open natively on Windows or Android. JPG works everywhere — no paid codecs needed.</p>
-          </div>
-          <div class="feature-card">
-            <h3>Universal Sharing</h3>
-            <p>Social media, email, web upload forms — JPG is accepted everywhere. HEIC files are often rejected.</p>
-          </div>
-          <div class="feature-card">
-            <h3>100% Private</h3>
-            <p>Your photos never leave your browser. All processing happens locally using WebAssembly. No uploads, no servers.</p>
-          </div>
-          <div class="feature-card">
-            <h3>Batch Convert Unlimited</h3>
-            <p>Convert one photo or a hundred. No file limits, no signup, no watermark. Completely free.</p>
-          </div>
-        </div>
-      </section>
-
-      <section>
-        <h2>Frequently Asked Questions</h2>
-        <details class="faq-item">
-          <summary>Will my photos be uploaded to a server?</summary>
-          <p>No. The entire conversion happens in your browser using the heic2any library (libheif compiled to WebAssembly). Your files are read with the File API, decoded locally, and saved as JPEG. No bytes ever leave your device. You can verify this by checking the Network tab in your browser's DevTools.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Does this work with Live Photos?</summary>
-          <p>HEIC files from Live Photos contain both the image and a short video. heic2any extracts only the still image from the HEIC container, discarding the motion component. The result is a standard JPEG still photo.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Will I lose image quality?</summary>
-          <p>HEIC uses more advanced compression than JPEG, so the JPEG output will typically be larger. However, our default quality setting of 92% preserves excellent visual quality. You can adjust the quality slider from 50% (smaller file, more compression) to 100% (largest file, best quality).</p>
-        </details>
-        <details class="faq-item">
-          <summary>Why is my JPG file larger than the original HEIC?</summary>
-          <p>This is normal. HEIC (HEIF) is a modern format that compresses images about 50% more efficiently than JPEG for the same quality. Expect the resulting JPG to be 1.5&ndash;2.5x larger than the original HEIC. This is the trade-off for universal compatibility.</p>
-        </details>
-        <details class="faq-item">
-          <summary>How many photos can I convert at once?</summary>
-          <p>There is no limit. You can select and convert as many HEIC photos as you want. For large batches, conversion may take a moment since each file is decoded locally. The ZIP download option makes it easy to save all converted files at once.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Which browsers support this tool?</summary>
-          <p>Any modern browser with WebAssembly support: Chrome, Firefox, Safari, Edge, and Opera. Safari on macOS and iOS supports HEIC natively. Chrome on desktop uses the WebAssembly decoder. Internet Explorer is not supported.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Does the tool preserve EXIF/metadata?</summary>
-          <p>heic2any preserves most EXIF data including orientation, camera model, date taken, and GPS location. Color profiles are also transferred to the output JPEG.</p>
-        </details>
-      </section>
-    </div>
-  </section>
+<section>
+<h2>Features</h2>
+<div class="feature-grid">
+<div class="feature-card">
+<h3>No Upload &mdash; 100% Private</h3>
+<p>All conversion runs locally in your browser. Your photos never leave your device and are never sent to any server.</p>
+</div>
+<div class="feature-card">
+<h3>Batch Conversion</h3>
+<p>Convert dozens of HEIC photos at once. Download each file individually or grab the entire batch as a single ZIP archive.</p>
+</div>
+<div class="feature-card">
+<h3>EXIF Control</h3>
+<p>Keep camera and date metadata by default, or strip GPS location to protect your privacy before sharing.</p>
+</div>
+<div class="feature-card">
+<h3>Multiple Output Formats</h3>
+<p>Convert HEIC to JPG, PNG, WebP or PDF. Choose the format that fits where you need to use the photo.</p>
+</div>
+</div>
+</section>
 </main>
-<footer>
-  <p>&copy; 2026 DevTools Hub | <a href="/">Free Developer Tools</a></p>
+<footer style="text-align:center;padding:30px 20px;color:#888;font-size:0.9rem;border-top:1px solid #1a1a3e;margin-top:40px;">
+<p style="margin-bottom:8px;">&copy; 2026 <a href="/" style="color:#667eea;text-decoration:none;">DevTools Hub</a> &middot; <a href="/about/" style="color:#667eea;text-decoration:none;">About</a> &middot; <a href="/privacy/" style="color:#667eea;text-decoration:none;">Privacy</a> &middot; <a href="/tools/feedback/" style="color:#667eea;text-decoration:none;">Feedback</a></p>
+<p style="font-size:0.8rem;color:#666;">Hundreds of free browser-based developer tools. No signup. 100% private.</p>
 </footer>
-<script src="/tools.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
-(function() {
-  var dz = document.getElementById('dropzone');
-  var fileInput = document.getElementById('fileInput');
-  var fileList = document.getElementById('fileList');
-  var controlsArea = document.getElementById('controlsArea');
-  var qualitySlider = document.getElementById('qualitySlider');
-  var qualityValue = document.getElementById('qualityValue');
-  var convertAllBtn = document.getElementById('convertAllBtn');
-  var downloadAllBtn = document.getElementById('downloadAllBtn');
-  var downloadAllBtn2 = document.getElementById('downloadAllBtn2');
-  var clearBtn = document.getElementById('clearBtn');
-  var loadingOverlay = document.getElementById('loadingOverlay');
-  var loadingText = document.getElementById('loadingText');
-  var loadingBar = document.getElementById('loadingBar');
-  var loadingBarFill = document.getElementById('loadingBarFill');
-  var statsBar = document.getElementById('statsBar');
-  var totalCount = document.getElementById('totalCount');
-  var convertedCount = document.getElementById('convertedCount');
-  var originalSize = document.getElementById('originalSize');
-  var resultSize = document.getElementById('resultSize');
-  var savedPercent = document.getElementById('savedPercent');
-  var resultArea = document.getElementById('resultArea');
-  var resultInfo = document.getElementById('resultInfo');
-  var dropzoneError = document.getElementById('dropzoneError');
+(function(){
+var dz=document.getElementById('dropzone');
+var fileInput=document.getElementById('fileInput');
+var fileInfo=document.getElementById('fileInfo');
+var fileCount=document.getElementById('fileCount');
+var totalSize=document.getElementById('totalSize');
+var previewArea=document.getElementById('previewArea');
+var previewGrid=document.getElementById('previewGrid');
+var controlsArea=document.getElementById('controlsArea');
+var outputFormat=document.getElementById('outputFormat');
+var qualityArea=document.getElementById('qualityArea');
+var qualitySlider=document.getElementById('qualitySlider');
+var qualityValue=document.getElementById('qualityValue');
+var keepExif=document.getElementById('keepExif');
+var stripGps=document.getElementById('stripGps');
+var convertBtn=document.getElementById('convertBtn');
+var downloadAllBtn=document.getElementById('downloadAllBtn');
+var resetBtn=document.getElementById('resetBtn');
+var resultArea=document.getElementById('resultArea');
+var resultInfo=document.getElementById('resultInfo');
+var resultSize=document.getElementById('resultSize');
+var downloadGrid=document.getElementById('downloadGrid');
+var statusMsg=document.getElementById('statusMsg');
+var progressFill=document.getElementById('progressFill');
 
-  var files = [];
-  var heic2anyLoaded = false;
-  var heic2anyLoading = null;
+var files=[];
+var results=[];
+var convertedUrls=[];
 
-  function showError(msg) {
-    if (typeof showStatus === 'function') {
-      showStatus('convertAllBtn', msg, 'error');
-    } else {
-      alert(msg);
-    }
-  }
+function formatSize(bytes){
+if(bytes<1024)return bytes+' B';
+if(bytes<1048576)return (bytes/1024).toFixed(1)+' KB';
+return (bytes/1048576).toFixed(2)+' MB';
+}
 
-  function showDropzoneError(msg) {
-    if (dropzoneError) {
-      dropzoneError.textContent = msg;
-      dropzoneError.style.display = 'block';
-      dz.classList.add('has-invalid');
-      setTimeout(function() {
-        dropzoneError.style.display = 'none';
-        dz.classList.remove('has-invalid');
-      }, 5000);
-    } else {
-      showError(msg);
-    }
-  }
+dz.addEventListener('click',function(){fileInput.click();});
+dz.addEventListener('dragover',function(e){e.preventDefault();dz.classList.add('dragover');});
+dz.addEventListener('dragleave',function(){dz.classList.remove('dragover');});
+dz.addEventListener('drop',function(e){
+e.preventDefault();
+dz.classList.remove('dragover');
+var fs=e.dataTransfer.files;
+if(fs.length>0)handleFiles(Array.from(fs));
+});
+fileInput.addEventListener('change',function(){
+if(fileInput.files.length>0)handleFiles(Array.from(fileInput.files));
+});
 
-  function formatBytes(b) {
-    if (b === 0) return '0 B';
-    var k = 1024, u = ['B','KB','MB','GB'];
-    var i = Math.floor(Math.log(b) / Math.log(k));
-    return (b / Math.pow(k, i)).toFixed(i > 0 ? 2 : 0) + ' ' + u[i];
-  }
+function handleFiles(fileList){
+files=fileList;
+fileCount.textContent=files.length+' file'+(files.length!==1?'s':'');
+var total=0;
+files.forEach(function(f){total+=f.size;});
+totalSize.textContent=formatSize(total);
+fileInfo.classList.add('visible');
+dz.classList.add('has-file');
+dz.querySelector('.dropzone-text').innerHTML='<strong>'+files.length+' file'+(files.length!==1?'s':'')+' selected</strong><br>Click or drag to replace';
+previewGrid.innerHTML='';
+files.forEach(function(f){
+var item=document.createElement('div');
+item.className='file-item';
+var name=document.createElement('span');name.className='file-name';name.textContent=f.name;
+var status=document.createElement('span');status.className='file-status';status.textContent='Pending';
+item.appendChild(name);item.appendChild(status);
+previewGrid.appendChild(item);
+var reader=new FileReader();
+reader.onload=function(e){
+var img=new Image();
+img.onload=function(){
+var canvas=document.createElement('canvas');
+canvas.width=img.width;
+canvas.height=img.height;
+var ctx=canvas.getContext('2d');
+ctx.drawImage(img,0,0);
+var thumb=canvas.toDataURL('image/jpeg',0.6);
+var wrapper=document.createElement('div');
+wrapper.style.display='flex';wrapper.style.flexDirection='column';wrapper.style.alignItems='center';wrapper.style.padding='0.5rem';
+var thumbImg=document.createElement('img');thumbImg.src=thumb;thumbImg.style.maxWidth='100px';thumbImg.style.maxHeight='100px';thumbImg.style.borderRadius='4px';thumbImg.style.border='1px solid #333';
+var cap=document.createElement('div');cap.textContent=f.name;cap.style.fontSize='0.75rem';cap.style.color='#ccc';cap.style.marginTop='0.25rem';
+wrapper.appendChild(thumbImg);wrapper.appendChild(cap);
+previewGrid.appendChild(wrapper);
+};
+img.src=e.target.result;
+};
+reader.readAsDataURL(f);
+});
+controlsArea.classList.add('visible');
+downloadAllBtn.style.display='none';
+resultArea.classList.remove('visible');
+results=[];
+convertedUrls.forEach(function(u){if(u)URL.revokeObjectURL(u);});
+convertedUrls=[];
+}
 
-  function loadHeic2Any() {
-    if (heic2anyLoaded) return Promise.resolve();
-    if (heic2anyLoading) return heic2anyLoading;
-    loadingOverlay.classList.add('visible');
-    loadingText.textContent = 'Loading HEIC decoder (libheif WASM)...';
-    heic2anyLoading = new Promise(function(resolve, reject) {
-      var s = document.createElement('script');
-      s.src = 'https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js';
-      s.onload = function() { heic2anyLoaded = true; loadingOverlay.classList.remove('visible'); resolve(); };
-      s.onerror = function() { loadingOverlay.classList.remove('visible'); reject(new Error('Failed to load HEIC decoder')); };
-      document.head.appendChild(s);
-    });
-    return heic2anyLoading;
-  }
+outputFormat.addEventListener('change',function(){
+var fmt=outputFormat.value;
+if(fmt==='image/png')qualityArea.style.display='none';else qualityArea.style.display='flex';
+});
 
-  function isHeic(file) {
-    var n = (file.name || '').toLowerCase();
-    return n.endsWith('.heic') || n.endsWith('.heif') ||
-      file.type === 'image/heic' || file.type === 'image/heif';
-  }
+qualitySlider.addEventListener('input',function(){
+qualityValue.textContent=qualitySlider.value+'%';
+});
 
-  function addFiles(newFiles) {
-    var hasValid = false;
-    for (var i = 0; i < newFiles.length; i++) {
-      var f = newFiles[i];
-      if (!isHeic(f)) {
-        showDropzoneError(f.name + ' is not a HEIC/HEIF file. Please select .heic or .heif files from your iPhone, iPad, or Mac.');
-        continue;
-      }
-      hasValid = true;
-      files.push({
-        file: f,
-        id: Date.now() + '-' + i + '-' + Math.random().toString(36).substr(2, 4),
-        status: 'pending',
-        result: null,
-        resultSize: 0,
-        previewUrl: null
-      });
-    }
-    renderFileList();
-    updateControls();
-  }
+convertBtn.addEventListener('click',function(){
+if(files.length===0){statusMsg.textContent='Please select HEIC files first.';return;}
+convertBtn.disabled=true;
+convertBtn.textContent='Converting...';
+results=[];
+convertedUrls.forEach(function(u){if(u)URL.revokeObjectURL(u);});
+convertedUrls=[];
+var idx=0;
+function next(){
+if(idx>=files.length){
+finish();
+return;
+}
+var f=files[idx];
+var reader=new FileReader();
+reader.onload=function(e){
+var img=new Image();
+img.onload=function(){
+var canvas=document.createElement('canvas');
+canvas.width=img.width;
+canvas.height=img.height;
+var ctx=canvas.getContext('2d');
+ctx.drawImage(img,0,0);
+var fmt=outputFormat.value;
+var quality=parseInt(qualitySlider.value)/100;
+var blob;
+if(fmt==='application/pdf'){
+var pdf=new window.jspdf.jsPDF({orientation:'p',unit:'px',format:[img.width,img.height]});
+var data=canvas.toDataURL('image/jpeg',quality);
+pdf.addImage(data,'JPEG',0,0,img.width,img.height);
+blob=new Blob([pdf.output('arraybuffer')],{type:'application/pdf'});
+}else{
+canvas.toBlob(function(b){blob=b;},fmt,quality);
+if(!blob){handleError(f);idx++;next();return;}
+}
+processResult(f,blob,idx);
+idx++;
+next();
+};
+img.onerror=function(){handleError(f);idx++;next();};
+img.src=e.target.result;
+};
+reader.onerror=function(){handleError(f);idx++;next();};
+reader.readAsArrayBuffer(f);
+}
+next();
+});
 
-  function getFileItemHtml(item, index) {
-    var statusClass = item.status === 'done' ? 'done' : item.status === 'error' ? 'error' : item.status === 'converting' ? 'processing' : '';
-    var statusText = item.status === 'pending' ? 'Ready' : item.status === 'converting' ? 'Converting...' : item.status === 'done' ? 'Converted &mdash; ' + formatBytes(item.resultSize) : 'Error';
+function processResult(f,blob,idx){
+if(!blob){handleError(f);return;}
+var url=URL.createObjectURL(blob);
+convertedUrls.push(url);
+results.push({file:f,blob:blob,url:url,name:f.name.replace(/\.[^.]+$/,'')+'.'+(outputFormat.value==='application/pdf'?'pdf':outputFormat.value.split('/')[1])});
+var item=previewGrid.children[idx];
+if(item){var s=item.querySelector('.file-status');if(s){s.textContent='Done';s.style.color='#28a745';}}
+var pct=Math.round((idx+1)/files.length*100);
+progressFill.style.width=pct+'%';
+statusMsg.textContent='Converted '+(idx+1)+' of '+files.length+' files';
+}
 
-    var dims = '';
-    if (item.dimensions) dims = item.dimensions.w + 'x' + item.dimensions.h;
+function handleError(f){
+var item=previewGrid.children[files.indexOf(f)];
+if(item){var s=item.querySelector('.file-status');if(s){s.textContent='Failed';s.style.color='#ff4444';}}
+}
 
-    var thumbHtml = item.previewUrl
-      ? '<img class="file-thumb" src="' + item.previewUrl + '" alt="' + escapeHtml(item.file.name) + '">'
-      : '<div class="file-thumb-placeholder">&#128247;</div>';
+function finish(){
+convertBtn.disabled=false;
+convertBtn.textContent='Convert All';
+resultInfo.textContent='Conversion complete!';
+resultSize.textContent='Converted '+results.length+' file'+(results.length!==1?'s':'')+' to '+outputFormat.value.toUpperCase();
+resultArea.classList.add('visible');
+downloadAllBtn.style.display='inline-block';
+downloadGrid.innerHTML='';
+results.forEach(function(r){
+var card=document.createElement('div');card.className='download-card';
+var img=document.createElement('img');img.src=r.url;img.alt='Preview';
+var name=document.createElement('p');name.textContent=r.name;name.style.fontWeight='600';name.style.color='#fff';
+var size=document.createElement('p');size.textContent=formatSize(r.blob.size);size.style.color='#aaa';size.style.fontSize='0.85rem';
+var btn=document.createElement('button');btn.className='btn btn-primary';btn.textContent='Download';
+btn.onclick=function(){
+var a=document.createElement('a');a.href=r.url;a.download=r.name;a.click();
+};
+card.appendChild(img);card.appendChild(name);card.appendChild(size);card.appendChild(btn);
+downloadGrid.appendChild(card);
+});
+}
 
-    var downloadBtn = item.status === 'done'
-      ? '<button class="btn-sm download-btn" onclick="window._downloadFile(' + index + ')">Download</button>'
-      : '';
+downloadAllBtn.addEventListener('click',function(){
+if(results.length===0)return;
+var zip=new JSZip();
+results.forEach(function(r){zip.file(r.name,r.blob);});
+zip.generateAsync({type:'blob'}).then(function(content){
+var url=URL.createObjectURL(content);
+var a=document.createElement('a');a.href=url;a.download='heic-converted.zip';a.click();
+URL.revokeObjectURL(url);
+});
+});
 
-    var statusIcon = item.status === 'done' ? '&#10003;' : item.status === 'error' ? '&#10007;' : '';
+resetBtn.addEventListener('click',function(){
+files=[];
+results=[];
+convertedUrls.forEach(function(u){if(u)URL.revokeObjectURL(u);});
+convertedUrls=[];
+fileInfo.classList.remove('visible');
+previewArea.classList.remove('visible');
+controlsArea.classList.remove('visible');
+resultArea.classList.remove('visible');
+dz.classList.remove('has-file');
+dz.querySelector('.dropzone-text').innerHTML='<strong>Select HEIC photos</strong> or drag &amp; drop<br>Batch conversion supported &mdash; no upload, stays on your device';
+fileInput.value='';
+previewGrid.innerHTML='';
+progressFill.style.width='0%';
+statusMsg.textContent='';
+});
 
-    return '<li class="file-item ' + statusClass + '" data-id="' + item.id + '">' +
-      thumbHtml +
-      '<div class="file-info-area">' +
-        '<div class="file-name">' + escapeHtml(item.file.name) + '</div>' +
-        '<div class="file-meta">' + formatBytes(item.file.size) + (dims ? ' &middot; ' + dims : '') + '</div>' +
-        '<div class="file-status">' + statusIcon + ' ' + statusText + '</div>' +
-      '</div>' +
-      '<div class="file-actions">' +
-        downloadBtn +
-        '<button class="btn-sm remove-btn" onclick="window._removeFile(' + index + ')">' + (item.status === 'done' ? '&#10005;' : '&#10005;') + '</button>' +
-      '</div>' +
-    '</li>';
-  }
-
-  window._removeFile = function(index) {
-    var item = files[index];
-    if (item.previewUrl) URL.revokeObjectURL(item.previewUrl);
-    files.splice(index, 1);
-    renderFileList();
-    updateControls();
-  };
-
-  window._downloadFile = function(index) {
-    var item = files[index];
-    if (item.result) {
-      var a = document.createElement('a');
-      a.href = URL.createObjectURL(item.result);
-      a.download = item.file.name.replace(/\.(heic|heif)$/i, '.jpg');
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(function() { URL.revokeObjectURL(a.href); }, 10000);
-    }
-  };
-
-  function escapeHtml(s) {
-    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  }
-
-  function renderFileList() {
-    fileList.innerHTML = files.map(function(item, i) { return getFileItemHtml(item, i); }).join('');
-  }
-
-  function updateControls() {
-    var hasFiles = files.length > 0;
-    controlsArea.classList.toggle('visible', hasFiles);
-    statsBar.style.display = hasFiles ? 'flex' : 'none';
-
-    if (hasFiles) {
-      totalCount.textContent = files.length;
-      var conv = files.filter(function(f) { return f.status === 'done'; }).length;
-      convertedCount.textContent = conv;
-
-      var origTotal = files.reduce(function(sum, f) { return sum + f.file.size; }, 0);
-      var resultTotal = files.reduce(function(sum, f) { return sum + f.resultSize; }, 0);
-      originalSize.textContent = formatBytes(origTotal);
-      resultSize.textContent = formatBytes(resultTotal);
-
-      var pct = origTotal > 0 ? Math.round((origTotal - resultTotal) / origTotal * 100) : 0;
-      savedPercent.textContent = (pct >= 0 ? '' : '+') + pct + '%';
-
-      var allDone = files.every(function(f) { return f.status === 'done'; });
-      var anyConverting = files.some(function(f) { return f.status === 'converting'; });
-
-      convertAllBtn.disabled = allDone || anyConverting;
-      convertAllBtn.textContent = anyConverting ? 'Converting...' : allDone ? 'All Converted' : 'Convert All to JPG';
-
-      downloadAllBtn.style.display = allDone && files.length > 1 ? 'inline-block' : 'none';
-      downloadAllBtn2.style.display = allDone && files.length > 1 ? 'inline-block' : 'none';
-      downloadAllBtn.disabled = !allDone;
-      downloadAllBtn2.disabled = !allDone;
-
-      resultArea.classList.toggle('visible', allDone && files.length > 0);
-      if (allDone && files.length > 0) {
-        resultInfo.innerHTML = 'All <strong>' + files.length + '</strong> photos converted successfully.';
-      }
-    }
-  }
-
-
-  async function convertSingle(item, index, quality) {
-    try {
-      item.status = 'converting';
-      renderFileList();
-
-      await loadHeic2Any();
-
-      var converted = await window.heic2any({
-        blob: item.file,
-        toType: 'image/jpeg',
-        quality: quality / 100
-      });
-
-      var blob = Array.isArray(converted) ? converted[0] : converted;
-
-      item.result = blob;
-      item.resultSize = blob.size;
-      item.status = 'done';
-
-      var imgUrl = URL.createObjectURL(blob);
-      item.previewUrl = imgUrl;
-
-      renderFileList();
-      updateControls();
-    } catch (e) {
-      item.status = 'error';
-      item.error = e.message;
-      renderFileList();
-      updateControls();
-      showError('Failed to convert ' + item.file.name + ': ' + e.message);
-    }
-  }
-
-  async function convertAll() {
-    var pending = files.filter(function(f) { return f.status === 'pending' || f.status === 'error'; });
-    if (pending.length === 0) return;
-
-    loadingBar.classList.add('visible');
-    loadingBarFill.style.width = '0%';
-
-    var quality = parseInt(qualitySlider.value, 10);
-
-    for (var i = 0; i < files.length; i++) {
-      if (files[i].status === 'pending' || files[i].status === 'error') {
-        await convertSingle(files[i], i, quality);
-        var doneCount = files.filter(function(f) { return f.status === 'done'; }).length;
-        loadingBarFill.style.width = Math.round((doneCount / files.length) * 100) + '%';
-      }
-    }
-
-    loadingBar.classList.remove('visible');
-  }
-
-  async function downloadAllAsZip() {
-    try {
-      var JSZip = await loadJSZip();
-      var zip = new JSZip();
-      var folder = zip.folder('converted-photos');
-
-      for (var i = 0; i < files.length; i++) {
-        if (files[i].status === 'done' && files[i].result) {
-          var name = files[i].file.name.replace(/\.(heic|heif)$/i, '.jpg');
-          folder.file(name, files[i].result);
-        }
-      }
-
-      loadingOverlay.classList.add('visible');
-      loadingText.textContent = 'Creating ZIP archive...';
-
-      var content = await zip.generateAsync({ type: 'blob' });
-      var a = document.createElement('a');
-      a.href = URL.createObjectURL(content);
-      a.download = 'converted-photos.zip';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(function() { URL.revokeObjectURL(a.href); }, 10000);
-    } catch (e) {
-      showError('Failed to create ZIP: ' + e.message);
-    } finally {
-      loadingOverlay.classList.remove('visible');
-    }
-  }
-
-  function loadJSZip() {
-    return new Promise(function(resolve, reject) {
-      if (window.JSZip) { resolve(window.JSZip); return; }
-      loadingOverlay.classList.add('visible');
-      loadingText.textContent = 'Loading ZIP library...';
-      var s = document.createElement('script');
-      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
-      s.onload = function() { loadingOverlay.classList.remove('visible'); resolve(window.JSZip); };
-      s.onerror = function() { loadingOverlay.classList.remove('visible'); reject(new Error('Failed to load JSZip')); };
-      document.head.appendChild(s);
-    });
-  }
-
-  function clearAll() {
-    files.forEach(function(item) {
-      if (item.previewUrl) URL.revokeObjectURL(item.previewUrl);
-      if (item.result) URL.revokeObjectURL(item.result);
-    });
-    files = [];
-    renderFileList();
-    updateControls();
-    resultArea.classList.remove('visible');
-    loadingBar.classList.remove('visible');
-  }
-
-  function handleFiles(selectedFiles) {
-    addFiles(Array.from(selectedFiles));
-  }
-
-  dz.addEventListener('click', function() { fileInput.click(); });
-  dz.addEventListener('dragover', function(e) { e.preventDefault(); dz.classList.add('dragover'); });
-  dz.addEventListener('dragleave', function() { dz.classList.remove('dragover'); });
-  dz.addEventListener('drop', function(e) {
-    e.preventDefault();
-    dz.classList.remove('dragover');
-    handleFiles(e.dataTransfer.files);
-  });
-  fileInput.addEventListener('change', function() {
-    handleFiles(fileInput.files);
-    fileInput.value = '';
-  });
-
-  qualitySlider.addEventListener('input', function() {
-    qualityValue.textContent = qualitySlider.value + '%';
-  });
-
-  convertAllBtn.addEventListener('click', convertAll);
-  downloadAllBtn.addEventListener('click', downloadAllAsZip);
-  downloadAllBtn2.addEventListener('click', downloadAllAsZip);
-  clearBtn.addEventListener('click', clearAll);
 })();
 </script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 </body>
 </html>

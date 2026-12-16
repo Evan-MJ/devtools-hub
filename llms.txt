@@ -1,6 +1,6 @@
 # DevTools Hub
 
-> 428 free browser-based developer tools across 11 categories. No signup, no tracking.
+> 429 free browser-based developer tools across 11 categories. No signup, no tracking.
 
 > Full catalog: [/llms-full.txt](/llms-full.txt)
 
@@ -168,7 +168,6 @@
 - [Color Contrast Checker - WCAG AA AAA](/tools/color-contrast-checker/.md)[HTML](/tools/color-contrast-checker/)
 - [CSS to Tailwind Converter - Free Online Tool](/tools/css-to-tailwind/.md)[HTML](/tools/css-to-tailwind/)
 - [Excel Viewer - Free Online XLSX Viewer & Converter](/tools/excel-viewer/.md)[HTML](/tools/excel-viewer/)
-- [HEIC to JPG Converter - Free iPhone Photo Converter](/tools/heic-to-jpg/.md)[HTML](/tools/heic-to-jpg/)
 - [HTML Entity Encoder/Decoder - Encode Special Characters](/tools/html-entity-encoder/.md)[HTML](/tools/html-entity-encoder/)
 - [HTML to Markdown Converter - Free Online Tool](/tools/html-to-markdown-converter/.md)[HTML](/tools/html-to-markdown-converter/)
 - [Image Color Picker - Pick Colors from Photo Online](/tools/image-color-picker/.md)[HTML](/tools/image-color-picker/)
@@ -237,6 +236,7 @@
 - [GIF Maker - Video & Images to GIF Free](/tools/gif-maker/.md)[HTML](/tools/gif-maker/)
 - [GIF to MP4 Converter - Free Online GIF to Video](/tools/gif-to-mp4/.md)[HTML](/tools/gif-to-mp4/)
 - [Online Guitar Tuner - Free Mic Guitar Tuner](/tools/guitar-tuner/.md)[HTML](/tools/guitar-tuner/)
+- [HEIC to JPG Converter - Free Online HEIC Photo Converter](/tools/heic-to-jpg/.md)[HTML](/tools/heic-to-jpg/)
 - [HTML to Image Converter - Free HTML to PNG, JPG, WebP](/tools/html-to-image/.md)[HTML](/tools/html-to-image/)
 - [Image Extender - AI Outpaint & Uncrop Free Online](/tools/image-extender/.md)[HTML](/tools/image-extender/)
 - [Image Watermark - Add Text and Logo to Photos](/tools/image-watermark/.md)[HTML](/tools/image-watermark/)
@@ -316,6 +316,7 @@
 - [Code Minifier & Beautifier - JS, CSS, HTML](/tools/code-minifier/.md)[HTML](/tools/code-minifier/)
 - [cURL to Code Converter - Python, Node, Go, PHP, C#](/tools/curl-converter/.md)[HTML](/tools/curl-converter/)
 - [HTML Playground - Live Code Editor Preview](/tools/html-playground/.md)[HTML](/tools/html-playground/)
+- [URL Query String Analyzer](/tools/query-string-analyzer/.md)[HTML](/tools/query-string-analyzer/)
 - [JavaScript Obfuscator - Protect JS Code Online](/tools/javascript-obfuscator/.md)[HTML](/tools/javascript-obfuscator/)
 - [JWT Generator - Create Signed Tokens Online](/tools/jwt-generator/.md)[HTML](/tools/jwt-generator/)
 - [Online Code Runner - Python, JavaScript, HTML](/tools/online-code-runner/.md)[HTML](/tools/online-code-runner/)
