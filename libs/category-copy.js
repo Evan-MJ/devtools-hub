@@ -156,17 +156,17 @@ export const CAT_ORDER = [
 // specific to that category, breaking the template pattern that made them all sound similar.
 // NO literal numbers in the body — only {count} placeholder at the end.
 export const CAT_META_DESCRIPTIONS = {
-  'formatters': 'Fix broken JSON, SQL, HTML, CSS, YAML, XML with exact line-by-line error positions. Zero upload, browser-only. Browse all {count} free online code formatters.',
-  'calculators': 'Solve date math, loan payments, BMI, percentages, tiling instantly. No signup, runs locally. Browse all {count} free online calculators.',
-  'generators': 'Create secure passwords, UUIDs, QR codes, cron expressions, citations. Browser crypto, nothing leaves device. Browse all {count} free online generators.',
-  'converters': 'Convert units, currencies, time zones, colors, cases, file formats. Deterministic formulas, no server roundtrip. Browse all {count} free online converters.',
-  'media': 'Compress, resize, crop, convert, transcribe images, video, audio. Browser-based, fully private, no upload. Browse all {count} free online media tools.',
-  'network': 'Diagnose DNS, SSL certificates, WHOIS, IP, email, speed. Client-side tools query live endpoints. Browse all {count} free online network tools.',
-  'code-testing': 'Validate regex, JWT tokens, grammar, text diffs, math, typing. Instant feedback, no upload, runs locally. Browse all {count} free online code testing tools.',
-  'pdf-tools': 'Merge, split, compress, sign, redact, convert PDFs in browser. Documents never leave your device. Browse all {count} free online PDF tools.',
-  'life': 'Check weather, world time, stopwatch, timer, holidays, astronomy. Real planetary data, no ads. Browse all {count} free online everyday utilities.',
-  'finance': 'Track live stocks, crypto, gold, forex + calculate loans, mortgages, APR. Real-time market data. Browse all {count} free online finance tools.',
-  'ai-language': 'Translate, paraphrase, detect AI text, cite sources, build resumes. Multi-model fallback, private by default. Browse all {count} free online AI language tools.'
+  'formatters': 'Fix broken JSON, SQL, HTML, CSS, YAML, XML with exact error positions. Zero upload, browser-only. DevTools Hub: Browse all {count} free online code formatters.',
+  'calculators': 'Solve date math, loan payments, BMI, percentages, tiling. No signup, runs locally. DevTools Hub: Browse all {count} free online calculators.',
+  'generators': 'Create secure passwords, UUIDs, QR codes, cron expressions. Browser crypto, nothing leaves device. DevTools Hub: Browse all {count} free online generators.',
+  'converters': 'Convert units, currencies, time zones, colors, cases, file formats. No server roundtrip. DevTools Hub: Browse all {count} free online converters.',
+  'media': 'Compress, resize, crop, convert, transcribe images, video, audio. No upload, fully private. DevTools Hub: Browse all {count} free online media tools.',
+  'network': 'Diagnose DNS, SSL, WHOIS, IP, email, speed. Client-side tools query live endpoints. DevTools Hub: Browse all {count} free online network tools.',
+  'code-testing': 'Validate regex, JWT, grammar, text diffs, math, typing. Instant feedback, runs locally. DevTools Hub: Browse all {count} free online code testing tools.',
+  'pdf-tools': 'Merge, split, compress, sign, redact, convert PDFs in browser. Docs never leave device. DevTools Hub: Browse all {count} free online PDF tools.',
+  'life': 'Check weather, world time, stopwatch, timer, holidays, astronomy. Real planetary data, no ads. DevTools Hub: Browse all {count} free online everyday utilities.',
+  'finance': 'Track live stocks, crypto, gold, forex + loans, mortgages, APR. Real-time market data. DevTools Hub: Browse all {count} free online finance tools.',
+  'ai-language': 'Translate, paraphrase, detect AI text, cite sources, build resumes. Multi-model fallback. DevTools Hub: Browse all {count} free online AI language tools.'
 };
 
 // BUG-359: cut at the last SENTENCE boundary inside `max`, not the last word.
