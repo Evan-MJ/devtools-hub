@@ -155,18 +155,36 @@ export const CAT_ORDER = [
 // SEO-2 / B1 fix: each description now has a unique opening hook and tool examples
 // specific to that category, breaking the template pattern that made them all sound similar.
 // NO literal numbers in the body — only {count} placeholder at the end.
+//
+// BUG-683 (2026-12-16): the brand name was in NONE of these 11 strings, and the primary
+// keyword only ever appeared in the trailing suffix — measured at position 123-139 of
+// every description, i.e. past the ~60 characters a SERP snippet actually shows. Two
+// rounds of the review bot said the same thing in two words: first "meta description
+// lacks/omits brand name", then (after the brand was added but placed before the
+// suffix) "meta description buries brand name at the end".
+//
+// The invariant is now a POSITION, not a presence check: **the brand is at position 0
+// and the category's primary keyword inside the first 60 characters.** So every
+// description opens "DevTools Hub's <noun phrase> …" and ends with the gate's suffix
+// "Browse all {count} free online <noun>." — brand AND keyword both in the window a
+// searcher actually sees, with the suffix shape BUG-359's gate requires untouched.
+// Presence alone was the bug that let round two land: "contains DevTools Hub" was
+// satisfied by a brand parked at the very end.
+//
+// Keep both facts when editing: length 120-155 AFTER HTML entity encoding
+// (`esc()` turns & into &amp;, +4 chars) and the suffix shape the gate checks.
 export const CAT_META_DESCRIPTIONS = {
-  'formatters': 'Fix broken JSON, SQL, HTML, CSS, YAML, XML with exact error positions. Zero upload, browser-only. DevTools Hub: Browse all {count} free online code formatters.',
-  'calculators': 'Solve date math, loan payments, BMI, percentages, tiling. No signup, runs locally. DevTools Hub: Browse all {count} free online calculators.',
-  'generators': 'Create secure passwords, UUIDs, QR codes, cron expressions. Browser crypto, nothing leaves device. DevTools Hub: Browse all {count} free online generators.',
-  'converters': 'Convert units, currencies, time zones, colors, cases, file formats. No server roundtrip. DevTools Hub: Browse all {count} free online converters.',
-  'media': 'Compress, resize, crop, convert, transcribe images, video, audio. No upload, fully private. DevTools Hub: Browse all {count} free online media tools.',
-  'network': 'Diagnose DNS, SSL, WHOIS, IP, email, speed. Client-side tools query live endpoints. DevTools Hub: Browse all {count} free online network tools.',
-  'code-testing': 'Validate regex, JWT, grammar, text diffs, math, typing. Instant feedback, runs locally. DevTools Hub: Browse all {count} free online code testing tools.',
-  'pdf-tools': 'Merge, split, compress, sign, redact, convert PDFs in browser. Docs never leave device. DevTools Hub: Browse all {count} free online PDF tools.',
-  'life': 'Check weather, world time, stopwatch, timer, holidays, astronomy. Real planetary data, no ads. DevTools Hub: Browse all {count} free online everyday utilities.',
-  'finance': 'Track live stocks, crypto, gold, forex + loans, mortgages, APR. Real-time market data. DevTools Hub: Browse all {count} free online finance tools.',
-  'ai-language': 'Translate, paraphrase, detect AI text, cite sources, build resumes. Multi-model fallback. DevTools Hub: Browse all {count} free online AI language tools.'
+  'formatters': "DevTools Hub's code formatters fix broken JSON, SQL, HTML, CSS, YAML and XML with exact error positions. Browse all {count} free online code formatters.",
+  'calculators': "DevTools Hub's calculators solve date math, loan payments, BMI, percentages and tiling instantly, with no signup. Browse all {count} free online calculators.",
+  'generators': "DevTools Hub's generators create passwords, UUIDs, QR codes and cron expressions with browser crypto. Browse all {count} free online generators.",
+  'converters': "DevTools Hub's converters handle units, currencies, time zones, colors, cases and file formats. Browse all {count} free online converters.",
+  'media': "DevTools Hub's media tools compress, resize, crop, convert and transcribe images, video and audio with no upload. Browse all {count} free online media tools.",
+  'network': "DevTools Hub's network tools diagnose DNS, SSL, WHOIS, IP, email and speed against live endpoints, client-side. Browse all {count} free online network tools.",
+  'code-testing': "DevTools Hub's code testing tools validate regex, JWT, grammar, text diffs, math and typing instantly. Browse all {count} free online code testing tools.",
+  'pdf-tools': "DevTools Hub's PDF tools merge, split, compress, sign, redact and convert files without ever uploading them. Browse all {count} free online PDF tools.",
+  'life': "DevTools Hub's everyday utilities cover weather, world time, stopwatch, timer, holidays and astronomy. Browse all {count} free online everyday utilities.",
+  'finance': "DevTools Hub's finance tools track live stocks, crypto, gold and forex and calculate loans, mortgages and APR. Browse all {count} free online finance tools.",
+  'ai-language': "DevTools Hub's AI language tools translate, paraphrase, detect AI text, cite sources and build resumes. Browse all {count} free online AI language tools."
 };
 
 // BUG-359: cut at the last SENTENCE boundary inside `max`, not the last word.
