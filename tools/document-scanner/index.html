@@ -107,7 +107,7 @@
                     <div class="ds-tab-bar">
                         <button class="ds-tab-btn active" id="ds-tab-upload" onclick="switchTab('upload')" aria-label="Upload Images Tab">Upload</button>
                         <button class="ds-tab-btn" id="ds-tab-camera" onclick="switchTab('camera')" aria-label="Camera Tab">Camera</button>
-                        <button class="ds-tab-btn" id="ds-tab-pages" onclick="switchTab('pages')" aria-label="Scanned Pages Tab">Pages (<span id="ds-page-count">0</span>)</button>
+                        <button class="ds-tab-btn" id="ds-tab-pages" onclick="switchTab('pages')">Pages (<span id="ds-page-count">0</span>)</button>
                     </div>
 
                     <div class="ds-tab-content active" id="ds-panel-upload">
@@ -165,17 +165,17 @@
                                 <button class="ds-mode-btn" data-mode="magic" onclick="setEnhanceMode('magic')">Magic Color</button>
                             </div>
                             <div class="ds-slider-row" id="ds-contrast-row" style="display:none;">
-                                <label>Contrast</label>
+                                <label for="ds-contrast">Contrast</label>
                                 <input type="range" id="ds-contrast" min="0" max="200" value="100" oninput="updateEnhancePreview()">
                                 <span id="ds-contrast-val">100%</span>
                             </div>
                             <div class="ds-slider-row" id="ds-brightness-row" style="display:none;">
-                                <label>Brightness</label>
+                                <label for="ds-brightness">Brightness</label>
                                 <input type="range" id="ds-brightness" min="-100" max="100" value="0" oninput="updateEnhancePreview()">
                                 <span id="ds-brightness-val">0</span>
                             </div>
                             <div class="ds-slider-row" id="ds-sharpness-row" style="display:none;">
-                                <label>Sharpness</label>
+                                <label for="ds-sharpness">Sharpness</label>
                                 <input type="range" id="ds-sharpness" min="0" max="200" value="100" oninput="updateEnhancePreview()">
                                 <span id="ds-sharpness-val">100%</span>
                             </div>

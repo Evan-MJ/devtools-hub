@@ -1,6 +1,6 @@
 # DevTools Hub - Full Catalog
 
-> Complete catalog of 427 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
+> Complete catalog of 428 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
 
 ## Site Information
 
@@ -8,9 +8,9 @@
 - URL: https://tools.scoreroute.com/
 - Owner: BAOMING
 - Host: Cloudflare Pages
-- Total tools: 427
+- Total tools: 428
 - Categories: 11
-- Last updated: 2026-12-15
+- Last updated: 2026-12-16
 - License: Free to use, no signup, no tracking, 100% client-side
 
 ## Code Formatters (14 tools)
@@ -2265,7 +2265,7 @@ Free online document scanner. Scan docs, receipts, IDs, whiteboards with camera.
 
 Free audio compressor. Shrink MP3, WAV, M4A, FLAC, OGG to exact target size (8 MB Discord, 25 MB email). No upload, no watermark, browser-only.
 
-## Network Tools (28 tools)
+## Network Tools (29 tools)
 
 Browse all: [Network Tools](https://tools.scoreroute.com/tools/network/.md)
 
@@ -2520,6 +2520,15 @@ Free online sitemap generator. Create XML sitemaps from URL lists or crawl websi
 - Tags: websocket, tester, debug, client, ws, wss, realtime, network
 
 Free WebSocket tester. Connect to ws:// or wss:// servers, send messages, inspect frames in real-time, auto-reconnect, heartbeat. No signup, 100% private.
+
+### Security Headers Scanner - Check CSP, HSTS, X-Frame-Options
+
+- URL: https://tools.scoreroute.com/tools/security-headers-scanner/
+- Markdown: https://tools.scoreroute.com/tools/security-headers-scanner/.md
+- Category: Network Tools
+- Tags: security, headers, csp, hsts, x-frame-options, referrer-policy, scanner, grade
+
+Free security headers scanner. Check CSP, HSTS, X-Frame-Options, Referrer-Policy. Get grade with fix tips. No signup, private.
 
 ## Code Testing (23 tools)
 
@@ -3902,7 +3911,7 @@ Free AI PDF summarizer. Upload a PDF and get an instant AI-powered summary with 
 
 ## Pages
 
-- [Homepage](https://tools.scoreroute.com/): Browse all 427 tools
+- [Homepage](https://tools.scoreroute.com/): Browse all 428 tools
 - [About](https://tools.scoreroute.com/about/): Mission, technology stack, contact
 - [Privacy Policy](https://tools.scoreroute.com/privacy/): No tracking, no personal data collection
 - [Contact](https://tools.scoreroute.com/contact/): Report a bug, request a tool, or send feedback

@@ -118,9 +118,9 @@ export function buildHomepageMarkdown(tools, HOMEPAGE_FAQS) {
   // markdown-content-parity gate runs on / with zero carve-outs. BUG-466: links went
   // root-relative, which is what brought the mirror back under the 50 KiB budget with all 50
   // card descriptions still inline (see MD_BUDGET above).
-  md += totalCount + '+ free developer tools · no signup · runs in your browser' + nl + nl;
-  md += 'URL: ' + base + '/' + nl + nl;
-  md += 'Markdown: ' + base + '/.md' + nl + nl;
+md += totalCount + '+ free developer tools · no signup · runs in your browser' + nl + nl;
+md += 'URL: /tools/.md' + nl + nl;
+md += 'Markdown: /.md' + nl + nl;
   md += '## Developer tools that work.' + nl + nl;
   md += totalCount + '+ free utilities for code formatting, file conversion, online calculators, AI assistance, and more. No signup, no upload, no tracking.' + nl + nl;
   md += 'Popular: ' + popular.map(t => '[' + mdEscape(t.name) + '](/tools/' + t.slug + '/.md)').join(' · ') + nl + nl;

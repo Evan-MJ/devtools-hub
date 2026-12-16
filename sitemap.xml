@@ -853,7 +853,7 @@
   </url>
   <url>
     <loc>https://tools.scoreroute.com/tools/flowchart-maker/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1932,6 +1932,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://tools.scoreroute.com/tools/security-headers-scanner/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://tools.scoreroute.com/tools/semver-solver/</loc>
     <lastmod>2026-10-10</lastmod>
     <changefreq>monthly</changefreq>
@@ -2437,7 +2443,7 @@
   </url>
   <url>
     <loc>https://tools.scoreroute.com/tools/webhook-tester/</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

@@ -195,7 +195,7 @@
                                 </div>
 
                                 <div class="st-control-row">
-                                    <label>Source Language</label>
+                                    <label for="srcLangSearch">Source Language</label>
                                     <div style="flex:1;min-width:0;position:relative">
                                         <input type="text" class="st-input st-language-search" id="srcLangSearch" placeholder="Search or select language..." autocomplete="off" readonly>
                                         <div class="st-language-list" id="srcLangList" style="display:none;position:absolute;top:100%;left:0;right:0;z-index:10"></div>
@@ -204,7 +204,7 @@
                                 </div>
 
                                 <div class="st-control-row">
-                                    <label>Target Language</label>
+                                    <label for="tgtLangSearch">Target Language</label>
                                     <div style="flex:1;min-width:0;position:relative">
                                         <input type="text" class="st-input st-language-search" id="tgtLangSearch" placeholder="Search or select language..." autocomplete="off" readonly>
                                         <div class="st-language-list" id="tgtLangList" style="display:none;position:absolute;top:100%;left:0;right:0;z-index:10"></div>
@@ -259,7 +259,7 @@
                                 </div>
 
                                 <div class="st-tab-panel" id="panelOutput">
-                                    <textarea class="st-output-preview" id="outputPreview" readonly placeholder="Translated subtitle file will appear here..."></textarea>
+                                    <textarea class="st-output-preview" id="outputPreview" readonly aria-label="Translated subtitle preview" placeholder="Translated subtitle file will appear here..."></textarea>
                                     <div class="st-actions" style="margin-top:1rem">
                                         <button class="st-btn" id="copyBtn" disabled>Copy to Clipboard</button>
                                         <button class="st-btn" id="downloadBtn" disabled>Download</button>

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security Headers Scanner - Check CSP, HSTS, X-Frame-Options</title>
+  <meta name="description" content="Free security headers scanner. Check CSP, HSTS, X-Frame-Options, Referrer-Policy. Get grade with fix tips. No signup, private.">
+  <link rel="canonical" href="https://tools.scoreroute.com/tools/security-headers-scanner/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Security Headers Scanner - Check CSP, HSTS, X-Frame-Options">
+  <meta property="og:description" content="Free security headers scanner. Check CSP, HSTS, X-Frame-Options, Referrer-Policy. Get grade with fix tips. No signup, private.">
+  <meta property="og:image" content="https://tools.scoreroute.com/og-image.png">
+  <meta property="og:url" content="https://tools.scoreroute.com/tools/security-headers-scanner/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Security Headers Scanner - Check CSP, HSTS, X-Frame-Options | DevTools Hub">
+  <meta name="twitter:description" content="Free security headers scanner. Check CSP, HSTS, X-Frame-Options, Referrer-Policy. Get grade with fix tips. No signup, private.">
+  <meta name="twitter:image" content="https://tools.scoreroute.com/og-image.png">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Security Headers Scanner - Check CSP, HSTS, X-Frame-Options",
+    "description": "Free security headers scanner. Check CSP, HSTS, X-Frame-Options, Referrer-Policy. Get grade with fix tips. No signup, private.",
+    "url": "https://tools.scoreroute.com/tools/security-headers-scanner/",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@id": "https://tools.scoreroute.com/#author"
+    },
+    "datePublished": "2026-12-16",
+    "dateModified": "2026-12-16"
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Security Headers Scanner</h1>
+      <p class="subtitle">Scan any website for security headers: CSP, HSTS, X-Frame-Options, Referrer-Policy, and more. Get an instant security grade with actionable fix recommendations.</p>
+      <nav class="breadcrumb">
+        <a href="/">Home</a> &gt; <a href="/tools/">Tools</a> &gt; <a href="/tools/network/">Network</a> &gt; <span>Security Headers Scanner</span>
+        <a href="/tools/feedback/" class="feedback-link">Report Problem</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <section class="tool-page">
+      <div class="tool-main">
+        <h2>Scan Website Security Headers</h2>
+        <div class="input-group">
+          <label for="url-input">Website URL</label>
+          <input type="url" id="url-input" placeholder="https://example.com" required>
+          <button id="scan-btn" class="btn btn-primary" onclick="scanHeaders()">Scan Headers</button>
+        </div>
+        <div id="status" class="status"></div>
+
+        <div id="results" class="results hidden">
+          <div class="grade-card">
+            <div class="grade-circle" id="grade-circle">
+              <span id="grade-letter">-</span>
+            </div>
+            <div class="grade-info">
+              <h3>Security Grade</h3>
+              <p id="grade-description"></p>
+            </div>
+          </div>
+
+          <div class="headers-grid" id="headers-grid" role="list" aria-label="Security headers analysis results"></div>
+
+          <details class="raw-headers-section">
+            <summary>Raw Response Headers</summary>
+            <pre id="raw-headers" class="raw-headers"></pre>
+          </details>
+        </div>
+
+        <div class="info-section">
+          <h2>How It Works</h2>
+          <p>This tool fetches the HTTP response headers from any website and analyzes them for security best practices. It checks for the presence and proper configuration of critical security headers.</p>
+          
+          <h3>Headers Analyzed</h3>
+          <ul>
+            <li><strong>Content-Security-Policy (CSP)</strong> - Prevents XSS and data injection attacks</li>
+            <li><strong>Strict-Transport-Security (HSTS)</strong> - Enforces HTTPS connections</li>
+            <li><strong>X-Frame-Options</strong> - Prevents clickjacking attacks</li>
+            <li><strong>X-Content-Type-Options</strong> - Prevents MIME type sniffing</li>
+            <li><strong>Referrer-Policy</strong> - Controls referrer information sent with requests</li>
+            <li><strong>Permissions-Policy</strong> - Controls browser features and APIs</li>
+            <li><strong>Cross-Origin-Embedder-Policy (COEP)</strong> - Isolates cross-origin resources</li>
+            <li><strong>Cross-Origin-Opener-Policy (COOP)</strong> - Isolates browsing context</li>
+            <li><strong>Cross-Origin-Resource-Policy (CORP)</strong> - Controls cross-origin resource loading</li>
+          </ul>
+
+          <h3>Grading System</h3>
+          <table class="grade-table" aria-label="Security grade criteria">
+            <caption class="sr-only">Security grade criteria table</caption>
+            <thead>
+              <tr><th scope="col">Grade</th><th scope="col">Criteria</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>A+</td><td>All critical headers present and properly configured</td></tr>
+              <tr><td>A</td><td>All critical headers present, minor configuration improvements possible</td></tr>
+              <tr><td>B</td><td>Most critical headers present, some missing or misconfigured</td></tr>
+              <tr><td>C</td><td>Several critical headers missing or poorly configured</td></tr>
+              <tr><td>D</td><td>Only basic headers present, significant security gaps</td></tr>
+              <tr><td>F</td><td>Critical headers missing, site vulnerable to common attacks</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Why Security Headers Matter</h3>
+          <p>Security headers are HTTP response headers that instruct browsers on how to behave when handling your site's content. They provide defense-in-depth against common web vulnerabilities:</p>
+          <ul>
+            <li><strong>CSP</strong> mitigates XSS by controlling which resources can be loaded</li>
+            <li><strong>HSTS</strong> prevents SSL stripping and man-in-the-middle attacks</li>
+            <li><strong>X-Frame-Options</strong> stops clickjacking by controlling framing</li>
+            <li><strong>Referrer-Policy</strong> protects user privacy by limiting referrer data</li>
+            <li><strong>Permissions-Policy</strong> restricts access to powerful browser APIs</li>
+          </ul>
+
+          <details class="faq-item">
+            <summary>Can I scan localhost or internal IPs?</summary>
+            <p>No. This tool only scans publicly accessible URLs. For internal networks, use browser dev tools or CLI tools like <code>curl -I</code>.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does this tool store the URLs I scan?</summary>
+            <p>No. All scanning happens in real-time. No URLs or results are stored on our servers.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What if a header shows "Missing"?</summary>
+            <p>The results include specific configuration recommendations for each missing or misconfigured header. Copy the suggested configuration for your web server (Nginx, Apache, Cloudflare Workers, etc.).</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 DevTools Hub | <a href="/">Free Developer Tools</a></p>
+    </div>
+  </footer>
+  <script src="/tools.js"></script>
+  <script>
+    async function scanHeaders() {
+      const urlInput = document.getElementById('url-input');
+      const scanBtn = document.getElementById('scan-btn');
+      const status = document.getElementById('status');
+      const results = document.getElementById('results');
+      const gradeCircle = document.getElementById('grade-circle');
+      const gradeLetter = document.getElementById('grade-letter');
+      const gradeDescription = document.getElementById('grade-description');
+      const headersGrid = document.getElementById('headers-grid');
+      const rawHeaders = document.getElementById('raw-headers');
+
+      const url = urlInput.value.trim();
+      if (!url) {
+        showStatus('Please enter a URL', 'problem');
+        return;
+      }
+
+      try {
+        new URL(url);
+      } catch {
+        showStatus('Please enter a valid URL (e.g., https://example.com)', 'problem');
+        return;
+      }
+
+      scanBtn.disabled = true;
+      scanBtn.textContent = 'Scanning...';
+      results.classList.add('hidden');
+      showStatus('Fetching headers...', 'info');
+
+      try {
+        const response = await fetch('/api/security-headers?url=' + encodeURIComponent(url));
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error || 'Scan failed');
+        }
+
+        displayResults(data);
+        showStatus('Scan complete', 'success');
+      } catch (error) {
+        showStatus(error.message, 'problem');
+      } finally {
+        scanBtn.disabled = false;
+        scanBtn.textContent = 'Scan Headers';
+      }
+    }
+
+    function displayResults(data) {
+      const results = document.getElementById('results');
+      const gradeCircle = document.getElementById('grade-circle');
+      const gradeLetter = document.getElementById('grade-letter');
+      const gradeDescription = document.getElementById('grade-description');
+      const headersGrid = document.getElementById('headers-grid');
+      const rawHeaders = document.getElementById('raw-headers');
+
+      gradeLetter.textContent = data.grade;
+      gradeDescription.textContent = data.gradeDescription;
+      gradeCircle.className = 'grade-circle grade-' + data.grade.toLowerCase().replace('+', '');
+
+      headersGrid.innerHTML = '';
+      data.headers.forEach(header => {
+        const card = document.createElement('div');
+        card.className = 'header-card ' + header.status.toLowerCase();
+        card.setAttribute('role', 'listitem');
+        card.innerHTML = `
+          <div class="header-name">${escapeHtml(header.name)}</div>
+          <div class="header-status status-${header.status.toLowerCase()}">${header.status}</div>
+          ${header.value ? '<div class="header-value">' + escapeHtml(header.value) + '</div>' : ''}
+          ${header.recommendation ? '<div class="header-recommendation">' + escapeHtml(header.recommendation) + '</div>' : ''}
+          ${header.explanation ? '<div class="header-explanation">' + escapeHtml(header.explanation) + '</div>' : ''}
+        `;
+        headersGrid.appendChild(card);
+      });
+
+      rawHeaders.textContent = JSON.stringify(data.rawHeaders, null, 2);
+      results.classList.remove('hidden');
+    }
+
+    function showStatus(message, type) {
+      const status = document.getElementById('status');
+      status.textContent = message;
+      status.className = 'status ' + type;
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    document.getElementById('url-input').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') scanHeaders();
+    });
+  </script>
+  <style>
+    .input-group { display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; align-items: flex-end; }
+    .input-group label { font-weight: 600; color: #e0e0e0; margin-bottom: 4px; display: block; }
+    .input-group input { flex: 1; min-width: 300px; padding: 12px 16px; background: #1a1a2e; border: 1px solid #333; border-radius: 8px; color: #e0e0e0; font-size: 16px; }
+    .input-group input:focus { outline: none; border-color: #667eea; }
+    .results { margin-top: 24px; }
+    .grade-card { display: flex; gap: 24px; align-items: center; padding: 24px; background: #1a1a2e; border-radius: 12px; margin-bottom: 24px; }
+    .grade-circle { width: 100px; height: 100px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 800; flex-shrink: 0; }
+    .grade-circle.grade-a+ { background: linear-gradient(135deg, #22c55e, #16a34a); }
+    .grade-circle.grade-a { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+    .grade-circle.grade-b { background: linear-gradient(135deg, #84cc16, #65a30d); }
+    .grade-circle.grade-c { background: linear-gradient(135deg, #f59e0b, #d97706); }
+    .grade-circle.grade-d { background: linear-gradient(135deg, #f97316, #ea580c); }
+    .grade-circle.grade-f { background: linear-gradient(135deg, #ef4444, #dc2626); }
+    .grade-info h3 { margin: 0 0 8px; font-size: 18px; }
+    .grade-info p { margin: 0; color: #a0a0a0; }
+    .headers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .header-card { background: #1a1a2e; border-radius: 10px; padding: 20px; border-left: 4px solid #333; }
+    .header-card.status-present { border-left-color: #22c55e; }
+    .header-card.status-missing { border-left-color: #ef4444; }
+    .header-card.status-weak { border-left-color: #f59e0b; }
+    .header-name { font-weight: 600; font-size: 15px; margin-bottom: 8px; color: #e0e0e0; }
+    .header-status { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; text-transform: uppercase; margin-bottom: 10px; }
+    .status-present { background: rgba(34, 197, 94, 0.2); color: #22c55e; }
+    .status-missing { background: rgba(239, 68, 68, 0.2); color: #ef4444; }
+    .status-weak { background: rgba(245, 158, 11, 0.2); color: #f59e0b; }
+    .header-value { font-family: monospace; font-size: 13px; color: #888; background: #0f0f23; padding: 8px; border-radius: 6px; margin-bottom: 10px; overflow-x: auto; word-break: break-all; }
+    .header-recommendation { font-size: 13px; color: #3b82f6; background: rgba(59, 130, 246, 0.1); padding: 8px; border-radius: 6px; margin-bottom: 8px; }
+    .header-explanation { font-size: 13px; color: #a0a0a0; line-height: 1.5; }
+    .raw-headers-section { margin-top: 24px; }
+    .raw-headers-section summary { cursor: pointer; color: #a0a0a0; font-size: 14px; margin-bottom: 12px; }
+    .raw-headers { background: #0f0f23; padding: 16px; border-radius: 8px; font-size: 12px; overflow-x: auto; color: #888; max-height: 400px; overflow-y: auto; }
+    .grade-table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+    .grade-table caption { caption-side: bottom; display: none; }
+    .grade-table th, .grade-table td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #333; }
+    .grade-table th { color: #667eea; font-weight: 600; }
+    .grade-table td { color: #a0a0a0; }
+    .faq-item { margin: 16px 0; }
+    .faq-item summary { cursor: pointer; font-weight: 500; color: #e0e0e0; }
+    .faq-item p { margin: 8px 0 0; color: #a0a0a0; font-size: 14px; }
+    .hidden { display: none !important; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    @media (max-width: 600px) {
+      .grade-card { flex-direction: column; text-align: center; }
+      .input-group input { min-width: 100%; }
+    }
+  </style>
+</body>
+</html>
