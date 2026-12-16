@@ -3,7 +3,7 @@
   "description": "Free collection of browser-based developer tools. No signup, no tracking, all client-side.",
   "version": "1.0.0",
   "homepage": "https://tools.scoreroute.com/",
-  "tool_count": 428,
+  "tool_count": 429,
   "categories": [
     "ai-language",
     "calculators",
@@ -1436,11 +1436,11 @@
       "description": "Free hashtag generator for Instagram, TikTok, YouTube, Twitter, LinkedIn and Facebook. Platform-aware rules, 6 catego..."
     },
     {
-      "name": "HEIC to JPG Converter - Free iPhone Photo Converter",
+      "name": "HEIC to JPG Converter - Free Online HEIC Photo Converter",
       "url": "https://tools.scoreroute.com/tools/heic-to-jpg/",
-      "category": "converters",
+      "category": "media",
       "markdown_url": "https://tools.scoreroute.com/tools/heic-to-jpg/.md",
-      "description": "Free online HEIC to JPG converter. Convert iPhone HEIC photos to JPEG instantly in your browser. Batch convert unlimi..."
+      "description": "Free HEIC to JPG converter. Convert iPhone HEIC photos to JPG, PNG, WebP or PDF in your browser. Batch conversion, EX..."
     },
     {
       "name": "HTML Entity Encoder/Decoder - Encode Special Characters",
@@ -1490,6 +1490,13 @@
       "category": "network",
       "markdown_url": "https://tools.scoreroute.com/tools/http-status-checker/.md",
       "description": "Free HTTP status checker. Check response codes, security headers, redirect chain, and response time for any URL. AI c..."
+    },
+    {
+      "name": "URL Query String Analyzer",
+      "url": "https://tools.scoreroute.com/tools/query-string-analyzer/",
+      "category": "code-testing",
+      "markdown_url": "https://tools.scoreroute.com/tools/query-string-analyzer/.md",
+      "description": "Free online URL query string analyzer and parser. Parse, decode, organize, and analyze query parameters. Identify tra..."
     },
     {
       "name": "IBAN Validator and Checker - Validate Numbers",
@@ -4434,11 +4441,11 @@
       "description": "Free hashtag generator for Instagram, TikTok, YouTube, Twitter, LinkedIn and Facebook. Platform-aware rules, 6 catego..."
     },
     {
-      "name": "HEIC to JPG Converter - Free iPhone Photo Converter",
+      "name": "HEIC to JPG Converter - Free Online HEIC Photo Converter",
       "url": "https://tools.scoreroute.com/tools/heic-to-jpg/",
-      "category": "converters",
+      "category": "media",
       "markdown_url": "https://tools.scoreroute.com/tools/heic-to-jpg/.md",
-      "description": "Free online HEIC to JPG converter. Convert iPhone HEIC photos to JPEG instantly in your browser. Batch convert unlimi..."
+      "description": "Free HEIC to JPG converter. Convert iPhone HEIC photos to JPG, PNG, WebP or PDF in your browser. Batch conversion, EX..."
     },
     {
       "name": "HTML Entity Encoder/Decoder - Encode Special Characters",
@@ -4488,6 +4495,13 @@
       "category": "network",
       "markdown_url": "https://tools.scoreroute.com/tools/http-status-checker/.md",
       "description": "Free HTTP status checker. Check response codes, security headers, redirect chain, and response time for any URL. AI c..."
+    },
+    {
+      "name": "URL Query String Analyzer",
+      "url": "https://tools.scoreroute.com/tools/query-string-analyzer/",
+      "category": "code-testing",
+      "markdown_url": "https://tools.scoreroute.com/tools/query-string-analyzer/.md",
+      "description": "Free online URL query string analyzer and parser. Parse, decode, organize, and analyze query parameters. Identify tra..."
     },
     {
       "name": "IBAN Validator and Checker - Validate Numbers",

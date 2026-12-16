@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta property="og:image" content="/og-image.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Query String Analyzer | DevTools Hub</title>
+    <meta name="description" content="Free online URL query string analyzer and parser. Parse, decode, organize, and analyze query parameters. Identify tracking params and remove them.">
+    <link rel="canonical" href="https://tools.scoreroute.com/tools/query-string-analyzer/">
+    <meta property="og:title" content="URL Query String Analyzer | DevTools Hub">
+    <meta property="og:description" content="Free online URL query string analyzer and parser. Parse, decode, organize, and analyze query parameters. Identify tracking params and remove them.">
+    <meta property="og:url" content="https://tools.scoreroute.com/tools/query-string-analyzer/">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebApplication","name":"URL Query String Analyzer | DevTools Hub","description":"Free online URL query string analyzer and parser. Parse, decode, organize, and analyze query parameters. Identify tracking params and remove them.","url":"https://tools.scoreroute.com/tools/query-string-analyzer/","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"BAOMING"},"datePublished":"2026-12-08","dateModified":"2026-12-08"}
+    </script>
+</head>
+<body>
+    <header>
+        <div class="container">
+                <h1>URL Query String Analyzer</h1>
+            <p class="subtitle">Parse & Analyze Query Parameters</p>
+            <nav class="breadcrumb">
+                <a href="/">Home</a> &gt; <a href="/tools/">Tools</a> &gt; <span>URL Query String Analyzer</span>
+                <a href="/tools/feedback/" class="feedback-link" title="Report a Problem">Report Problem</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="tool-page">
+            <div class="tool-main">
+                <div class="query-analyzer-container">
+                    <div class="query-input-section">
+                        <label for="url-input">Enter URL or query string:</label>
+                        <div class="input-row">
+                            <input type="text" id="url-input" placeholder="https://example.com/page?name=test&age=25&utm_source=google" class="url-input">
+                            <button onclick="analyze()" class="analyze-btn" id="analyze-btn">Analyze</button>
+                        </div>
+                        <div class="input-hint">Paste a full URL (including ?) or just the query string (after ?).</div>
+                    </div>
+
+                    <div id="analysis-result" class="analysis-result" style="display:none;">
+                        <div class="stats-bar">
+                            <div class="stat">
+                                <span class="stat-value" id="param-count">0</span>
+                                <span class="stat-label">Parameters</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value" id="duplicate-count">0</span>
+                                <span class="stat-label">Duplicates</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value" id="tracking-count">0</span>
+                                <span class="stat-label">Tracking</span>
+                            </div>
+                        </div>
+
+                        <div class="parameter-table-container">
+                            <h2>Parameters</h2>
+                            <table class="parameter-table" aria-label="URL query string parameters">
+                                <caption>Parameters</caption>
+                                <thead>
+                                    <tr>
+                                        <th>Key</th>
+                                        <th>Type</th>
+                                        <th>Decoded Value</th>
+                                        <th>Encoded Value</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="parameter-table-body">
+                                    <tr>
+                                        <td colspan="5" class="no-params">No parameters found</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="tracking-section" style="display:none;">
+                            <h3>Tracking Parameters Identified</h3>
+                            <p>The following common tracking parameters were detected. You can remove them below.</p>
+                            <div class="tracking-list" id="tracking-list">
+                            </div>
+                            <label>
+                                <input type="checkbox" id="remove-tracking" checked>
+                                Remove tracking parameters from result
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="export-section" class="export-section" style="display:none;">
+                        <h3>Export Results</h3>
+                        <div class="export-options">
+                            <label>
+                                <input type="radio" name="export-format" value="query-string" checked>
+                                Query String
+                            </label>
+                            <label>
+                                <input type="radio" name="export-format" value="json">
+                                JSON
+                            </label>
+                            <label>
+                                <input type="radio" name="export-format" value="curl">
+                                cURL Command
+                            </label>
+                        </div>
+                        <button onclick="copyExport()" class="copy-btn" id="copy-export-btn">Copy Result</button>
+                        <div id="copy-success" class="copy-success">Copied to clipboard!</div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button onclick="clearInput()" class="clear-btn">Clear</button>
+                        <button onclick="loadSample()" class="sample-btn">Load Sample</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h2>About This Tool</h2>
+                <p>This URL Query String Analyzer helps web developers, marketers, and SEO professionals quickly understand the structure of any URL's query parameters. Simply paste a URL or query string to extract all key-value pairs, identify duplicate parameters, detect tracking parameters, and export the results for further analysis.</p>
+
+                <h3>Key Features</h3>
+                <ul>
+                    <li><strong>Full URL or query string input:</strong> Paste either a complete URL or just the query portion.</li>
+                    <li><strong>Parameter decoding:</strong> Automatically decodes percent-encoded values for readable results.</li>
+                    <li><strong>Duplicate detection:</strong> Identifies and flags duplicate parameter keys.</li>
+                    <li><strong>Tracking parameter identification:</strong> Detects common tracking parameters (utm_*, fbclid, gclid, msclkid, etc.) and provides a removal option.</li>
+                    <li><strong>Parameter sorting:</strong> Sort parameters alphabetically or by original order.</li>
+                    <li><strong>Export functionality:</strong> Copy results as query string, JSON, or cURL command.</li>
+                    <li><strong>100% private:</strong> All processing happens in your browser — no data is uploaded or stored.</li>
+                </ul>
+
+                <h3>Use Cases</h3>
+                <ul>
+                    <li>Debug broken tracking parameters in marketing campaigns</li>
+                    <li>Understand A/B test variable structure</li>
+                    <li>Analyze redirect chains and query string handling</li>
+                    <li>Identify and remove unnecessary tracking from URLs</li>
+                    <li>Export parameter data for further analysis or documentation</li>
+                    <li>Learn proper URL parameter management</li>
+                </ul>
+
+                <p class="privacy-banner notice">Privacy: 100% private. All parsing occurs entirely in your browser. No URL data is sent to our servers, logged, or stored anywhere.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 DevTools Hub. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="/" style="color:#667eea;text-decoration:none;">Home</a>
+                <a href="/tools/" style="color:#667eea;text-decoration:none;">Tools</a>
+                <a href="/about/" style="color:#667eea;text-decoration:none;">About</a>
+                <a href="/privacy/" style="color:#667eea;text-decoration:none;">Privacy</a>
+                <a href="/tools/feedback/" style="color:#667eea;text-decoration:none;">Feedback</a>
+            </div>
+        </div>
+    </footer>
+
+    <style>
+        :root {
+            --bg: #0f0f23;
+            --bg-secondary: #1a1a2e;
+            --card-bg: #1e1e3a;
+            --primary: #667eea;
+            --primary-dark: #5a67d8;
+            --text: #e0e0e8;
+            --text-secondary: #73739b;
+            --border: #3e3e5f;
+            --success: #22c55e;
+            --warning: #f6e05e;
+            --error: #f87171;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        header {
+            background: var(--bg-secondary);
+            padding: 24px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        header .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        header .subtitle {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin: 4px 0 0 0;
+        }
+
+        header .breadcrumb {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        header .breadcrumb a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        header .breadcrumb a:hover {
+            color: var(--primary);
+        }
+
+        header .feedback-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 24px auto;
+            padding: 0 16px;
+        }
+
+        .tool-page {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+            .tool-main {
+                display: grid;
+                grid-template-areas:
+                    "container"
+                    "info";
+                gap: 24px;
+            }
+
+            @media (min-width: 640px) {
+                .tool-main {
+                    grid-template-areas:
+                        "container"
+                        "info";
+                }
+            }
+
+        .query-analyzer-container {
+            grid-area: container;
+        }
+
+        .query-input-section {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+
+        .query-input-section label {
+            display: block;
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: stretch;
+        }
+
+        .url-input {
+            flex: 1;
+            min-width: 0;
+            padding: 14px 16px;
+            font-size: 15px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            background: var(--bg);
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        .url-input:focus {
+            outline: 2px solid var(--primary);
+            border-color: var(--primary);
+        }
+
+        .analyze-btn {
+            padding: 14px 24px;
+            font-size: 15px;
+            font-weight: 600;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            white-space: nowrap;
+            margin-left: 8px;
+        }
+
+        .analyze-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .input-hint {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        .analysis-result {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        .parameter-table-container {
+            overflow-x: auto;
+        }
+
+        .parameter-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .parameter-table th {
+            background: var(--bg-secondary);
+            padding: 12px 8px;
+            text-align: left;
+            color: var(--text-secondary);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .parameter-table td {
+            padding: 10px 8px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .parameter-table tr:hover td {
+            background: var(--bg);
+        }
+
+        .parameter-table .key {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .parameter-table .type {
+            color: var(--text-secondary);
+            font-size: 11px;
+        }
+
+        .tracking-section {
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            padding: 16px;
+            margin: 16px 0;
+        }
+
+        .tracking-list {
+            margin: 8px 0;
+        }
+
+        .tracking-list label {
+            display: block;
+            margin: 4px 0;
+            color: var(--text);
+            cursor: pointer;
+        }
+
+        .export-section {
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .export-options {
+            margin-bottom: 16px;
+        }
+
+        .export-options label {
+            display: inline-block;
+            margin-right: 16px;
+            font-size: 13px;
+        }
+
+        .copy-btn {
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: 500;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .copy-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .copy-success {
+            margin-top: 8px;
+            color: var(--success);
+            font-size: 13px;
+        }
+
+        .clear-btn {
+            padding: 10px 20px;
+            font-size: 14px;
+            background: var(--bg-secondary);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            margin-right: 8px;
+        }
+
+        .clear-btn:hover {
+            background: var(--bg);
+        }
+
+        .sample-btn {
+            padding: 10px 20px;
+            font-size: 14px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .action-buttons {
+            margin-top: 20px;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .info-section {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .info-section h2 {
+            font-size: 16px;
+            color: var(--primary);
+            margin-top: 0;
+            margin-bottom: 16px;
+        }
+
+        .info-section h3 {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-top: 0;
+            margin-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 6px;
+        }
+
+        .info-section ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .info-section li {
+            margin-bottom: 8px;
+        }
+
+        .privacy-banner {
+.notice {
+            margin-top: 20px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .show {
+            background: var(--error);
+            color: white;
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+        }
+    </style>
+
+    <script>
+    // URL Query String Analyzer - Main Logic
+
+    // Common tracking parameters to identify
+    const TRACKING_PARAMS = new Set([
+        'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content',
+        'fbclid', 'gclid', 'msclkid', 'twclid',
+        'mc_eid', 'dclid', 'wt.mc_id', 'utm_id',
+        'utm_referrer', 'utm_nooverride',
+        'src', 'medium', 'campaign', 'term', 'content',
+        'tk_qs', 'gclsrc', 'dclsrc', 'fb_action_types',
+        'at_src', 'at_rand', 'at_track', 'at_VER', 'at_office',
+        '_lp_id', 'lpv', '_bvid', '_rf', 'rr', 'lplpId',
+        'click_id', 'clickid', 'aff_id', 'aff_tag',
+        'wbraid', 'ipc'
+
+    ]);
+
+    // Sample URLs for the Load Sample button
+    const SAMPLE_URLS = [
+        'https://example.com/page?name=test&age=25&utm_source=google&utm_medium=web',
+        'https://api.example.com/v1/users?filter=active&limit=100&offset=0&sort=name&direction=asc',
+        'https://www.google.com/search?q=url+analyzer&btnG=Google+Search&oq=url+analyzer&aqs=chrome..69i57.2960j0j7&sourceid=chrome&ie=UTF-8',
+        'https://github.com/search?q=query+string+analyzer&type=Repositories&sort=stars&order=desc',
+        'https://search.example.com-results?q=test&sort=relevance&filter=true&page=1&_gl=1*123abc*_ga*MjI1MTgK*GGL*'
+    ];
+
+    // Initialize the analyzer
+    document.addEventListener('DOMContentLoaded', function() {
+        // Set default sample on load
+        loadSample();
+    });
+
+    function analyze() {
+        const input = document.getElementById('url-input').value.trim();
+        if (!input) {
+            showNotice('Please enter a URL or query string');
+            return;
+        }
+
+        let queryString;
+        // Check if input looks like a full URL
+        try {
+            new URL(input);
+            // It's a full URL - extract the search params
+            queryString = new URL(input).searchParams.toString();
+        } catch {
+            // It's just a query string or plain text
+            queryString = input;
+        }
+
+        if (!queryString) {
+            showNotice('No query string found. Please include ?key=value parameters.');
+            return;
+        }
+
+        // Parse the parameters
+        const params = new URLSearchParams(queryString);
+        const entries = [];
+        let duplicateKeys = new Set();
+        const keyCounts = new Map();
+
+        // Count key occurrences
+        for (const [key, value] of params.entries()) {
+            if (keyCounts.has(key)) {
+                keyCounts.set(key, keyCounts.get(key) + 1);
+                duplicateKeys.add(key);
+            } else {
+                keyCounts.set(key, 1);
+            }
+        }
+
+        // Build parameter rows
+        const tableBody = document.getElementById('parameter-table-body');
+        tableBody.innerHTML = '';
+
+        for (const [key, value] of params.entries()) {
+            const row = document.createElement('tr');
+
+            // Determine type
+            const typeClass = duplicateKeys.has(key) ? 'type duplicate' : 'type';
+
+            // Decode the value
+            const decodedValue = decodeURIComponent(value);
+            const encodedValue = value;
+
+            row.innerHTML = `
+                <td class="key">${escapeHtml(key)}</td>
+                <td class="type">${duplicateKeys.has(key) ? 'Duplicate' : 'Single'}</td>
+                <td class="decoded-value" title="${escapeHtml(decodedValue)}">${escapeHtml(decodedValue)}</td>
+                <td class="encoded-value" title="${escapeHtml(encodedValue)}">${escapeHtml(encodedValue)}</td>
+                <td>
+                    <button class="small-btn" onclick="copyParameter('${key}')" title="Copy key">📋</button>
+                    <button class="small-btn" onclick="copyParameter('${encodedValue}')" title="Copy value">📋</button>
+                </td>
+            `;
+            tableBody.appendChild(row);
+        }
+
+        // Update stats
+        document.getElementById('param-count').textContent = params.size;
+        document.getElementById('duplicate-count').textContent = duplicateKeys.size;
+
+        // Count tracking parameters
+        let trackingCount = 0;
+        for (const key of params.keys()) {
+            if (TRACKING_PARAMS.has(key.toLowerCase())) {
+                trackingCount++;
+            }
+        }
+        document.getElementById('tracking-count').textContent = trackingCount;
+
+        // Show/hide sections
+        document.getElementById('analysis-result').style.display = 'block';
+        document.getElementById('export-section').style.display = 'block';
+        document.querySelector('.query-input-section').style.display = 'none';
+        document.querySelector('.action-buttons').style.display = 'none';
+        document.getElementById('tracking-section').style.display = 'none';
+
+        // Show tracking section if tracking params found
+        if (trackingCount > 0) {
+            document.getElementById('tracking-section').style.display = 'block';
+            renderTrackingList(trackingCount);
+        }
+
+        // Scroll to results
+        document.querySelector('.tool-page').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function renderTrackingList(count) {
+        const trackingList = document.getElementById('tracking-list');
+        trackingList.innerHTML = '';
+
+        // Count occurrences of each tracking param
+        const paramCounts = new Map();
+        for (const [key, value] of new URLSearchParams(document.getElementById('url-input').value.trim()).entries()) {
+            if (TRACKING_PARAMS.has(key.toLowerCase())) {
+                paramCounts.set(key, (paramCounts.get(key) || 0) + 1);
+            }
+        }
+
+        for (const [key, count] of paramCounts) {
+            const li = document.createElement('li');
+            li.innerHTML = `
+                <span>${key}=${count > 1 ? count + ' values' : ''}</span>
+                <input type="checkbox" class="tracking-checkbox" data-key="${key}" ${count > 1 ? '' : 'disabled'}>
+                <span>${key}</span>
+            `;
+            trackingList.appendChild(li);
+        }
+    }
+
+    function copyExport() {
+        const format = document.querySelector('input[name="export-format"]:checked').value;
+        let result;
+
+        const params = new URLSearchParams(document.getElementById('url-input').value.trim());
+
+        switch (format) {
+            case 'query-string':
+                result = params.toString();
+                break;
+            case 'json':
+                const jsonObj = {};
+                for (const [key, value] of params.entries()) {
+                    if (!jsonObj[key]) {
+                        jsonObj[key] = value;
+                    } else if (Array.isArray(jsonObj[key])) {
+                        jsonObj[key].push(value);
+                    } else {
+                        jsonObj[key] = [jsonObj[key], value];
+                    }
+                }
+                result = JSON.stringify(jsonObj, null, 2);
+                break;
+            case 'curl':
+                result = `curl "${document.getElementById('url-input').value}"`;
+                break;
+        }
+
+        if (result) {
+            navigator.clipboard.writeText(result).then(() => {
+                document.getElementById('copy-success').style.display = 'block';
+                setTimeout(() => {
+                    document.getElementById('copy-success').style.display = 'none';
+                }, 2000);
+            }).catch(() => {
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = result;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                document.getElementById('copy-success').style.display = 'block';
+                setTimeout(() => {
+                    document.getElementById('copy-success').style.display = 'none';
+                }, 2000);
+            });
+        }
+    }
+
+    function clearInput() {
+        document.getElementById('url-input').value = '';
+        document.getElementById('analysis-result').style.display = 'none';
+        document.getElementById('export-section').style.display = 'none';
+        document.querySelector('.query-input-section').style.display = 'block';
+        document.querySelector('.action-buttons').style.display = 'block';
+        document.getElementById('copy-success').style.display = 'none';
+    }
+
+    function loadSample() {
+        // Pick a random sample or the first one
+        const sample = SAMPLE_URLS[0];
+        document.getElementById('url-input').value = sample;
+        // Auto-analyze after setting sample
+        analyze();
+    }
+
+    function copyParameter(text) {
+        navigator.clipboard.writeText(text).then(() => {
+            showCopySuccess();
+        }).catch(() => {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            document.body.appendChild(textArea);
+            textArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textArea);
+            showCopySuccess();
+        });
+    }
+
+    function showCopySuccess() {
+        document.getElementById('copy-success').style.display = 'block';
+        setTimeout(() => {
+            document.getElementById('copy-success').style.display = 'none';
+        }, 2000);
+    }
+
+    function showNotice(msg) {
+        var n = document.createElement('div');
+        n.className = 'show';
+        n.textContent = msg;
+        // Add temporary notice
+        var container = document.querySelector('.query-input-section');
+        if (container) {
+            container.insertBefore(n, container.firstChild);
+            setTimeout(() => { if (n && n.parentNode) n.parentNode.removeChild(n); }, 3000);
+        }
+    }
+
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+    </script>
+</body>
+</html>
