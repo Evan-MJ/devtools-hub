@@ -3,7 +3,7 @@
   "description": "Free collection of browser-based developer tools. No signup, no tracking, all client-side.",
   "version": "1.0.0",
   "homepage": "https://tools.scoreroute.com/",
-  "tool_count": 429,
+  "tool_count": 430,
   "categories": [
     "ai-language",
     "calculators",
@@ -3023,6 +3023,13 @@
       "category": "network",
       "markdown_url": "https://tools.scoreroute.com/tools/security-headers-scanner/.md",
       "description": "Free security headers scanner. Check CSP, HSTS, X-Frame-Options, Referrer-Policy. Get grade with fix tips. No signup,..."
+    },
+    {
+      "name": "Open Graph Meta Tag Generator",
+      "url": "https://tools.scoreroute.com/tools/og-meta-generator/",
+      "category": "generators",
+      "markdown_url": "https://tools.scoreroute.com/tools/og-meta-generator/.md",
+      "description": "Generate Open Graph and Twitter meta tags for social sharing and AI citability. Validate character budgets (120-155 c..."
     }
   ],
   "skills": [
@@ -6028,6 +6035,13 @@
       "category": "network",
       "markdown_url": "https://tools.scoreroute.com/tools/security-headers-scanner/.md",
       "description": "Free security headers scanner. Check CSP, HSTS, X-Frame-Options, Referrer-Policy. Get grade with fix tips. No signup,..."
+    },
+    {
+      "name": "Open Graph Meta Tag Generator",
+      "url": "https://tools.scoreroute.com/tools/og-meta-generator/",
+      "category": "generators",
+      "markdown_url": "https://tools.scoreroute.com/tools/og-meta-generator/.md",
+      "description": "Generate Open Graph and Twitter meta tags for social sharing and AI citability. Validate character budgets (120-155 c..."
     }
   ]
 }
