@@ -1,6 +1,6 @@
 # DevTools Hub - Full Catalog
 
-> Complete catalog of 429 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
+> Complete catalog of 430 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
 
 ## Site Information
 
@@ -8,9 +8,9 @@
 - URL: https://tools.scoreroute.com/
 - Owner: BAOMING
 - Host: Cloudflare Pages
-- Total tools: 429
+- Total tools: 430
 - Categories: 11
-- Last updated: 2026-12-16
+- Last updated: 2026-12-17
 - License: Free to use, no signup, no tracking, 100% client-side
 
 ## Code Formatters (14 tools)
@@ -534,7 +534,7 @@ Free mouse sensitivity converter for FPS games. Convert sens between Valorant, C
 
 Free GTIN check digit calculator for UPC, EAN, GTIN-14, ITF-14 and ISBN. Validate a code, work out the missing check digit and see the full weighted sum.
 
-## Generators (60 tools)
+## Generators (61 tools)
 
 Browse all: [Generators](https://tools.scoreroute.com/tools/generators/.md)
 
@@ -1077,6 +1077,15 @@ AI architecture diagram generator. Describe your system, get Mermaid diagrams. S
 - Tags: llms, txt, generator, ai, geo, seo, markdown, site, index, crawler
 
 Free llms.txt generator. Build a clean markdown site index with grouped page links, sitemap URL import and live format checks. No signup, browser-only.
+
+### Open Graph Meta Tag Generator
+
+- URL: https://tools.scoreroute.com/tools/og-meta-generator/
+- Markdown: https://tools.scoreroute.com/tools/og-meta-generator/.md
+- Category: Generators
+- Tags: og, meta, twitter, social, seo, citability
+
+Generate Open Graph and Twitter meta tags for social sharing and AI citability. Validate character budgets (120-155 chars decoded) and image dimensions.
 
 ## Converters (49 tools)
 
@@ -3920,7 +3929,7 @@ Free AI PDF summarizer. Upload a PDF and get an instant AI-powered summary with 
 
 ## Pages
 
-- [Homepage](https://tools.scoreroute.com/): Browse all 429 tools
+- [Homepage](https://tools.scoreroute.com/): Browse all 430 tools
 - [About](https://tools.scoreroute.com/about/): Mission, technology stack, contact
 - [Privacy Policy](https://tools.scoreroute.com/privacy/): No tracking, no personal data collection
 - [Contact](https://tools.scoreroute.com/contact/): Report a bug, request a tool, or send feedback

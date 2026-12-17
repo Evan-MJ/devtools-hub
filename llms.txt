@@ -1,6 +1,6 @@
 # DevTools Hub
 
-> 429 free browser-based developer tools across 11 categories. No signup, no tracking.
+> 430 free browser-based developer tools across 11 categories. No signup, no tracking.
 
 > Full catalog: [/llms-full.txt](/llms-full.txt)
 
@@ -143,6 +143,7 @@
 - [Fake Data Generator - Generate Realistic Test Data Online](/tools/fake-data-generator/.md)[HTML](/tools/fake-data-generator/)
 - [Architecture Diagram Generator](/tools/architecture-diagram-generator/.md)[HTML](/tools/architecture-diagram-generator/)
 - [llms.txt Generator - Free AI Site Index Tool](/tools/llms-txt-generator/.md)[HTML](/tools/llms-txt-generator/)
+- [Open Graph Meta Tag Generator](/tools/og-meta-generator/.md)[HTML](/tools/og-meta-generator/)
 ## Converters
 - [Base64 Encoder/Decoder - Encode Data](/tools/base64-encoder/.md)[HTML](/tools/base64-encoder/)
 - [Base64 to Image Converter - Convert Base64 String to Image](/tools/base64-to-image/.md)[HTML](/tools/base64-to-image/)
