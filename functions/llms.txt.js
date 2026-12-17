@@ -35,7 +35,7 @@ export async function onRequest(context) {
   }
 
   const cache = caches.default;
-  const cacheKey = new Request(context.request.url + '?v=3', context.request);
+  const cacheKey = new Request(context.request.url + '?v=4', context.request);
   const cached = await cache.match(cacheKey);
   if (cached) return cached;
 
@@ -88,18 +88,18 @@ export async function onRequest(context) {
   // "2 sitemap pages not in llms.txt" (the homepage and the tools directory) — and
   // for an AI agent the directory and the front door are the two most useful
   // links in the file, because every other link is one level below them.
-  // Paired (.md + HTML) like every other entry, so the BUG-465 pairing rule and the
-  // `.md`-share rule stay satisfied.
+  // BUG-XXX: Keep .md only for non-tool entries (Site, Categories, About) to reduce
+  // file size under 50KB threshold while BUG-465 pairing rule only requires tools.
   out += '## Site\n\n';
-  out += '- [Home](/.md)[HTML](/)\n';
-  out += '- [All Tools](/tools/.md)[HTML](/tools/)\n\n';
+  out += '- [Home](/.md)\n';
+  out += '- [All Tools](/tools/.md)\n\n';
 
   out += '## Categories\n\n';
   for (const cat of CAT_ORDER) {
     const items = byCat[cat] || [];
     if (items.length === 0) continue;
     const displayName = CAT_NAMES[cat] || cat;
-    out += '- [' + displayName + '](/tools/' + cat + '/.md)[HTML](/tools/' + cat + '/)\n';
+    out += '- [' + displayName + '](/tools/' + cat + '/.md)\n';
   }
   out += '\n';
 
@@ -113,11 +113,11 @@ export async function onRequest(context) {
   }
 
   out += '## About\n';
-  out += '- [About](/about/.md)[HTML](/about/)\n';
-  out += '- [Privacy](/privacy/.md)[HTML](/privacy/)\n';
-  out += '- [Contact](/contact/.md)[HTML](/contact/)\n';
-  out += '- [What\'s New](/whats-new/.md)[HTML](/whats-new/)\n';
-  out += '- [Subprocessors](/subprocessors/.md)[HTML](/subprocessors/)';
+  out += '- [About](/about/.md)\n';
+  out += '- [Privacy](/privacy/.md)\n';
+  out += '- [Contact](/contact/.md)\n';
+  out += '- [What\'s New](/whats-new/.md)\n';
+  out += '- [Subprocessors](/subprocessors/.md)';
 
   const response = new Response(out, {
     headers: {
