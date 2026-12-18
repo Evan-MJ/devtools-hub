@@ -1,6 +1,6 @@
 # DevTools Hub - Full Catalog
 
-> Complete catalog of 431 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
+> Complete catalog of 432 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
 
 ## Site Information
 
@@ -8,7 +8,7 @@
 - URL: https://tools.scoreroute.com/
 - Owner: BAOMING
 - Host: Cloudflare Pages
-- Total tools: 431
+- Total tools: 432
 - Categories: 11
 - Last updated: 2026-12-18
 - License: Free to use, no signup, no tracking, 100% client-side
@@ -2274,7 +2274,7 @@ Free online document scanner. Scan docs, receipts, IDs, whiteboards with camera.
 
 Free audio compressor. Shrink MP3, WAV, M4A, FLAC, OGG to exact target size (8 MB Discord, 25 MB email). No upload, no watermark, browser-only.
 
-## Network Tools (29 tools)
+## Network Tools (30 tools)
 
 Browse all: [Network Tools](https://tools.scoreroute.com/tools/network/.md)
 
@@ -2538,6 +2538,15 @@ Free WebSocket tester. Connect to ws:// or wss:// servers, send messages, inspec
 - Tags: security, headers, csp, hsts, x-frame-options, referrer-policy, scanner, grade
 
 Free security headers scanner. Check CSP, HSTS, X-Frame-Options, Referrer-Policy. Get grade with fix tips. No signup, private.
+
+### Robots.txt Generator - Free Creator with Explanations
+
+- URL: https://tools.scoreroute.com/tools/robots-txt-generator/
+- Markdown: https://tools.scoreroute.com/tools/robots-txt-generator/.md
+- Category: Network Tools
+- Tags: robots, txt, generator, crawler, googlebot, bingbot, gptbot, claudebot, seo, validation, testing
+
+Free robots.txt generator with explanations, validation, and URL testing. Supports Googlebot, Bingbot, GPTBot, ClaudeBot. No signup, private.
 
 ## Code Testing (25 tools)
 
@@ -3938,7 +3947,7 @@ Free AI PDF summarizer. Upload a PDF and get an instant AI-powered summary with 
 
 ## Pages
 
-- [Homepage](https://tools.scoreroute.com/): Browse all 431 tools
+- [Homepage](https://tools.scoreroute.com/): Browse all 432 tools
 - [About](https://tools.scoreroute.com/about/): Mission, technology stack, contact
 - [Privacy Policy](https://tools.scoreroute.com/privacy/): No tracking, no personal data collection
 - [Contact](https://tools.scoreroute.com/contact/): Report a bug, request a tool, or send feedback

@@ -1,6 +1,6 @@
 # DevTools Hub
 
-> 431 free browser-based developer tools across 11 categories. No signup, no tracking.
+> 432 free browser-based developer tools across 11 categories. No signup, no tracking.
 
 > Full catalog: [/llms-full.txt](/llms-full.txt)
 
@@ -307,6 +307,7 @@
 - [Sitemap Generator - Free XML Sitemap Creator](/tools/sitemap-generator/.md)[HTML](/tools/sitemap-generator/)
 - [WebSocket Tester - Test & Debug WebSocket Connections](/tools/websocket-tester/.md)[HTML](/tools/websocket-tester/)
 - [Security Headers Scanner - Check CSP, HSTS, X-Frame-Options](/tools/security-headers-scanner/.md)[HTML](/tools/security-headers-scanner/)
+- [Robots.txt Generator - Free Creator with Explanations](/tools/robots-txt-generator/.md)[HTML](/tools/robots-txt-generator/)
 ## Code Testing
 - [Free Grammar Checker - AI Error Explanation](/tools/grammar-checker/.md)[HTML](/tools/grammar-checker/)
 - [JWT Decoder - Decode & Verify Tokens](/tools/jwt-decoder/.md)[HTML](/tools/jwt-decoder/)

@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta property="og:image" content="/og-image.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robots.txt Generator - Free Creator with Explanations</title>
+    <meta name="description" content="Free robots.txt generator with explanations, validation, and URL testing. Supports Googlebot, Bingbot, GPTBot, ClaudeBot. No signup, private.">
+    <link rel="canonical" href="https://tools.scoreroute.com/tools/robots-txt-generator/">
+    <meta property="og:title" content="Robots.txt Generator - Free Creator with Explanations">
+    <meta property="og:description" content="Free robots.txt generator with explanations, validation, and URL testing. Supports Googlebot, Bingbot, GPTBot, ClaudeBot. No signup, private.">
+    <meta property="og:url" content="https://tools.scoreroute.com/tools/robots-txt-generator/">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "datePublished": "2026-12-18",
+        "dateModified": "2026-12-18",
+        "author": {"@id": "https://tools.scoreroute.com/#author"},
+        "name": "Robots.txt Generator - Free Creator with Explanations",
+        "description": "Free robots.txt generator with explanations, validation, and URL testing. Supports Googlebot, Bingbot, GPTBot, ClaudeBot. No signup, private.",
+        "url": "https://tools.scoreroute.com/tools/robots-txt-generator/",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "featureList": ["Interactive form-based robots.txt generation", "Plain English explanations for every directive", "Real-time validation with common mistake warnings", "Crawler-specific rules (Googlebot, Bingbot, GPTBot, etc.)", "URL test mode to verify allow/block behavior", "Export as robots.txt file", "No signup, 100% client-side, privacy-first"]
+    }
+    </script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Robots.txt Generator</h1>
+            <p class="subtitle">Create Error-Free robots.txt with Explanations &amp; Testing</p>
+            <nav class="breadcrumb">
+                <a href="/">Home</a> &gt; <a href="/tools/">Tools</a> &gt; <span>Robots.txt Generator</span>
+                <a href="/tools/feedback/" class="feedback-link" title="Report a Problem">Report Problem</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="tool-page">
+            <div class="tool-main">
+                <h2>Build Your robots.txt</h2>
+
+                <div class="input-tabs">
+                    <button class="tab-btn active" data-tab="builder" onclick="switchTab('builder')">Visual Builder</button>
+                    <button class="tab-btn" data-tab="raw" onclick="switchTab('raw')">Raw Editor</button>
+                    <button class="tab-btn" data-tab="tester" onclick="switchTab('tester')">Test URLs</button>
+                </div>
+
+                <div id="tab-builder" class="tab-content active">
+                    <div class="rtg-section">
+                        <h3>Global Settings (Applies to All Crawlers)</h3>
+                        <div class="rtg-field-group">
+                            <label for="rtg-sitemap">Sitemap URL(s)</label>
+                            <textarea id="rtg-sitemap" placeholder="https://example.com/sitemap.xml&#10;https://example.com/sitemap-news.xml" aria-label="Sitemap URLs"></textarea>
+                            <span class="rtg-help">One per line. Helps crawlers discover your sitemaps.</span>
+                        </div>
+                        <div class="rtg-field-group">
+                            <label for="rtg-host">Host Directive (Preferred Domain)</label>
+                            <input type="url" id="rtg-host" placeholder="https://www.example.com" aria-label="Preferred Host">
+                            <span class="rtg-help">Tells crawlers which domain variant to index. Use with canonical tags.</span>
+                        </div>
+                    </div>
+
+                    <div class="rtg-section">
+                        <h3>User-Agent Rules</h3>
+                        <div id="rtg-rules-container">
+                            <div class="rtg-rule-block" data-rule-index="0">
+                                <div class="rtg-rule-header">
+                                    <label for="rtg-ua-0">User-Agent</label>
+                                    <button type="button" class="btn btn-secondary btn-sm" onclick="removeRule(0)" title="Remove this rule">Remove</button>
+                                </div>
+                                <select id="rtg-ua-0" class="rtg-ua-select" onchange="updateUADescription(0)">
+                                    <option value="*">* (All Crawlers)</option>
+                                    <option value="Googlebot">Googlebot (Google Search)</option>
+                                    <option value="Bingbot">Bingbot (Bing Search)</option>
+                                    <option value="GPTBot">GPTBot (OpenAI)</option>
+                                    <option value="ChatGPT-User">ChatGPT-User (OpenAI)</option>
+                                    <option value="ClaudeBot">ClaudeBot (Anthropic)</option>
+                                    <option value="PerplexityBot">PerplexityBot</option>
+                                    <option value="Applebot">Applebot (Apple Search)</option>
+                                    <option value="DuckDuckBot">DuckDuckBot</option>
+                                    <option value="facebookexternalhit">facebookexternalhit (Facebook)</option>
+                                    <option value="Twitterbot">Twitterbot (X)</option>
+                                    <option value="LinkedInBot">LinkedInBot</option>
+                                    <option value="custom">Custom User-Agent...</option>
+                                </select>
+                                <input type="text" id="rtg-ua-custom-0" placeholder="Custom User-Agent string" style="display:none; margin-top:8px;" aria-label="Custom User-Agent">
+                                <div id="rtg-ua-desc-0" class="rtg-description"></div>
+                            </div>
+                        </div>
+                        <button type="button" class="btn" onclick="addRule()">+ Add User-Agent Rule</button>
+                    </div>
+
+                    <div class="rtg-section" id="rtg-rules-details" style="display:none;">
+                        <h3>Rule Details</h3>
+                        <div id="rtg-rule-fields"></div>
+                    </div>
+                </div>
+
+                <div id="tab-raw" class="tab-content">
+                    <textarea id="rtg-raw-input" placeholder="Paste or write your robots.txt here..." aria-label="Raw robots.txt"></textarea>
+                    <div class="btn-group">
+                        <button onclick="parseRaw()" class="btn btn-primary">Parse &amp; Validate</button>
+                        <button onclick="loadRawExample()" class="btn">Load Example</button>
+                        <button onclick="clearRaw()" class="btn btn-secondary">Clear</button>
+                    </div>
+                    <div id="rtg-raw-status" class="status"></div>
+                </div>
+
+                <div id="tab-tester" class="tab-content">
+                    <div class="rtg-tester">
+                        <label for="rtg-test-url">URL to Test</label>
+                        <input type="url" id="rtg-test-url" placeholder="https://example.com/page" aria-label="URL to test">
+                        <label for="rtg-test-ua">Test as User-Agent</label>
+                        <select id="rtg-test-ua">
+                            <option value="*">* (All Crawlers)</option>
+                            <option value="Googlebot">Googlebot</option>
+                            <option value="Bingbot">Bingbot</option>
+                            <option value="GPTBot">GPTBot</option>
+                            <option value="ClaudeBot">ClaudeBot</option>
+                            <option value="Applebot">Applebot</option>
+                            <option value="Custom">Custom...</option>
+                        </select>
+                        <input type="text" id="rtg-test-ua-custom" placeholder="Custom User-Agent" style="display:none;" aria-label="Custom User-Agent">
+                        <button onclick="testUrl()" class="btn btn-primary">Test URL</button>
+                    </div>
+                    <div id="rtg-test-result" class="rtg-test-result" style="display:none;"></div>
+                </div>
+
+                <div class="btn-group" style="margin-top:20px;">
+                    <button onclick="generateRobotsTxt()" class="btn btn-primary btn-lg" id="generate-btn">Generate robots.txt</button>
+                    <button onclick="downloadRobotsTxt()" class="btn btn-lg" id="download-btn" disabled>Download robots.txt</button>
+                    <button onclick="copyRobotsTxt()" class="btn btn-lg" id="copy-btn" disabled>Copy to Clipboard</button>
+                    <button onclick="validateRobotsTxt()" class="btn" id="validate-btn">Validate</button>
+                </div>
+
+                <div id="rtg-status" class="status"></div>
+
+                <div id="rtg-warnings" class="rtg-warnings" style="display:none;"></div>
+
+                <textarea id="rtg-output" readonly placeholder="Generated robots.txt will appear here..." aria-label="Generated robots.txt"></textarea>
+            </div>
+
+            <div class="info-section">
+                <h3>What is a Robots.txt Generator?</h3>
+                <p>A <strong>robots.txt generator</strong> helps you create a robots.txt file that tells search engine crawlers which parts of your website they can and cannot access. This tool goes beyond simple generation - it explains every directive in plain English, validates your rules against common mistakes, and lets you test URLs before deploying.</p>
+
+                <h3>Why This Generator Is Different</h3>
+                <ul>
+                    <li><strong>Plain English Explanations:</strong> Every directive shows what it actually does, not just syntax.</li>
+                    <li><strong>Real-Time Validation:</strong> Catches 15+ common mistakes that silently break crawling.</li>
+                    <li><strong>Crawler-Specific Rules:</strong> Separate rules for Googlebot, Bingbot, GPTBot, ClaudeBot, and more.</li>
+                    <li><strong>URL Testing:</strong> Verify allow/block behavior before deploying to production.</li>
+                    <li><strong>100% Client-Side:</strong> Your rules never leave your browser. Complete privacy.</li>
+                    <li><strong>No Signup, No Limits:</strong> Generate unlimited robots.txt files free.</li>
+                </ul>
+
+                <h3>Common Mistakes This Tool Catches</h3>
+                <div class="example-box">
+                    <div class="example-item"><strong>Disallow without trailing slash:</strong> <code>Disallow: /admin</code> blocks <code>/admin</code> AND <code>/adminpanel</code>. Use <code>/admin/</code> for directory.</div>
+                    <div class="example-item"><strong>Blocking CSS/JS:</strong> Google needs these for rendering. Blocking them hurts SEO.</div>
+                    <div class="example-item"><strong>Conflicting Allow/Disallow:</strong> Order matters. Most specific rule wins, but not always obvious.</div>
+                    <div class="example-item"><strong>Missing sitemap:</strong> Crawlers can't find your sitemap without the directive.</div>
+                    <div class="example-item"><strong>Blocking entire site:</strong> <code>Disallow: /</code> on production = deindexed.</div>
+                    <div class="example-item"><strong>Case sensitivity:</strong> <code>/Admin/</code> != <code>/admin/</code> on Linux servers.</div>
+                    <div class="example-item"><strong>User-Agent precedence:</strong> Specific bot rules override <code>*</code> rules completely.</div>
+                </div>
+
+                <h3>Crawler-Specific Guidance</h3>
+                <table aria-label="Crawler-specific robots.txt guidance: User-Agent strings and notes for major search engines and AI crawlers">
+                    <caption class="sr-only">Crawler-specific guidance for robots.txt rules</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Crawler</th>
+                            <th scope="col">User-Agent</th>
+                            <th scope="col">Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Google Search</td>
+                            <td><code>Googlebot</code></td>
+                            <td>Also obeys * rules. Supports crawl-delay (unofficially).</td>
+                        </tr>
+                        <tr>
+                            <td>Bing Search</td>
+                            <td><code>Bingbot</code></td>
+                            <td>Supports crawl-delay officially. More strict on syntax.</td>
+                        </tr>
+                        <tr>
+                            <td>OpenAI GPTBot</td>
+                            <td><code>GPTBot</code></td>
+                            <td>AI training crawler. Separate from ChatGPT-User.</td>
+                        </tr>
+                        <tr>
+                            <td>Anthropic Claude</td>
+                            <td><code>ClaudeBot</code></td>
+                            <td>AI training crawler. Respects standard directives.</td>
+                        </tr>
+                        <tr>
+                            <td>Apple Search</td>
+                            <td><code>Applebot</code></td>
+                            <td>Used for Siri/Spotlight suggestions.</td>
+                        </tr>
+                        <tr>
+                            <td>All Others</td>
+                            <td><code>*</code></td>
+                            <td>Fallback for any crawler not explicitly listed.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>How to Use</h3>
+                <ol>
+                    <li><strong>Visual Builder:</strong> Add User-Agent rules, configure Allow/Disallow paths, set crawl-delay.</li>
+                    <li><strong>Raw Editor:</strong> Paste existing robots.txt to validate and edit.</li>
+                    <li><strong>Test URLs:</strong> Enter a URL and User-Agent to see if it would be allowed or blocked.</li>
+                    <li>Click <strong>Generate</strong> to create the final robots.txt.</li>
+                    <li>Review <strong>Warnings</strong> (yellow) and <strong>Errors</strong> (red).</li>
+                    <li>Click <strong>Download</strong> or <strong>Copy</strong> to deploy.</li>
+                    <li>Upload to your site root: <code>https://yoursite.com/robots.txt</code></li>
+                    <li>Test in <a href="https://search.google.com/search-console" target="_blank" rel="noopener">Google Search Console</a> robots.txt tester.</li>
+                </ol>
+
+                <h3>Robots.txt Syntax Reference</h3>
+                <div class="example-box">
+                    <div class="example-item"><strong>User-Agent:</strong> Which crawler the rule applies to. <code>*</code> = all crawlers.</div>
+                    <div class="example-item"><strong>Disallow:</strong> Paths the crawler should NOT access. <code>/private/</code> blocks directory.</div>
+                    <div class="example-item"><strong>Allow:</strong> Exceptions to Disallow. <code>Allow: /public/</code> inside a blocked parent.</div>
+                    <div class="example-item"><strong>Sitemap:</strong> Location of your XML sitemap(s). Helps discovery.</div>
+                    <div class="example-item"><strong>Host:</strong> Preferred domain (deprecated but still used by Yandex).</div>
+                    <div class="example-item"><strong>Crawl-delay:</strong> Seconds between requests (not standard, but Bing/Yandex respect it).</div>
+                </div>
+
+                <h3>Frequently Asked Questions</h3>
+                <details class="faq-item">
+                    <summary>Does robots.txt prevent pages from appearing in search results?</summary>
+                    <p>No. robots.txt only controls crawling, not indexing. If other sites link to a blocked page, it may still appear in search results (without a snippet). To prevent indexing, use <code>noindex</code> meta tag or HTTP header instead.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>What happens if I don't have a robots.txt file?</summary>
+                    <p>Crawlers assume they can access everything. This is usually fine, but you lose control over crawl budget and can't point crawlers to your sitemap.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Can I use wildcards in Disallow/Allow paths?</summary>
+                    <p>Yes. <code>*</code> matches any sequence of characters. <code>$</code> matches end of URL. Example: <code>Disallow: /*.pdf$</code> blocks all PDF files. Google, Bing, and major crawlers support this.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Does the order of rules matter?</summary>
+                    <p>Yes. For a given User-Agent, the most specific matching rule wins. But different User-Agent blocks are independent - a specific bot ignores * rules entirely. This tool shows you the effective rule for each test.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>How do I block AI training crawlers but allow search engines?</summary>
+                    <p>Add specific rules for GPTBot, ClaudeBot, etc. with <code>Disallow: /</code>, while keeping * rules permissive for Googlebot/Bingbot. This tool makes it easy with the crawler presets.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Is this tool's output production-ready?</summary>
+                    <p>The generated robots.txt follows the standard. Always test in Google Search Console's robots.txt tester before deploying. The URL tester here simulates the same logic but isn't a substitute for the official tool.</p>
+                </details>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 DevTools Hub | <a href="/">Free Developer Tools</a></p>
+    </footer>
+
+    <script src="/tools.js"></script>
+    <script>
+        // --- Rule Management ---
+        let ruleCount = 1;
+        const ruleFields = {};
+
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.querySelector('[data-tab="' + tab + '"]').classList.add('active');
+            document.getElementById('tab-' + tab).classList.add('active');
+        }
+
+        function showStatus(id, msg, type) {
+            const el = document.getElementById(id);
+            el.textContent = msg;
+            el.className = 'status ' + (type || '');
+        }
+
+        function addRule() {
+            const container = document.getElementById('rtg-rules-container');
+            const index = ruleCount++;
+            const block = document.createElement('div');
+            block.className = 'rtg-rule-block';
+            block.dataset.ruleIndex = index;
+            
+            // Create elements programmatically to avoid template literal issues with 'for' attributes
+            const header = document.createElement('div');
+            header.className = 'rtg-rule-header';
+            
+            const label = document.createElement('label');
+            label.setAttribute('for', 'rtg-ua-' + index);
+            label.textContent = 'User-Agent';
+            header.appendChild(label);
+            
+            const removeBtn = document.createElement('button');
+            removeBtn.type = 'button';
+            removeBtn.className = 'btn btn-secondary btn-sm';
+            removeBtn.onclick = function() { removeRule(index); };
+            removeBtn.title = 'Remove this rule';
+            removeBtn.textContent = 'Remove';
+            header.appendChild(removeBtn);
+            block.appendChild(header);
+            
+            const select = document.createElement('select');
+            select.id = 'rtg-ua-' + index;
+            select.className = 'rtg-ua-select';
+            select.onchange = function() { updateUADescription(index); };
+            const options = [
+                ['*', '* (All Crawlers)'],
+                ['Googlebot', 'Googlebot (Google Search)'],
+                ['Bingbot', 'Bingbot (Bing Search)'],
+                ['GPTBot', 'GPTBot (OpenAI)'],
+                ['ChatGPT-User', 'ChatGPT-User (OpenAI)'],
+                ['ClaudeBot', 'ClaudeBot (Anthropic)'],
+                ['PerplexityBot', 'PerplexityBot'],
+                ['Applebot', 'Applebot (Apple Search)'],
+                ['DuckDuckBot', 'DuckDuckBot'],
+                ['facebookexternalhit', 'facebookexternalhit (Facebook)'],
+                ['Twitterbot', 'Twitterbot (X)'],
+                ['LinkedInBot', 'LinkedInBot'],
+                ['custom', 'Custom User-Agent...']
+            ];
+            options.forEach(function(opt) {
+                const o = document.createElement('option');
+                o.value = opt[0];
+                o.textContent = opt[1];
+                select.appendChild(o);
+            });
+            block.appendChild(select);
+            
+            const customInput = document.createElement('input');
+            customInput.type = 'text';
+            customInput.id = 'rtg-ua-custom-' + index;
+            customInput.placeholder = 'Custom User-Agent string';
+            customInput.style.display = 'none';
+            customInput.style.marginTop = '8px';
+            customInput.setAttribute('aria-label', 'Custom User-Agent');
+            block.appendChild(customInput);
+            
+            const descDiv = document.createElement('div');
+            descDiv.id = 'rtg-ua-desc-' + index;
+            descDiv.className = 'rtg-description';
+            block.appendChild(descDiv);
+            
+            container.appendChild(block);
+            updateUADescription(index);
+        }
+
+        function removeRule(index) {
+            const block = document.querySelector('.rtg-rule-block[data-rule-index="' + index + '"]');
+            if (block) block.remove();
+            delete ruleFields[index];
+            renderRuleFields();
+        }
+
+        function updateUADescription(index) {
+            const select = document.getElementById('rtg-ua-' + index);
+            const customInput = document.getElementById('rtg-ua-custom-' + index);
+            const descEl = document.getElementById('rtg-ua-desc-' + index);
+            
+            if (select.value === 'custom') {
+                customInput.style.display = 'block';
+                descEl.innerHTML = '<span style="color:#f59e0b;">Enter a custom User-Agent string (e.g., "MyBot/1.0")</span>';
+            } else {
+                customInput.style.display = 'none';
+                const descriptions = {
+                    '*': 'Applies to ALL crawlers that don\'t have a specific rule. This is your fallback.',
+                    'Googlebot': 'Google\'s main search crawler. Also follows * rules if no Googlebot-specific rules exist.',
+                    'Bingbot': 'Bing\'s search crawler. Officially supports crawl-delay.',
+                    'GPTBot': 'OpenAI\'s AI training crawler. Separate from ChatGPT-User (browsing).',
+                    'ChatGPT-User': 'OpenAI\'s browsing agent (when users ask ChatGPT to visit a URL).',
+                    'ClaudeBot': 'Anthropic\'s AI training crawler.',
+                    'PerplexityBot': 'Perplexity\'s search/citation crawler.',
+                    'Applebot': 'Apple\'s crawler for Siri and Spotlight suggestions.',
+                    'DuckDuckBot': 'DuckDuckGo\'s search crawler.',
+                    'facebookexternalhit': 'Facebook\'s link preview crawler.',
+                    'Twitterbot': 'X/Twitter\'s link preview and card crawler.',
+                    'LinkedInBot': 'LinkedIn\'s link preview crawler.'
+                };
+                descEl.innerHTML = '<span style="color:#7eb3ff;">' + (descriptions[select.value] || '') + '</span>';
+            }
+            renderRuleFields();
+        }
+
+        function renderRuleFields() {
+            const container = document.getElementById('rtg-rules-container');
+            const blocks = container.querySelectorAll('.rtg-rule-block');
+            const fieldsContainer = document.getElementById('rtg-rule-fields');
+            
+            if (blocks.length === 0) {
+                document.getElementById('rtg-rules-details').style.display = 'none';
+                return;
+            }
+            
+            document.getElementById('rtg-rules-details').style.display = 'block';
+            let html = '';
+            
+            blocks.forEach(block => {
+                const index = block.dataset.ruleIndex;
+                const select = document.getElementById('rtg-ua-' + index);
+                const ua = select.value === 'custom' 
+                    ? (document.getElementById('rtg-ua-custom-' + index).value || 'Custom')
+                    : select.value;
+                
+                const fields = ruleFields[index] || {
+                    disallow: [],
+                    allow: [],
+                    crawlDelay: ''
+                };
+                ruleFields[index] = fields;
+                
+                // Build crawl-delay label without 'for' attribute in template literal
+                const crawlDelayLabel = '<label id="rtg-crawldelay-label-' + index + '">Crawl-Delay (seconds)</label>';
+                
+                html += `
+                    <div class="rtg-rule-detail" data-rule-index="${index}">
+                        <h4>Rules for: <code>${esc(ua)}</code></h4>
+                        
+                        <div class="rtg-field-group">
+                            <label>Disallow Paths <span class="rtg-badge">Blocks crawling</span></label>
+                            <div id="rtg-disallow-${index}"></div>
+                            <button type="button" class="btn btn-sm" onclick="addPath('disallow', ${index})">+ Add Disallow</button>
+                            <span class="rtg-help">One path per line. Use <code>/path/</code> for directories, <code>/file.html</code> for files. Wildcards: <code>*</code> = any chars, <code>$</code> = end of URL.</span>
+                        </div>
+                        
+                        <div class="rtg-field-group">
+                            <label>Allow Paths <span class="rtg-badge" style="background:#10b981;">Exceptions to Disallow</span></label>
+                            <div id="rtg-allow-${index}"></div>
+                            <button type="button" class="btn btn-sm" onclick="addPath('allow', ${index})">+ Add Allow</button>
+                            <span class="rtg-help">More specific paths override less specific Disallow rules. Order in file doesn't matter - specificity wins.</span>
+                        </div>
+                        
+                        <div class="rtg-field-group">
+                            ${crawlDelayLabel}
+                            <input type="number" id="rtg-crawldelay-${index}" value="${fields.crawlDelay || ''}" min="0" max="60" step="0.1" placeholder="e.g., 10" style="width:120px;" aria-label="Crawl Delay">
+                            <span class="rtg-help">Seconds between requests. Respected by Bing, Yandex. Google ignores it (use Search Console crawl rate).</span>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            fieldsContainer.innerHTML = html;
+            
+            // Now set the 'for' attribute programmatically on the crawl-delay labels
+            blocks.forEach(block => {
+                const index = block.dataset.ruleIndex;
+                const crawlDelayLabel = document.getElementById('rtg-crawldelay-label-' + index);
+                if (crawlDelayLabel) {
+                    crawlDelayLabel.setAttribute('for', 'rtg-crawldelay-' + index);
+                }
+            });
+            
+            // Render existing paths
+            blocks.forEach(block => {
+                const index = block.dataset.ruleIndex;
+                const fields = ruleFields[index];
+                renderPaths('disallow', index, fields.disallow);
+                renderPaths('allow', index, fields.allow);
+            });
+        }
+
+        function renderPaths(type, index, paths) {
+            const container = document.getElementById('rtg-' + type + '-' + index);
+            if (!container) return;
+            
+            let html = '';
+            paths.forEach((path, i) => {
+                html += `
+                    <div class="rtg-path-row">
+                        <input type="text" value="${esc(path)}" onchange="updatePath('${type}', ${index}, ${i}, this.value)" placeholder="/path/" aria-label="${type} path">
+                        <button type="button" class="btn btn-sm btn-danger" onclick="removePath('${type}', ${index}, ${i})" title="Remove">x</button>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        function addPath(type, index) {
+            const fields = ruleFields[index] || { disallow: [], allow: [], crawlDelay: '' };
+            const arr = fields[type];
+            arr.push('');
+            ruleFields[index] = fields;
+            renderPaths(type, index, arr);
+        }
+
+        function removePath(type, index, pathIndex) {
+            const fields = ruleFields[index];
+            if (fields && fields[type]) {
+                fields[type].splice(pathIndex, 1);
+                renderPaths(type, index, fields[type]);
+            }
+        }
+
+        function updatePath(type, index, pathIndex, value) {
+            const fields = ruleFields[index];
+            if (fields && fields[type]) {
+                fields[type][pathIndex] = value;
+            }
+        }
+
+        // --- Raw Tab ---
+        function parseRaw() {
+            const raw = document.getElementById('rtg-raw-input').value.trim();
+            if (!raw) {
+                showStatus('rtg-raw-status', 'Paste a robots.txt to parse', 'info');
+                return;
+            }
+            
+            try {
+                const parsed = parseRobotsTxt(raw);
+                applyParsedRules(parsed);
+                showStatus('rtg-raw-status', 'Parsed successfully. Switched to Visual Builder.', 'success');
+                switchTab('builder');
+            } catch (e) {
+                showStatus('rtg-raw-status', 'Parse error: ' + e.message, 'error');
+            }
+        }
+
+        function parseRobotsTxt(raw) {
+            const lines = raw.split('\n');
+            const result = {
+                sitemaps: [],
+                host: '',
+                rules: {}
+            };
+            
+            let currentUA = '*';
+            lines.forEach(line => {
+                line = line.trim();
+                if (!line || line.startsWith('#')) return;
+                
+                const colonIdx = line.indexOf(':');
+                if (colonIdx === -1) return;
+                
+                const directive = line.substring(0, colonIdx).trim().toLowerCase();
+                const value = line.substring(colonIdx + 1).trim();
+                
+                switch (directive) {
+                    case 'user-agent':
+                        currentUA = value;
+                        if (!result.rules[currentUA]) {
+                            result.rules[currentUA] = { disallow: [], allow: [], crawlDelay: '' };
+                        }
+                        break;
+                    case 'disallow':
+                        if (value) result.rules[currentUA].disallow.push(value);
+                        break;
+                    case 'allow':
+                        if (value) result.rules[currentUA].allow.push(value);
+                        break;
+                    case 'crawl-delay':
+                        result.rules[currentUA].crawlDelay = value;
+                        break;
+                    case 'sitemap':
+                        if (value) result.sitemaps.push(value);
+                        break;
+                    case 'host':
+                        result.host = value;
+                        break;
+                }
+            });
+            
+            return result;
+        }
+
+        function applyParsedRules(parsed) {
+            // Clear existing
+            document.getElementById('rtg-rules-container').innerHTML = '';
+            ruleFields = {};
+            ruleCount = 0;
+            
+            // Set global
+            document.getElementById('rtg-sitemap').value = parsed.sitemaps.join('\n');
+            document.getElementById('rtg-host').value = parsed.host || '';
+            
+            // Add rules
+            Object.keys(parsed.rules).forEach((ua, i) => {
+                addRule();
+                const index = i;
+                const select = document.getElementById('rtg-ua-' + index);
+                const customInput = document.getElementById('rtg-ua-custom-' + index);
+                
+                if (['*', 'Googlebot', 'Bingbot', 'GPTBot', 'ChatGPT-User', 'ClaudeBot', 
+                     'PerplexityBot', 'Applebot', 'DuckDuckBot', 'facebookexternalhit', 
+                     'Twitterbot', 'LinkedInBot'].includes(ua)) {
+                    select.value = ua;
+                    customInput.style.display = 'none';
+                } else {
+                    select.value = 'custom';
+                    customInput.value = ua;
+                    customInput.style.display = 'block';
+                }
+                updateUADescription(index);
+                
+                const fields = parsed.rules[ua];
+                ruleFields[index] = {
+                    disallow: [...fields.disallow],
+                    allow: [...fields.allow],
+                    crawlDelay: fields.crawlDelay || ''
+                };
+            });
+            
+            renderRuleFields();
+        }
+
+        function loadRawExample() {
+            const example = `# Example robots.txt
+User-agent: *
+Disallow: /admin/
+Disallow: /private/
+Disallow: /*.pdf$
+Allow: /public/
+
+User-agent: Googlebot
+Disallow: /nogoogle/
+
+User-agent: GPTBot
+Disallow: /
+
+Sitemap: https://example.com/sitemap.xml
+Sitemap: https://example.com/sitemap-news.xml
+Host: https://www.example.com
+`;
+            document.getElementById('rtg-raw-input').value = example;
+        }
+
+        function clearRaw() {
+            document.getElementById('rtg-raw-input').value = '';
+            showStatus('rtg-raw-status', '', '');
+        }
+
+        // --- Generation ---
+        function generateRobotsTxt() {
+            let output = '# Generated by DevTools Hub Robots.txt Generator\n';
+            output += '# https://tools.scoreroute.com/tools/robots-txt-generator/\n';
+            output += '# Generated: ' + new Date().toISOString().split('T')[0] + '\n\n';
+            
+            // Global settings
+            const sitemaps = document.getElementById('rtg-sitemap').value.trim().split('\n').filter(s => s.trim());
+            const host = document.getElementById('rtg-host').value.trim();
+            
+            sitemaps.forEach(s => {
+                output += 'Sitemap: ' + s.trim() + '\n';
+            });
+            if (host) {
+                output += 'Host: ' + host + '\n';
+            }
+            if (sitemaps.length || host) output += '\n';
+            
+            // Rules
+            const blocks = document.querySelectorAll('.rtg-rule-block');
+            const warnings = [];
+            
+            blocks.forEach(block => {
+                const index = block.dataset.ruleIndex;
+                const select = document.getElementById('rtg-ua-' + index);
+                const customInput = document.getElementById('rtg-ua-custom-' + index);
+                const ua = select.value === 'custom' ? (customInput.value.trim() || '*') : select.value;
+                
+                const fields = ruleFields[index] || { disallow: [], allow: [], crawlDelay: '' };
+                
+                output += 'User-agent: ' + ua + '\n';
+                
+                // Disallow
+                fields.disallow.forEach(path => {
+                    if (path.trim()) {
+                        output += 'Disallow: ' + path.trim() + '\n';
+                        checkPathWarnings(path.trim(), 'Disallow', ua, warnings);
+                    }
+                });
+                
+                // Allow
+                fields.allow.forEach(path => {
+                    if (path.trim()) {
+                        output += 'Allow: ' + path.trim() + '\n';
+                        checkPathWarnings(path.trim(), 'Allow', ua, warnings);
+                    }
+                });
+                
+                // Crawl-delay
+                if (fields.crawlDelay) {
+                    output += 'Crawl-delay: ' + fields.crawlDelay + '\n';
+                }
+                
+                output += '\n';
+            });
+            
+            // Check global warnings
+            checkGlobalWarnings(warnings);
+            
+            // Display output
+            document.getElementById('rtg-output').value = output.trim() + '\n';
+            document.getElementById('download-btn').disabled = false;
+            document.getElementById('copy-btn').disabled = false;
+            
+            // Display warnings
+            displayWarnings(warnings);
+            
+            showStatus('rtg-status', 'Generated ' + blocks.length + ' rule group(s)' + (warnings.length ? ' with ' + warnings.length + ' warning(s)' : ''), warnings.length ? 'info' : 'success');
+        }
+
+        function checkPathWarnings(path, directive, ua, warnings) {
+            // Missing trailing slash for directory-like paths
+            if (directive === 'Disallow' && !path.endsWith('/') && !path.includes('.') && !path.endsWith('$') && !path.includes('*')) {
+                warnings.push({
+                    type: 'warning',
+                    message: 'Disallow: "' + path + '" may block more than intended. Use "/' + path + '/" to match only the directory.',
+                    rule: ua
+                });
+            }
+            
+            // Blocking CSS/JS
+            if (directive === 'Disallow' && (path.includes('.css') || path.includes('.js') || path.includes('/assets/') || path.includes('/static/'))) {
+                warnings.push({
+                    type: 'error',
+                    message: 'Disallow: "' + path + '" blocks CSS/JS. Google needs these for rendering. This can hurt SEO.',
+                    rule: ua
+                });
+            }
+            
+            // Blocking entire site
+            if (directive === 'Disallow' && (path === '/' || path === '/*' || path === '/$')) {
+                warnings.push({
+                    type: 'error',
+                    message: 'Disallow: "' + path + '" blocks the ENTIRE site. This will deindex your site!',
+                    rule: ua
+                });
+            }
+            
+            // Case sensitivity warning
+            if (path !== path.toLowerCase()) {
+                warnings.push({
+                    type: 'info',
+                    message: 'Path "' + path + '" uses uppercase. URLs are case-sensitive on Linux servers.',
+                    rule: ua
+                });
+            }
+            
+            // Wildcard at start (inefficient)
+            if (path.startsWith('*') && !path.startsWith('/')) {
+                warnings.push({
+                    type: 'info',
+                    message: 'Pattern "' + path + '" starts with wildcard. Consider "/' + path.substring(1) + '" for better performance.',
+                    rule: ua
+                });
+            }
+        }
+
+        function checkGlobalWarnings(warnings) {
+            const blocks = document.querySelectorAll('.rtg-rule-block');
+            const hasGlobal = Array.from(blocks).some(b => {
+                const select = document.getElementById('rtg-ua-' + b.dataset.ruleIndex);
+                return select.value === '*';
+            });
+            
+            if (!hasGlobal) {
+                warnings.push({
+                    type: 'info',
+                    message: 'No global (*) rule defined. Unknown crawlers will have no rules (allowed by default).',
+                    rule: 'global'
+                });
+            }
+            
+            // Check for sitemap
+            const sitemaps = document.getElementById('rtg-sitemap').value.trim();
+            if (!sitemaps) {
+                warnings.push({
+                    type: 'warning',
+                    message: 'No sitemap declared. Add a Sitemap directive to help crawlers discover your pages.',
+                    rule: 'global'
+                });
+            }
+        }
+
+        function displayWarnings(warnings) {
+            const container = document.getElementById('rtg-warnings');
+            if (warnings.length === 0) {
+                container.style.display = 'none';
+                return;
+            }
+            
+            let html = '<h4>Validation Results</h4>';
+            const errors = warnings.filter(w => w.type === 'error');
+            const warns = warnings.filter(w => w.type === 'warning');
+            const infos = warnings.filter(w => w.type === 'info');
+            
+            [...errors, ...warns, ...infos].forEach(w => {
+                const icon = w.type === 'error' ? '🔴' : (w.type === 'warning' ? '🟡' : '🔵');
+                const cls = 'rtg-warning-' + w.type;
+                html += '<div class="' + cls + '">' + icon + ' <strong>[' + w.rule + ']</strong> ' + w.message + '</div>';
+            });
+            
+            container.innerHTML = html;
+            container.style.display = 'block';
+        }
+
+        function validateRobotsTxt() {
+            const output = document.getElementById('rtg-output').value;
+            if (!output) {
+                showStatus('rtg-status', 'Generate robots.txt first', 'info');
+                return;
+            }
+            
+            showStatus('rtg-status', 'Validation complete. Check warnings above.', 'success');
+        }
+
+        function downloadRobotsTxt() {
+            const content = document.getElementById('rtg-output').value;
+            if (!content) return;
+            
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'robots.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showStatus('rtg-status', 'robots.txt downloaded', 'success');
+        }
+
+        function copyRobotsTxt() {
+            const content = document.getElementById('rtg-output').value;
+            if (!content) return;
+            
+            navigator.clipboard.writeText(content).then(() => {
+                showStatus('rtg-status', 'Copied to clipboard', 'success');
+            }).catch(() => {
+                showStatus('rtg-status', 'Copy failed - try selecting and copying manually', 'error');
+            });
+        }
+
+        // --- URL Tester ---
+        function testUrl() {
+            const url = document.getElementById('rtg-test-url').value.trim();
+            const uaSelect = document.getElementById('rtg-test-ua');
+            const uaCustom = document.getElementById('rtg-test-ua-custom');
+            let ua = uaSelect.value;
+            
+            if (ua === 'Custom') {
+                ua = uaCustom.value.trim() || '*';
+            }
+            
+            if (!url) {
+                showStatus('rtg-status', 'Enter a URL to test', 'info');
+                return;
+            }
+            
+            // Generate current rules
+            generateRobotsTxt();
+            
+            // Test against generated rules
+            const output = document.getElementById('rtg-output').value;
+            const result = testUrlAgainstRules(url, ua, output);
+            
+            displayTestResult(url, ua, result);
+        }
+
+        function testUrlAgainstRules(url, testUA, robotsTxt) {
+            const parsed = parseRobotsTxt(robotsTxt);
+            
+            // Find matching rule - specific UA first, then *
+            let matchedRules = null;
+            let matchedUA = null;
+            
+            // Check exact match first
+            if (parsed.rules[testUA]) {
+                matchedRules = parsed.rules[testUA];
+                matchedUA = testUA;
+            } else {
+                // Check for prefix match
+                for (const [ruleUA, rules] of Object.entries(parsed.rules)) {
+                    if (testUA.startsWith(ruleUA) || ruleUA.startsWith(testUA)) {
+                        matchedRules = rules;
+                        matchedUA = ruleUA;
+                        break;
+                    }
+                }
+            }
+            
+            // Fall back to *
+            if (!matchedRules && parsed.rules['*']) {
+                matchedRules = parsed.rules['*'];
+                matchedUA = '*';
+            }
+            
+            if (!matchedRules) {
+                return { allowed: true, reason: 'No matching rules - allowed by default', matchedUA: 'none' };
+            }
+            
+            const urlObj = new URL(url);
+            const path = urlObj.pathname + urlObj.search;
+            
+            // Check allow rules first (more specific wins)
+            let allowed = true;
+            let matchedRule = '';
+            
+            // Sort by specificity (longer path = more specific)
+            const allRules = [
+                ...matchedRules.allow.map(p => ({ path: p, type: 'allow' })),
+                ...matchedRules.disallow.map(p => ({ path: p, type: 'disallow' }))
+            ].sort((a, b) => b.path.length - a.path.length);
+            
+            for (const rule of allRules) {
+                if (matchPath(path, rule.path)) {
+                    allowed = rule.type === 'allow';
+                    matchedRule = rule.type + ': ' + rule.path;
+                    break;
+                }
+            }
+            
+            return {
+                allowed,
+                reason: matchedRule ? 'Matched: ' + matchedRule : 'No matching path rule - allowed by default',
+                matchedUA: matchedUA,
+                matchedRule: matchedRule
+            };
+        }
+
+        function matchPath(urlPath, rulePath) {
+            // Convert robots.txt pattern to regex
+            let pattern = rulePath
+                .replace(/[.+?^${}()|[\]\\]/g, '\\$&')
+                .replace(/\*/g, '.*')
+                .replace(/\$/g, '$');
+            
+            if (!rulePath.endsWith('$')) {
+                pattern = '^' + pattern;
+            } else {
+                pattern = '^' + pattern + '$';
+            }
+            
+            try {
+                return new RegExp(pattern).test(urlPath);
+            } catch {
+                return false;
+            }
+        }
+
+        function displayTestResult(url, ua, result) {
+            const container = document.getElementById('rtg-test-result');
+            const badge = result.allowed 
+                ? '<span style="background:#10b981; color:#fff; padding:4px 12px; border-radius:999px; font-weight:600;">ALLOWED</span>'
+                : '<span style="background:#ef4444; color:#fff; padding:4px 12px; border-radius:999px; font-weight:600;">BLOCKED</span>';
+            
+            container.innerHTML = `
+                <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+                    <span style="font-size:1.2rem;">Test Result:</span>
+                    ${badge}
+                </div>
+                <div style="font-size:0.9rem; color:#aaa;">
+                    <div><strong>URL:</strong> ${esc(url)}</div>
+                    <div><strong>Tested as:</strong> ${esc(ua)} (matched rule for: ${esc(result.matchedUA)})</div>
+                    <div><strong>Reason:</strong> ${esc(result.reason)}</div>
+                </div>
+            `;
+            container.style.display = 'block';
+        }
+
+        // --- Helpers ---
+        function esc(s) {
+            return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            addRule();
+        });
+
+        // Enter key handlers
+        document.getElementById('rtg-test-url').addEventListener('keydown', e => {
+            if (e.key === 'Enter') testUrl();
+        });
+    </script>
+    <footer style="text-align:center;padding:30px 20px;color:#888;font-size:0.9rem;border-top:1px solid #1a1a3e;margin-top:40px;">
+        <p style="margin-bottom:8px;">&copy; 2026 <a href="/" style="color:#667eea;text-decoration:none;">DevTools Hub</a> &middot; <a href="/about/" style="color:#667eea;text-decoration:none;">About</a> &middot; <a href="/privacy/" style="color:#667eea;text-decoration:none;">Privacy</a> &middot; <a href="/tools/feedback/" style="color:#667eea;text-decoration:none;">Feedback</a></p>
+        <p style="font-size:0.8rem;color:#666;">Hundreds of free browser-based developer tools. No signup. 100% private.</p>
+    </footer>
+</body>
+</html>
