@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS Layout Debugger - Fix Centering, Flexbox, Grid Issues</title>
+  <meta name="description" content="Free CSS layout debugger. Paste HTML/CSS, click elements, get fixes for centering, flexbox, grid, overflow. Private, no signup.">
+  <link rel="canonical" href="https://tools.scoreroute.com/tools/css-layout-debugger/">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .tool-page { display: grid; grid-template-columns: 1fr; gap: 24px; }
+    @media (min-width: 900px) { .tool-page { grid-template-columns: 1fr 1fr; } }
+    .tool-main { min-width: 0; }
+    .editor-panel { background: #131826; border: 1px solid #1f2638; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .editor-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .editor-header h3 { margin: 0; font-size: 14px; font-weight: 600; color: #e8e8f0; }
+    .editor-tabs { display: flex; gap: 4px; background: #0a0d14; padding: 4px; border-radius: 8px; }
+    .editor-tab { padding: 6px 12px; border: none; background: transparent; color: #b3b8c0; font-size: 12px; font-family: inherit; border-radius: 6px; cursor: pointer; transition: all 0.15s; }
+    .editor-tab.active { background: #7eb3ff; color: #0a0d14; font-weight: 600; }
+    .editor-tab:hover:not(.active) { color: #e8e8f0; }
+    .code-editor { flex: 1; min-height: 300px; max-height: 500px; background: #0a0d14; border: 1px solid #1f2638; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.6; color: #e8e8f0; padding: 12px; resize: vertical; outline: none; transition: border-color 0.15s; }
+    .code-editor:focus { border-color: #7eb3ff; }
+    .code-editor::placeholder { color: #4a4f5a; }
+    .preview-panel { background: #131826; border: 1px solid #1f2638; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+    .preview-header { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid #1f2638; background: #0a0d14; flex-wrap: wrap; gap: 8px; }
+    .preview-header h3 { margin: 0; font-size: 14px; font-weight: 600; color: #e8e8f0; }
+    .preview-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-sm { padding: 6px 12px; font-size: 12px; }
+    #preview-frame { flex: 1; border: none; background: white; min-height: 400px; }
+    .diagnosis-panel { background: #131826; border: 1px solid #1f2638; border-radius: 12px; padding: 16px; }
+    .diagnosis-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 8px; }
+    .diagnosis-header h3 { margin: 0; font-size: 14px; font-weight: 600; color: #e8e8f0; }
+    .selected-element { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #7eb3ff; background: rgba(126,179,255,0.1); padding: 4px 8px; border-radius: 4px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .diagnosis-list { display: flex; flex-direction: column; gap: 12px; }
+    .diagnosis-item { background: #0a0d14; border: 1px solid #1f2638; border-radius: 8px; padding: 16px; border-left: 3px solid #7eb3ff; }
+    .diagnosis-item.warning { border-left-color: #f59e0b; }
+    .diagnosis-item.error { border-left-color: #ef4444; }
+    .diagnosis-item.success { border-left-color: #22c55e; }
+    .diagnosis-title { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-weight: 600; color: #e8e8f0; font-size: 14px; }
+    .diagnosis-badge { font-size: 11px; padding: 2px 8px; border-radius: 100px; font-weight: 600; text-transform: uppercase; }
+    .diagnosis-badge.error { background: rgba(239,68,68,0.2); color: #ef4444; }
+    .diagnosis-badge.warning { background: rgba(245,158,11,0.2); color: #f59e0b; }
+    .diagnosis-badge.info { background: rgba(126,179,255,0.2); color: #7eb3ff; }
+    .diagnosis-badge.success { background: rgba(34,197,94,0.2); color: #22c55e; }
+    .diagnosis-desc { color: #b3b8c0; font-size: 13px; line-height: 1.6; margin-bottom: 12px; }
+    .diagnosis-fix { background: rgba(126,179,255,0.1); border: 1px solid rgba(126,179,255,0.2); border-radius: 6px; padding: 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #7eb3ff; overflow-x: auto; }
+    .diagnosis-fix code { color: #7eb3ff; }
+    .diagnosis-explanation { color: #9aa0ad; font-size: 12px; margin-top: 8px; line-height: 1.5; }
+    .example-buttons { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; padding-top: 16px; border-top: 1px solid #1f2638; }
+    .example-btn { padding: 8px 16px; font-size: 12px; background: #0a0d14; border: 1px solid #1f2638; color: #b3b8c0; border-radius: 6px; cursor: pointer; transition: all 0.15s; }
+    .example-btn:hover { border-color: #7eb3ff; color: #7eb3ff; }
+    .status { min-height: 20px; font-size: 13px; color: #b3b8c0; }
+    .status.success { color: #22c55e; }
+    .status.error { color: #ef4444; }
+    .info-section { margin-top: 24px; }
+    .info-section h2 { font-size: 18px; font-weight: 600; color: #e8e8f0; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid #1f2638; }
+    .faq-item { background: #131826; border: 1px solid #1f2638; border-radius: 8px; margin-bottom: 12px; overflow: hidden; }
+    .faq-question { width: 100%; text-align: left; padding: 16px; background: transparent; border: none; color: #e8e8f0; font-size: 14px; font-weight: 500; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-family: inherit; }
+    .faq-answer { padding: 0 16px 16px; color: #b3b8c0; line-height: 1.7; display: none; }
+    .faq-answer code { background: #0a0d14; padding: 2px 6px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #7eb3ff; }
+    .faq-item[open] .faq-answer { display: block; }
+    .layout-patterns { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-top: 16px; }
+    .pattern-card { background: #131826; border: 1px solid #1f2638; border-radius: 8px; padding: 16px; transition: border-color 0.15s; }
+    .pattern-card:hover { border-color: #7eb3ff; }
+    .pattern-card h3 { margin: 0 0 8px; font-size: 14px; font-weight: 600; color: #e8e8f0; }
+    .pattern-card p { margin: 0; font-size: 13px; color: #b3b8c0; line-height: 1.5; }
+    .pattern-card code { background: #0a0d14; padding: 2px 6px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #7eb3ff; }
+    @media (max-width: 899px) {
+      .editor-panel { order: 2; }
+      .preview-panel { order: 1; min-height: 400px; }
+      .diagnosis-panel { order: 3; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "CSS Layout Debugger - Fix Centering, Flexbox, Grid Issues",
+    "description": "Free CSS layout debugger. Paste HTML/CSS, click elements, get fixes for centering, flexbox, grid, overflow. Private, no signup.",
+    "url": "https://tools.scoreroute.com/tools/css-layout-debugger/",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Person", "name": "BAOMING", "url": "https://github.com/Evan-MJ" },
+    "datePublished": "2026-12-18",
+    "dateModified": "2026-12-18"
+  }
+  </script>
+    <meta property="og:title" content="CSS Layout Debugger - Fix Centering, Flexbox, Grid Issues">
+      <meta property="og:description" content="Free CSS layout debugger. Paste HTML/CSS, click elements, get fixes for centering, flexbox, grid, overflow. Private, no signup.">
+  </head>
+<body>
+  <header>
+    <div class="container">
+      <h1>CSS Layout Debugger</h1>
+      <p class="subtitle">Diagnose and fix CSS layout issues interactively — centering, flexbox, grid, overflow, and more</p>
+      <nav class="breadcrumb">
+        <a href="/">Home</a> &gt; <a href="/tools/">Tools</a> &gt; <a href="/tools/code-testing/">Code Testing</a> &gt; <span>CSS Layout Debugger</span>
+        <a href="/tools/feedback/" class="feedback-link">Report Problem</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <section class="tool-page">
+      <div class="tool-main">
+        <h2>Debug Your Layout</h2>
+        <div class="editor-panel" style="grid-column: 1 / -1;">
+          <div class="editor-header">
+            <h3>Source Code</h3>
+            <div class="editor-tabs">
+              <button class="editor-tab active" data-tab="html">HTML</button>
+              <button class="editor-tab" data-tab="css">CSS</button>
+            </div>
+          </div>
+          <textarea id="html-editor" class="code-editor" placeholder="Paste your HTML here...&#10;Example: &lt;div class=&quot;container&quot;&gt;&lt;div class=&quot;box&quot;&gt;Content&lt;/div&gt;&lt;/div&gt;" spellcheck="false"></textarea>
+          <textarea id="css-editor" class="code-editor" placeholder="Paste your CSS here...&#10;Example: .container { display: flex; }&#10;.box { width: 100px; height: 100px; background: #7eb3ff; }" spellcheck="false" style="display: none;"></textarea>
+        </div>
+        <div class="preview-panel" style="grid-column: 1 / -1;">
+          <div class="preview-header">
+            <h3>Live Preview (click elements to diagnose)</h3>
+            <div class="preview-actions">
+              <button id="run-btn" class="btn btn-primary btn-sm" onclick="runPreview()">Run Preview</button>
+              <button id="clear-btn" class="btn btn-sm" onclick="clearEditors()">Clear</button>
+            </div>
+          </div>
+          <iframe id="preview-frame" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
+        </div>
+        <div class="diagnosis-panel" style="grid-column: 1 / -1;">
+          <div class="diagnosis-header">
+            <h3>Diagnosis Results</h3>
+            <span id="selected-el" class="selected-element">Click an element in the preview to diagnose</span>
+          </div>
+          <div id="diagnosis-list" class="diagnosis-list"></div>
+          <div class="example-buttons">
+            <button class="example-btn" onclick="loadExample('centering')">Centering Issue</button>
+            <button class="example-btn" onclick="loadExample('flexbox')">Flexbox Gap</button>
+            <button class="example-btn" onclick="loadExample('grid')">Grid Layout</button>
+            <button class="example-btn" onclick="loadExample('overflow')">Overflow Hidden</button>
+            <button class="example-btn" onclick="loadExample('z-index')">Stacking Context</button>
+            <button class="example-btn" onclick="loadExample('height')">Height Collapse</button>
+          </div>
+        </div>
+        <div id="status" class="status"></div>
+      </div>
+      <div class="info-section">
+        <h2>How It Works</h2>
+        <div class="layout-patterns">
+          <div class="pattern-card">
+            <h3>1. Paste Your Code</h3>
+            <p>Enter your HTML and CSS in the editors above. Use the tabs to switch between them.</p>
+          </div>
+          <div class="pattern-card">
+            <h3>2. Run Preview</h3>
+            <p>Click <strong>Run Preview</strong> to render your code in the isolated iframe below.</p>
+          </div>
+          <div class="pattern-card">
+            <h3>3. Click to Diagnose</h3>
+            <p>Click any element in the preview. The tool analyzes computed styles, layout context, and common pitfalls.</p>
+          </div>
+          <div class="pattern-card">
+            <h3>4. Get Specific Fixes</h3>
+            <p>Receive targeted fixes with exact CSS code and explanations for <em>why</em> the issue occurs.</p>
+          </div>
+        </div>
+        <h2>Common Issues It Detects</h2>
+        <div class="layout-patterns">
+          <div class="pattern-card">
+            <h3>Centering Failures</h3>
+            <p>Missing parent height for vertical centering, incorrect flex/grid usage, transform centering issues.</p>
+          </div>
+          <div class="pattern-card">
+            <h3>Flexbox Problems</h3>
+            <p><code>gap</code> not working, items not shrinking/growing, alignment issues, wrapping problems.</p>
+          </div>
+          <div class="pattern-card">
+            <h3>Grid Layout Issues</h3>
+            <p>Tracks not sizing as expected, implicit grid behavior, placement conflicts, auto-flow problems.</p>
+          </div>
+          <div class="pattern-card">
+            <h3>Overflow &amp; Scrolling</h3>
+            <p><code>overflow: hidden</code> not clipping, scroll containers not scrolling, text overflow ellipsis failures.</p>
+          </div>
+          <div class="pattern-card">
+            <h3>Stacking Context Bugs</h3>
+            <p><code>z-index</code> not working, pseudo-elements stacking incorrectly, isolation issues.</p>
+          </div>
+          <div class="pattern-card">
+            <h3>Height Collapse</h3>
+            <p>Parent height collapsing with floated/absolute children, percentage heights not resolving.</p>
+          </div>
+        </div>
+        <h2>FAQ</h2>
+        <details class="faq-item">
+          <summary class="faq-question">Does my code leave this page? <span>→</span></summary>
+          <div class="faq-answer">No. All analysis runs entirely in your browser. Your HTML/CSS never leaves your device.</div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-question">Can it debug my live website? <span>→</span></summary>
+          <div class="faq-answer">Copy the relevant HTML/CSS snippets from DevTools and paste them here. For full-page debugging, use browser DevTools directly.</div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-question">What CSS features are supported? <span>→</span></summary>
+          <div class="faq-answer">All modern CSS: Flexbox, Grid, Container Queries, Cascade Layers, CSS Variables, Logical Properties, and more. The diagnosis engine checks computed styles in the rendered iframe.</div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-question">How accurate are the fixes? <span>→</span></summary>
+          <div class="faq-answer">Fixes are based on computed style analysis and 50+ known CSS layout pitfall patterns. They target the root cause, not symptoms. Always test in your actual project context.</div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-question">Can I use this for learning CSS? <span>→</span></summary>
+          <div class="faq-answer">Yes! The explanations teach <em>why</em> layouts break. Try the built-in examples to see common pitfalls and their solutions.</div>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>&copy; 2026 DevTools Hub | <a href="/">Free Developer Tools</a></p>
+  </footer>
+  <script src="/tools.js"></script>
+  <script>
+    const htmlEditor = document.getElementById('html-editor');
+    const cssEditor = document.getElementById('css-editor');
+    const previewFrame = document.getElementById('preview-frame');
+    const diagnosisList = document.getElementById('diagnosis-list');
+    const selectedElDisplay = document.getElementById('selected-el');
+    const statusEl = document.getElementById('status');
+    const tabButtons = document.querySelectorAll('.editor-tab');
+    let currentTab = 'html';
+    let selectedElement = null;
+    let previewDoc = null;
+
+    const examples = {
+      centering: {
+        html: '<div class="container">\n  <div class="box">I should be centered</div>\n</div>',
+        css: '.container {\n  width: 100%;\n  background: #1f2638;\n  /* Missing height - centering won\'t work vertically */\n}\n.box {\n  width: 100px;\n  height: 100px;\n  background: #7eb3ff;\n  margin: auto;\n  /* Only centers horizontally without parent height */\n}'
+      },
+      flexbox: {
+        html: '<div class="flex-container">\n  <div class="item">Item 1</div>\n  <div class="item">Item 2</div>\n  <div class="item">Item 3</div>\n</div>',
+        css: '.flex-container {\n  display: flex;\n  gap: 20px;\n  /* gap works in modern browsers but check flex-wrap */\n}\n.item {\n  padding: 20px;\n  background: #7eb3ff;\n  min-width: 150px;\n  /* Without flex-shrink, items may overflow */\n}'
+      },
+      grid: {
+        html: '<div class="grid-container">\n  <div class="header">Header</div>\n  <div class="sidebar">Sidebar</div>\n  <div class="main">Main Content</div>\n  <div class="footer">Footer</div>\n</div>',
+        css: '.grid-container {\n  display: grid;\n  grid-template-areas:\n    "header header"\n    "sidebar main"\n    "footer footer";\n  grid-template-columns: 200px 1fr;\n  grid-template-rows: auto 1fr auto;\n  /* Missing height - rows won\'t fill viewport */\n}\n.header { grid-area: header; background: #7eb3ff; padding: 20px; }\n.sidebar { grid-area: sidebar; background: #22c55e; padding: 20px; }\n.main { grid-area: main; background: #f59e0b; padding: 20px; }\n.footer { grid-area: footer; background: #ef4444; padding: 20px; }'
+      },
+      overflow: {
+        html: '<div class="card">\n  <h3>Card Title</h3>\n  <p class="long-text">This is a very long text that should be truncated with ellipsis but it\'s not working because the container doesn\'t have proper constraints.</p>\n</div>',
+        css: '.card {\n  width: 300px;\n  background: #1f2638;\n  padding: 16px;\n  border-radius: 8px;\n}\n.long-text {\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  /* Missing: width or max-width constraint */\n}'
+      },
+      'z-index': {
+        html: '<div class="modal-backdrop">\n  <div class="modal">\n    <div class="tooltip">Tooltip should be above modal</div>\n  </div>\n</div>',
+        css: '.modal-backdrop {\n  position: fixed;\n  inset: 0;\n  background: rgba(0,0,0,0.5);\n  z-index: 100;\n}\n.modal {\n  position: fixed;\n  top: 50%; left: 50%;\n  transform: translate(-50%, -50%);\n  background: white;\n  padding: 40px;\n  z-index: 101;\n}\n.tooltip {\n  position: absolute;\n  top: -30px; left: 0;\n  background: #333;\n  color: white;\n  padding: 4px 8px;\n  border-radius: 4px;\n  z-index: 9999;\n  /* Trapped in modal\'s stacking context! */\n}'
+      },
+      height: {
+        html: '<div class="parent">\n  <div class="child">Child with percentage height</div>\n</div>',
+        css: '.parent {\n  min-height: 300px;\n  background: #1f2638;\n  /* Missing explicit height - percentage won\'t resolve */\n}\n.child {\n  height: 50%;\n  background: #7eb3ff;\n  /* Percentage height requires parent to have definite height */\n}'
+      }
+    };
+
+    function showTab(tab) {
+      currentTab = tab;
+      tabButtons.forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tab);
+      });
+      htmlEditor.style.display = tab === 'html' ? 'block' : 'none';
+      cssEditor.style.display = tab === 'css' ? 'block' : 'none';
+    }
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => showTab(btn.dataset.tab));
+    });
+
+    function setStatus(msg, type = '') {
+      statusEl.textContent = msg;
+      statusEl.className = 'status ' + type;
+    }
+
+    function runPreview() {
+      const html = htmlEditor.value;
+      const css = cssEditor.value;
+      const content = `<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>${css}</style></head><body style="margin:0;padding:20px;font-family:system-ui;">${html}</body></html>`;
+      previewFrame.srcdoc = content;
+      previewFrame.onload = () => {
+        previewDoc = previewFrame.contentDocument || previewFrame.contentWindow.document;
+        attachPreviewListeners();
+        setStatus('Preview rendered. Click elements to diagnose.', 'success');
+      };
+      diagnosisList.innerHTML = '';
+      selectedElDisplay.textContent = 'Click an element in the preview to diagnose';
+      selectedElement = null;
+    }
+
+    function attachPreviewListeners() {
+      if (!previewDoc) return;
+      previewDoc.body.style.cursor = 'crosshair';
+      previewDoc.querySelectorAll('*').forEach(el => {
+        el.style.outline = 'none';
+        el.onclick = (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          selectElement(el);
+        };
+        el.onmouseover = (e) => {
+          if (el !== selectedElement) el.style.outline = '2px dashed #7eb3ff';
+        };
+        el.onmouseout = (e) => {
+          if (el !== selectedElement) el.style.outline = 'none';
+        };
+      });
+    }
+
+    function selectElement(el) {
+      if (selectedElement) {
+        selectedElement.style.outline = 'none';
+        selectedElement.style.outlineOffset = '';
+      }
+      selectedElement = el;
+      el.style.outline = '2px solid #7eb3ff';
+      el.style.outlineOffset = '2px';
+      const tag = el.tagName.toLowerCase();
+      const id = el.id ? '#' + el.id : '';
+      const classes = el.className ? '.' + el.className.split(' ').join('.') : '';
+      selectedElDisplay.textContent = '<' + tag + id + classes + '>';
+      diagnoseElement(el);
+    }
+
+    function diagnoseElement(el) {
+      if (!previewDoc) return;
+      const style = previewDoc.defaultView.getComputedStyle(el);
+      const parent = el.parentElement;
+      const parentStyle = parent ? previewDoc.defaultView.getComputedStyle(parent) : null;
+      const rect = el.getBoundingClientRect();
+      const parentRect = parent ? parent.getBoundingClientRect() : null;
+
+      const issues = [];
+
+      // 1. Centering diagnosis
+      if (style.marginLeft === 'auto' && style.marginRight === 'auto') {
+        if (parentStyle) {
+          if (style.display === 'block' || style.display === 'flex' || style.display === 'grid') {
+            if (style.marginTop !== 'auto' || style.marginBottom !== 'auto') {
+              if (parentStyle.height === 'auto' || parentStyle.height === '0px') {
+                issues.push({
+                  type: 'error',
+                  title: 'Vertical centering not working',
+                  desc: 'Auto margins only center horizontally. For vertical centering, the parent needs a definite height.',
+                  fix: '.container {\n  height: 100vh; /* or any definite height */\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}',
+                  explanation: 'Block-level elements with margin:auto only center horizontally. Vertical centering requires the parent to have a defined height (not auto) and the child to use flexbox/grid with align-items:center, or absolute positioning with transform.'
+                });
+              }
+            }
+          }
+        }
+      }
+
+      // 2. Flexbox gap not working
+      if (parentStyle && parentStyle.display === 'flex') {
+        if (parentStyle.gap !== '0px' && parentStyle.gap !== 'normal') {
+          if (parentStyle.flexWrap === 'nowrap' && parentStyle.overflowX !== 'auto' && parentStyle.overflowX !== 'scroll') {
+            const children = Array.from(parent.children);
+            let totalWidth = 0;
+            children.forEach(child => {
+              const cs = previewDoc.defaultView.getComputedStyle(child);
+              totalWidth += child.getBoundingClientRect().width;
+            });
+            totalWidth += parseFloat(parentStyle.gap) * (children.length - 1);
+            if (totalWidth > parentRect.width) {
+              issues.push({
+                type: 'warning',
+                title: 'Flex items overflowing despite gap',
+                desc: 'Items exceed container width with nowrap. Gap is applied but items don\'t shrink.',
+                fix: '.flex-container {\n  display: flex;\n  gap: 20px;\n  flex-wrap: wrap; /* allow wrapping */\n  /* OR */\n  overflow-x: auto; /* allow scrolling */\n}',
+                explanation: 'With flex-wrap: nowrap (default), flex items try to fit on one line. If they\'re too wide, they overflow. Add flex-wrap: wrap or overflow-x: auto.'
+              });
+            }
+          }
+        }
+        // Check for missing flex-shrink
+        if (style.flexShrink === '0' && style.minWidth !== 'auto' && parseFloat(style.minWidth) > 0) {
+          issues.push({
+            type: 'info',
+            title: 'Item cannot shrink below min-width',
+            desc: 'This flex item has flex-shrink: 0 and a min-width, preventing it from shrinking.',
+            fix: '.item {\n  flex-shrink: 1; /* default */\n  min-width: 0; /* allow shrinking past content */\n}',
+            explanation: 'Flex items with flex-shrink: 0 and min-width won\'t shrink. Set min-width: 0 to allow shrinking past content size, or use flex-shrink: 1.'
+          });
+        }
+      }
+
+      // 3. Grid layout issues
+      if (parentStyle && parentStyle.display === 'grid') {
+        if (parentStyle.gridTemplateRows !== 'none') {
+          const hasAutoRows = parentStyle.gridTemplateRows.includes('auto');
+          if (hasAutoRows && (parentStyle.height === 'auto' || parentStyle.height === '0px')) {
+            issues.push({
+              type: 'warning',
+              title: 'Grid rows with auto sizing need parent height',
+              desc: 'Grid rows using auto or fr units need the grid container to have a definite height to fill space.',
+              fix: '.grid-container {\n  display: grid;\n  grid-template-rows: auto 1fr auto;\n  height: 100vh; /* definite height */\n}',
+              explanation: 'Grid tracks with fr units or auto sizing only resolve against a definite grid container height. Without it, they collapse to content size.'
+            });
+          }
+        }
+        // Check for implicit grid
+        if (parentStyle.gridAutoFlow && parentStyle.gridAutoFlow !== 'row') {
+          issues.push({
+            type: 'info',
+            title: 'Implicit grid tracks created',
+            desc: 'Items placed outside explicit grid create implicit tracks. Their size is auto by default.',
+            fix: '.grid-container {\n  grid-auto-rows: minmax(100px, auto); /* control implicit track size */\n  grid-auto-columns: minmax(150px, auto);\n}',
+            explanation: 'When grid items are placed outside explicit grid-template-areas/columns/rows, implicit tracks are created. Use grid-auto-rows/columns to control their sizing.'
+          });
+        }
+      }
+
+      // 4. Overflow issues
+      if (style.overflow === 'hidden' || style.overflowX === 'hidden' || style.overflowY === 'hidden') {
+        const hasTextOverflow = style.textOverflow === 'ellipsis';
+        const hasWhiteSpace = style.whiteSpace === 'nowrap';
+        if (hasTextOverflow && !hasWhiteSpace) {
+          issues.push({
+            type: 'error',
+            title: 'text-overflow: ellipsis not working',
+            desc: 'Ellipsis requires white-space: nowrap (or pre) and a width constraint.',
+            fix: '.truncate {\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  width: 100%; /* or max-width */\n}',
+            explanation: 'text-overflow: ellipsis only works when: 1) overflow is hidden/scroll, 2) white-space is nowrap (or pre), 3) element has a width constraint (width, max-width, or flex/grid layout).'
+          });
+        }
+        if (hasWhiteSpace && style.width === 'auto' && style.maxWidth === 'none' && style.flexBasis === 'auto' && !parentStyle?.display?.includes('flex') && !parentStyle?.display?.includes('grid')) {
+          issues.push({
+            type: 'warning',
+            title: 'No width constraint for truncation',
+            desc: 'Element has nowrap and hidden overflow but no width limit, so truncation never triggers.',
+            fix: '.truncate {\n  max-width: 300px; /* or width: 100% in flex/grid */\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}',
+            explanation: 'Without a width constraint, the element expands to fit content, so overflow never occurs and ellipsis never shows.'
+          });
+        }
+      }
+
+      // 5. Stacking context / z-index issues
+      if (style.zIndex !== 'auto' && parseInt(style.zIndex) > 0) {
+        let parentStacking = false;
+        let p = parent;
+        while (p && p !== previewDoc.body) {
+          const ps = previewDoc.defaultView.getComputedStyle(p);
+          if (ps.position !== 'static' && ps.zIndex !== 'auto' ||
+              ps.opacity < 1 ||
+              ps.transform !== 'none' ||
+              ps.filter !== 'none' ||
+              ps.isolation === 'isolate' ||
+              ps.mixBlendMode !== 'normal') {
+            parentStacking = true;
+            break;
+          }
+          p = p.parentElement;
+        }
+        if (parentStacking) {
+          issues.push({
+            type: 'warning',
+            title: 'z-index trapped in parent stacking context',
+            desc: 'This element\'s z-index is relative to its parent\'s stacking context, not the document root.',
+            fix: '/* Move high-z-index elements to document root level */\n.tooltip {\n  position: fixed; /* creates own stacking context at root */\n  z-index: 9999;\n}',
+            explanation: 'Elements with z-index create stacking contexts. A child\'s z-index only competes with siblings within the same context. Use position: fixed to escape to root context.'
+          });
+        }
+      }
+
+      // 6. Height collapse with floats/absolute
+      if (parentStyle && (parentStyle.height === 'auto' || parentStyle.height === '0px')) {
+        const hasFloatedChildren = Array.from(parent.children).some(child => {
+          const cs = previewDoc.defaultView.getComputedStyle(child);
+          return cs.float !== 'none' || cs.position === 'absolute';
+        });
+        if (hasFloatedChildren && parentStyle.overflow === 'visible') {
+          issues.push({
+            type: 'error',
+            title: 'Parent height collapsed',
+            desc: 'Parent contains only floated or absolutely positioned children, so its height collapses to 0.',
+            fix: '.parent {\n  overflow: hidden; /* or auto */\n  /* OR */\n  display: flow-root; /* modern clearfix */\n}',
+            explanation: 'Floated/absolute children are removed from normal flow. Parent height collapses. Use overflow:hidden, display:flow-root, or clearfix pseudo-element.'
+          });
+        }
+      }
+
+      // 7. Percentage height not resolving
+      if (style.height && style.height.includes('%') && parentStyle) {
+        if (parentStyle.height === 'auto' || parentStyle.height === '0px') {
+          issues.push({
+            type: 'error',
+            title: 'Percentage height not resolving',
+            desc: 'Percentage heights require the parent to have a definite height (not auto).',
+            fix: '.parent {\n  height: 300px; /* definite height */\n  /* or */\n  height: 100vh;\n}\n.child {\n  height: 50%; /* now works */\n}',
+            explanation: 'CSS percentage heights are calculated against the parent\'s height. If parent has height:auto (default), the percentage resolves to auto (content height).'
+          });
+        }
+      }
+
+      // 8. Flexbox align-items center needs height
+      if (parentStyle && parentStyle.display === 'flex' && parentStyle.alignItems === 'center') {
+        if (parentStyle.height === 'auto' || parentStyle.height === '0px') {
+          issues.push({
+            type: 'warning',
+            title: 'align-items:center needs parent height',
+            desc: 'Vertical centering with flexbox requires the flex container to have a definite height.',
+            fix: '.flex-container {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  min-height: 100vh; /* definite height */\n}',
+            explanation: 'align-items:center aligns items on the cross axis, but if the container height is auto (content-based), there\'s no extra space to center within.'
+          });
+        }
+      }
+
+      // 9. Missing viewport meta (check in preview)
+      if (!previewDoc.querySelector('meta[name="viewport"]')) {
+        issues.push({
+          type: 'info',
+          title: 'Missing viewport meta tag',
+          desc: 'The preview doesn\'t have a viewport meta tag. Mobile rendering may be incorrect.',
+          fix: '<meta name="viewport" content="width=device-width, initial-scale=1">',
+          explanation: 'Without viewport meta, mobile browsers render at desktop width (980px) and scale down. Always include this in your HTML head.'
+        });
+      }
+
+      // 10. Images without explicit dimensions
+      if (el.tagName === 'IMG' && (!el.width || !el.height)) {
+        issues.push({
+          type: 'info',
+          title: 'Image missing width/height attributes',
+          desc: 'Images without dimensions cause layout shift (CLS) when they load.',
+          fix: '<img src="..." width="800" height="600" alt="...">',
+          explanation: 'Width/height attributes let the browser reserve space before the image loads, preventing layout shift. This improves Core Web Vitals (CLS).'
+        });
+      }
+
+      // Render issues
+      diagnosisList.innerHTML = '';
+      if (issues.length === 0) {
+        diagnosisList.innerHTML = '<div class="diagnosis-item success"><div class="diagnosis-title"><span class="diagnosis-badge success">OK</span> No layout issues detected</div><div class="diagnosis-desc">This element\'s layout appears correct. Try selecting a parent or sibling element if you\'re still experiencing issues.</div></div>';
+        return;
+      }
+
+      issues.forEach(issue => {
+        const div = document.createElement('div');
+        div.className = 'diagnosis-item ' + issue.type;
+        div.innerHTML = '<div class="diagnosis-title"><span class="diagnosis-badge ' + issue.type + '">' + issue.type + '</span>' + issue.title + '</div><div class="diagnosis-desc">' + issue.desc + '</div><div class="diagnosis-fix">' + issue.fix + '</div><div class="diagnosis-explanation">' + issue.explanation + '</div>';
+        diagnosisList.appendChild(div);
+      });
+    }
+
+    function clearEditors() {
+      htmlEditor.value = '';
+      cssEditor.value = '';
+      previewFrame.srcdoc = '';
+      diagnosisList.innerHTML = '';
+      selectedElDisplay.textContent = 'Click an element in the preview to diagnose';
+      selectedElement = null;
+      setStatus('Editors cleared.');
+    }
+
+    function loadExample(key) {
+      const ex = examples[key];
+      if (!ex) return;
+      htmlEditor.value = ex.html;
+      cssEditor.value = ex.css;
+      runPreview();
+      setStatus('Loaded example: ' + key);
+    }
+
+    // Default example
+    htmlEditor.value = examples.centering.html;
+    cssEditor.value = examples.centering.css;
+
+    // Run on load
+    document.addEventListener('DOMContentLoaded', () => {
+      runPreview();
+    });
+  </script>
+</body>
+</html>

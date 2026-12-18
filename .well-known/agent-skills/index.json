@@ -3,7 +3,7 @@
   "description": "Free collection of browser-based developer tools. No signup, no tracking, all client-side.",
   "version": "1.0.0",
   "homepage": "https://tools.scoreroute.com/",
-  "tool_count": 430,
+  "tool_count": 431,
   "categories": [
     "ai-language",
     "calculators",
@@ -3030,6 +3030,13 @@
       "category": "generators",
       "markdown_url": "https://tools.scoreroute.com/tools/og-meta-generator/.md",
       "description": "Generate Open Graph and Twitter meta tags for social sharing and AI citability. Validate character budgets (120-155 c..."
+    },
+    {
+      "name": "CSS Layout Debugger - Fix Centering, Flexbox, Grid Issues",
+      "url": "https://tools.scoreroute.com/tools/css-layout-debugger/",
+      "category": "code-testing",
+      "markdown_url": "https://tools.scoreroute.com/tools/css-layout-debugger/.md",
+      "description": "Free CSS layout debugger. Paste HTML/CSS, click elements, get fixes for centering, flexbox, grid, overflow. Private, ..."
     }
   ],
   "skills": [
@@ -6042,6 +6049,13 @@
       "category": "generators",
       "markdown_url": "https://tools.scoreroute.com/tools/og-meta-generator/.md",
       "description": "Generate Open Graph and Twitter meta tags for social sharing and AI citability. Validate character budgets (120-155 c..."
+    },
+    {
+      "name": "CSS Layout Debugger - Fix Centering, Flexbox, Grid Issues",
+      "url": "https://tools.scoreroute.com/tools/css-layout-debugger/",
+      "category": "code-testing",
+      "markdown_url": "https://tools.scoreroute.com/tools/css-layout-debugger/.md",
+      "description": "Free CSS layout debugger. Paste HTML/CSS, click elements, get fixes for centering, flexbox, grid, overflow. Private, ..."
     }
   ]
 }

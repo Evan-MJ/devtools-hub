@@ -1,6 +1,6 @@
 # DevTools Hub - Full Catalog
 
-> Complete catalog of 430 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
+> Complete catalog of 431 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
 
 ## Site Information
 
@@ -8,9 +8,9 @@
 - URL: https://tools.scoreroute.com/
 - Owner: BAOMING
 - Host: Cloudflare Pages
-- Total tools: 430
+- Total tools: 431
 - Categories: 11
-- Last updated: 2026-12-17
+- Last updated: 2026-12-18
 - License: Free to use, no signup, no tracking, 100% client-side
 
 ## Code Formatters (14 tools)
@@ -2539,7 +2539,7 @@ Free WebSocket tester. Connect to ws:// or wss:// servers, send messages, inspec
 
 Free security headers scanner. Check CSP, HSTS, X-Frame-Options, Referrer-Policy. Get grade with fix tips. No signup, private.
 
-## Code Testing (24 tools)
+## Code Testing (25 tools)
 
 Browse all: [Code Testing](https://tools.scoreroute.com/tools/code-testing/.md)
 
@@ -2758,6 +2758,15 @@ Free online GraphQL Playground. Test queries against any API with schema introsp
 - Tags: system, design, interview, simulator, practice, preparation, faang, architecture, scalability
 
 Free system design interview simulator with AI feedback, scoring rubric, and progress tracking. Practice real FAANG questions.
+
+### CSS Layout Debugger - Fix Centering, Flexbox, Grid Issues
+
+- URL: https://tools.scoreroute.com/tools/css-layout-debugger/
+- Markdown: https://tools.scoreroute.com/tools/css-layout-debugger/.md
+- Category: Code Testing
+- Tags: css, layout, debugger, fix, centering, flexbox, grid, overflow, z-index, debug
+
+Free CSS layout debugger. Paste HTML/CSS, click elements, get fixes for centering, flexbox, grid, overflow. Private, no signup.
 
 ## PDF Tools (27 tools)
 
@@ -3929,7 +3938,7 @@ Free AI PDF summarizer. Upload a PDF and get an instant AI-powered summary with 
 
 ## Pages
 
-- [Homepage](https://tools.scoreroute.com/): Browse all 430 tools
+- [Homepage](https://tools.scoreroute.com/): Browse all 431 tools
 - [About](https://tools.scoreroute.com/about/): Mission, technology stack, contact
 - [Privacy Policy](https://tools.scoreroute.com/privacy/): No tracking, no personal data collection
 - [Contact](https://tools.scoreroute.com/contact/): Report a bug, request a tool, or send feedback
