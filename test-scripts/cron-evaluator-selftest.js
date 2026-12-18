@@ -233,8 +233,6 @@ t('platforms() never throws, with or without a seconds field', () => {
   });
 });
 
-Date.now = REAL_NOW;
-
 // --- anti-vacuity tier ----------------------------------------------------
 // A gate that has never been seen red measures nothing. Each mutation below is a
 // real bug this tool could ship; the named assertion must go red when it is present.
@@ -286,6 +284,8 @@ probe(h => h.replace("if (base === '*') { from = min; to = max; }", "if (base ==
 probe(h => h.replace('var horizon = Date.UTC(new Date().getUTCFullYear() + 12, 0, 1);', 'var horizon = Date.now();'), true, 'the search horizon collapses');
 probe(h => h.replace("dowOK = dow === t.dow && da + 7 > last;", "dowOK = dow === t.dow;"), true, 'the last weekday of the month is no longer restricted to the last week');
 probe(h => h.replace('listValues(g.second)', 'listValues(g.second.set)'), true, 'platforms() throws on a six field expression');
+
+Date.now = REAL_NOW;
 
 console.log('\n' + pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);
