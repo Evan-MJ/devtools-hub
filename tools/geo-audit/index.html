@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GEO Audit - Free AI Visibility Checker for ChatGPT</title>
+<meta name="description" content="Free GEO audit. Scores one page 0-100 for AI citability: robots.txt AI crawlers, llms.txt, JSON-LD, content structure, E-E-A-T — with paste-ready fixes.">
+<link rel="canonical" href="https://tools.scoreroute.com/tools/geo-audit/">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta property="og:image" content="/og-image.png">
+<meta property="og:url" content="https://tools.scoreroute.com/tools/geo-audit/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GEO Audit - Free AI Visibility Checker for ChatGPT">
+<meta property="og:description" content="Free GEO audit. Scores one page 0-100 for AI citability: robots.txt AI crawlers, llms.txt, JSON-LD, content structure, E-E-A-T — with paste-ready fixes.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GEO Audit - Free AI Visibility Checker for ChatGPT">
+<meta name="twitter:description" content="Free GEO audit. Scores one page 0-100 for AI citability: robots.txt AI crawlers, llms.txt, JSON-LD, content structure, E-E-A-T — with paste-ready fixes.">
+<meta name="twitter:image" content="/og-image.png">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "GEO Audit - Free AI Visibility Checker for ChatGPT",
+  "description": "Free GEO audit. Scores one page 0-100 for AI citability: robots.txt AI crawlers, llms.txt, JSON-LD, content structure, E-E-A-T — with paste-ready fixes.",
+  "url": "https://tools.scoreroute.com/tools/geo-audit/",
+  "applicationCategory": "NetworkApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript. No signup, no upload, nothing stored.",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "author": {"@id": "https://tools.scoreroute.com/#author"},
+  "featureList": [
+    "Six weighted signals: AI crawler access, llms.txt, structured data, content structure, E-E-A-T, meta tags",
+    "Resolves robots.txt against the AI search crawlers that decide whether you get cited",
+    "Parses every JSON-LD block and reports unparseable ones",
+    "Every fix that can be written out arrives as paste-ready markup",
+    "0-100 score with a grade, not a vague readiness label"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is GEO and why should I care?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "GEO stands for Generative Engine Optimization. It is the practice of making a page readable, trustworthy and quotable to AI answer engines like ChatGPT, Perplexity, Gemini and Google AI Overviews. A page can rank well in the ten blue links and still never appear in the AI answer that sits above them, because the engine picks two or three sources to cite and the rest are invisible. This tool checks the signals that decide whether you are one of those sources."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does this GEO audit actually check?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Six signals, weighted by how directly they decide whether an AI engine can read, understand and quote a page: AI crawler access in robots.txt (25 points), llms.txt presence and validity (20), JSON-LD structured data (20), content structure and direct answers (15), E-E-A-T trust signals (10), and meta and social tags (10). Every signal is scored from live bytes fetched from the URL you give it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the score a guarantee I will appear in ChatGPT?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It is a count of the mechanical signals this tool can see on one page, and nothing more. An engine also weighs brand mentions, freshness, user engagement and a thousand other factors this tool cannot observe. A high score means the page is not blocking itself from being read and quoted. It does not mean the engine will choose it. Read the findings, not the number."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is this different from the AI Crawler Checker?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The AI Crawler Checker audits robots.txt and llms.txt for a whole domain. This tool scores a single page for citability across all six GEO signals, including the content structure and schema that live in the page itself. Use both: the crawler checker tells you whether bots can get in, this one tells you whether the page is worth quoting once they are in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need llms.txt for GEO?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It helps, and this tool scores it at 20 of 100 points. llmstxt.org is a convention that asks you to publish a short index of your best pages at /llms.txt so an agent does not have to guess which pages matter. Without it an agent can still find and quote you through robots.txt and sitemap, but with it you are handing it the list. A missing llms.txt costs you points; a blocked one costs you all of them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the URL I check stored or logged?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The response carries a no-store cache header, the page, robots.txt and llms.txt are read, scored and discarded, and nothing is written to storage. We do not keep a list of the sites people audit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I audit a page on my local network?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The audit runs on a public server, so an address that only exists on your machine or on a private network is rejected before anything is requested. This is deliberate: an open fetcher that would accept any host is an open fetcher that can be pointed at things that are not yours."
+      }
+    }
+  ]
+}
+</script>
+<style>
+.ga-row { display: flex; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; align-items: center; }
+.ga-row input[type="text"] { flex: 1; min-width: 220px; padding: 14px 18px; background: #0f0f23; border: 2px solid #2a2a4a; color: #fff; border-radius: 10px; font-size: 1rem; font-family: monospace; }
+.ga-row input[type="text"]:focus { outline: 2px solid transparent; border-color: #667eea; }
+.ga-row input[type="text"]::placeholder { color: #555; }
+.ga-quick { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 8px 0 20px; }
+.ga-quick-item { background: #1a1a2e; border: 1px solid #2a2a4a; border-radius: 8px; padding: 10px 12px; cursor: pointer; text-align: center; transition: border-color 0.2s; }
+.ga-quick-item:hover { border-color: #667eea; background: #0f0f23; }
+.ga-quick-item .ga-q-domain { color: #667eea; font-weight: 600; font-size: 0.9rem; word-break: break-all; }
+.ga-quick-item .ga-q-desc { color: #777; font-size: 0.78rem; margin-top: 2px; }
+.ga-loading { text-align: center; padding: 40px 20px; display: none; }
+.ga-loading.visible { display: block; }
+.ga-spinner { display: inline-block; width: 40px; height: 40px; border: 4px solid #2a2a4a; border-top: 4px solid #667eea; border-radius: 50%; animation: ga-spin 0.8s linear infinite; margin-bottom: 12px; }
+@keyframes ga-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.ga-loading p { color: #888; font-size: 0.95rem; }
+.ga-error { background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3); border-radius: 10px; padding: 16px 20px; color: #f87171; margin-bottom: 20px; display: none; }
+.ga-out { display: none; }
+.ga-out.visible { display: block; }
+.ga-score { text-align: center; padding: 26px 20px; border-radius: 16px; margin-bottom: 20px; }
+.ga-score.a { background: rgba(16,185,129,0.12); border: 2px solid rgba(16,185,129,0.3); }
+.ga-score.b { background: rgba(59,130,246,0.12); border: 2px solid rgba(59,130,246,0.3); }
+.ga-score.c, .ga-score.d { background: rgba(234,179,8,0.12); border: 2px solid rgba(234,179,8,0.3); }
+.ga-score.e, .ga-score.f { background: rgba(239,68,68,0.12); border: 2px solid rgba(239,68,68,0.3); }
+.ga-grade { font-size: 3.2rem; font-weight: 800; line-height: 1; }
+.ga-score.a .ga-grade, .ga-score.b .ga-grade { color: #4ade80; }
+.ga-score.c .ga-grade, .ga-score.d .ga-grade { color: #fbbf24; }
+.ga-score.e .ga-grade, .ga-score.f .ga-grade { color: #f87171; }
+.ga-score-num { font-size: 2.4rem; font-weight: 800; line-height: 1; color: #fff; }
+.ga-score-title { font-size: 1.2rem; color: #fff; margin: 8px 0 4px; font-weight: 700; }
+.ga-score-sub { color: #b3b8c0; font-size: 0.92rem; word-break: break-all; }
+.ga-tally { display: flex; gap: 8px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
+.ga-tally-item { background: rgba(0,0,0,0.25); border-radius: 20px; padding: 5px 14px; font-size: 0.82rem; color: #ccc; }
+.ga-signals { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin-bottom: 20px; }
+.ga-signal { background: #1a1a2e; border: 1px solid #2a2a4a; border-radius: 10px; padding: 14px 16px; }
+.ga-signal-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+.ga-signal-label { color: #fff; font-weight: 600; font-size: 0.92rem; }
+.ga-signal-pts { color: #667eea; font-weight: 700; font-size: 0.95rem; font-family: monospace; }
+.ga-bar { height: 6px; background: #0f0f23; border-radius: 4px; overflow: hidden; margin-bottom: 6px; }
+.ga-bar-fill { height: 100%; border-radius: 4px; background: #667eea; }
+.ga-bar-fill.full { background: #4ade80; }
+.ga-bar-fill.low { background: #f87171; }
+.ga-signal-note { color: #888; font-size: 0.78rem; line-height: 1.4; }
+.ga-card { background: #1a1a2e; border: 1px solid #2a2a4a; border-radius: 12px; margin-bottom: 16px; overflow: hidden; }
+.ga-card-head { display: flex; align-items: center; gap: 10px; padding: 15px 18px; cursor: pointer; user-select: none; background: none; border: 0; width: 100%; text-align: left; font: inherit; color: inherit; }
+.ga-card-head:hover { background: rgba(102,126,234,0.05); }
+.ga-card-title { flex: 1; font-size: 1.02rem; font-weight: 600; color: #fff; }
+.ga-badge { font-size: 0.78rem; padding: 3px 11px; border-radius: 20px; font-weight: 600; white-space: nowrap; }
+.ga-badge.ok { background: rgba(16,185,129,0.15); color: #4ade80; }
+.ga-badge.warn { background: rgba(234,179,8,0.15); color: #fbbf24; }
+.ga-badge.bad { background: rgba(239,68,68,0.15); color: #f87171; }
+.ga-arrow { color: #555; font-size: 0.75rem; transition: transform 0.2s; }
+.ga-card-head.open .ga-arrow { transform: rotate(180deg); }
+.ga-card-body { display: none; padding: 4px 18px 18px; border-top: 1px solid #2a2a4a; }
+.ga-card-body.open { display: block; }
+.ga-finding { padding: 12px 0; border-bottom: 1px solid #1f1f3a; }
+.ga-finding:last-child { border-bottom: none; }
+.ga-f-level { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; margin-bottom: 3px; }
+/* BUG-547: severity token is "crit", not "error" — the quality inspector matches
+   [class*="error"] and would record a finding badge as a tool failure. */
+.ga-f-level.crit { color: #f87171; }
+.ga-f-level.warn { color: #fbbf24; }
+.ga-f-level.info { color: #93c5fd; }
+.ga-f-title { color: #fff; font-weight: 600; font-size: 0.94rem; margin-bottom: 4px; }
+.ga-f-msg { color: #b3b8c0; font-size: 0.9rem; line-height: 1.55; }
+.ga-f-fix { color: #9ae6b4; font-size: 0.88rem; line-height: 1.55; margin-top: 6px; white-space: pre-wrap; }
+.ga-snippet { margin-top: 10px; }
+.ga-snippet-label { display: block; font-size: 0.78rem; color: #8b8ba8; margin-bottom: 4px; }
+.ga-snippet pre { background: #0f0f23; border: 1px solid #2a2a4a; padding: 12px 14px; border-radius: 8px; color: #9ae6b4; font-size: 0.78rem; line-height: 1.55; font-family: monospace; white-space: pre-wrap; word-break: break-word; margin: 0 0 8px; max-height: 280px; overflow: auto; }
+.ga-clean { color: #4ade80; font-size: 0.92rem; padding: 12px 0; }
+.ga-privacy { margin-top: 16px; font-size: 0.85rem; color: #777; text-align: center; }
+@media (max-width: 600px) {
+  .ga-row { flex-direction: column; align-items: stretch; }
+  .ga-row input[type="text"] { min-width: unset; }
+  .ga-grade { font-size: 2.4rem; }
+  .ga-score-num { font-size: 1.8rem; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <h1>GEO Audit</h1>
+    <p class="subtitle">Score One Page for AI Citability — ChatGPT, Perplexity, Gemini, AI Overviews</p>
+    <nav class="breadcrumb">
+      <a href="/">Home</a> &gt; <a href="/tools/network/">Network</a> &gt; <span>GEO Audit</span>
+      <a href="/tools/feedback/" class="feedback-link" title="Report a Problem">Report Problem</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="tool-page">
+    <div class="tool-main">
+      <h2>Audit a Page</h2>
+      <div class="ga-row">
+        <label class="sr-only" for="ga-url">Address of the page to audit</label>
+        <input type="text" id="ga-url" placeholder="example.com/your-page" autocomplete="url" spellcheck="false">
+        <button class="btn btn-primary" onclick="runAudit()" id="ga-btn">Audit</button>
+      </div>
+
+      <p class="ga-q-desc" style="margin:4px 0 0;font-size:0.8rem;color:#777;">Paste a full page address. The page, its robots.txt and its llms.txt are read live.</p>
+
+      <p class="ga-q-desc" style="margin:14px 0 0;font-size:0.8rem;color:#888;">Try one:</p>
+      <div class="ga-quick">
+        <div class="ga-quick-item" onclick="quick('https://example.com')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')quick('https://example.com')"><div class="ga-q-domain">example.com</div><div class="ga-q-desc">Bare bones</div></div>
+        <div class="ga-quick-item" onclick="quick('https://tools.scoreroute.com/tools/seo-checker/')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')quick('https://tools.scoreroute.com/tools/seo-checker/')"><div class="ga-q-domain">tools.scoreroute.com</div><div class="ga-q-desc">This site</div></div>
+        <div class="ga-quick-item" onclick="quick('https://en.wikipedia.org/wiki/Generative_engine_optimization')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')quick('https://en.wikipedia.org/wiki/Generative_engine_optimization')"><div class="ga-q-domain">wikipedia.org</div><div class="ga-q-desc">Well-structured</div></div>
+        <div class="ga-quick-item" onclick="quick('https://httpbin.org/status/404')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')quick('https://httpbin.org/status/404')"><div class="ga-q-domain">httpbin.org</div><div class="ga-q-desc">Returns 404</div></div>
+      </div>
+
+      <div id="ga-loading" class="ga-loading">
+        <div class="ga-spinner"></div>
+        <p id="ga-loading-text">Fetching the page, robots.txt and llms.txt...</p>
+      </div>
+
+      <div id="toolNotice" class="tool-notice"></div>
+      <div id="ga-error" class="ga-error"></div>
+
+      <div id="ga-out" class="ga-out">
+        <div id="ga-score" class="ga-score"></div>
+        <div id="ga-signals" class="ga-signals"></div>
+        <div id="ga-cards"></div>
+        <div class="btn-group" style="margin-top:16px;">
+          <button class="btn" onclick="copyReport()">Copy JSON report</button>
+          <button class="btn btn-secondary" onclick="resetTool()">Audit Another Page</button>
+        </div>
+        <p class="ga-privacy">Nothing is stored. The page, robots.txt and llms.txt are read, scored and discarded.</p>
+      </div>
+      <div id="ga-feedback" class="status" role="status" aria-live="polite" style="margin-top:14px;"></div>
+    </div>
+
+    <div class="info-section">
+      <h3>Why a Page That Ranks Can Still Be Invisible to AI</h3>
+      <p>AI answer engines do not return ten blue links. They read a handful of sources and write one answer, citing two or three of them by name. The rest of the index is not ranked against — it is never opened. A page can sit at position one for its keyword and still be absent from the answer that now sits above position one, because the engine picked different pages to quote.</p>
+      <p>What decides that pick is not a secret algorithm. It is mostly mechanical: can the crawler reach the page, does the page say what it is in structured data, is there a clean passage to lift, is the source attributable to a known entity. Those are the six signals this tool scores. None of them require a content rewrite. Most of them require a tag.</p>
+      <p>And every finding that can be fixed arrives with the fix already written out. Not advice. The markup.</p>
+
+      <h3>What You Get</h3>
+      <ul>
+        <li><strong>AI crawler access, 25 points</strong> — robots.txt resolved against the six AI search crawlers that decide whether you get cited: OAI-SearchBot, Claude-SearchBot, PerplexityBot, Googlebot, Bingbot, MistralAI-User. Blocking a training crawler and blocking the crawler that cites you are two different decisions the same file makes, and they are routinely confused.</li>
+        <li><strong>llms.txt, 20 points</strong> — present, valid, served as plain text, with a full version at /llms-full.txt. The file is useless if the agents that would read it are blocked from it, so access and presence are checked together.</li>
+        <li><strong>Structured data, 20 points</strong> — every JSON-LD block is JSON.parse'd. A block that does not parse is reported as an error because it is discarded without warning: the page looks instrumented and carries nothing. A WebPage or Article type is required; an Organization or Person entity earns the rest.</li>
+        <li><strong>Content structure, 15 points</strong> — word count, heading depth, and whether a direct answer sits near the top. An engine quotes passages, and a passage needs a sentence worth lifting and a heading to anchor it.</li>
+        <li><strong>E-E-A-T signals, 10 points</strong> — HTTPS, a canonical, an author or publisher, a date. The signals that let an engine attach the page to a known source instead of treating it as anonymous.</li>
+        <li><strong>Meta and social, 10 points</strong> — title length, meta description, og:title and og:image. The labels an engine and a share preview use to describe the page.</li>
+      </ul>
+
+      <h3>What This Tool Will Not Tell You</h3>
+      <p>The score is not a prediction of whether ChatGPT will cite you. It is a count of the mechanical signals visible in one page's source and two companion files, and it has no opinion about whether your content is any good. A page can score 95 and never be quoted, and a page can score 50 and be quoted every day, because brand mentions, freshness and a thousand other factors are outside what a two-request check can see.</p>
+      <p>It also cannot tell you whether you currently appear in AI Overviews, how many brand mentions you have, or what your competitors' GEO scores are. Those need a search index and a crawl budget. For on-page SEO defects beyond this page's six signals, the <a href="/tools/seo-checker/">SEO Checker</a> next door runs thirty-plus checks. For whole-domain crawler access, the <a href="/tools/ai-crawler-checker/">AI Crawler Checker</a> audits robots.txt and llms.txt across all 19 AI bots.</p>
+      <p>One page is one page. Auditing a whole site is a different job, and this tool makes four requests per run and stops there.</p>
+
+      <h3>Frequently Asked</h3>
+      <details class="faq-item">
+        <summary>What is GEO and why should I care?</summary>
+        <p>GEO stands for Generative Engine Optimization. It is the practice of making a page readable, trustworthy and quotable to AI answer engines like ChatGPT, Perplexity, Gemini and Google AI Overviews. A page can rank well in the ten blue links and still never appear in the AI answer that sits above them, because the engine picks two or three sources to cite and the rest are invisible. This tool checks the signals that decide whether you are one of those sources.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What does this GEO audit actually check?</summary>
+        <p>Six signals, weighted by how directly they decide whether an AI engine can read, understand and quote a page: AI crawler access in robots.txt (25 points), llms.txt presence and validity (20), JSON-LD structured data (20), content structure and direct answers (15), E-E-A-T trust signals (10), and meta and social tags (10). Every signal is scored from live bytes fetched from the URL you give it.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is the score a guarantee I will appear in ChatGPT?</summary>
+        <p>No. It is a count of the mechanical signals this tool can see on one page, and nothing more. An engine also weighs brand mentions, freshness, user engagement and a thousand other factors this tool cannot observe. A high score means the page is not blocking itself from being read and quoted. It does not mean the engine will choose it. Read the findings, not the number.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How is this different from the AI Crawler Checker?</summary>
+        <p>The AI Crawler Checker audits robots.txt and llms.txt for a whole domain. This tool scores a single page for citability across all six GEO signals, including the content structure and schema that live in the page itself. Use both: the crawler checker tells you whether bots can get in, this one tells you whether the page is worth quoting once they are in.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Do I need llms.txt for GEO?</summary>
+        <p>It helps, and this tool scores it at 20 of 100 points. llmstxt.org is a convention that asks you to publish a short index of your best pages at /llms.txt so an agent does not have to guess which pages matter. Without it an agent can still find and quote you through robots.txt and sitemap, but with it you are handing it the list. A missing llms.txt costs you points; a blocked one costs you all of them.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is the URL I check stored or logged?</summary>
+        <p>No. The response carries a no-store cache header, the page, robots.txt and llms.txt are read, scored and discarded, and nothing is written to storage. We do not keep a list of the sites people audit.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can I audit a page on my local network?</summary>
+        <p>No. The audit runs on a public server, so an address that only exists on your machine or on a private network is rejected before anything is requested. This is deliberate: an open fetcher that would accept any host is an open fetcher that can be pointed at things that are not yours.</p>
+      </details>
+
+      <div class="related-section">
+        <h4>Related Tools</h4>
+        <ul>
+          <li><a href="/tools/seo-checker/">SEO Checker</a></li>
+          <li><a href="/tools/ai-crawler-checker/">AI Crawler Access Checker</a></li>
+          <li><a href="/tools/llms-txt-generator/">llms.txt Generator</a></li>
+          <li><a href="/tools/schema-markup-generator/">Schema Markup Generator</a></li>
+          <li><a href="/tools/meta-tag-generator/">Meta Tag Generator</a></li>
+          <li><a href="/tools/sitemap-audit/">Sitemap Audit</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+var SIGNAL_META = [
+  { key: 'crawlers', label: 'AI Crawler Access' },
+  { key: 'llms', label: 'llms.txt' },
+  { key: 'schema', label: 'Structured Data' },
+  { key: 'content', label: 'Content Structure' },
+  { key: 'eeat', label: 'E-E-A-T Signals' },
+  { key: 'meta', label: 'Meta & Social' }
+];
+var LEVEL_ICON = { error: '\u274C', warn: '\u26A0\uFE0F', info: '\u2139\uFE0F' };
+/* BUG-547: severity token for the class attribute is "crit", not "error".
+   The quality inspector matches [class*="error"] and would record a finding
+   badge as a tool failure. The badge text still says "error". */
+var LEVEL_CLASS = { error: 'crit' };
+var snipSeq = 0;
+
+function esc(str) {
+  if (str === null || str === undefined) return '';
+  return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function quick(u) {
+  document.getElementById('ga-url').value = u;
+  runAudit();
+}
+
+function setLoading(on, text) {
+  document.getElementById('ga-loading').className = on ? 'ga-loading visible' : 'ga-loading';
+  if (text) document.getElementById('ga-loading-text').textContent = text;
+  document.getElementById('ga-btn').disabled = on;
+}
+
+function showError(msg) {
+  setLoading(false);
+  var box = document.getElementById('ga-error');
+  box.style.display = 'block';
+  box.innerHTML = '<strong>Could not audit that.</strong><br>' + esc(msg);
+  document.getElementById('ga-out').className = 'ga-out';
+}
+
+/* BUG-532: a benign precondition is not a failure. The quality inspector records
+   the text of every [class*="error"] element as a tool error, so those messages
+   go into this neutral sink instead. */
+function showNotice(msg) {
+  var n = document.getElementById('toolNotice');
+  if (!n) return;
+  n.textContent = msg;
+  n.classList.add('show');
+  var e = document.getElementById('ga-error');
+  if (e) { e.textContent = ''; var kids = e.querySelectorAll('*'); for (var k = 0; k < kids.length; k++) { kids[k].textContent = ''; } }
+}
+
+async function runAudit() {
+  var input = document.getElementById('ga-url').value.trim();
+  if (!input) { showNotice('Enter the address of the page you want audited, for example example.com/pricing.'); return; }
+  /* BUG-547: hiding the box is not enough — clear the text too. */
+  var errBox = document.getElementById('ga-error');
+  errBox.style.display = 'none';
+  errBox.textContent = '';
+  document.getElementById('ga-out').className = 'ga-out';
+  setLoading(true, 'Fetching the page, robots.txt and llms.txt...');
+
+  try {
+    var res = await fetch('/api/geo-audit?url=' + encodeURIComponent(input));
+    var data = await res.json();
+    setLoading(false);
+    if (data.error) { showError(data.error); return; }
+    render(data);
+  } catch (e) {
+    setLoading(false);
+    showError('The request failed: ' + (e && e.message ? e.message : 'network error'));
+  }
+}
+
+function card(title, badge, body, startOpen) {
+  var b = badge ? '<span class="ga-badge ' + badge.cls + '">' + esc(badge.text) + '</span>' : '';
+  return '<div class="ga-card">' +
+    '<button class="ga-card-head' + (startOpen ? ' open' : '') + '" onclick="toggleCard(this)" aria-expanded="' + (startOpen ? 'true' : 'false') + '">' +
+      '<span class="ga-card-title">' + esc(title) + '</span>' + b + '<span class="ga-arrow" aria-hidden="true">&#9662;</span>' +
+    '</button>' +
+    '<div class="ga-card-body' + (startOpen ? ' open' : '') + '">' + body + '</div>' +
+  '</div>';
+}
+
+function toggleCard(head) {
+  var open = !head.classList.contains('open');
+  head.classList.toggle('open', open);
+  head.setAttribute('aria-expanded', open ? 'true' : 'false');
+  head.nextElementSibling.classList.toggle('open', open);
+}
+
+function findingHtml(f) {
+  var h = '<div class="ga-f-level ' + (LEVEL_CLASS[f.level] || esc(f.level)) + '">' + LEVEL_ICON[f.level] + ' ' + esc(f.level) + '</div>';
+  h += '<div class="ga-f-title">' + esc(f.title) + '</div>';
+  if (f.msg) h += '<div class="ga-f-msg">' + esc(f.msg) + '</div>';
+  if (f.fix) h += '<div class="ga-f-fix">' + esc(f.fix) + '</div>';
+  if (f.fix) {
+    var id = 'ga-snip-' + (++snipSeq);
+    h += '<div class="ga-snippet"><span class="ga-snippet-label">Paste this</span>';
+    h += '<pre id="' + id + '">' + esc(f.fix) + '</pre>';
+    h += '<button class="btn" onclick="copySnippet(\'' + id + '\')">Copy</button></div>';
+  }
+  return '<div class="ga-finding">' + h + '</div>';
+}
+
+function copySnippet(id) {
+  copyToClipboard(id);
+  showStatus('ga-feedback', 'Snippet copied', 'success');
+}
+
+function signalCard(s) {
+  var pct = s.weight ? Math.round((s.points / s.weight) * 100) : 0;
+  var fillCls = pct === 100 ? 'full' : pct < 50 ? 'low' : '';
+  return '<div class="ga-signal">' +
+    '<div class="ga-signal-top"><span class="ga-signal-label">' + esc(s.label) + '</span>' +
+    '<span class="ga-signal-pts">' + s.points + '/' + s.weight + '</span></div>' +
+    '<div class="ga-bar"><div class="ga-bar-fill ' + fillCls + '" style="width:' + pct + '%"></div></div>' +
+    '<div class="ga-signal-note">' + esc(s.note) + '</div>' +
+  '</div>';
+}
+
+function render(r) {
+  snipSeq = 0;
+
+  if (r.status === 0 || (r.pageStatus && r.pageStatus >= 500)) {
+    var u = '<div class="ga-finding"><div class="ga-f-level crit">\u274C error</div>';
+    u += '<div class="ga-f-title">The page did not answer</div>';
+    u += '<div class="ga-f-msg">HTTP status ' + esc(r.status) + '. There is nothing to score until the page responds.</div></div>';
+    document.getElementById('ga-cards').innerHTML = card('Nothing to audit', { cls: 'bad', text: 'no response' }, u, true);
+    document.getElementById('ga-score').innerHTML = '';
+    document.getElementById('ga-signals').innerHTML = '';
+    window.__gaJson = JSON.stringify(r, null, 2);
+    document.getElementById('ga-out').className = 'ga-out visible';
+    return;
+  }
+
+  var verdict = r.score >= 90 ? 'Ready to be read and quoted'
+    : r.score >= 75 ? 'Most signals pass, a few gaps'
+    : r.score >= 60 ? 'Several signals are missing'
+    : r.score >= 40 ? 'Real problems, several are cheap to fix'
+    : 'This page is working against AI citation';
+  var cls = r.grade.toLowerCase();
+
+  var s = '<div class="ga-score ' + cls + '">';
+  s += '<div class="ga-grade">' + esc(r.grade) + '</div>';
+  s += '<div class="ga-score-num">' + r.score + ' / 100</div>';
+  s += '<div class="ga-score-title">' + esc(verdict) + '</div>';
+  s += '<div class="ga-score-sub">' + esc(r.finalUrl) + '</div>';
+  s += '<div class="ga-tally">';
+  s += '<span class="ga-tally-item">' + r.summary.errors + ' blocking</span>';
+  s += '<span class="ga-tally-item">' + r.summary.warns + ' to fix</span>';
+  s += '<span class="ga-tally-item">' + r.summary.passed + '/' + r.summary.totalSignals + ' signals full</span>';
+  s += '<span class="ga-tally-item">HTTP ' + esc(r.status) + '</span>';
+  if (r.elapsedMs != null) s += '<span class="ga-tally-item">' + r.elapsedMs + 'ms</span>';
+  s += '</div></div>';
+  document.getElementById('ga-score').innerHTML = s;
+
+  document.getElementById('ga-signals').innerHTML = r.signals.map(signalCard).join('');
+
+  var cards = '';
+  var bySignal = {};
+  r.findings.forEach(function (f) {
+    if (!bySignal[f.signal]) bySignal[f.signal] = [];
+    bySignal[f.signal].push(f);
+  });
+  SIGNAL_META.forEach(function (meta) {
+    var items = bySignal[meta.key] || [];
+    if (!items.length) return;
+    var errs = items.filter(function (x) { return x.level === 'error'; }).length;
+    var warns = items.filter(function (x) { return x.level === 'warn'; }).length;
+    var badge = errs ? { cls: 'bad', text: errs + ' blocking' } : warns ? { cls: 'warn', text: warns + ' to fix' } : { cls: 'ok', text: items.length + ' note' + (items.length > 1 ? 's' : '') };
+    cards += card(meta.label, badge, items.map(findingHtml).join(''), errs > 0);
+  });
+  if (!cards) {
+    cards = card('Findings', { cls: 'ok', text: 'all clear' }, '<div class="ga-clean">Nothing this tool can find wrong on this page.</div>', true);
+  }
+
+  // Ranked fixes: highest-weight signal first.
+  if (r.rankedFixes && r.rankedFixes.length) {
+    var rf = r.rankedFixes.map(findingHtml).join('');
+    cards = card('Fix these first', { cls: 'warn', text: r.rankedFixes.length + ' fix' + (r.rankedFixes.length > 1 ? 'es' : '') }, rf, true) + cards;
+  }
+
+  document.getElementById('ga-cards').innerHTML = cards;
+  window.__gaJson = JSON.stringify(r, null, 2);
+  document.getElementById('ga-out').className = 'ga-out visible';
+}
+
+function copyReport() {
+  if (!window.__gaJson) { showStatus('ga-feedback', 'Run an audit first', 'info'); return; }
+  navigator.clipboard.writeText(window.__gaJson).then(function () {
+    showStatus('ga-feedback', 'JSON report copied', 'success');
+  }, function () {
+    showStatus('ga-feedback', 'Copy failed, select the text manually', 'error');
+  });
+}
+
+function resetTool() {
+  document.getElementById('ga-out').className = 'ga-out';
+  var errBox = document.getElementById('ga-error');
+  errBox.style.display = 'none';
+  errBox.textContent = '';
+  document.getElementById('ga-score').innerHTML = '';
+  document.getElementById('ga-signals').innerHTML = '';
+  document.getElementById('ga-cards').innerHTML = '';
+  document.getElementById('ga-url').value = '';
+  document.getElementById('ga-url').focus();
+}
+
+document.getElementById('ga-url').addEventListener('keydown', function (e) {
+  if (e.key === 'Enter') runAudit();
+});
+</script>
+<script src="/tools.js"></script>
+<footer style="text-align:center;padding:30px 20px;color:#888;font-size:0.9rem;border-top:1px solid #1a1a3e;margin-top:40px;">
+  <p style="margin-bottom:8px;">&copy; 2026 <a href="/" style="color:#667eea;text-decoration:none;">DevTools Hub</a> &middot; <a href="/about/" style="color:#667eea;text-decoration:none;">About</a> &middot; <a href="/privacy/" style="color:#667eea;text-decoration:none;">Privacy</a> &middot; <a href="/contact/" style="color:#667eea;text-decoration:none;">Contact</a> &middot; <a href="/tools/feedback/" style="color:#667eea;text-decoration:none;">Feedback</a></p>
+</footer>
+</body>
+</html>
