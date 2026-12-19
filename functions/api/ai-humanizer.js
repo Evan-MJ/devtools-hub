@@ -24,7 +24,7 @@
  */
 
 var DEAI_BASE = 'https://deai.029101.xyz';
-var MIN_LEN = 50;
+var MIN_LEN = 20;
 var MAX_LEN = 20000;
 var ALLOWED_MODES = { safe: 1, balanced: 1, aggressive: 1 };
 
@@ -43,7 +43,7 @@ function json(data, status) {
 
 function sleep(ms) { return new Promise(function(r) { setTimeout(r, ms); }); }
 
-async function deaiHumanize(env, text, mode, multiRun) {
+async function deaiHumanizeSingle(env, text, mode, multiRun, adversarial) {
   var key = env.DEVTOOLS_DEAI_KEY;
   if (!key) {
     throw new Error('DEAI key not configured (DEVTOOLS_DEAI_KEY)');
@@ -53,11 +53,63 @@ async function deaiHumanize(env, text, mode, multiRun) {
     text: text,
     mode: mode,
     multi_run: multiRun,
+    adversarial: adversarial,
     return_readability: false,
     wait: true
   };
 
   var resp = await fetch(DEAI_BASE + '/humanize', {
+    method: 'POST',
+    headers: {
+      'X-API-Key': key,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(body)
+  });
+
+  if (resp.status === 429) {
+    throw new Error('DeAI rate limit exceeded (60 req/min). Please wait a moment.');
+  }
+  if (resp.status === 422) {
+    var errBody = await resp.json().catch(function() { return {}; });
+    throw new Error('Validation error: ' + (errBody.detail ? JSON.stringify(errBody.detail) : 'invalid input'));
+  }
+  if (!resp.ok) {
+    var errText = await resp.text().catch(function() { return ''; });
+    throw new Error('DeAI HTTP ' + resp.status + ': ' + errText.substring(0, 200));
+  }
+
+  return await resp.json();
+}
+
+async function deaiBulkHumanize(env, items, mode, multiRun) {
+  var key = env.DEVTOOLS_DEAI_KEY;
+  if (!key) {
+    throw new Error('DEAI key not configured (DEVTOOLS_DEAI_KEY)');
+  }
+
+  // Bulk items: max 20, each text 20-20000 chars
+  if (items.length > 20) {
+    throw new Error('Bulk mode maximum 20 items. Got: ' + items.length);
+  }
+  for (var i = 0; i < items.length; i++) {
+    var item = items[i];
+    if (!item.text || item.text.length < MIN_LEN) {
+      throw new Error('Bulk item ' + (i+1) + ': text must be at least ' + MIN_LEN + ' characters');
+    }
+    if (item.text.length > MAX_LEN) {
+      throw new Error('Bulk item ' + (i+1) + ': text exceeds ' + MAX_LEN + ' character limit');
+    }
+    if (!item.mode) item.mode = mode;
+  }
+
+  var body = {
+    items: items,
+    mode: mode,
+    multi_run: multiRun
+  };
+
+  var resp = await fetch(DEAI_BASE + '/bulk', {
     method: 'POST',
     headers: {
       'X-API-Key': key,
@@ -115,9 +167,10 @@ export async function onRequest(context) {
       tool: 'ai-humanizer',
       version: '1.0.0',
       status: 'ready',
-      upstream: 'DeAI Service v1.6.2',
+      upstream: 'DeAI Service v1.7.0',
       modes: Object.keys(ALLOWED_MODES),
-      limits: { min_len: MIN_LEN, max_len: MAX_LEN, multi_run_max: 3 }
+      limits: { min_len: MIN_LEN, max_len: MAX_LEN, multi_run_max: 5, bulk_max: 20 },
+      endpoint: '/api/ai-humanizer (single text) or bulk array mode'
     });
   }
 
@@ -129,11 +182,64 @@ export async function onRequest(context) {
   try { body = await context.request.json(); }
   catch (e) { return json({ error: 'Invalid JSON body' }, 400); }
 
+  // Detect bulk mode: if body contains 'items' array, process as bulk
+  if (body.items && Array.isArray(body.items)) {
+    var items = body.items;
+    var mode = (body.mode || 'balanced').toString();
+    var multiRun = parseInt(body.multi_run, 10);
+    if (!multiRun || multiRun < 1) multiRun = 1;
+    if (multiRun > 5) multiRun = 5;
+
+    if (!ALLOWED_MODES[mode]) {
+      return json({ error: 'Invalid mode. Use safe, balanced, or aggressive.' }, 400);
+    }
+
+    // Validate bulk items count
+    if (items.length > 20) {
+      return json({ error: 'Bulk mode maximum 20 items. Got: ' + items.length }, 400);
+    }
+
+    // Validate each item's text length
+    for (var i = 0; i < items.length; i++) {
+      var item = items[i];
+      if (!item.text || item.text.length < MIN_LEN) {
+        return json({ error: 'Bulk item ' + (i+1) + ': text must be at least ' + MIN_LEN + ' characters. Current: ' + (item.text ? item.text.length : 0) }, 400);
+      }
+      if (item.text.length > MAX_LEN) {
+        return json({ error: 'Bulk item ' + (i+1) + ': text exceeds ' + MAX_LEN + ' character limit. Current: ' + item.text.length }, 400);
+      }
+      // Set default mode per item if not specified
+      if (!item.mode) item.mode = mode;
+    }
+
+    try {
+      var raw = await deaiBulkHumanize(context.env, items, mode, multiRun);
+      var results = [];
+      // Build result objects for each item - the bulk response structure
+      // follows the same pattern as single humanize but as an array
+      if (raw && Array.isArray(raw)) {
+        for (var j = 0; j < raw.length; j++) {
+          results.push(normalizeDeaiResult(raw[j], items[j]?.text || ''));
+        }
+      } else if (raw && raw.result) {
+        // Single result wrapped
+        results.push(normalizeDeaiResult(raw, items[0]?.text || ''));
+      }
+      return json({ result: results, bulk: true, item_count: items.length });
+    } catch (e) {
+      console.error('AI Humanizer bulk error:', e && e.message);
+      return json({ error: e.message || 'Unknown error from DeAI bulk service' }, 500);
+    }
+  }
+
+  // Single text mode (original behavior)
   var text = (body.text || '').toString();
   var mode = (body.mode || 'balanced').toString();
   var multiRun = parseInt(body.multi_run, 10);
   if (!multiRun || multiRun < 1) multiRun = 1;
-  if (multiRun > 3) multiRun = 3;
+  if (multiRun > 5) multiRun = 5;
+
+  var adversarial = body.adversarial === true;
 
   if (!ALLOWED_MODES[mode]) {
     return json({ error: 'Invalid mode. Use safe, balanced, or aggressive.' }, 400);
@@ -146,7 +252,7 @@ export async function onRequest(context) {
   }
 
   try {
-    var raw = await deaiHumanize(context.env, text, mode, multiRun);
+    var raw = await deaiHumanizeSingle(context.env, text, mode, multiRun, adversarial);
     var normalized = normalizeDeaiResult(raw, text);
     return json(normalized);
   } catch (e) {
