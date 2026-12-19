@@ -1,6 +1,6 @@
 # DevTools Hub - Full Catalog
 
-> Complete catalog of 432 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
+> Complete catalog of 433 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
 
 ## Site Information
 
@@ -8,9 +8,9 @@
 - URL: https://tools.scoreroute.com/
 - Owner: BAOMING
 - Host: Cloudflare Pages
-- Total tools: 432
+- Total tools: 433
 - Categories: 11
-- Last updated: 2026-12-18
+- Last updated: 2026-12-19
 - License: Free to use, no signup, no tracking, 100% client-side
 
 ## Code Formatters (14 tools)
@@ -1087,7 +1087,7 @@ Free llms.txt generator. Build a clean markdown site index with grouped page lin
 
 Generate Open Graph and Twitter meta tags for social sharing and AI citability. Validate character budgets (120-155 chars decoded) and image dimensions.
 
-## Converters (49 tools)
+## Converters (50 tools)
 
 Browse all: [Converters](https://tools.scoreroute.com/tools/converters/.md)
 
@@ -1531,6 +1531,15 @@ Convert PDF to clean Markdown with headings, code blocks and tables preserved. R
 - Tags: json, excel, csv, xlsx, converter, convert, spreadsheet
 
 Free JSON/CSV to Excel converter. Convert to XLSX with formatting, types, multiple sheets. 100% private, browser-based, no upload.
+
+### Meeting Time Zone Planner - Best Time to Meet Online
+
+- URL: https://tools.scoreroute.com/tools/meeting-time-zone-planner/
+- Markdown: https://tools.scoreroute.com/tools/meeting-time-zone-planner/.md
+- Category: Converters
+- Tags: meeting, time, zone, planner, timezone, world, clock, team, distributed, share
+
+Find the best time to meet across time zones. Add your team's cities, pick working hours, see the overlapping window that works for everyone.
 
 ## Media Tools (82 tools)
 
@@ -3947,7 +3956,7 @@ Free AI PDF summarizer. Upload a PDF and get an instant AI-powered summary with 
 
 ## Pages
 
-- [Homepage](https://tools.scoreroute.com/): Browse all 432 tools
+- [Homepage](https://tools.scoreroute.com/): Browse all 433 tools
 - [About](https://tools.scoreroute.com/about/): Mission, technology stack, contact
 - [Privacy Policy](https://tools.scoreroute.com/privacy/): No tracking, no personal data collection
 - [Contact](https://tools.scoreroute.com/contact/): Report a bug, request a tool, or send feedback

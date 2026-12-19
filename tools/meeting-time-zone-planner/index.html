@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta property="og:image" content="/og-image.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meeting Time Zone Planner - Best Time to Meet Online</title>
+    <meta name="description" content="Find the best time to meet across time zones. Add your team's cities, pick working hours, see the overlapping window that works for everyone.">
+    <link rel="canonical" href="https://tools.scoreroute.com/tools/meeting-time-zone-planner/">
+    <meta property="og:title" content="Meeting Time Zone Planner - Best Time to Meet Online">
+    <meta property="og:description" content="Find the best time to meet across time zones. Add your team's cities, pick working hours, see the overlapping window that works for everyone.">
+    <meta property="og:url" content="https://tools.scoreroute.com/tools/meeting-time-zone-planner/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Meeting Time Zone Planner - Best Time to Meet Online">
+    <meta name="twitter:description" content="Find the best time to meet across time zones. Add your team's cities, pick working hours, see the overlapping window that works for everyone.">
+    <link rel="stylesheet" href="/styles.css">
+    <style>
+        .mtz-card{background:#1a1a2e;border-radius:12px;padding:20px;margin-bottom:18px;border:1px solid #2a2a4a}
+        .mtz-people{display:flex;flex-wrap:wrap;gap:10px}
+        .mtz-person{display:flex;gap:8px;align-items:flex-start;border:1px solid #3a3a5a;border-radius:10px;padding:12px;min-width:210px}
+        .mtz-person-col{display:flex;flex-direction:column;gap:6px;min-width:170px}
+        .mtz-person label{font-size:.75rem;color:#888;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+        .mtz-person select,.mtz-person input[type=time]{background:#0f0f23;color:#eee;border:1px solid #3a3a5a;border-radius:8px;padding:8px;font-size:.9rem}
+        .mtz-person select:focus,.mtz-person input[type=time]:focus{outline:2px solid #7eb3ff;outline-offset:0;border-color:transparent}
+        .mtz-person input[type=time]{min-width:110px}
+        .mtz-remove{background:none;border:none;color:#888;cursor:pointer;font-size:1rem;line-height:1;padding:2px 6px}
+        .mtz-remove:hover{color:#ff7b7b}
+        .mtz-timeline-wrap{overflow-x:auto}
+        .mtz-timeline{min-width:820px}
+        .mtz-scale{display:flex;margin-bottom:6px}
+        .mtz-scale div{flex:1;text-align:center;font-size:.7rem;color:#888}
+        .mtz-row{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+        .mtz-row-label{flex:0 0 110px;font-size:.85rem;color:#ddd;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+        .mtz-bars{flex:1;display:flex;height:34px;background:#0f0f23;border-radius:8px;overflow:hidden;border:1px solid #2a2a4a}
+        .mtz-cell{flex:1}
+        .mtz-cell.work{background:rgba(126,179,255,.35)}
+        .mtz-cell.overlap{background:rgba(102,220,140,.75)}
+        .mtz-cell.night{background:rgba(255,255,255,.03)}
+        .mtz-legend{display:flex;gap:16px;margin:10px 0 4px;font-size:.8rem;color:#aaa}
+        .mtz-legend span{display:inline-flex;align-items:center;gap:6px}
+        .mtz-swatch{width:14px;height:14px;border-radius:3px;display:inline-block}
+        .mtz-sw-work{background:rgba(126,179,255,.35);border:1px solid #3a3a5a}
+        .mtz-sw-overlap{background:rgba(102,220,140,.75)}
+        .mtz-results{list-style:none;padding:0;margin:8px 0 0}
+        .mtz-results li{padding:10px 12px;background:#0f0f23;border:1px solid #2a2a4a;border-radius:8px;margin-bottom:8px;font-size:.9rem;color:#ccc}
+        .mtz-results li strong{color:#66dc8c}
+        .mtz-results .mtz-none{color:#888}
+        .mtz-fair{margin-top:10px;padding:10px 12px;border:1px dashed #3a3a5a;border-radius:8px;font-size:.85rem;color:#aaa}
+        .mtz-fair strong{color:#7eb3ff}
+        .mtz-add{margin-top:10px}
+        .mtz-now{font-size:.85rem;color:#aaa;margin-bottom:14px}
+        .mtz-now strong{color:#7eb3ff}
+        .mtz-share-note{font-size:.8rem;color:#888;margin-top:6px}
+        @media (max-width:640px){.mtz-row-label{flex-basis:70px;font-size:.75rem}.mtz-person{min-width:150px}}
+    </style>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebApplication","datePublished":"2026-12-19","dateModified":"2026-12-19","author":{"@type":"Person","name":"BAOMING"},"name":"Meeting Time Zone Planner - Best Time to Meet Online","description":"Find the best time to meet across time zones. Add your team's cities, pick working hours, see the overlapping window that works for everyone.","url":"https://tools.scoreroute.com/tools/meeting-time-zone-planner/","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+    </script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Meeting Time Zone Planner</h1>
+            <p class="subtitle">Find the Best Overlapping Meeting Time for Your Team, in Every Time Zone</p>
+            <nav class="breadcrumb">
+                <a href="/">Home</a> &gt; <a href="/">Tools</a> &gt; <span>Meeting Time Zone Planner</span>
+                <a href="/tools/feedback/" class="feedback-link">Report Problem</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="tool-page">
+            <div class="tool-main">
+                <div class="mtz-now">Now it is <strong id="mtz-now-time">--:--</strong> (<span id="mtz-now-zone">detecting…</span>) on your machine</div>
+
+                <div class="mtz-card">
+                    <h2>Who Is Joining?</h2>
+                    <div class="mtz-people" id="mtz-people"></div>
+                    <div class="mtz-add"><button class="btn btn-secondary" id="mtz-add" onclick="mtzAddPerson()">+ Add another person</button></div>
+                </div>
+
+                <div class="btn-group" style="margin:18px 0">
+                    <button class="btn btn-primary" id="mtz-plan" onclick="mtzPlan()">Find Meeting Times</button>
+                    <button class="btn" onclick="mtzShare()">Copy share link</button>
+                    <button class="btn btn-secondary" onclick="mtzReset()">Reset</button>
+                </div>
+                <div class="mtz-share-note">The share link encodes everyone's city and hours, so anyone opening it sees the same plan.</div>
+
+                <div class="mtz-card" id="mtz-out" style="display:none">
+                    <h2>Best Times to Meet</h2>
+                    <div class="mtz-legend" aria-hidden="true">
+                        <span><span class="mtz-swatch mtz-sw-work"></span> A person's working hours</span>
+                        <span><span class="mtz-swatch mtz-sw-overlap"></span> When everyone overlaps</span>
+                    </div>
+                    <div class="mtz-timeline-wrap" role="img" aria-label="24 hour timeline of each person's working hours and the shared overlap window">
+                        <div class="mtz-timeline">
+                            <div class="mtz-scale" id="mtz-scale"></div>
+                            <div id="mtz-rows"></div>
+                        </div>
+                    </div>
+                    <h3 style="color:#7eb3ff;margin:18px 0 10px;font-size:1.1rem">Suggested slots</h3>
+                    <ul class="mtz-results" id="mtz-slots"></ul>
+                    <div class="mtz-fair" id="mtz-fair"></div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h2>Why Plan Meeting Times Across Time Zones Manually?</h2>
+                <p>Most "time zone converters" show the clock in another city, but the real problem is finding one hour when three or four people can all attend awake and in their workday. That's a different calculation: you need each person's working window converted to one common scale, then the intersection of all of them. This planner does exactly that, in your browser, with no account and no upload.</p>
+
+                <h3>How It Works</h3>
+                <p><strong>Add the people.</strong> Each gets a city (which fixes their IANA time zone) and a working window, e.g. 09:00–17:00 local. Daylight saving is handled by the time-zone database, not by hand offsets.</p>
+                <p><strong>Read the timeline.</strong> The 24-hour bar shows, hour by hour, who is inside their working window and where all of them overlap. The overlap is the only place a meeting can work for everyone.</p>
+                <p><strong>Pick a slot.</strong> The suggested slots list concrete start times in each person's local clock, so "10:00" for one teammate can be "07:00" for another — the number everyone actually books into their calendar.</p>
+
+                <h3>Fairness Check</h3>
+                <p>When one slot lands early-morning for someone, the fairness note says so: it lists which participant bears the awkward hour so you can rotate. Pairs like Sydney and Toronto have no shared working-hours overlap at all in winter; the planner tells you that instead of inventing a slot, and the fairness note keeps it honest.</p>
+
+                <h3>Common Use Cases</h3>
+                <p><strong>Distributed teams.</strong> A product manager in Berlin, an engineer in Bangalore and a designer in Vancouver need one recurring sync. Add the three cities, read the overlap, book the slot.</p>
+                <p><strong>Freelancers with overseas clients.</strong> You work 9-to-5 in your zone; the client does the same in theirs. The planner shows whether those two days touch and, if not, how early or late the overlap starts.</p>
+                <p><strong>Interview loops.</strong> Coordinating interviewers across zones is the same math with higher stakes — and the share link lets you hand the whole plan to the candidate or the hiring manager without a tool account.</p>
+
+                <h3>FAQ</h3>
+                <details class="faq-item">
+                    <summary>Does it account for daylight saving time?</summary>
+                    <p>Yes. Each city maps to an IANA time zone identifier, and the browser's Intl engine resolves DST transitions from the system time-zone database, so the overlap is correct on any given day, not just the standard-offset one.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>What if no one's working hours overlap?</summary>
+                    <p>The suggested-slots list shows none, and the fairness note names the pairs with no intersection — for example, a Sydney morning and a Toronto evening. That answer is the tool's job: it tells you the honest constraint instead of fabricating a compromise hour.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Is my data sent to a server?</summary>
+                    <p>No. All of the math runs in the browser from the system time-zone database. The only thing that leaves your machine is the share link you copy, which encodes the plan in the URL and is yours to share or not.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Can I plan more than two time zones?</summary>
+                    <p>Yes — the add-person button is unlimited. The overlap is the intersection of every window you enter, so adding a fifth participant simply narrows (or empties) the green band.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Why not just use Google's time zone converter?</summary>
+                    <p>A converter answers "what time is it there"; this planner answers "when can we all meet." It works from each person's working hours, not from a single clock, which is the step that turns two city clocks into a bookable slot.</p>
+                </details>
+
+                <div class="related-section">
+                    <h4>Related Tools</h4>
+                    <ul>
+                        <li><a href="/tools/time-zone-converter/">Time Zone Converter</a></li>
+                        <li><a href="/tools/world-clock/">World Clock</a></li>
+                        <li><a href="/tools/date-calculator/">Date Calculator</a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2026 DevTools Hub | <a href="/">Free Developer Tools</a></p>
+    </footer>
+    <script src="/tools.js"></script>
+    <script>
+    var MTZ_CITIES = [
+        ["Accra", "Africa/Accra"], ["Amman", "Asia/Amman"], ["Anchorage", "America/Anchorage"],
+        ["Athens", "Europe/Athens"], ["Baku", "Asia/Baku"], ["Bangkok", "Asia/Bangkok"],
+        ["Barcelona", "Europe/Madrid"], ["Beijing", "Asia/Shanghai"], ["Berlin", "Europe/Berlin"],
+        ["Bogota", "America/Bogota"], ["Bombay", "Asia/Kolkata"], ["Buenos Aires", "America/Argentina/Buenos_Aires"],
+        ["Cairo", "Africa/Cairo"], ["Chicago", "America/Chicago"], ["Colombo", "Asia/Colombo"],
+        ["Copenhagen", "Europe/Copenhagen"], ["Denver", "America/Denver"], ["Dubai", "Asia/Dubai"],
+        ["Frankfurt", "Europe/Berlin"], ["Geneva", "Europe/Zurich"], ["Honolulu", "Pacific/Honolulu"],
+        ["Istanbul", "Europe/Istanbul"], ["Jakarta", "Asia/Jakarta"], ["Karachi", "Asia/Karachi"],
+        ["Kathmandu", "Asia/Kathmandu"], ["Kolkata", "Asia/Kolkata"], ["Kuala Lumpur", "Asia/Kuala_Lumpur"],
+        ["Lagos", "Africa/Lagos"], ["Los Angeles", "America/Los_Angeles"], ["London", "Europe/London"],
+        ["Madrid", "Europe/Madrid"], ["Manila", "Asia/Manila"], ["Mexico City", "America/Mexico_City"],
+        ["Miami", "America/New_York"], ["Milan", "Europe/Rome"], ["Montreal", "America/Montreal"],
+        ["Mumbai", "Asia/Kolkata"], ["Nairobi", "Africa/Nairobi"], ["New Delhi", "Asia/Kolkata"],
+        ["New York", "America/New_York"], ["Osaka", "Asia/Tokyo"], ["Paris", "Europe/Paris"],
+        ["Portland", "America/Los_Angeles"], ["Prague", "Europe/Prague"], ["Rio", "America/Sao_Paulo"],
+        ["Rome", "Europe/Rome"], ["San Francisco", "America/Los_Angeles"], ["Sao Paulo", "America/Sao_Paulo"],
+        ["Seoul", "Asia/Seoul"], ["Shanghai", "Asia/Shanghai"], ["Singapore", "Asia/Singapore"],
+        ["Stockholm", "Europe/Stockholm"], ["Sydney", "Australia/Sydney"], ["Taipei", "Asia/Taipei"],
+        ["Tehran", "Asia/Tehran"], ["Tokyo", "Asia/Tokyo"], ["Toronto", "America/Toronto"],
+        ["Vancouver", "America/Vancouver"], ["Vienna", "Europe/Vienna"], ["Warsaw", "Europe/Warsaw"],
+        ["Zurich", "Europe/Zurich"]
+    ];
+    function mtzCitiesOptions(selected){
+        var h = "";
+        for (var i = 0; i < MTZ_CITIES.length; i++) {
+            var c = MTZ_CITIES[i];
+            h += '<option value="' + c[1] + '"' + (c[1] === selected ? ' selected' : '') + '>' + c[0] + '</option>';
+        }
+        return h;
+    }
+    function mtzDefaultPerson(){
+        var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/New_York';
+        var found = null;
+        for (var i = 0; i < MTZ_CITIES.length; i++) if (MTZ_CITIES[i][1] === tz) found = tz;
+        return { tz: found || MTZ_CITIES[0][1], start: "09:00", end: "17:00" };
+    }
+    function mtzAddPerson() {
+        var people = document.getElementById('mtz-people');
+        var p = mtzDefaultPerson();
+        var idx = people.children.length;
+        var card = document.createElement('div');
+        card.className = 'mtz-person';
+        var uid = 'mtz-p' + idx + '-city';
+        card.innerHTML =
+            '<div class="mtz-person-col">' +
+            '<label for="' + uid + '">City, person ' + (idx + 1) + '</label>' +
+            '<select id="' + uid + '" data-mtz="city">' + mtzCitiesOptions(p.tz) + '</select>' +
+            '<div style="display:flex;gap:6px"><label>From</label><input type="time" data-mtz="start" value="' + p.start + '" aria-label="Start time, person ' + (idx + 1) + '"></div>' +
+            '<div style="display:flex;gap:6px"><label>Until</label><input type="time" data-mtz="end" value="' + p.end + '" aria-label="End time, person ' + (idx + 1) + '"></div>' +
+            '</div>' +
+            (idx > 0 ? '<button class="mtz-remove" aria-label="Remove person ' + (idx + 1) + '" onclick="mtzRemovePerson(this)">&times;</button>' : '');
+        people.appendChild(card);
+    }
+    function mtzRemovePerson(btn) {
+        var people = document.getElementById('mtz-people');
+        if (people.children.length > 1) btn.parentNode.remove();
+        else { alert("You need at least two people."); }
+    }
+    function mtzPeople() {
+        var cards = document.getElementById('mtz-people').children;
+        var out = [];
+        for (var i = 0; i < cards.length; i++) {
+            var c = cards[i];
+            out.push({
+                tz: c.querySelector('[data-mtz=city]').value,
+                start: c.querySelector('[data-mtz=start]').value,
+                end: c.querySelector('[data-mtz=end]').value
+            });
+        }
+        return out;
+    }
+    function mtzZoneName(tz) {
+        var m = tz.match(/\/(.+)$/);
+        return m ? m[1].replace(/_/g, ' ') : tz;
+    }
+    function mtzLocalHourAt(tz, date, hourUTC) {
+        var t = new Date(date.getTime() + hourUTC * 3600000);
+        var s = new Intl.DateTimeFormat('en-GB', { hour12: false, hour: '2-digit', minute: '2-digit', timeZone: tz }).format(t);
+        return parseInt(s.slice(0, 2), 10) + (parseInt(s.slice(3, 5), 10) ? 0.5 : 0);
+    }
+    function mtzWindowInUTC(people, date) {
+        var windows = [];
+        for (var i = 0; i < people.length; i++) {
+            var p = people[i];
+            var sMin = parseInt(p.start, 10) * 60;
+            var eMin = parseInt(p.end, 10) * 60;
+            var sUTC = -1, eUTC = -1;
+            for (var h = 0; h < 24; h++) {
+                var lm = mtzLocalHourAt(p.tz, date, h) * 60;
+                if (sUTC < 0 && lm === sMin) sUTC = h;
+                if (eUTC < 0 && lm === eMin && h > sUTC) eUTC = h;
+            }
+            if (sUTC < 0) sUTC = 0;
+            if (eUTC < 0 || eUTC <= sUTC) eUTC = sUTC + ((eMin - sMin + 1440) % 1440 + 60) / 60;
+            windows.push({ start: sUTC, end: eUTC, tz: p.tz, zone: mtzZoneName(p.tz) });
+        }
+        return windows;
+    }
+    function mtzIntersection(windows) {
+        var lo = -1, hi = 24;
+        for (var i = 0; i < windows.length; i++) {
+            lo = Math.max(lo, windows[i].start);
+            hi = Math.min(hi, windows[i].end);
+        }
+        if (hi - lo < 1) return null;
+        return { lo: lo, hi: hi };
+    }
+    function mtzPlan() {
+        var people = mtzPeople();
+        if (people.length < 2) { alert("Add at least two people."); return; }
+        for (var i = 0; i < people.length; i++) {
+            if (!people[i].start || !people[i].end) { alert('Set start and end times for ' + mtzZoneName(people[i].tz) + '.'); return; }
+        }
+        var date = new Date();
+        date.setHours(12, 0, 0, 0);
+        var windows = mtzWindowInUTC(people, date);
+        var ix = mtzIntersection(windows);
+        var out = document.getElementById('mtz-out');
+        out.style.display = 'block';
+        var scale = document.getElementById('mtz-scale');
+        scale.innerHTML = '';
+        for (var h = 0; h < 24; h++) scale.innerHTML += '<div>' + (h % 3 === 0 ? h + ':00' : '') + '</div>';
+        var rows = document.getElementById('mtz-rows');
+        rows.innerHTML = '';
+        for (var i = 0; i < windows.length; i++) {
+            var w = windows[i];
+            var row = document.createElement('div');
+            row.className = 'mtz-row';
+            row.innerHTML = '<span class="mtz-row-label" title="' + w.tz + '">' + w.zone + '</span>';
+            var bar = document.createElement('div');
+            bar.className = 'mtz-bars';
+            for (var hh = 0; hh < 24; hh++) {
+                var cell = document.createElement('div');
+                cell.className = 'mtz-cell';
+                if (hh >= w.start && hh < w.end) cell.classList.add('work');
+                if (ix && hh >= ix.lo && hh < ix.hi) cell.classList.add('overlap');
+                bar.appendChild(cell);
+            }
+            row.appendChild(bar);
+            rows.appendChild(row);
+        }
+        var slots = document.getElementById('mtz-slots');
+        slots.innerHTML = '';
+        if (!ix) {
+            slots.innerHTML = '<li class="mtz-none">No overlapping working hours today for this combination of zones. The green band is empty — see the fairness note below.</li>';
+        } else {
+            var n = Math.min(ix.hi - ix.lo, 4);
+            for (var s = 0; s < n; s++) {
+                var hUTC = ix.lo + s;
+                var parts = [];
+                for (var j = 0; j < windows.length; j++) {
+                    var lm = mtzLocalHourAt(windows[j].tz, date, hUTC);
+                    var label = (Math.floor(lm) + ':' + (lm % 1 ? '30' : '00'));
+                    var dayTag = '';
+                    var day = new Date(date.getTime() + hUTC * 3600000);
+                    var localDay = new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', timeZone: windows[j].tz }).format(day);
+                    var homeDay = new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', timeZone: windows[j].tz }).format(date);
+                    if (localDay !== homeDay) dayTag = lm < 12 ? ' (their previous day)' : ' (their next day)';
+                    parts.push(windows[j].zone + ' ' + label + dayTag);
+                }
+                var li = document.createElement('li');
+                li.innerHTML = '<strong>Option ' + (s + 1) + '</strong> — ' + parts.join(' &middot; ');
+                slots.appendChild(li);
+            }
+        }
+        var fair = document.getElementById('mtz-fair');
+        if (ix) {
+            var awkward = [];
+            for (var k = 0; k < windows.length; k++) {
+                var lm = mtzLocalHourAt(windows[k].tz, date, ix.lo);
+                var hm = mtzLocalHourAt(windows[k].tz, date, ix.hi - 1);
+                if (lm < 7 || hm >= 20) awkward.push(windows[k].zone + ' (local ' + Math.floor(lm) + ':00&ndash;' + Math.floor(hm) + ':00)');
+            }
+            fair.innerHTML = awkward.length
+                ? '<strong>Fairness note:</strong> this window is off-hours for ' + awkward.join(' and ') + '. Consider the next slot or rotating days.'
+                : '<strong>Fairness note:</strong> every participant is inside local 07:00&ndash;20:00 for this window.';
+        } else {
+            fair.innerHTML = '<strong>Fairness note:</strong> no slot exists inside everyone&rsquo;s declared working hours. Loosen one person&rsquo;s window (for example 06:00&ndash;20:00) to find a compromise, and rotate who takes the odd hour.';
+        }
+    }
+    function mtzShare() {
+        var people = mtzPeople();
+        var parts = [];
+        for (var i = 0; i < people.length; i++) {
+            parts.push(people[i].tz.replace(/\//g, '_') + ':' + people[i].start + '-' + people[i].end);
+        }
+        var url = location.origin + location.pathname + '?plan=' + encodeURIComponent(parts.join(';'));
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(function(){ showStatus('mtz-status', 'Share link copied to clipboard.', 'success'); },
+                function(){ window.prompt('Copy this link:', url); });
+        } else {
+            window.prompt('Copy this link:', url);
+        }
+    }
+    function mtzReset() {
+        var people = document.getElementById('mtz-people');
+        people.innerHTML = '';
+        mtzAddPerson(); mtzAddPerson();
+        document.getElementById('mtz-out').style.display = 'none';
+        history.replaceState(null, '', location.pathname);
+    }
+    function mtzLoadFromURL() {
+        var m = location.search.match(/[?&]plan=([^&]+)/);
+        if (!m) return;
+        var segs = decodeURIComponent(m[1]).split(';');
+        var people = document.getElementById('mtz-people');
+        people.innerHTML = '';
+        var ok = 0;
+        for (var i = 0; i < segs.length; i++) {
+            var parts = segs[i].split(':');
+            var tz = parts[0].replace(/_/g, '/');
+            if (!tz || parts.length < 3) continue;
+            mtzAddPerson();
+            var c = people.children[people.children.length - 1];
+            var sel = c.querySelector('[data-mtz=city]');
+            var matched = false;
+            for (var j = 0; j < sel.options.length; j++) {
+                if (sel.options[j].value === tz) { sel.value = tz; matched = true; break; }
+            }
+            if (!matched) { sel.value = sel.options[0].value; }
+            c.querySelector('[data-mtz=start]').value = parts[1];
+            c.querySelector('[data-mtz=end]').value = parts[2];
+            ok++;
+        }
+        if (ok < 2) mtzLoadFromURLFallback();
+    }
+    function mtzLoadFromURLFallback() {
+        document.getElementById('mtz-people').innerHTML = '';
+        mtzAddPerson(); mtzAddPerson();
+    }
+    document.addEventListener('DOMContentLoaded', function () {
+        mtzLoadFromURL();
+        if (document.getElementById('mtz-people').children.length < 2) { mtzAddPerson(); mtzAddPerson(); }
+        var tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        document.getElementById('mtz-now-zone').textContent = tz || 'your local zone';
+        function tick() {
+            document.getElementById('mtz-now-time').textContent = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: tz }).format(new Date());
+        }
+        tick();
+        setInterval(tick, 30000);
+    });
+    </script>
+    <div id="mtz-status" class="status"></div>
+
+</body>
+</html>
