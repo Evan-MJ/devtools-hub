@@ -108,7 +108,7 @@ export async function onRequest(context) {
     if (items.length === 0) continue;
     out += '## ' + (CAT_NAMES[cat] || cat) + '\n';
     for (const t of items) {
-      out += '- [' + t.name + '](/tools/' + t.slug + '/.md)[HTML](/tools/' + t.slug + '/)\n';
+      out += '- [' + t.name + '](/tools/' + t.slug + '/)\n';
     }
   }
 
