@@ -3,7 +3,7 @@
   "description": "Free collection of browser-based developer tools. No signup, no tracking, all client-side.",
   "version": "1.0.0",
   "homepage": "https://tools.scoreroute.com/",
-  "tool_count": 432,
+  "tool_count": 433,
   "categories": [
     "ai-language",
     "calculators",
@@ -3044,6 +3044,13 @@
       "category": "network",
       "markdown_url": "https://tools.scoreroute.com/tools/robots-txt-generator/.md",
       "description": "Free robots.txt generator with explanations, validation, and URL testing. Supports Googlebot, Bingbot, GPTBot, Claude..."
+    },
+    {
+      "name": "Meeting Time Zone Planner - Best Time to Meet Online",
+      "url": "https://tools.scoreroute.com/tools/meeting-time-zone-planner/",
+      "category": "converters",
+      "markdown_url": "https://tools.scoreroute.com/tools/meeting-time-zone-planner/.md",
+      "description": "Find the best time to meet across time zones. Add your team's cities, pick working hours, see the overlapping window ..."
     }
   ],
   "skills": [
@@ -6070,6 +6077,13 @@
       "category": "network",
       "markdown_url": "https://tools.scoreroute.com/tools/robots-txt-generator/.md",
       "description": "Free robots.txt generator with explanations, validation, and URL testing. Supports Googlebot, Bingbot, GPTBot, Claude..."
+    },
+    {
+      "name": "Meeting Time Zone Planner - Best Time to Meet Online",
+      "url": "https://tools.scoreroute.com/tools/meeting-time-zone-planner/",
+      "category": "converters",
+      "markdown_url": "https://tools.scoreroute.com/tools/meeting-time-zone-planner/.md",
+      "description": "Find the best time to meet across time zones. Add your team's cities, pick working hours, see the overlapping window ..."
     }
   ]
 }
