@@ -30,6 +30,17 @@ export function parseManifest(text) {
   return tools;
 }
 
+// A manifest `name` is `Name - Tagline`, and the tagline is already published on that tool's
+// own mirror, llms-full.txt and /api/tools. A catalogue that links all 435 tools therefore
+// links the name alone — except where a page renders the tool as a card, because
+// markdown-content-parity enumerates the card's own text. Which entries those are belongs to
+// the caller (the two mirrors disagree: / shows 50, /tools/ shows 50 + Popular + Recently
+// Updated); this is only the spelling of the short form, so the two cannot drift apart.
+export function shortName(name) {
+  const i = String(name).indexOf(' - ');
+  return i > 0 ? name.slice(0, i) : name;
+}
+
 /** Fetch + parse manifest.txt through the Pages asset binding. Throws on a failed fetch. */
 export async function loadManifest(assets, baseUrl) {
   const mr = await assets.fetch(new URL('/manifest.txt?cb=' + Date.now(), baseUrl));

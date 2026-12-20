@@ -10,7 +10,7 @@
 const PAGE_SIZE = 50;
 const nl = '\n';
 
-import { parseManifest } from '../libs/manifest.js';
+import { parseManifest, shortName } from '../libs/manifest.js';
 import { CAT_LABELS, CAT_ORDER } from '../libs/category-copy.js';
 
 function mdEscape(s) {
@@ -40,7 +40,15 @@ function mdEscape(s) {
 // standalone indexes an agent reads with no page to resolve against, which is not what a
 // mirror is. Asserted by bug353-md-page-size-gate.js and its production suite — a red gate on
 // overrun, never silent trimming.
-const MD_BUDGET = 50 * 1024;
+//
+// BUG-694 (2026-12-20): the last overrun was not a link prefix, it was the index itself. Each
+// of the 435 rows spelled the manifest name in full (`Name - Tagline`, 47 B on average), while
+// only the 50 rows this page renders as cards need the full name for parity — the tagline is
+// already on the tool's own mirror, llms-full.txt and /api/tools. Rows outside the disclosure
+// now link shortName(), which took /.md from 50,271 B to ~39.6 KB. The budget is the rule's
+// own 50,000 chars, not 50 KiB: the review bot fired at 50,252, i.e. under 51,200, so a
+// 50 * 1024 gate could never have seen it (BUG-691's "align to the stricter threshold").
+const MD_BUDGET = 50000;
 const describe = (t) =>
   '- [' + mdEscape(t.name) + '](/tools/' + t.slug + '/.md): ' + mdEscape(t.desc) +
   (t.isnew ? ' _(New)_' : (t.featured ? ' _(Popular)_' : '')) + nl;
@@ -156,9 +164,10 @@ md += 'Markdown: /.md' + nl + nl;
   // builder above), one Function — the 50 names described here are the 50 cards the page renders.
   const disclosed = new Set(sorted.slice(0, PAGE_SIZE).map((t) => t.slug));
   for (const t of sorted) {
+    // BUG-694: full name only where this page renders the card; the rest link the short form.
     md += disclosed.has(t.slug)
       ? describe(t)
-      : '- [' + mdEscape(t.name) + '](/tools/' + t.slug + '/.md)' + nl;
+      : '- [' + mdEscape(shortName(t.name)) + '](/tools/' + t.slug + '/.md)' + nl;
   }
   md += nl;
   md += '## Frequently Asked Questions' + nl + nl;
