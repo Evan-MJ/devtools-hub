@@ -11,7 +11,7 @@ import { htmlToMarkdownBody, stripHtml, BLANK_SUBTREES } from '../../libs/html-m
 // imported here and by functions/llms.txt.js. Two Functions each carried their own copy
 // of the same published strings and had already drifted.
 import { CAT_DESCRIPTIONS, CAT_NOUNS, CAT_LABELS, CAT_H1_NOUNS, CAT_META_DESCRIPTIONS, CAT_ORDER, CAT_TITLE_KEYWORDS, sentenceTruncate } from '../../libs/category-copy.js';
-import { parseManifest } from '../../libs/manifest.js';
+import { parseManifest, shortName } from '../../libs/manifest.js';
 
   // 11 tools that do NOT link /styles.css (per AGENTS.md) — they need inline CSS injection
   const NO_STYLES_CSS = new Set([
@@ -2816,7 +2816,10 @@ export async function onRequest(context) {
           const _catTools = _tools.filter(t=>t.category===_ck);
           _md += '### ' + _cn + ' (' + _catTools.length + ' tools)\n\n' + (CAT_DESCRIPTIONS[_ck]||'') + '\n\n';
           for (const t of _catTools.slice().sort((a,b)=>a.name.localeCompare(b.name))) {
-            _md += '- [' + t.name + '](/tools/' + t.slug + '/.md)' +
+            // BUG-694: full name only for the rows this page renders as a card (the description
+            // rides that line, and markdown-content-parity reads the card's own text). The rest
+            // link shortName(), which is what kept this mirror under the rule's 50,000 chars.
+            _md += '- [' + (_describedSlugs.has(t.slug) ? t.name : shortName(t.name)) + '](/tools/' + t.slug + '/.md)' +
                    (t.isnew?' _(New)_':(t.featured?' _(Popular)_':'')) +
                    (_describedSlugs.has(t.slug) ? ': ' + t.desc : '') + '\n';
           }
