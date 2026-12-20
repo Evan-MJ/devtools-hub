@@ -110,6 +110,10 @@ GATES = [
     'bug407-no-false-model-claim-gate.js',
     'bug410-viewport-gate.js',
     'bug425-template-secrets-gate.js',
+    # BUG-695: this gate was NOT in the sync list, so its two copies drifted — the
+    # docs copy was rewritten to BUG-691's HTML-only contract while the site copy
+    # still held the pair contract, and neither was in gates.json (so neither ran).
+    'bug465-llms-pair-gate.js',
     'bug442-lyrics-proxy-gate.js',
     'bug447-ctr-metadata-gate.js',
     'bug451-lastmod-honesty-gate.js',
