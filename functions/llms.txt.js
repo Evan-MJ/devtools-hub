@@ -1,5 +1,15 @@
 // llms.txt - AI-readable site index (compact).
 // Format: https://llmstxt.org/
+// BUG-695 (2026-12-20): the per-tool entries carry the [.md]+[HTML] PAIR again —
+// `- [Name](/tools/slug/.md)[HTML](/tools/slug/)` — because BUG-691's HTML-only form
+// (2026-12-19, chasing the retired 50 KB rule) left the live review with its only ERROR
+// ("Only 18/454 llms.txt links point to .md URLs (4%)", agentimization/llms-txt-links-markdown).
+// That 4% fingerprint is the same one BUG-415 left in 2026-11 and BUG-465 fixed by restoring
+// the pair. The two rules pull opposite ways — freshness wants the sitemap's HTML URL,
+// links-markdown wants `.md` — and the PAIR is the only shape that satisfies both at once.
+// An ERROR outweighs a WARNING, so the pair is back and the site's written budget (72 KiB,
+// BUG-462) governs the size; the 50 KB rule is retired (BUG-326). The published
+// /AGENTS.md says the same thing in one line: "one line per tool, HTML and `.md` URL for each".
 // BUG-465: the file's byte budget is the site's WRITTEN decision — 72 KiB
 // (AGENTS.md, BUG-462's standing disposition), not the 50 KB of the retired
 // agentimization/llms-txt-size rule (BUG-326). The per-tool [.md]+[HTML] pair is
@@ -35,7 +45,7 @@ export async function onRequest(context) {
   }
 
   const cache = caches.default;
-  const cacheKey = new Request(context.request.url + '?v=4', context.request);
+  const cacheKey = new Request(context.request.url + '?v=5', context.request);
   const cached = await cache.match(cacheKey);
   if (cached) return cached;
 
@@ -88,18 +98,28 @@ export async function onRequest(context) {
   // "2 sitemap pages not in llms.txt" (the homepage and the tools directory) — and
   // for an AI agent the directory and the front door are the two most useful
   // links in the file, because every other link is one level below them.
-  // BUG-XXX: Keep .md only for non-tool entries (Site, Categories, About) to reduce
-  // file size under 50KB threshold while BUG-465 pairing rule only requires tools.
+  //
+  // BUG-695 (2026-12-20): every entry carries the BUG-184 PAIR again — `[Name](url.md)[HTML](url/)`.
+  // BUG-691 (2026-12-19) had made the tool entries HTML-only to chase the retired
+  // 50 KB threshold (agentimization/llms-txt-size, BUG-326) and left the live review with
+  // its only ERROR: "Only 18/454 llms.txt links point to .md URLs (4%)"
+  // (agentimization/llms-txt-links-markdown) — the same 4% fingerprint BUG-415 left in
+  // 2026-11 and BUG-465 had already fixed by restoring the pair. Two rules pull in
+  // opposite directions (freshness wants the HTML URL that is in the sitemap, links-markdown
+  // wants .md) and the PAIR is the only shape that satisfies both at once. An ERROR
+  // outweighs a WARNING, so the pair is back: the site's written budget is 72 KiB
+  // (BUG-462) and the 50 KB rule is retired. Do not re-optimize this file for 50 KB —
+  // that trade has now been made and unmade twice (BUG-415 → BUG-465 → BUG-691 → here).
   out += '## Site\n\n';
-  out += '- [Home](/.md)\n';
-  out += '- [All Tools](/tools/.md)\n\n';
+  out += '- [Home](/.md)[HTML](/)\n';
+  out += '- [All Tools](/tools/.md)[HTML](/tools/)\n\n';
 
   out += '## Categories\n\n';
   for (const cat of CAT_ORDER) {
     const items = byCat[cat] || [];
     if (items.length === 0) continue;
     const displayName = CAT_NAMES[cat] || cat;
-    out += '- [' + displayName + '](/tools/' + cat + '/.md)\n';
+    out += '- [' + displayName + '](/tools/' + cat + '/.md)[HTML](/tools/' + cat + '/)\n';
   }
   out += '\n';
 
@@ -108,16 +128,16 @@ export async function onRequest(context) {
     if (items.length === 0) continue;
     out += '## ' + (CAT_NAMES[cat] || cat) + '\n';
     for (const t of items) {
-      out += '- [' + t.name + '](/tools/' + t.slug + '/)\n';
+      out += '- [' + t.name + '](/tools/' + t.slug + '/.md)[HTML](/tools/' + t.slug + '/)\n';
     }
   }
 
   out += '## About\n';
-  out += '- [About](/about/.md)\n';
-  out += '- [Privacy](/privacy/.md)\n';
-  out += '- [Contact](/contact/.md)\n';
-  out += '- [What\'s New](/whats-new/.md)\n';
-  out += '- [Subprocessors](/subprocessors/.md)';
+  out += '- [About](/about/.md)[HTML](/about/)\n';
+  out += '- [Privacy](/privacy/.md)[HTML](/privacy/)\n';
+  out += '- [Contact](/contact/.md)[HTML](/contact/)\n';
+  out += '- [What\'s New](/whats-new/.md)[HTML](/whats-new/)\n';
+  out += '- [Subprocessors](/subprocessors/.md)[HTML](/subprocessors/)';
 
   const response = new Response(out, {
     headers: {

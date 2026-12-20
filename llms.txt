@@ -1,27 +1,27 @@
 # DevTools Hub
 
-> 433 free browser-based developer tools across 11 categories. No signup, no tracking.
+> 435 free browser-based developer tools across 11 categories. No signup, no tracking.
 
 > Full catalog: [/llms-full.txt](/llms-full.txt)
 
 ## Site
 
-- [Home](/.md)
-- [All Tools](/tools/.md)
+- [Home](/.md)[HTML](/)
+- [All Tools](/tools/.md)[HTML](/tools/)
 
 ## Categories
 
-- [Code Formatters](/tools/formatters/.md)
-- [Calculators](/tools/calculators/.md)
-- [Generators](/tools/generators/.md)
-- [Converters](/tools/converters/.md)
-- [Media Tools](/tools/media/.md)
-- [Network Tools](/tools/network/.md)
-- [Code Testing](/tools/code-testing/.md)
-- [PDF Tools](/tools/pdf-tools/.md)
-- [Daily Life](/tools/life/.md)
-- [Money & Markets](/tools/finance/.md)
-- [AI Language](/tools/ai-language/.md)
+- [Code Formatters](/tools/formatters/.md)[HTML](/tools/formatters/)
+- [Calculators](/tools/calculators/.md)[HTML](/tools/calculators/)
+- [Generators](/tools/generators/.md)[HTML](/tools/generators/)
+- [Converters](/tools/converters/.md)[HTML](/tools/converters/)
+- [Media Tools](/tools/media/.md)[HTML](/tools/media/)
+- [Network Tools](/tools/network/.md)[HTML](/tools/network/)
+- [Code Testing](/tools/code-testing/.md)[HTML](/tools/code-testing/)
+- [PDF Tools](/tools/pdf-tools/.md)[HTML](/tools/pdf-tools/)
+- [Daily Life](/tools/life/.md)[HTML](/tools/life/)
+- [Money & Markets](/tools/finance/.md)[HTML](/tools/finance/)
+- [AI Language](/tools/ai-language/.md)[HTML](/tools/ai-language/)
 
 ## Code Formatters
 - [CSS Formatter and Validator - Beautify or Minify CSS](/tools/css-formatter/.md)[HTML](/tools/css-formatter/)
@@ -309,6 +309,7 @@
 - [WebSocket Tester - Test & Debug WebSocket Connections](/tools/websocket-tester/.md)[HTML](/tools/websocket-tester/)
 - [Security Headers Scanner - Check CSP, HSTS, X-Frame-Options](/tools/security-headers-scanner/.md)[HTML](/tools/security-headers-scanner/)
 - [Robots.txt Generator - Free Creator with Explanations](/tools/robots-txt-generator/.md)[HTML](/tools/robots-txt-generator/)
+- [GEO Audit - Free AI Visibility Checker for ChatGPT](/tools/geo-audit/.md)[HTML](/tools/geo-audit/)
 ## Code Testing
 - [Free Grammar Checker - AI Error Explanation](/tools/grammar-checker/.md)[HTML](/tools/grammar-checker/)
 - [JWT Decoder - Decode & Verify Tokens](/tools/jwt-decoder/.md)[HTML](/tools/jwt-decoder/)
@@ -467,9 +468,10 @@
 - [AI Code Generator](/tools/ai-code-generator/.md)[HTML](/tools/ai-code-generator/)
 - [AI Text Checker - Detect & Humanize AI Text](/tools/ai-text-checker/.md)[HTML](/tools/ai-text-checker/)
 - [AI PDF Summarizer - Free Online Document Summarization](/tools/ai-pdf-summarizer/.md)[HTML](/tools/ai-pdf-summarizer/)
+- [Batch AI Text Humanizer](/tools/batch-ai-humanizer/.md)[HTML](/tools/batch-ai-humanizer/)
 ## About
-- [About](/about/.md)
-- [Privacy](/privacy/.md)
-- [Contact](/contact/.md)
-- [What's New](/whats-new/.md)
-- [Subprocessors](/subprocessors/.md)
+- [About](/about/.md)[HTML](/about/)
+- [Privacy](/privacy/.md)[HTML](/privacy/)
+- [Contact](/contact/.md)[HTML](/contact/)
+- [What's New](/whats-new/.md)[HTML](/whats-new/)
+- [Subprocessors](/subprocessors/.md)[HTML](/subprocessors/)
