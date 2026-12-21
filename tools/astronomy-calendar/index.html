@@ -283,12 +283,10 @@
 
     function nextPhaseName(date) {
         const age = moonAgeDays(date);
-        let next = PHASES[0];
-        for (let i = 0; i < PHASES.length; i++) {
-            if (PHASES[i].min > age) { next = PHASES[i]; break; }
+        for (const phase of PHASES) {
+            if (phase.min > age) return { name: phase.name, days: phase.min - age };
         }
-        const daysToNext = next.min - age;
-        return { name: next.name, days: daysToNext };
+        return { name: PHASES[0].name, days: SYNODIC_MONTH - age };
     }
 
     function julianDay(date) {
@@ -426,8 +424,9 @@
     }
 
     function renderEvents() {
-        const today = new Date();
-        const upcoming = ASTRONOMY_EVENTS.filter(e => new Date(e.date) >= today).slice(0, 12);
+        const todayUTC = new Date();
+        todayUTC.setUTCHours(0, 0, 0, 0);
+        const upcoming = ASTRONOMY_EVENTS.filter(e => new Date(e.date) >= todayUTC).slice(0, 12);
         const list = document.getElementById('events-list');
         const summary = document.getElementById('events-summary');
         if (upcoming.length === 0) {
