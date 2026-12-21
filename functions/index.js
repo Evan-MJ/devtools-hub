@@ -394,7 +394,7 @@ export async function onRequest(context) {
     // BUG-571: stronger CTA in meta description per content quality feedback
     // BUG-579: meta description ≤160 chars (was 166)
     // BUG-618: use 400+ instead of 404 to avoid confusion with HTTP 404 error code
-    '<meta name="description" content="' + totalCount + '+ free browser tools: JSON formatter, image compressor, QR generator, AI chat, PDF merger & more. No signup, no upload, no tracking.">' + nl +
+    '<meta name="description" content="Hundreds of free browser tools: JSON formatter, image compressor, QR generator, AI chat, PDF merger & more. No signup, no upload, no tracking.">' + nl +
     '<link rel="canonical" href="https://tools.scoreroute.com/">' + nl +
     // BUG-623: the homepage advertises its markdown mirror like every other URL does.
     // The injection for tool/category/tools-index pages lives in patchToolHtml()
@@ -407,12 +407,12 @@ export async function onRequest(context) {
     // undiscoverable from the HTML.
     '<link rel="alternate" type="text/markdown" href="https://tools.scoreroute.com/.md">' + nl +
     '<meta property="og:title" content="DevTools Hub - Free Online Developer Tools">' + nl +
-    '<meta property="og:description" content="' + totalCount + '+ free browser tools: JSON formatter, image compressor, QR generator, AI chat, PDF merger & more. No signup, no upload, no tracking.">' + nl +
+    '<meta property="og:description" content="Hundreds of free browser tools: JSON formatter, image compressor, QR generator, AI chat, PDF merger & more. No signup, no upload, no tracking.">' + nl +
     '<meta property="og:url" content="https://tools.scoreroute.com/">' + nl +
     '<meta property="og:type" content="website">' + nl +
     '<meta name="twitter:card" content="summary_large_image">' + nl +
     '<meta name="twitter:title" content="DevTools Hub - Free Online Developer Tools">' + nl +
-    '<meta name="twitter:description" content="' + totalCount + '+ free browser tools: JSON formatter, image compressor, QR generator, AI chat, PDF merger & more. No signup, no upload, no tracking.">' + nl +
+    '<meta name="twitter:description" content="Hundreds of free browser tools: JSON formatter, image compressor, QR generator, AI chat, PDF merger & more. No signup, no upload, no tracking.">' + nl +
     '<meta name="twitter:image" content="/og-image.png">' + nl +
     '<meta name="twitter:url" content="https://tools.scoreroute.com/">' + nl +
     '<script type="application/ld+json">' + nl +
