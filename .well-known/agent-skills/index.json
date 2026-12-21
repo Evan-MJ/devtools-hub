@@ -3,7 +3,7 @@
   "description": "Free collection of browser-based developer tools. No signup, no tracking, all client-side.",
   "version": "1.0.0",
   "homepage": "https://tools.scoreroute.com/",
-  "tool_count": 433,
+  "tool_count": 436,
   "categories": [
     "ai-language",
     "calculators",
@@ -3051,6 +3051,27 @@
       "category": "converters",
       "markdown_url": "https://tools.scoreroute.com/tools/meeting-time-zone-planner/.md",
       "description": "Find the best time to meet across time zones. Add your team's cities, pick working hours, see the overlapping window ..."
+    },
+    {
+      "name": "Batch AI Text Humanizer",
+      "url": "https://tools.scoreroute.com/tools/batch-ai-humanizer/",
+      "category": "ai-language",
+      "markdown_url": "https://tools.scoreroute.com/tools/batch-ai-humanizer/.md",
+      "description": "Batch AI humanizer. Humanize up to 20 texts using DeAI /bulk endpoint. MAGE, Burstiness and brandonwise scores. 100% ..."
+    },
+    {
+      "name": "GEO Audit - Free AI Visibility Checker for ChatGPT",
+      "url": "https://tools.scoreroute.com/tools/geo-audit/",
+      "category": "network",
+      "markdown_url": "https://tools.scoreroute.com/tools/geo-audit/.md",
+      "description": "Free GEO audit. Scores one page 0-100 for AI citability: robots.txt AI crawlers, llms.txt, JSON-LD, content structure..."
+    },
+    {
+      "name": "Website Content Quality Analyzer",
+      "url": "https://tools.scoreroute.com/tools/content-quality-analyzer/",
+      "category": "ai-language",
+      "markdown_url": "https://tools.scoreroute.com/tools/content-quality-analyzer/.md",
+      "description": "Free website content analyzer evaluating AI detectability, humanization quality, and SEO elements, with actionable re..."
     }
   ],
   "skills": [
@@ -6084,6 +6105,27 @@
       "category": "converters",
       "markdown_url": "https://tools.scoreroute.com/tools/meeting-time-zone-planner/.md",
       "description": "Find the best time to meet across time zones. Add your team's cities, pick working hours, see the overlapping window ..."
+    },
+    {
+      "name": "Batch AI Text Humanizer",
+      "url": "https://tools.scoreroute.com/tools/batch-ai-humanizer/",
+      "category": "ai-language",
+      "markdown_url": "https://tools.scoreroute.com/tools/batch-ai-humanizer/.md",
+      "description": "Batch AI humanizer. Humanize up to 20 texts using DeAI /bulk endpoint. MAGE, Burstiness and brandonwise scores. 100% ..."
+    },
+    {
+      "name": "GEO Audit - Free AI Visibility Checker for ChatGPT",
+      "url": "https://tools.scoreroute.com/tools/geo-audit/",
+      "category": "network",
+      "markdown_url": "https://tools.scoreroute.com/tools/geo-audit/.md",
+      "description": "Free GEO audit. Scores one page 0-100 for AI citability: robots.txt AI crawlers, llms.txt, JSON-LD, content structure..."
+    },
+    {
+      "name": "Website Content Quality Analyzer",
+      "url": "https://tools.scoreroute.com/tools/content-quality-analyzer/",
+      "category": "ai-language",
+      "markdown_url": "https://tools.scoreroute.com/tools/content-quality-analyzer/.md",
+      "description": "Free website content analyzer evaluating AI detectability, humanization quality, and SEO elements, with actionable re..."
     }
   ]
 }

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Search Volume Tool | DevTools Hub</title>
+  <meta name="description" content="Search Volume Tool shows real-time search volume data for keywords, helping developers understand trending topics and optimize content for search engines. Enter a keyword to see its search volume and related terms.">
+</head>
+<body>
+  <main class="container">
+    <div class="tool-header">
+      <h1>Search Volume Tool</h1>
+      <p class="subtitle">Find search volume data for keywords</p>
+    </div>
+    
+    <div class="tool-form">
+      <form id="search-form">
+        <input type="text" id="keyword-input" placeholder="Enter a keyword or phrase" required>
+        <button type="submit" id="search-btn">Search</button>
+      </form>
+      
+      <div id="results" class="results">
+        <div class="loading">Loading...</div>
+        <div class="result-card" id="result-card" style="display: none;">
+          <h2 id="keyword-title">Keyword Volume</h2>
+          <p id="keyword-description">Search volume and related terms</p>
+          <div class="metrics">
+            <span>Search Volume: <span id="search-volume">0</span></span>
+            <span>Keyword Difficulty: <span id="keyword-difficulty">0</span></span>
+          </div>
+          <div class="related-terms" id="related-terms">
+            <h3>Related Keywords:</h3>
+            <ul id="related-list"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="/tools.js"></script>
+  <script>
+    document.getElementById('search-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const keyword = document.getElementById('keyword-input').value.trim();
+      if (!keyword) return;
+      
+      const resultCard = document.getElementById('result-card');
+      const loading = document.getElementById('loading');
+      const resultCardContent = document.getElementById('result-card');
+      const keywordTitle = document.getElementById('keyword-title');
+      const keywordDescription = document.getElementById('keyword-description');
+      const searchVolume = document.getElementById('search-volume');
+      const keywordDifficulty = document.getElementById('keyword-difficulty');
+      const relatedList = document.getElementById('related-list');
+      
+      // Show loading
+      loading.style.display = 'block';
+      resultCardContent.style.display = 'none';
+      
+      try {
+        // BUG-693: Tavily lookup parked — TAVILY_API_KEY is not a Cloudflare Pages env var,
+        // so this fetch would 401. Add the manifest entry and the env var before re-enabling.
+        const response = await fetch('https://api.tavily.com/search', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + (TAVILY_API_KEY || '')
+          },
+          body: JSON.stringify({
+            query: keyword,
+            max_results: 5,
+            search_depth: 'basic'
+          })
+        });
+        
+        const data = await response.json();
+        
+        if (data && data.content && data.content[0]) {
+          const content = data.content[0].text;
+          const lines = content.split('\n');
+          
+          // Parse the first line for search volume
+          const firstLine = lines[0] || '';
+          const volumeMatch = firstLine.match(/Search Volume:\s*(\d+)/);
+          const volume = volumeMatch ? parseInt(volumeMatch[1], 10) : 0;
+          
+          // Parse related keywords
+          const relatedTerms = [];
+          for (let i = 1; i < lines.length; i++) {
+            const line = lines[i].trim();
+            if (line && !line.startsWith('Related Keywords:')) {
+              relatedTerms.push(line);
+            }
+          }
+          
+          // Update UI
+          keywordTitle.textContent = `Keyword Volume: ${keyword}`;
+          keywordDescription.textContent = `Search volume data for "${keyword}"`;
+          searchVolume.textContent = volume;
+          keywordDifficulty.textContent = '0'; // Placeholder for difficulty
+          
+          relatedList.innerHTML = relatedTerms.map(term => `<li>${term}</li>`).join('');
+          resultCardContent.style.display = 'block';
+        } else {
+          // No results found
+          resultCardContent.style.display = 'block';
+          keywordTitle.textContent = 'No Data Found';
+          keywordDescription.textContent = 'No search volume data found for this keyword.';
+          searchVolume.textContent = '0';
+          keywordDifficulty.textContent = '0';
+            relatedList.innerHTML = '';
+        }
+      } catch (err) {
+        loading.style.display = 'none';
+        resultCardContent.style.display = 'block';
+        keywordTitle.textContent = 'Lookup Failed';
+        keywordDescription.textContent = 'Could not fetch search volume data: ' + (err && err.message ? err.message : err);
+      }
+    });
+  </script>
+</body>
+</html>
