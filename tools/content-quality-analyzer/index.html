@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Website Content Quality Analyzer | DevTools Hub</title>
+    <meta name="description" content="Free website content analyzer evaluating AI detectability, humanization quality, and SEO elements, with actionable recommendations for content improvement.">
+    <link rel="canonical" href="https://tools.scoreroute.com/tools/content-quality-analyzer/">
+    <meta property="og:image" content="/og-image.png">
+    <meta property="og:description" content="Free website content analyzer evaluating AI detectability, humanization quality, and SEO elements, with actionable recommendations for content improvement.">
+    <meta property="og:title" content="Website Content Quality Analyzer | DevTools Hub">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Website Content Quality Analyzer | DevTools Hub",
+      "description": "Free website content analyzer evaluating AI detectability, humanization quality, and SEO elements, with actionable recommendations for content improvement.",
+      "url": "https://tools.scoreroute.com/tools/content-quality-analyzer/",
+      "applicationCategory": "UtilityApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Modern browser with JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "BAOMING"
+      },
+      "datePublished": "2026-12-20",
+      "dateModified": "2026-12-20"
+    }
+    </script>
+    <link rel="stylesheet" href="/styles.css">
+    <style>
+        .ah-textarea { width: 100%; min-height: 200px; padding: 14px; background: #0f0f23; border: 1px solid #333; color: #e0e0e0; border-radius: 10px; font-size: 0.9rem; line-height: 1.5; resize: vertical; }
+        .ah-textarea:focus-visible { outline: 2px solid #667eea; outline-offset: 1px; border-color: #667eea; }
+        .ah-char-row { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-size: 0.8rem; color: #888; }
+        .ah-header h2 { color: #fff; margin: 0 0 6px; font-size: 1.1rem; }
+        .ah-header p { color: #a8a8c0; font-size: 0.85rem; margin: 0 0 12px; line-height: 1.5; }
+        .ah-btn { padding: 11px 22px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; color: #fff; border-radius: 8px; font-size: 0.95rem; cursor: pointer; }
+        .ah-btn:hover { filter: brightness(1.1); }
+        .ah-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+        .ah-btn:focus-visible { outline: 2px solid #7eb3ff; outline-offset: 2px; }
+        .ah-btn-secondary { background: #252540; border: 1px solid #3a3a5c; }
+        .ah-result { display: none; margin-top: 18px; }
+        .ah-result.show { display: block; }
+        .ah-error { display: none; background: #2d1a1a; border: 1px solid #ff4444; border-radius: 8px; padding: 14px; color: #ff8888; margin-top: 14px; }
+        .ah-error.show { display: block; }
+        .ah-notice { display: none; background: #2d2617; border: 1px solid #f59e0b; border-radius: 8px; padding: 14px; color: #fbbf24; margin-top: 14px; }
+        .ah-notice.show { display: block; }
+        .ah-action-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
+        .analysis-card { background: #1a1a2e; border: 1px solid #333; border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Website Content Quality Analyzer</h1>
+            <p class="subtitle">Analyze AI detectability, humanization quality, and SEO elements all in one page</p>
+            <nav class="breadcrumb">
+                <a href="/">Home</a> &gt; <a href="/tools/ai-language/">AI Tools</a> &gt; <span>Website Content Quality Analyzer</span>
+                <a href="/tools/feedback/" class="feedback-link" title="Report a Problem">Report Problem</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="tool-page">
+            <div class="tool-main">
+                <div class="analysis-card">
+                    <div class="ah-header">
+                        <h2>AI Detectability Analysis</h2>
+                        <p>Paste text to get MAGE, brandonwise, and burstiness scores from the DeAI detector ensemble. 50-20,000 characters.</p>
+                    </div>
+                    <textarea id="ah-input" class="ah-textarea" placeholder="Paste text to analyze for AI patterns (50-20,000 characters)..."></textarea>
+                    <div class="ah-char-row">
+                        <span id="ah-char-count">0 characters</span>
+                    </div>
+                    <div class="ah-action-row">
+                        <button class="ah-btn" id="ah-btn-analyze" type="button" onclick="analyzeAI()">Analyze AI Patterns</button>
+                    </div>
+                </div>
+
+                <div class="analysis-card" style="margin-top: 24px;">
+                    <div class="ah-header">
+                        <h2>SEO Element Analysis</h2>
+                        <p>Paste a page's HTML or its plain text to get a structured review: title, meta description, heading hierarchy, and content checks.</p>
+                    </div>
+                    <textarea id="seo-input" class="ah-textarea" placeholder="Paste page HTML or text to analyze SEO elements..."></textarea>
+                    <div class="ah-char-row">
+                        <span id="seo-char-count">0 characters</span>
+                    </div>
+                    <div class="ah-action-row">
+                        <button class="ah-btn" id="ah-btn-seo" type="button" onclick="analyzeSEO()">Analyze SEO Elements</button>
+                    </div>
+                </div>
+
+                <div class="analysis-card" style="margin-top: 24px;">
+                    <div class="ah-header">
+                        <h2>Humanization Recommendations</h2>
+                        <p>Paste AI-generated text to get concrete, prioritized rewrite suggestions that reduce AI patterns.</p>
+                    </div>
+                    <textarea id="humanize-input" class="ah-textarea" placeholder="Paste AI-generated text to get humanization recommendations..."></textarea>
+                    <div class="ah-char-row">
+                        <span id="humanize-char-count">0 characters</span>
+                    </div>
+                    <div class="ah-action-row">
+                        <button class="ah-btn" id="ah-btn-humanize" type="button" onclick="getHumanizeRecommendations()">Get Recommendations</button>
+                    </div>
+                </div>
+
+                <div class="ah-result" id="ah-result">
+                    <h3 style="color:#fff; margin:0 0 12px; font-size:1.05rem;">Analysis Results</h3>
+                    <div id="ah-result-body" style="white-space:pre-wrap; font-size:0.9rem; line-height:1.6;"></div>
+                    <div class="ah-action-row">
+                        <button class="ah-btn ah-btn-secondary" type="button" onclick="copyResult()">Copy Results</button>
+                        <button class="ah-btn ah-btn-secondary" type="button" onclick="clearAll()">Clear</button>
+                    </div>
+                </div>
+
+                <div class="ah-noticebox" id="ah-notice"></div>
+                <div class="ah-error" id="ah-error"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 DevTools Hub | <a href="/">Free Developer Tools</a></p>
+        </div>
+    </footer>
+
+    <script src="/tools.js"></script>
+    <script>
+    (function() {
+        var $ = function(id) { return document.getElementById(id); };
+
+        function updateCharCount(id, countId) {
+            $(id).addEventListener('input', function() {
+                $(countId).textContent = $(id).value.length + ' characters';
+            });
+        }
+        updateCharCount('ah-input', 'ah-char-count');
+        updateCharCount('seo-input', 'seo-char-count');
+        updateCharCount('humanize-input', 'humanize-char-count');
+
+        function showResult(text) {
+            $('ah-result-body').textContent = text;
+            $('ah-result').className = 'ah-result show';
+        }
+        function clearSinks() {
+            var e = $('ah-error');
+            if (e) { e.textContent = ''; e.className = 'ah-error'; }
+            var n = $('ah-notice');
+            if (n) { n.textContent = ''; n.className = 'ah-noticebox'; }
+        }
+        function showError(msg) {
+            clearSinks();
+            $('ah-error').textContent = msg;
+            $('ah-error').className = 'ah-error show';
+        }
+        function showNotice(msg) {
+            clearSinks();
+            $('ah-notice').textContent = msg;
+            $('ah-notice').className = 'ah-notice show';
+        }
+
+        function fmtNum(v, d) { return Number(v || 0).toFixed(d || 3); }
+        function fmtPct(orig, now) {
+            if (orig == null || now == null) return '—';
+            var diff = orig - now;
+            var arrow = diff > 0 ? '↓' : (diff < 0 ? '↑' : '=');
+            return arrow + ' ' + Math.abs(diff).toFixed(2);
+        }
+
+        async function analyzeAI() {
+            var text = $('ah-input').value.trim();
+            if (!text) { showNotice('Please paste some text first.'); return; }
+            if (text.length < 50) { showNotice('Text must be at least 50 characters. Current: ' + text.length); return; }
+            if (text.length > 20000) { showNotice('Text exceeds 20,000 character limit. Current: ' + text.length); return; }
+
+            showResult('');
+            clearSinks();
+            $('ah-btn-analyze').disabled = true;
+            try {
+                var response = await fetch('/api/ai-humanizer', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ text: text, mode: 'safe' })
+                });
+                var data = await response.json();
+                if (!response.ok) throw new Error(data.error || ('HTTP ' + response.status));
+                var orig = data.scores && data.scores.original ? data.scores.original : {};
+                var ensemble = data.ensemble || {};
+                var mage = orig.mage != null ? orig.mage : 0;
+                var bw = orig.bw != null ? orig.bw : 0;
+                var burst = ensemble.original && ensemble.original.burstiness != null ? ensemble.original.burstiness : 0;
+
+                var verdict;
+                if (mage < 0.20) verdict = 'Looks Human';
+                else if (mage < 0.45) verdict = 'Likely Human';
+                else if (mage < 0.65) verdict = 'Uncertain';
+                else if (mage < 0.85) verdict = 'Likely AI';
+                else verdict = 'AI-Generated';
+
+                var lines = [
+                    'Verdict: ' + verdict,
+                    'MAGE: ' + fmtNum(mage) + ' (lower = more human)',
+                    'brandonwise: ' + Math.round(bw) + ' / 100 (lower = more human)',
+                    'Burstiness: ' + fmtNum(burst, 2) + ' (higher = more human)'
+                ];
+                if (data.skipped) {
+                    lines.push('');
+                    lines.push('Note: ' + (data.reason || 'Text already reads as human-written; no rewrite needed.'));
+                }
+                showResult(lines.join('\n'));
+            } catch (e) {
+                showError('Analyze failed: ' + e.message);
+            } finally {
+                $('ah-btn-analyze').disabled = false;
+            }
+        }
+
+        function analyzeSEO() {
+            var text = $('seo-input').value.trim();
+            if (!text) { showNotice('Please paste page HTML or text first.'); return; }
+
+            var isHtml = /^<!DOCTYPE|^<html/i.test(text);
+            var doc = new DOMParser().parseFromString(isHtml ? text : '<html><head></head><body>' + text + '</body></html>', 'text/html');
+
+            var title = doc.querySelector('title');
+            var metaDesc = doc.querySelector('meta[name="description"]');
+            var h1 = doc.querySelectorAll('h1');
+            var h2 = doc.querySelectorAll('h2');
+            var h3 = doc.querySelectorAll('h3');
+            var h4 = doc.querySelectorAll('h4');
+            var imgs = doc.querySelectorAll('img');
+            var imgsNoAlt = 0;
+            imgs.forEach(function(im) { if (!im.getAttribute('alt')) imgsNoAlt++; });
+            var canonical = doc.querySelector('link[rel="canonical"]');
+            var jsonld = doc.querySelectorAll('script[type="application/ld+json"]');
+            var jsonldValid = 0;
+            jsonld.forEach(function(s) { try { JSON.parse(s.textContent); jsonldValid++; } catch (e) {} });
+
+            var checks = [];
+            var titleText = title ? title.textContent.trim() : '';
+            checks.push(['Title tag', titleText ? (titleText.length + ' chars') : 'MISSING', titleText.length > 0 && titleText.length <= 60]);
+            var metaText = metaDesc ? metaDesc.getAttribute('content') : '';
+            checks.push(['Meta description', metaText ? (metaText.length + ' chars') : 'MISSING', metaText.length >= 120 && metaText.length <= 155]);
+            checks.push(['H1 count', String(h1.length), h1.length === 1]);
+            checks.push(['H2 count', String(h2.length), h2.length >= 1]);
+            checks.push(['Heading hierarchy', h2.length + ' h2 / ' + h3.length + ' h3 / ' + h4.length + ' h4', h4.length === 0 || h3.length > 0]);
+            checks.push(['Images without alt', String(imgsNoAlt), imgsNoAlt === 0]);
+            checks.push(['Canonical URL', canonical ? canonical.getAttribute('href') : 'MISSING', !!canonical]);
+            checks.push(['JSON-LD blocks', jsonld.length + ' (' + jsonldValid + ' valid)', jsonld.length > 0 && jsonldValid === jsonld.length]);
+
+            var bodyText = (doc.body ? doc.body.textContent : '').replace(/\s+/g, ' ').trim();
+            var wordCount = bodyText ? bodyText.split(/\s+/).length : 0;
+            checks.push(['Word count (body)', String(wordCount), wordCount >= 300]);
+
+            var lines = checks.map(function(c) { return (c[2] ? '✓' : '✗') + ' ' + c[0] + ': ' + c[1]; });
+            var passed = checks.filter(function(c) { return c[2]; }).length;
+            lines.unshift('Passed ' + passed + ' / ' + checks.length + ' checks.');
+            lines.push('');
+            lines.push('Recommendations:');
+            lines.push('- Aim for a 50-60 char title and 120-155 char meta description.');
+            lines.push('- Use exactly one H1; nest H2/H3/H4 without skipping levels.');
+            lines.push('- Add alt text to every image and a canonical URL to every page.');
+            lines.push('- Keep body content at 300+ words.');
+
+            showResult(lines.join('\n'));
+        }
+
+        function getHumanizeRecommendations() {
+            var text = $('humanize-input').value.trim();
+            if (!text) { showNotice('Please paste some AI-generated text first.'); return; }
+            if (text.length < 50) { showNotice('Text must be at least 50 characters. Current: ' + text.length); return; }
+
+            var sentences = text.replace(/\s+/g, ' ').match(/[A-Z0-9][^.!?]{1,200}[.!?]/g) || [text];
+            var lens = sentences.map(function(s) { return s.length; });
+            var avg = lens.length ? lens.reduce(function(a, b) { return a + b; }, 0) / lens.length : 0;
+            var sd = lens.length ? Math.sqrt(lens.reduce(function(a, b) { return a + (b - avg) * (b - avg); }, 0) / lens.length) : 0;
+
+            var lines = ['Analysis:'];
+            lines.push('- ' + sentences.length + ' sentences, avg ' + avg.toFixed(0) + ' chars, std dev ' + sd.toFixed(1));
+
+            var transitions = ['In conclusion', 'In summary', 'Moreover', 'Furthermore', 'It is important to note', 'It is worth noting', 'In today\'s', 'With the advancement'];
+            var found = transitions.filter(function(t) { return text.toLowerCase().includes(t.toLowerCase()); });
+            lines.push(found.length ? '- Filler phrases found: ' + found.join(', ') : '- No common AI filler phrases detected');
+
+            var questions = (text.match(/\?/g) || []).length;
+            lines.push(questions === 0 && sentences.length > 4 ? '- No questions detected — mix in direct questions to vary rhythm' : '');
+
+            lines.push('');
+            lines.push('Recommendations (apply in order):');
+            lines.push('1. Break up sentences longer than 25 words; merge fragments shorter than 8.');
+            lines.push('2. Remove or rewrite the filler phrases above; replace "In conclusion" with a concrete next step.');
+            lines.push('3. Vary sentence-starting structures; start some sentences with "I" or a specific noun.');
+            lines.push('4. Add one concrete example or number per paragraph where the claim is generic.');
+            lines.push('5. Read the result aloud — any sentence you stumble over is still too formal.');
+
+            showResult(lines.filter(function(l) { return l; }).join('\n'));
+        }
+
+        function copyResult() {
+            var text = $('ah-result-body').textContent;
+            if (!text) { showNotice('Nothing to copy yet.'); return; }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).catch(function() { showNotice('Copy failed.'); });
+            } else {
+                var ta = document.createElement('textarea');
+                ta.value = text;
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand('copy'); showNotice('Copied to clipboard.'); } catch (e) { showNotice('Copy failed.'); }
+                document.body.removeChild(ta);
+            }
+        }
+
+        function clearAll() {
+            ['ah-input', 'seo-input', 'humanize-input'].forEach(function(id) {
+                $(id).value = '';
+            });
+            $('ah-char-count').textContent = '0 characters';
+            $('seo-char-count').textContent = '0 characters';
+            $('humanize-char-count').textContent = '0 characters';
+            $('ah-result').className = 'ah-result';
+            clearSinks();
+        }
+
+        window.analyzeAI = analyzeAI;
+        window.analyzeSEO = analyzeSEO;
+        window.getHumanizeRecommendations = getHumanizeRecommendations;
+        window.copyResult = copyResult;
+        window.clearAll = clearAll;
+    })();
+    </script>
+</body>
+</html>

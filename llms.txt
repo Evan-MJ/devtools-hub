@@ -1,6 +1,6 @@
 # DevTools Hub
 
-> 435 free browser-based developer tools across 11 categories. No signup, no tracking.
+> 436 free browser-based developer tools across 11 categories. No signup, no tracking.
 
 > Full catalog: [/llms-full.txt](/llms-full.txt)
 
@@ -469,6 +469,7 @@
 - [AI Text Checker - Detect & Humanize AI Text](/tools/ai-text-checker/.md)[HTML](/tools/ai-text-checker/)
 - [AI PDF Summarizer - Free Online Document Summarization](/tools/ai-pdf-summarizer/.md)[HTML](/tools/ai-pdf-summarizer/)
 - [Batch AI Text Humanizer](/tools/batch-ai-humanizer/.md)[HTML](/tools/batch-ai-humanizer/)
+- [Website Content Quality Analyzer](/tools/content-quality-analyzer/.md)[HTML](/tools/content-quality-analyzer/)
 ## About
 - [About](/about/.md)[HTML](/about/)
 - [Privacy](/privacy/.md)[HTML](/privacy/)

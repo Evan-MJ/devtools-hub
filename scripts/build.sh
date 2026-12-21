@@ -151,6 +151,9 @@ rm -f dist/test-*.js dist/test-*.html dist/test-*.txt \
 # they carry the box address, and they read the local credential store. They
 # stayed in the repo because the operator still uses them; they must not ship.
 rm -rf dist/tools/_autonomous-resources
+# BUG-693: search-volume is parked out of the build — its fetch references TAVILY_API_KEY,
+# which is not a Cloudflare Pages env var, and it has no manifest entry.
+rm -rf dist/tools/search-volume
 
 # The IndexNow submitter is an operator script (the GitHub workflow runs it from the repo) and
 # _autonomous-resources/ holds deai staging output (rewritten copy that no page reads). Neither

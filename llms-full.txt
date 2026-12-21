@@ -1,6 +1,6 @@
 # DevTools Hub - Full Catalog
 
-> Complete catalog of 433 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
+> Complete catalog of 436 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
 
 ## Site Information
 
@@ -8,9 +8,9 @@
 - URL: https://tools.scoreroute.com/
 - Owner: BAOMING
 - Host: Cloudflare Pages
-- Total tools: 433
+- Total tools: 436
 - Categories: 11
-- Last updated: 2026-12-19
+- Last updated: 2026-12-20
 - License: Free to use, no signup, no tracking, 100% client-side
 
 ## Code Formatters (14 tools)
@@ -2283,7 +2283,7 @@ Free online document scanner. Scan docs, receipts, IDs, whiteboards with camera.
 
 Free audio compressor. Shrink MP3, WAV, M4A, FLAC, OGG to exact target size (8 MB Discord, 25 MB email). No upload, no watermark, browser-only.
 
-## Network Tools (30 tools)
+## Network Tools (31 tools)
 
 Browse all: [Network Tools](https://tools.scoreroute.com/tools/network/.md)
 
@@ -2556,6 +2556,15 @@ Free security headers scanner. Check CSP, HSTS, X-Frame-Options, Referrer-Policy
 - Tags: robots, txt, generator, crawler, googlebot, bingbot, gptbot, claudebot, seo, validation, testing
 
 Free robots.txt generator with explanations, validation, and URL testing. Supports Googlebot, Bingbot, GPTBot, ClaudeBot. No signup, private.
+
+### GEO Audit - Free AI Visibility Checker for ChatGPT
+
+- URL: https://tools.scoreroute.com/tools/geo-audit/
+- Markdown: https://tools.scoreroute.com/tools/geo-audit/.md
+- Category: Network Tools
+- Tags: geo, audit, generative engine optimization, ai visibility, ai seo, chatgpt, perplexity, citability, llms.txt, robots.txt, aeo, schema, e-e-a-t, free, no signup
+
+Free GEO audit. Scores one page 0-100 for AI citability: robots.txt AI crawlers, llms.txt, JSON-LD, content structure, E-E-A-T — with paste-ready fixes.
 
 ## Code Testing (25 tools)
 
@@ -3590,7 +3599,7 @@ Free car lease calculator. Work out monthly payments from MSRP, residual value, 
 
 Free APR calculator. Work out the real yearly cost of a loan once fees are included, compare up to three offers, and see every payment.
 
-## AI Language (40 tools)
+## AI Language (42 tools)
 
 Browse all: [AI Language](https://tools.scoreroute.com/tools/ai-language/.md)
 
@@ -3954,9 +3963,27 @@ Free AI text checker with real detector scores. Humanize text to bypass GPTZero,
 
 Free AI PDF summarizer. Upload a PDF and get an instant AI-powered summary with key points. No upload limits, no signup, 100% private.
 
+### Batch AI Text Humanizer
+
+- URL: https://tools.scoreroute.com/tools/batch-ai-humanizer/
+- Markdown: https://tools.scoreroute.com/tools/batch-ai-humanizer/.md
+- Category: AI Language
+- Tags: ai, humanizer, undetectable, batch, deai
+
+Batch AI humanizer. Humanize up to 20 texts using DeAI /bulk endpoint. MAGE, Burstiness and brandonwise scores. 100% private, no upload, browser-based.
+
+### Website Content Quality Analyzer
+
+- URL: https://tools.scoreroute.com/tools/content-quality-analyzer/
+- Markdown: https://tools.scoreroute.com/tools/content-quality-analyzer/.md
+- Category: AI Language
+- Tags: content, ai, seo, analysis, humanizer, detector
+
+Free website content analyzer evaluating AI detectability, humanization quality, and SEO elements, with actionable recommendations for content improvement.
+
 ## Pages
 
-- [Homepage](https://tools.scoreroute.com/): Browse all 433 tools
+- [Homepage](https://tools.scoreroute.com/): Browse all 436 tools
 - [About](https://tools.scoreroute.com/about/): Mission, technology stack, contact
 - [Privacy Policy](https://tools.scoreroute.com/privacy/): No tracking, no personal data collection
 - [Contact](https://tools.scoreroute.com/contact/): Report a bug, request a tool, or send feedback
