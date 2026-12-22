@@ -174,17 +174,17 @@ export const CAT_ORDER = [
 // Keep both facts when editing: length 120-155 AFTER HTML entity encoding
 // (`esc()` turns & into &amp;, +4 chars) and the suffix shape the gate checks.
 export const CAT_META_DESCRIPTIONS = {
-  'formatters': "DevTools Hub's code formatters fix broken JSON, SQL, HTML, CSS, YAML and XML with exact error positions. Browse all {count} free online code formatters.",
-  'calculators': "DevTools Hub's calculators solve date math, loan payments, BMI, percentages and tiling instantly, with no signup. Browse all {count} free online calculators.",
-  'generators': "DevTools Hub's generators create passwords, UUIDs, QR codes and cron expressions with browser crypto. Browse all {count} free online generators.",
-  'converters': "DevTools Hub's converters handle units, currencies, time zones, colors, cases and file formats. Browse all {count} free online converters.",
-  'media': "DevTools Hub's media tools compress, resize, crop, convert and transcribe images, video and audio with no upload. Browse all {count} free online media tools.",
-  'network': "DevTools Hub's network tools diagnose DNS, SSL, WHOIS, IP, email and speed against live endpoints, client-side. Browse all {count} free online network tools.",
-  'code-testing': "DevTools Hub's code testing tools validate regex, JWT, grammar, text diffs, math and typing instantly. Browse all {count} free online code testing tools.",
-  'pdf-tools': "DevTools Hub's PDF tools merge, split, compress, sign, redact and convert files without ever uploading them. Browse all {count} free online PDF tools.",
-  'life': "DevTools Hub's everyday utilities cover weather, world time, stopwatch, timer, holidays and astronomy. Browse all {count} free online everyday utilities.",
-  'finance': "DevTools Hub's finance tools track live stocks, crypto, gold and forex and calculate loans, mortgages and APR. Browse all {count} free online finance tools.",
-  'ai-language': "DevTools Hub's AI language tools translate, paraphrase, detect AI text, cite sources and build resumes. Browse all {count} free online AI language tools."
+  'formatters': "DevTools Hub's code formatters fix JSON, SQL, HTML, CSS, YAML, XML with positions — beautify, minify, validate. Browse all {count} free online code formatters.",
+  'calculators': "DevTools Hub's calculators solve date math, loans, BMI, percentages, tile, paint — no signup, local compute. Browse all {count} free online calculators.",
+  'generators': "DevTools Hub's generators create passwords, UUIDs, QR codes, cron, CSS grids with crypto — instant, deterministic. Browse all {count} free online generators.",
+  'converters': "DevTools Hub's converters handle units, currencies, time zones, colors, cases, formats — visible math, no server. Browse all {count} free online converters.",
+  'media': "DevTools Hub's media tools compress, resize, crop, convert, transcribe images, video, audio — no upload, private. Browse all {count} free online media tools.",
+  'network': "DevTools Hub's network tools diagnose DNS, SSL, WHOIS, IP, email, speed — instant lookups, zero config. Browse all {count} free online network tools.",
+  'code-testing': "DevTools Hub's code testing tools validate regex, JWT, grammar, diffs, math, typing — feedback, local. Browse all {count} free online code testing tools.",
+  'pdf-tools': "DevTools Hub's PDF tools merge, split, compress, sign, redact, convert in-browser — files never leave device. Browse all {count} free online PDF tools.",
+  'life': "DevTools Hub's everyday utilities calculate age, BMI, dates, tips, sleep, astronomy — real data, no ads. Browse all {count} free online everyday utilities.",
+  'finance': "DevTools Hub's finance tools track live stocks, crypto, gold, forex plus loans, mortgages, APR — real-time data. Browse all {count} free online finance tools.",
+  'ai-language': "DevTools Hub's AI language tools translate, paraphrase, detect AI, cite, build resumes — multi-model, private. Browse all {count} free online AI language tools."
 };
 
 // BUG-359: cut at the last SENTENCE boundary inside `max`, not the last word.
