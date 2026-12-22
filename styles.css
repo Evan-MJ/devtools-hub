@@ -46,6 +46,9 @@ main li a { text-decoration: underline; }
 .tool-main h2 { color: #7eb3ff; margin-bottom: 20px; font-size: 1.4rem; }
 .tool-main textarea { width: 100%; min-height: 150px; background: #0f0f23; border: 1px solid #2a2a4a; color: #fff; padding: 16px; border-radius: 12px; font-family: 'Fira Code', 'Monaco', monospace; font-size: 14px; resize: vertical; margin-bottom: 16px; transition: border-color 0.2s; }
 @media (max-width: 480px) {
+  .tool-main textarea { min-height: 100px; max-height: 60vh; }
+}
+@media (max-width: 375px) {
   .tool-main textarea { min-height: 80px; max-height: 60vh; }
 }
 .tool-main textarea:focus { outline: 2px solid transparent; border-color: #7eb3ff; }
