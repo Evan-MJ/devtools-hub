@@ -10,7 +10,7 @@
 - Host: Cloudflare Pages
 - Total tools: 436
 - Categories: 11
-- Last updated: 2026-12-20
+- Last updated: 2026-12-22
 - License: Free to use, no signup, no tracking, 100% client-side
 
 ## Code Formatters (14 tools)
