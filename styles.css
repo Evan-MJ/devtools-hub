@@ -48,9 +48,6 @@ main li a { text-decoration: underline; }
 @media (max-width: 480px) {
   .tool-main textarea { min-height: 100px; max-height: 60vh; }
 }
-@media (max-width: 375px) {
-  .tool-main textarea { min-height: 80px; max-height: 60vh; }
-}
 .tool-main textarea:focus { outline: 2px solid transparent; border-color: #7eb3ff; }
 .tool-main textarea::placeholder { color: #555; }
 .btn-group { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
@@ -59,6 +56,13 @@ main li a { text-decoration: underline; }
 .btn-primary { background: #7eb3ff; color: #0a0d14; border: none; font-weight: 600; }
 .btn-primary:hover { background: #a3c8ff; transform: translateY(-1px); }
 .btn-secondary { background: #1a1a2e; }
+
+@media (max-width: 375px) {
+  .tool-main textarea { min-height: 80px; max-height: 60vh; }
+  .btn-group { gap: 6px; margin-bottom: 8px; }
+  .btn { padding: 8px 14px; font-size: 0.85rem; }
+}
+
 /* BUG-338: `class="copy-btn"` is the documented tool-template markup (see AGENTS.md
    "HTML Template Pattern") and 43 buttons across 46 tool pages use it, but no stylesheet
    ever defined it — not /styles.css, not /home.css. Unstyled, it fell back to the UA
