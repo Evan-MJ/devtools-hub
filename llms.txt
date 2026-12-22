@@ -1,6 +1,6 @@
 # DevTools Hub
 
-> 436 free browser-based developer tools across 11 categories. No signup, no tracking.
+> 437 free browser-based developer tools across 11 categories. No signup, no tracking.
 
 > Full catalog: [/llms-full.txt](/llms-full.txt)
 
@@ -310,6 +310,7 @@
 - [Security Headers Scanner - Check CSP, HSTS, X-Frame-Options](/tools/security-headers-scanner/.md)[HTML](/tools/security-headers-scanner/)
 - [Robots.txt Generator - Free Creator with Explanations](/tools/robots-txt-generator/.md)[HTML](/tools/robots-txt-generator/)
 - [GEO Audit - Free AI Visibility Checker for ChatGPT](/tools/geo-audit/.md)[HTML](/tools/geo-audit/)
+- [OAuth PKCE Generator - Free Code Verifier & Challenge](/tools/oauth-pkce-generator/.md)[HTML](/tools/oauth-pkce-generator/)
 ## Code Testing
 - [Free Grammar Checker - AI Error Explanation](/tools/grammar-checker/.md)[HTML](/tools/grammar-checker/)
 - [JWT Decoder - Decode & Verify Tokens](/tools/jwt-decoder/.md)[HTML](/tools/jwt-decoder/)

@@ -3,7 +3,7 @@
   "description": "Free collection of browser-based developer tools. No signup, no tracking, all client-side.",
   "version": "1.0.0",
   "homepage": "https://tools.scoreroute.com/",
-  "tool_count": 436,
+  "tool_count": 437,
   "categories": [
     "ai-language",
     "calculators",
@@ -3072,6 +3072,13 @@
       "category": "ai-language",
       "markdown_url": "https://tools.scoreroute.com/tools/content-quality-analyzer/.md",
       "description": "Free website content analyzer evaluating AI detectability, humanization quality, and SEO elements, with actionable re..."
+    },
+    {
+      "name": "OAuth PKCE Generator - Free Code Verifier & Challenge",
+      "url": "https://tools.scoreroute.com/tools/oauth-pkce-generator/",
+      "category": "network",
+      "markdown_url": "https://tools.scoreroute.com/tools/oauth-pkce-generator/.md",
+      "description": "Free OAuth PKCE generator creates secure code verifier, S256 challenge, and state for Authorization Code flow. Runs i..."
     }
   ],
   "skills": [
@@ -6126,6 +6133,13 @@
       "category": "ai-language",
       "markdown_url": "https://tools.scoreroute.com/tools/content-quality-analyzer/.md",
       "description": "Free website content analyzer evaluating AI detectability, humanization quality, and SEO elements, with actionable re..."
+    },
+    {
+      "name": "OAuth PKCE Generator - Free Code Verifier & Challenge",
+      "url": "https://tools.scoreroute.com/tools/oauth-pkce-generator/",
+      "category": "network",
+      "markdown_url": "https://tools.scoreroute.com/tools/oauth-pkce-generator/.md",
+      "description": "Free OAuth PKCE generator creates secure code verifier, S256 challenge, and state for Authorization Code flow. Runs i..."
     }
   ]
 }
