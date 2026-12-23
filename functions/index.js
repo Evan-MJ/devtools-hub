@@ -240,12 +240,12 @@ export async function onRequest(context) {
   }
 
   const totalCount = tools.length;
-  const popular = tools.filter(t => t.featured).slice(0, 8);
+  const popular = tools.filter(t => t.featured).slice(0, 16);
   // BUG-290: this was a hardcoded PINNED_SLUGS list ('audio-cutter', 'grade-calculator'), so the
   // "Recently Updated" band showed the same two month-old tools forever and never reflected what
   // was actually added. manifest.txt is append-only (tools are added at the end), so the tail of
   // the file IS the most recently added tools — derive the band from it and it self-maintains.
-  const RECENT_COUNT = 6;
+  const RECENT_COUNT = 12;
   const recentTools = tools.slice(-RECENT_COUNT).reverse();
   const popularSlugs = new Set(popular.map(t => t.slug));
   const recentOnly = recentTools.filter(t => !popularSlugs.has(t.slug));
@@ -574,6 +574,7 @@ export async function onRequest(context) {
     '<div class="hero-search"><input type="search" id="tool-search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="tool-search-results" aria-label="Search all ' + totalCount + ' developer tools" placeholder="Search ' + totalCount + ' tools..." autocomplete="off" autofocus><div id="tool-search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div></div>' + nl +
     '<p class="hero-meta">Popular: ' + popular.map(t => '<a href="/tools/' + t.slug + '/">' + esc(t.name) + '</a>').join(' &middot; ') + '</p>' + nl +
     '</section>' + nl +
+    '<div class="view-all-cta" style="text-align:center;margin:24px 0;"><a href="#all-tools" class="btn btn-primary" onclick="document.querySelector(\'.all-tools-section details\')?.setAttribute(\'open\',\'\');return false;">View all ' + totalCount + '+ tools &rarr;</a></div>' + nl +
     (popular.length > 0 ? '<section class="section-block" id="popular"><div class="section-header"><h2>Popular Tools</h2><span class="section-count">' + popular.length + ' most-used</span></div><div class="tools-grid">' + popHtml + '</div></section>' + nl : '') +
     recentHtml +
     '<section class="section-block" id="categories"><div class="section-header"><h2>Browse by Category</h2><span class="section-count">' + CAT_ORDER.length + ' categories</span> Discover tools organized by type</div><div class="category-grid">' + catHtml + '</div></section>' + nl +
@@ -582,7 +583,7 @@ export async function onRequest(context) {
     // so it cannot honestly claim a page number (BUG-353 removed that lie), and the
     // markdown-content-parity gate requires the page's visible summary to appear in
     // the mirror verbatim. The page number is shown by the pagination bar below.
-    '<section class="all-tools-section"><details' + (safePage > 1 ? ' open' : '') + '><summary>View all ' + totalCount + '+ tools (alphabetical)</summary><div class="tools-grid">' + allHtml + '</div>' + paginationHtml + '</details></section>' + nl +
+    '<section class="all-tools-section" id="all-tools"><details' + (safePage > 1 ? ' open' : '') + '><summary>View all ' + totalCount + '+ tools (alphabetical)</summary><div class="tools-grid">' + allHtml + '</div>' + paginationHtml + '</details></section>' + nl +
     faqHtml +
     '</div></main>' + nl +
     '<footer class="footer-min"><div class="container"><div>&copy; 2026 DevTools Hub &middot; ' + totalCount + '+ free tools &middot; no signup</div><div><a href="/about/">About</a> <a href="/privacy/">Privacy</a> <a href="/contact/">Contact</a> <a href="/tools/feedback/">Feedback</a> <a href="/sitemap.xml">Sitemap</a> <a href="/llms.txt">llms.txt</a> <a href="/llms-full.txt">llms-full.txt</a> <a href="https://developer.mozilla.org/" target="_blank" rel="noopener">MDN</a> <a href="https://llmstxt.org/" target="_blank" rel="noopener">llms.txt spec</a></div></div></footer>' + nl +
