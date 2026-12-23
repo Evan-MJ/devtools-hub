@@ -57,12 +57,6 @@ main li a { text-decoration: underline; }
 .btn-primary:hover { background: #a3c8ff; transform: translateY(-1px); }
 .btn-secondary { background: #1a1a2e; }
 
-@media (max-width: 375px) {
-  .tool-main textarea { min-height: 80px; max-height: 60vh; }
-  .btn-group { gap: 6px; margin-bottom: 8px; }
-  .btn { padding: 8px 14px; font-size: 0.85rem; }
-}
-
 /* BUG-338: `class="copy-btn"` is the documented tool-template markup (see AGENTS.md
    "HTML Template Pattern") and 43 buttons across 46 tool pages use it, but no stylesheet
    ever defined it — not /styles.css, not /home.css. Unstyled, it fell back to the UA
@@ -777,3 +771,11 @@ input, select, textarea, button {
    `.inject-related-card:focus-visible` above, so keyboard focus now looks the same
    everywhere. `:focus-visible` (not `:focus`) means mouse users never see it. */
 *:focus-visible{outline:3px solid #7eb3ff!important;outline-offset:2px!important}
+
+/* Must stay last: the 768px blocks above also set .btn/.btn-group, and same-specificity
+   rules later in the sheet win — at 375px the mobile block would otherwise override this. */
+@media (max-width: 375px) {
+  .tool-main textarea { min-height: 80px; max-height: 60vh; }
+  .btn-group { gap: 6px; margin-bottom: 8px; }
+  .btn { padding: 8px 14px; font-size: 0.85rem; }
+}
