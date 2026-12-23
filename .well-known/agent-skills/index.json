@@ -3,7 +3,7 @@
   "description": "Free collection of browser-based developer tools. No signup, no tracking, all client-side.",
   "version": "1.0.0",
   "homepage": "https://tools.scoreroute.com/",
-  "tool_count": 437,
+  "tool_count": 438,
   "categories": [
     "ai-language",
     "calculators",
@@ -3079,6 +3079,13 @@
       "category": "network",
       "markdown_url": "https://tools.scoreroute.com/tools/oauth-pkce-generator/.md",
       "description": "Free OAuth PKCE generator creates secure code verifier, S256 challenge, and state for Authorization Code flow. Runs i..."
+    },
+    {
+      "name": "SSH Key Generator - Ed25519, RSA, ECDSA Keys Free Online",
+      "url": "https://tools.scoreroute.com/tools/ssh-key-generator/",
+      "category": "network",
+      "markdown_url": "https://tools.scoreroute.com/tools/ssh-key-generator/.md",
+      "description": "Free online SSH key generator. Create Ed25519, RSA-4096, ECDSA keys in your browser with passphrase encryption. No up..."
     }
   ],
   "skills": [
@@ -6140,6 +6147,13 @@
       "category": "network",
       "markdown_url": "https://tools.scoreroute.com/tools/oauth-pkce-generator/.md",
       "description": "Free OAuth PKCE generator creates secure code verifier, S256 challenge, and state for Authorization Code flow. Runs i..."
+    },
+    {
+      "name": "SSH Key Generator - Ed25519, RSA, ECDSA Keys Free Online",
+      "url": "https://tools.scoreroute.com/tools/ssh-key-generator/",
+      "category": "network",
+      "markdown_url": "https://tools.scoreroute.com/tools/ssh-key-generator/.md",
+      "description": "Free online SSH key generator. Create Ed25519, RSA-4096, ECDSA keys in your browser with passphrase encryption. No up..."
     }
   ]
 }
