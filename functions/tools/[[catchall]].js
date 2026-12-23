@@ -3565,7 +3565,7 @@ const _today = new Date().toISOString().split('T')[0];
   };
 
   const toolsHtml = pagedCatTools.map(t =>
-    '<div class="tool-card" data-search="' + esc((t.name + ' ' + t.slug.replace(/-/g, ' ') + ' ' + (t.tags || '')).toLowerCase()) + '" data-tags="' + esc((t.tags || '').toLowerCase()) + '"><h2 class="tool-card-title"><a href="/tools/' + t.slug + '/">' + esc(t.name) + '</a></h2><p>' + esc(t.desc) + '</p></div>'
+    '<div class="tool-card" data-search="' + esc((t.name + ' ' + t.slug.replace(/-/g, ' ') + ' ' + (t.tags || []).join(' ')).toLowerCase()) + '" data-tags="' + esc((t.tags || []).join(',').toLowerCase()) + '"><h2 class="tool-card-title"><a href="/tools/' + t.slug + '/">' + esc(t.name) + '</a></h2><p>' + esc(t.desc) + '</p></div>'
   ).join('');
 
   const relatedHtml = Object.entries(CAT_NAMES).filter(([k]) => k !== category).map(([k, v]) =>
