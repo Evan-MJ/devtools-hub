@@ -174,17 +174,17 @@ export const CAT_ORDER = [
 // Keep both facts when editing: length 120-155 AFTER HTML entity encoding
 // (`esc()` turns & into &amp;, +4 chars) and the suffix shape the gate checks.
 export const CAT_META_DESCRIPTIONS = {
-  'formatters': "DevTools Hub's code formatters fix JSON, SQL, HTML, CSS, YAML, XML with positions — beautify, minify, validate. Browse all {count} free online code formatters.",
-  'calculators': "DevTools Hub's calculators solve date math, loans, BMI, percentages, tile, paint — no signup, local compute. Browse all {count} free online calculators.",
-  'generators': "DevTools Hub's generators create passwords, UUIDs, QR codes, cron, CSS grids with crypto — instant, deterministic. Browse all {count} free online generators.",
-  'converters': "DevTools Hub's converters handle units, currencies, time zones, colors, cases, formats — visible math, no server. Browse all {count} free online converters.",
-  'media': "DevTools Hub's media tools compress, resize, crop, convert, transcribe images, video, audio — no upload, private. Browse all {count} free online media tools.",
-  'network': "DevTools Hub's network tools diagnose DNS, SSL, WHOIS, IP, email, speed — instant lookups, zero config. Browse all {count} free online network tools.",
-  'code-testing': "DevTools Hub's code testing tools validate regex, JWT, grammar, diffs, math, typing — feedback, local. Browse all {count} free online code testing tools.",
-  'pdf-tools': "DevTools Hub's PDF tools merge, split, compress, sign, redact, convert in-browser — files never leave device. Browse all {count} free online PDF tools.",
-  'life': "DevTools Hub's everyday utilities calculate age, BMI, dates, tips, sleep, astronomy — real data, no ads. Browse all {count} free online everyday utilities.",
-  'finance': "DevTools Hub's finance tools track live stocks, crypto, gold, forex plus loans, mortgages, APR — real-time data. Browse all {count} free online finance tools.",
-  'ai-language': "DevTools Hub's AI language tools translate, paraphrase, detect AI, cite, build resumes — multi-model, private. Browse all {count} free online AI language tools."
+  'formatters': "Fix broken JSON, SQL, HTML, CSS, YAML, XML with exact line-by-line error positions. Zero upload, browser-only. Browse all {count} free online code formatters.",
+  'calculators': "Solve date math, loan payments, BMI, percentages, tiling instantly. No signup, runs locally. Browse all {count} free online calculators.",
+  'generators': "Create secure passwords, UUIDs, QR codes, cron expressions, citations. Browser crypto, nothing leaves device. Browse all {count} free online generators.",
+  'converters': "Convert units, currencies, time zones, colors, cases, file formats. Deterministic formulas, no server roundtrip. Browse all {count} free online converters.",
+  'media': "Compress, resize, crop, convert, transcribe images, video, audio. Browser-based, fully private, no upload. Browse all {count} free online media tools.",
+  'network': "Diagnose DNS, SSL certificates, WHOIS, IP, email, speed. Client-side tools query live endpoints. Browse all {count} free online network tools.",
+  'code-testing': "Validate regex, JWT tokens, grammar, text diffs, math, typing. Instant feedback, no upload, runs locally. Browse all {count} free online code testing tools.",
+  'pdf-tools': "Merge, split, compress, sign, redact, convert PDFs in browser. Documents never leave your device. Browse all {count} free online PDF tools.",
+  'life': "Check weather, world time, stopwatch, timer, holidays, astronomy. Real planetary data, no ads. Browse all {count} free online everyday utilities.",
+  'finance': "Track live stocks, crypto, gold, forex + calculate loans, mortgages, APR. Real-time market data. Browse all {count} free online finance tools.",
+  'ai-language': "Translate, paraphrase, detect AI text, cite sources, build resumes. Multi-model fallback, private by default. Browse all {count} free online AI language tools."
 };
 
 // BUG-359: cut at the last SENTENCE boundary inside `max`, not the last word.
