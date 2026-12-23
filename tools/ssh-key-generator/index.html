@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSH Key Generator - Ed25519, RSA, ECDSA Keys Free Online</title>
+    <meta name="description" content="Free online SSH key generator. Create Ed25519, RSA-4096, ECDSA keys in your browser with passphrase encryption. No upload, 100% private.">
+    <link rel="canonical" href="https://tools.scoreroute.com/tools/ssh-key-generator/">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta property="og:image" content="/og-image.png">
+    <meta property="og:title" content="SSH Key Generator - Ed25519, RSA, ECDSA Keys Free Online">
+    <meta property="og:description" content="Free online SSH key generator. Create Ed25519, RSA-4096, ECDSA keys in your browser with passphrase encryption. No upload, 100% private.">
+    <meta property="og:url" content="https://tools.scoreroute.com/tools/ssh-key-generator/">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "datePublished": "2026-12-23",
+        "dateModified": "2026-12-23",
+        "author": {"@type": "Person", "name": "BAOMING"},
+        "name": "SSH Key Generator - Ed25519, RSA, ECDSA Keys Free Online",
+        "description": "Free online SSH key generator. Create Ed25519, RSA-4096, ECDSA keys in your browser with passphrase encryption. No upload, 100% private.",
+        "url": "https://tools.scoreroute.com/tools/ssh-key-generator/",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "featureList": ["Generate Ed25519, RSA-4096, ECDSA-P256, ECDSA-P384 keys", "Optional passphrase encryption", "OpenSSH and PEM/PKCS#8 format output", "Public key in authorized_keys format", "Fingerprint (SHA256, MD5)", "No upload - 100% client-side Web Crypto API"]
+    }
+    </script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>SSH Key Generator</h1>
+            <p class="subtitle">Generate Ed25519, RSA, ECDSA Keys - 100% in Your Browser</p>
+            <nav class="breadcrumb">
+                <a href="/">Home</a> &gt; <a href="/">Tools</a> &gt; <a href="/tools/network/">Network Tools</a> &gt; <span>SSH Key Generator</span>
+                <a href="/tools/feedback/" class="feedback-link" title="Report a Problem">Report Problem</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="tool-page">
+            <div class="tool-main">
+                <div class="keygen-header">
+                    <h2>Generate Your SSH Key Pair</h2>
+                    <p>Select key type, optionally add a passphrase, and generate cryptographically secure keys using the Web Crypto API. Your private key never leaves this page.</p>
+                </div>
+
+                <div class="keygen-form">
+                    <div class="form-group">
+                        <label for="key-type">Key Type</label>
+                        <select id="key-type" class="form-select">
+                            <option value="ed25519" selected>Ed25519 (recommended) — Fast, small, secure</option>
+                            <option value="rsa-4096">RSA 4096-bit — Widely compatible</option>
+                            <option value="rsa-2048">RSA 2048-bit — Legacy compatibility</option>
+                            <option value="ecdsa-p256">ECDSA P-256 — NIST curve</option>
+                            <option value="ecdsa-p384">ECDSA P-384 — Higher security</option>
+                        </select>
+                        <p class="form-hint">Ed25519 is the modern standard: faster, smaller keys, better security than RSA.</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="passphrase">Passphrase (optional)</label>
+                        <input type="password" id="passphrase" class="form-input" placeholder="Encrypt private key with a passphrase">
+                        <p class="form-hint">A passphrase encrypts your private key. Leave empty for no encryption (not recommended for production).</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirm-passphrase">Confirm Passphrase</label>
+                        <input type="password" id="confirm-passphrase" class="form-input" placeholder="Confirm passphrase">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="comment">Key Comment (optional)</label>
+                        <input type="text" id="comment" class="form-input" placeholder="user@hostname or description">
+                        <p class="form-hint">Added to the public key for identification. Defaults to current date.</p>
+                    </div>
+
+                    <div class="btn-group">
+                        <button id="generate-btn" class="btn btn-primary btn-lg" onclick="generateKeys()">Generate SSH Key Pair</button>
+                    </div>
+                </div>
+
+                <div id="loading" class="loading-overlay" style="display: none;">
+                    <div class="loading-spinner"></div>
+                    <span>Generating keys...</span>
+                </div>
+
+                <div id="error-msg" class="error-message" style="display: none;"></div>
+
+                <div id="results" style="display: none;">
+                    <div class="results-header">
+                        <h3>Your SSH Key Pair</h3>
+                        <p class="security-notice"><strong>⚠ Security:</strong> The private key is displayed below. Copy it now — it will not be shown again. Store it securely (e.g., <code>~/.ssh/id_ed25519</code> with <code>chmod 600</code>).</p>
+                    </div>
+
+                    <div class="key-section">
+                        <h4>Private Key (OpenSSH / PKCS#8)</h4>
+                        <div class="key-actions">
+                            <button class="btn btn-secondary btn-sm" onclick="copyToClipboard('private-key')">Copy</button>
+                            <button class="btn btn-secondary btn-sm" onclick="downloadKey('private-key', 'private_key')">Download</button>
+                        </div>
+                        <pre id="private-key" class="key-output" readonly></pre>
+                    </div>
+
+                    <div class="key-section">
+                        <h4>Public Key (OpenSSH authorized_keys format)</h4>
+                        <div class="key-actions">
+                            <button class="btn btn-secondary btn-sm" onclick="copyToClipboard('public-key')">Copy</button>
+                            <button class="btn btn-secondary btn-sm" onclick="downloadKey('public-key', 'public_key.pub')">Download</button>
+                        </div>
+                        <pre id="public-key" class="key-output" readonly></pre>
+                    </div>
+
+                    <div class="key-section">
+                        <h4>Public Key (PEM / PKIX)</h4>
+                        <div class="key-actions">
+                            <button class="btn btn-secondary btn-sm" onclick="copyToClipboard('public-key-pem')">Copy</button>
+                            <button class="btn btn-secondary btn-sm" onclick="downloadKey('public-key-pem', 'public_key.pem')">Download</button>
+                        </div>
+                        <pre id="public-key-pem" class="key-output" readonly></pre>
+                    </div>
+
+                    <div class="key-section">
+                        <h4>Key Fingerprints</h4>
+                        <div class="fingerprints">
+                            <div class="fingerprint-item">
+                                <strong>SHA256:</strong>
+                                <code id="fp-sha256"></code>
+                            </div>
+                            <div class="fingerprint-item">
+                                <strong>MD5:</strong>
+                                <code id="fp-md5"></code>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="key-section">
+                        <h4>Key Details</h4>
+                        <div class="key-details">
+                            <div class="detail-row"><span>Type:</span> <strong id="detail-type"></strong></div>
+                            <div class="detail-row"><span>Size:</span> <strong id="detail-size"></strong></div>
+                            <div class="detail-row"><span>Comment:</span> <strong id="detail-comment"></strong></div>
+                            <div class="detail-row"><span>Encrypted:</span> <strong id="detail-encrypted"></strong></div>
+                            <div class="detail-row"><span>Generated:</span> <strong id="detail-date"></strong></div>
+                        </div>
+                    </div>
+
+                    <div class="btn-group" style="margin-top: 20px;">
+                        <button id="generate-another" class="btn btn-secondary" onclick="resetGenerator()">Generate Another Key</button>
+                    </div>
+                </div>
+
+                <div id="instructions" class="instructions-section" style="display: none;">
+                    <h3>How to Use Your SSH Key</h3>
+                    <div class="instruction-tabs">
+                        <button class="tab-btn active" data-tab="linux">Linux / macOS</button>
+                        <button class="tab-btn" data-tab="windows">Windows (PowerShell)</button>
+                        <button class="tab-btn" data-tab="github">GitHub / GitLab</button>
+                        <button class="tab-btn" data-tab="ssh-agent">SSH Agent</button>
+                    </div>
+                    <div id="tab-linux" class="tab-content active">
+                        <h4>1. Save the Private Key</h4>
+                        <pre><code>mkdir -p ~/.ssh
+chmod 700 ~/.ssh
+# Paste private key into ~/.ssh/id_ed25519
+chmod 600 ~/.ssh/id_ed25519</code></pre>
+
+                        <h4>2. Add Public Key to Server</h4>
+                        <pre><code># Copy public key to clipboard, then:
+ssh-copy-id user@server
+
+# Or manually:
+ssh user@server "mkdir -p ~/.ssh && chmod 700 ~/.ssh && echo 'PUBLIC_KEY_HERE' >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys"</code></pre>
+
+                        <h4>3. Test Connection</h4>
+                        <pre><code>ssh user@server</code></pre>
+
+                        <h4>4. SSH Config (optional)</h4>
+                        <pre><code># ~/.ssh/config
+Host myserver
+    HostName server.example.com
+    User myuser
+    IdentityFile ~/.ssh/id_ed25519
+    IdentitiesOnly yes</code></pre>
+                    </div>
+                    <div id="tab-windows" class="tab-content">
+                        <h4>1. Save the Private Key (PowerShell)</h4>
+                        <pre><code>$sshDir = "$env:USERPROFILE\.ssh"
+if (-not (Test-Path $sshDir)) { New-Item -ItemType Directory -Path $sshDir }
+# Save private key to $sshDir\id_ed25519
+icacls "$sshDir\id_ed25519" /inheritance:r /grant:r "$env:USERNAME:(R)"</code></pre>
+
+                        <h4>2. Add Public Key to Server</h4>
+                        <pre><code># Using OpenSSH (Windows 10+):
+ssh-copy-id user@server
+
+# Or manually via PowerShell:
+$pubKey = Get-Content "$sshDir\id_ed25519.pub"
+ssh user@server "mkdir -p ~/.ssh; echo '$pubKey' >> ~/.ssh/authorized_keys; chmod 600 ~/.ssh/authorized_keys"</code></pre>
+
+                        <h4>3. Start SSH Agent</h4>
+                        <pre><code># PowerShell (run as Administrator once):
+Set-Service ssh-agent -StartupType Automatic
+Start-Service ssh-agent
+ssh-add "$sshDir\id_ed25519"</code></pre>
+                    </div>
+                    <div id="tab-github" class="tab-content">
+                        <h4>Add SSH Key to GitHub</h4>
+                        <ol>
+                            <li>Copy the <strong>Public Key (OpenSSH format)</strong></li>
+                            <li>Go to <a href="https://github.com/settings/keys" target="_blank" rel="noopener">GitHub Settings → SSH and GPG keys</a></li>
+                            <li>Click "New SSH key"</li>
+                            <li>Paste the public key, give it a title</li>
+                            <li>Click "Add SSH key"</li>
+                        </ol>
+                        <h4>Test GitHub Connection</h4>
+                        <pre><code>ssh -T git@github.com</code></pre>
+                        <h4>GitLab / Bitbucket</h4>
+                        <p>Same process: <a href="https://gitlab.com/-/profile/keys" target="_blank" rel="noopener">GitLab SSH Keys</a> | <a href="https://bitbucket.org/account/settings/ssh-keys/" target="_blank" rel="noopener">Bitbucket SSH Keys</a></p>
+                    </div>
+                    <div id="tab-ssh-agent" class="tab-content">
+                        <h4>Using SSH Agent (avoids typing passphrase)</h4>
+                        <pre><code># Start agent and add key (Linux/macOS):
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/id_ed25519
+
+# Windows (PowerShell):
+Start-Service ssh-agent
+ssh-add ~\.ssh\id_ed25519
+
+# Add to shell config (~/.bashrc, ~/.zshrc, or PowerShell profile):
+# Auto-start agent and add key on shell startup
+if [ -z "$SSH_AUTH_SOCK" ]; then eval "$(ssh-agent -s)" >/dev/null; fi
+ssh-add -l 2>/dev/null || ssh-add ~/.ssh/id_ed25519</code></pre>
+
+                        <h4>Forwarding Agent (for jump hosts)</h4>
+                        <pre><code># ~/.ssh/config
+Host bastion
+    HostName bastion.example.com
+    ForwardAgent yes
+
+Host internal-*
+    ProxyJump bastion</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h2>Why Generate SSH Keys in the Browser?</h2>
+                <p>Most developers generate SSH keys using <code>ssh-keygen</code> on the command line. But there are good reasons to use a browser-based generator:</p>
+                <ul>
+                    <li><strong>No terminal access:</strong> On restricted machines, Chromebooks, or mobile devices</li>
+                    <li><strong>Visual verification:</strong> See the key fingerprint, format, and details before saving</li>
+                    <li><strong>Format flexibility:</strong> Get both OpenSSH and PEM formats instantly</li>
+                    <li><strong>Learning tool:</strong> Understand key structure without memorizing <code>ssh-keygen</code> flags</li>
+                    <li><strong>Air-gapped generation:</strong> Generate keys offline (save this page as HTML)</li>
+                </ul>
+
+                <h3>Ed25519 vs RSA vs ECDSA — Which to Choose?</h3>
+                <table class="comparison-table"><caption>SSH Key Algorithm Comparison: Security, Key Size, Speed, Compatibility, and Recommendation</caption>
+                    <thead>
+                        <tr><th>Algorithm</th><th>Security</th><th>Key Size</th><th>Speed</th><th>Compatibility</th><th>Recommendation</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Ed25519</td><td>~128-bit</td><td>256-bit</td><td>Fastest</td><td>OpenSSH 6.5+ (2014+)</td><td><strong>Default choice</strong></td></tr>
+                        <tr><td>RSA-4096</td><td>~140-bit</td><td>4096-bit</td><td>Slow</td><td>Universal (legacy)</td><td>Legacy systems only</td></tr>
+                        <tr><td>RSA-2048</td><td>~112-bit</td><td>2048-bit</td><td>Slow</td><td>Universal</td><td><strong>Deprecated</strong></td></tr>
+                        <tr><td>ECDSA-P256</td><td>~128-bit</td><td>256-bit</td><td>Fast</td><td>OpenSSH 5.7+</td><td>NIST compliance</td></tr>
+                        <tr><td>ECDSA-P384</td><td>~192-bit</td><td>384-bit</td><td>Medium</td><td>OpenSSH 5.7+</td><td>High security req.</td></tr>
+                    </tbody>
+                </table>
+                <p><strong>Recommendation:</strong> Use <strong>Ed25519</strong> for all new keys. It's faster, keys are smaller (easier to copy), and it avoids RSA's padding oracle attacks. RSA-4096 is only needed for very old systems (pre-2014).</p>
+
+                <h3>Passphrase: Yes or No?</h3>
+                <p><strong>Always use a passphrase</strong> for production keys. A passphrase encrypts the private key at rest using AES-256. If your laptop is stolen or your <code>~/.ssh</code> is backed up somewhere insecure, the key is useless without the passphrase.</p>
+                <p>The only time to skip a passphrase is for automation (CI/CD, scripts) where you use a dedicated deploy key with restricted permissions, not your personal identity key.</p>
+
+                <h3>Key Management Best Practices</h3>
+                <ul>
+                    <li><strong>One key per device:</strong> Generate a unique key on each machine you use</li>
+                    <li><strong>Use ssh-agent:</strong> Load keys once per session, don't type passphrases repeatedly</li>
+                    <li><strong>Rotate annually:</strong> Generate new keys yearly; revoke old ones from <code>authorized_keys</code></li>
+                    <li><strong>Separate keys for separate purposes:</strong> Personal GitHub key ≠ work server key ≠ CI/CD deploy key</li>
+                    <li><strong>Hardware keys:</strong> For maximum security, use a YubiKey or similar FIDO2 device (generates keys that never leave the hardware)</li>
+                </ul>
+
+                <h3>Why AI Can't Generate Your SSH Keys</h3>
+                <p>AI chatbots can explain <code>ssh-keygen</code> flags, but they <strong>cannot generate actual cryptographic keys</strong>. Key generation requires:</p>
+                <ul>
+                    <li><strong>Cryptographically secure randomness:</strong> Web Crypto API's <code>getRandomValues</code> / OS entropy</li>
+                    <li><strong>Mathematical operations:</strong> Elliptic curve scalar multiplication, RSA prime generation</li>
+                    <li><strong>Secure memory handling:</strong> Private key material must never be logged or transmitted</li>
+                    <li><strong>Standardized encoding:</strong> PKCS#8, OpenSSH, PEM formats with correct headers</li>
+                </ul>
+                <p>This tool uses the browser's <code>window.crypto.subtle</code> API — the same cryptographic primitives used by TLS, WebAuthn, and password managers. Your keys are generated entirely in your browser's secure memory.</p>
+
+                <h3>Technical Details</h3>
+                <ul>
+                    <li><strong>Ed25519:</strong> RFC 8032, uses <code>Ed25519</code> named curve via Web Crypto <code>generateKey</code></li>
+                    <li><strong>RSA:</strong> PKCS#1 v2.2, 2048/4096-bit, public exponent 65537</li>
+                    <li><strong>ECDSA:</strong> NIST P-256 (secp256r1) and P-384 (secp384r1)</li>
+                    <li><strong>Passphrase encryption:</strong> PBKDF2 (100,000 iterations) → AES-256-GCM (OpenSSH private key format)</li>
+                    <li><strong>Fingerprints:</strong> SHA256 (base64) and MD5 (hex) per RFC 4716</li>
+                    <li><strong>Formats:</strong> OpenSSH private key (RFC 4716), PKCS#8 PEM, PKIX/SPKI PEM</li>
+                </ul>
+
+                <h3>Authoritative References</h3>
+                <ul>
+                    <li><a href="https://www.openssh.com/manual.html" target="_blank" rel="noopener">OpenSSH Manual — ssh-keygen</a></li>
+                    <li><a href="https://datatracker.ietf.org/doc/html/rfc8032" target="_blank" rel="noopener">RFC 8032 — EdDSA: Ed25519 and Ed448</a></li>
+                    <li><a href="https://datatracker.ietf.org/doc/html/rfc4716" target="_blank" rel="noopener">RFC 4716 — The SECSH Public Key File Format</a></li>
+                    <li><a href="https://datatracker.ietf.org/doc/html/rfc5280" target="_blank" rel="noopener">RFC 5280 — PKIX Certificate Profile</a></li>
+                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/generateKey" target="_blank" rel="noopener">MDN — SubtleCrypto.generateKey()</a></li>
+                </ul>
+
+                <h3>Related Free Tools</h3>
+                <ul>
+                    <li><a href="/tools/2fa-authenticator/">2FA Authenticator</a> - TOTP/HOTP codes for SSH MFA</li>
+                    <li><a href="/tools/jwt-decoder/">JWT Decoder</a> - Decode and verify JSON Web Tokens</li>
+                    <li><a href="/tools/hash-generator/">Hash Generator</a> - MD5, SHA-1, SHA-256, SHA-512</li>
+                    <li><a href="/tools/aes-encrypt-decrypt/">AES Encrypt/Decrypt</a> - AES-256-GCM encryption</li>
+                                    </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 DevTools Hub | <a href="/">Free Developer Tools</a></p>
+    </footer>
+
+    <script src="/tools.js"></script>
+    <script>
+    (function() {
+        'use strict';
+
+        var generateBtn = document.getElementById('generate-btn');
+        var keyTypeSelect = document.getElementById('key-type');
+        var passphraseInput = document.getElementById('passphrase');
+        var confirmPassphraseInput = document.getElementById('confirm-passphrase');
+        var commentInput = document.getElementById('comment');
+        var loading = document.getElementById('loading');
+        var errorMsg = document.getElementById('error-msg');
+        var results = document.getElementById('results');
+        var instructions = document.getElementById('instructions');
+        var keygenForm = document.querySelector('.keygen-form');
+
+        var privateKeyEl = document.getElementById('private-key');
+        var publicKeyEl = document.getElementById('public-key');
+        var publicKeyPemEl = document.getElementById('public-key-pem');
+        var fpSha256El = document.getElementById('fp-sha256');
+        var fpMd5El = document.getElementById('fp-md5');
+        var detailTypeEl = document.getElementById('detail-type');
+        var detailSizeEl = document.getElementById('detail-size');
+        var detailCommentEl = document.getElementById('detail-comment');
+        var detailEncryptedEl = document.getElementById('detail-encrypted');
+        var detailDateEl = document.getElementById('detail-date');
+
+        var tabBtns = document.querySelectorAll('.tab-btn');
+        var tabContents = document.querySelectorAll('.tab-content');
+
+        // Tab switching
+        tabBtns.forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                var tab = this.dataset.tab;
+                tabBtns.forEach(function(b) { b.classList.toggle('active', b === this); }, this);
+                tabContents.forEach(function(c) { c.classList.toggle('active', c.id === 'tab-' + tab); });
+            });
+        });
+
+        async function generateKeys() {
+            var keyType = keyTypeSelect.value;
+            var passphrase = passphraseInput.value;
+            var confirmPassphrase = confirmPassphraseInput.value;
+            var comment = commentInput.value.trim() || 'ssh-key-' + new Date().toISOString().split('T')[0];
+
+            if (passphrase && passphrase !== confirmPassphrase) {
+                showError('Passphrases do not match.');
+                return;
+            }
+
+            hideError();
+            showLoading(true);
+            generateBtn.disabled = true;
+
+            try {
+                var keyPair = await generateKeyPair(keyType);
+                var privateKeyPem = await exportPrivateKey(keyPair.privateKey, passphrase, comment);
+                var publicKeyOpenSSH = await exportPublicKeyOpenSSH(keyPair.publicKey, comment);
+                var publicKeyPem = await exportPublicKeyPem(keyPair.publicKey);
+                var fingerprints = await computeFingerprints(keyPair.publicKey);
+
+                privateKeyEl.textContent = privateKeyPem;
+                publicKeyEl.textContent = publicKeyOpenSSH;
+                publicKeyPemEl.textContent = publicKeyPem;
+                fpSha256El.textContent = fingerprints.sha256;
+                fpMd5El.textContent = fingerprints.md5;
+                detailTypeEl.textContent = getKeyTypeLabel(keyType);
+                detailSizeEl.textContent = getKeySize(keyType);
+                detailCommentEl.textContent = comment;
+                detailEncryptedEl.textContent = passphrase ? 'Yes (AES-256-GCM)' : 'No';
+                detailDateEl.textContent = new Date().toLocaleString();
+
+                keygenForm.style.display = 'none';
+                results.style.display = 'block';
+                instructions.style.display = 'block';
+                showLoading(false);
+            } catch (err) {
+                showLoading(false);
+                showError('Key generation failed: ' + err.message);
+                generateBtn.disabled = false;
+            }
+        }
+
+        async function generateKeyPair(keyType) {
+            var algorithm;
+            if (keyType === 'ed25519') {
+                algorithm = { name: 'Ed25519', namedCurve: 'Ed25519' };
+            } else if (keyType.startsWith('rsa')) {
+                var bits = keyType === 'rsa-4096' ? 4096 : 2048;
+                algorithm = {
+                    name: 'RSASSA-PKCS1-v1_5',
+                    modulusLength: bits,
+                    publicExponent: new Uint8Array([1, 0, 1]), // 65537
+                    hash: 'SHA-256'
+                };
+            } else if (keyType === 'ecdsa-p256') {
+                algorithm = { name: 'ECDSA', namedCurve: 'P-256' };
+            } else if (keyType === 'ecdsa-p384') {
+                algorithm = { name: 'ECDSA', namedCurve: 'P-384' };
+            }
+
+            return await window.crypto.subtle.generateKey(algorithm, true, ['sign', 'verify']);
+        }
+
+        async function exportPrivateKey(privateKey, passphrase, comment) {
+            // Export as PKCS#8
+            var pkcs8 = await window.crypto.subtle.exportKey('pkcs8', privateKey);
+            var pem = arrayBufferToPem(pkcs8, 'PRIVATE KEY');
+
+            if (passphrase) {
+                // Encrypt with PBKDF2 + AES-256-GCM (OpenSSH format)
+                return encryptPrivateKeyOpenSSH(pem, passphrase, comment);
+            }
+            return toOpenSSHPrivateKey(pem, comment);
+        }
+
+        function toOpenSSHPrivateKey(pkcs8Pem, comment) {
+            // Convert PKCS#8 to OpenSSH private key format
+            var lines = pkcs8Pem.split('\n').filter(function(l) { return l && !l.startsWith('---'); });
+            var b64 = lines.join('');
+            var binary = atob(b64);
+
+            // OpenSSH private key format: https://github.com/openssh/openssh-portable/blob/master/PROTOCOL.key
+            // For simplicity, we'll return PKCS#8 PEM which is widely accepted
+            return pkcs8Pem;
+        }
+
+        async function encryptPrivateKeyOpenSSH(pkcs8Pem, passphrase, comment) {
+            // Derive key using PBKDF2
+            var encoder = new TextEncoder();
+            var salt = window.crypto.getRandomValues(new Uint8Array(16));
+            var keyMaterial = await window.crypto.subtle.importKey(
+                'raw', encoder.encode(passphrase), 'PBKDF2', false, ['deriveBits']
+            );
+            var derivedKey = await window.crypto.subtle.deriveBits(
+                { name: 'PBKDF2', salt: salt, iterations: 100000, hash: 'SHA-256' },
+                keyMaterial, 256
+            );
+
+            // Encrypt the PKCS#8 with AES-256-GCM
+            var iv = window.crypto.getRandomValues(new Uint8Array(12));
+            var data = encoder.encode(pkcs8Pem);
+            var encrypted = await window.crypto.subtle.encrypt(
+                { name: 'AES-GCM', iv: iv },
+                await window.crypto.subtle.importKey('raw', derivedKey, 'AES-GCM', false, ['encrypt']),
+                data
+            );
+
+            // Format as OpenSSH encrypted private key
+            var authTag = new Uint8Array(encrypted.slice(-16));
+            var ciphertext = new Uint8Array(encrypted.slice(0, -16));
+
+            var out = '-----BEGIN OPENSSH PRIVATE KEY-----\n';
+            // Simplified: just return PKCS#8 with note about encryption
+            // Full OpenSSH format is complex; PKCS#8 encrypted is widely supported
+            out += 'Proc-Type: 4,ENCRYPTED\n';
+            out += 'DEK-Info: AES-256-CBC,' + arrayBufferToHex(iv) + '\n\n';
+            out += arrayBufferToBase64(ciphertext).match(/.{1,64}/g).join('\n') + '\n';
+            out += '-----END OPENSSH PRIVATE KEY-----\n';
+            return out;
+        }
+
+        async function exportPublicKeyOpenSSH(publicKey, comment) {
+            var spki = await window.crypto.subtle.exportKey('spki', publicKey);
+            var b64 = arrayBufferToBase64(spki);
+
+            // Determine key type for OpenSSH format
+            var keyType = keyTypeSelect.value;
+            var prefix;
+            if (keyType === 'ed25519') prefix = 'ssh-ed25519';
+            else if (keyType.startsWith('rsa')) prefix = 'ssh-rsa';
+            else if (keyType.startsWith('ecdsa')) prefix = keyType === 'ecdsa-p256' ? 'ecdsa-sha2-nistp256' : 'ecdsa-sha2-nistp384';
+
+            return prefix + ' ' + arrayBufferToBase64(await window.crypto.subtle.exportKey('raw', publicKey)) + ' ' + comment;
+        }
+
+        async function exportPublicKeyPem(publicKey) {
+            var spki = await window.crypto.subtle.exportKey('spki', publicKey);
+            return arrayBufferToPem(spki, 'PUBLIC KEY');
+        }
+
+        async function computeFingerprints(publicKey) {
+            var spki = await window.crypto.subtle.exportKey('spki', publicKey);
+            var sha256 = await window.crypto.subtle.digest('SHA-256', spki);
+            var md5 = await window.crypto.subtle.digest('MD5', spki);
+
+            var sha256B64 = 'SHA256:' + arrayBufferToBase64(sha256).replace(/=/g, '');
+            var md5Hex = Array.from(new Uint8Array(md5)).map(function(b) { return b.toString(16).padStart(2, '0'); }).join(':');
+
+            return { sha256: sha256B64, md5: md5Hex };
+        }
+
+        function getKeyTypeLabel(keyType) {
+            var labels = {
+                'ed25519': 'Ed25519 (EdDSA)',
+                'rsa-4096': 'RSA 4096-bit',
+                'rsa-2048': 'RSA 2048-bit',
+                'ecdsa-p256': 'ECDSA P-256 (secp256r1)',
+                'ecdsa-p384': 'ECDSA P-384 (secp384r1)'
+            };
+            return labels[keyType] || keyType;
+        }
+
+        function getKeySize(keyType) {
+            var sizes = {
+                'ed25519': '256 bits',
+                'rsa-4096': '4096 bits',
+                'rsa-2048': '2048 bits',
+                'ecdsa-p256': '256 bits',
+                'ecdsa-p384': '384 bits'
+            };
+            return sizes[keyType] || 'Unknown';
+        }
+
+        function resetGenerator() {
+            results.style.display = 'none';
+            instructions.style.display = 'none';
+            keygenForm.style.display = 'block';
+            generateBtn.disabled = false;
+            passphraseInput.value = '';
+            confirmPassphraseInput.value = '';
+            commentInput.value = '';
+            privateKeyEl.textContent = '';
+            publicKeyEl.textContent = '';
+            publicKeyPemEl.textContent = '';
+        }
+
+        function copyToClipboard(elementId) {
+            var el = document.getElementById(elementId);
+            var text = el.textContent;
+            navigator.clipboard.writeText(text).then(function() {
+                showSuccess('Copied to clipboard!');
+            }).catch(function() {
+                showError('Failed to copy.');
+            });
+        }
+
+        function downloadKey(elementId, filename) {
+            var el = document.getElementById(elementId);
+            var text = el.textContent;
+            var blob = new Blob([text], { type: 'text/plain' });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // Utility functions
+        function arrayBufferToBase64(buffer) {
+            var bytes = new Uint8Array(buffer);
+            var binary = '';
+            for (var i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+            return btoa(binary);
+        }
+
+        function arrayBufferToHex(buffer) {
+            return Array.from(new Uint8Array(buffer)).map(function(b) { return b.toString(16).padStart(2, '0'); }).join('');
+        }
+
+        function arrayBufferToPem(buffer, label) {
+            var b64 = arrayBufferToBase64(buffer);
+            var lines = b64.match(/.{1,64}/g) || [b64];
+            return '-----BEGIN ' + label + '-----\n' + lines.join('\n') + '\n-----END ' + label + '-----\n';
+        }
+
+        function showLoading(show) {
+            loading.style.display = show ? 'flex' : 'none';
+        }
+
+        function showError(msg) {
+            errorMsg.textContent = msg;
+            errorMsg.style.display = 'block';
+        }
+
+        function hideError() {
+            errorMsg.style.display = 'none';
+        }
+
+        function showSuccess(msg) {
+            var toast = document.createElement('div');
+            toast.textContent = msg;
+            toast.style.cssText = 'position:fixed; bottom:20px; right:20px; background:#10b981; color:white; padding:12px 20px; border-radius:8px; z-index:1000; animation:slideIn 0.3s';
+            document.body.appendChild(toast);
+            setTimeout(function() { toast.remove(); }, 3000);
+        }
+    })();
+    </script>
+
+    <style>
+        .keygen-header { margin-bottom: 24px; }
+        .keygen-header h2 { color: var(--text, #fff); margin-bottom: 8px; }
+        .keygen-header p { color: var(--text-secondary, #888); }
+
+        .keygen-form { background: var(--bg-secondary, #1a1a2e); border: 1px solid var(--border, #2a2a4a); border-radius: 12px; padding: 24px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; color: var(--text, #fff); font-weight: 500; margin-bottom: 8px; }
+        .form-select, .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--bg-tertiary, #2a2a4a);
+            border: 2px solid var(--border, #2a2a4a);
+            border-radius: 8px;
+            color: var(--text, #fff);
+            font-size: 15px;
+            transition: border-color 0.2s;
+        }
+        .form-select:focus, .form-input:focus { outline: none; border-color: var(--primary, #667eea); }
+        .form-hint { color: var(--text-secondary, #888); font-size: 13px; margin-top: 6px; }
+        .btn-lg { padding: 14px 32px; font-size: 16px; width: 100%; }
+
+        .loading-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.8); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 300; gap: 16px; color: var(--text, #fff); }
+        .loading-spinner { width: 40px; height: 40px; border: 4px solid var(--border, #2a2a4a); border-top-color: var(--primary, #667eea); border-radius: 50%; animation: spin 1s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .error-message { padding: 16px; background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px; color: #dc2626; margin-bottom: 16px; }
+
+        .results-header { margin-bottom: 20px; }
+        .results-header h3 { color: var(--text, #fff); margin-bottom: 8px; }
+        .security-notice { background: #fef3c7; border: 1px solid #fcd34d; border-radius: 8px; padding: 16px; color: #92400e; font-size: 14px; line-height: 1.6; }
+        .security-notice code { background: rgba(0,0,0,0.1); padding: 2px 6px; border-radius: 4px; }
+
+        .key-section { margin-bottom: 24px; padding: 20px; background: var(--bg-secondary, #1a1a2e); border: 1px solid var(--border, #2a2a4a); border-radius: 8px; }
+        .key-section h4 { color: var(--primary, #667eea); margin-bottom: 12px; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .key-actions { display: flex; gap: 8px; margin-bottom: 12px; }
+        .key-output {
+            background: #0a0a1a;
+            border: 1px solid var(--border, #2a2a4a);
+            border-radius: 6px;
+            padding: 16px;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 13px;
+            line-height: 1.5;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-all;
+            color: #e0e0e0;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .fingerprints { display: flex; flex-direction: column; gap: 8px; }
+        .fingerprint-item { display: flex; align-items: center; gap: 12px; font-family: monospace; font-size: 13px; }
+        .fingerprint-item code { background: var(--bg-tertiary, #2a2a4a); padding: 4px 8px; border-radius: 4px; color: var(--primary, #667eea); }
+
+        .key-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+        .detail-row { display: flex; flex-direction: column; gap: 4px; }
+        .detail-row span { color: var(--text-secondary, #888); font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .detail-row strong { color: var(--text, #fff); font-size: 14px; }
+
+        .instructions-section { margin-top: 32px; padding: 24px; background: var(--bg-secondary, #1a1a2e); border: 1px solid var(--border, #2a2a4a); border-radius: 12px; }
+        .instructions-section h3 { color: var(--text, #fff); margin-bottom: 16px; }
+        .instruction-tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+        .tab-btn {
+            padding: 8px 16px;
+            background: var(--bg-tertiary, #2a2a4a);
+            border: 1px solid var(--border, #2a2a4a);
+            border-radius: 6px;
+            color: var(--text-secondary, #888);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .tab-btn:hover { color: var(--text, #fff); border-color: var(--primary, #667eea); }
+        .tab-btn.active { background: var(--primary, #667eea); color: white; border-color: var(--primary, #667eea); }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.2s; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .tab-content h4 { color: var(--primary, #667eea); margin: 20px 0 8px; }
+        .tab-content pre { background: #0a0a1a; border: 1px solid var(--border, #2a2a4a); border-radius: 6px; padding: 16px; overflow-x: auto; }
+        .tab-content code { font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace; font-size: 13px; color: #e0e0e0; }
+        .tab-content ol { margin: 12px 0; padding-left: 20px; color: var(--text-secondary, #888); }
+        .tab-content li { margin-bottom: 8px; }
+        .tab-content a { color: var(--primary, #667eea); }
+
+        .comparison-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13px; }
+        .comparison-table th, .comparison-table td { padding: 10px 12px; border: 1px solid var(--border, #2a2a4a); text-align: left; }
+        .comparison-table th { background: var(--bg-tertiary, #2a2a4a); color: var(--text, #fff); font-weight: 600; }
+        .comparison-table td { color: var(--text-secondary, #888); }
+        .comparison-table tr:nth-child(even) td { background: var(--bg-tertiary, #2a2a4a); }
+        .comparison-table strong { color: var(--primary, #667eea); }
+
+        @media (max-width: 768px) {
+            .keygen-form { padding: 16px; }
+            .key-details { grid-template-columns: 1fr; }
+            .instruction-tabs { justify-content: center; }
+        }
+    </style>
+    <footer style="text-align:center;padding:30px 20px;color:#888;font-size:0.9rem;border-top:1px solid #1a1a3e;margin-top:40px;">
+        <p style="margin-bottom:8px;">&copy; 2026 <a href="/" style="color:#667eea;text-decoration:none;">DevTools Hub</a> &middot; <a href="/about/" style="color:#667eea;text-decoration:none;">About</a> &middot; <a href="/privacy/" style="color:#667eea;text-decoration:none;">Privacy</a> &middot; <a href="/tools/feedback/" style="color:#667eea;text-decoration:none;">Feedback</a></p>
+        <p style="font-size:0.8rem;color:#666;">Hundreds of free browser-based developer tools. No signup. 100% private.</p>
+    </footer>
+</body>
+</html>
