@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta property="og:image" content="/og-image.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaaS LTV CAC Calculator - Free Unit Economics Tool</title>
+    <meta name="description" content="Free SaaS LTV CAC calculator. LTV:CAC ratio, payback months, break-even ROAS and MRR growth from ARPU, gross margin, churn and net growth. No signup.">
+    <link rel="canonical" href="https://tools.scoreroute.com/tools/ltv-cac-calculator/">
+    <meta property="og:title" content="SaaS LTV CAC Calculator - Free Unit Economics Tool">
+    <meta property="og:description" content="Free SaaS LTV CAC calculator. LTV:CAC ratio, payback months, break-even ROAS and MRR growth from ARPU, gross margin, churn and net growth. No signup.">
+    <meta property="og:url" content="https://tools.scoreroute.com/tools/ltv-cac-calculator/">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SaaS LTV CAC Calculator - Free Unit Economics Tool | DevTools Hub">
+    <meta name="twitter:description" content="Free SaaS LTV CAC calculator. LTV:CAC ratio, payback months, break-even ROAS and MRR growth from ARPU, gross margin, churn and net growth. No signup.">
+    <meta name="twitter:image" content="/og-image.png">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebApplication","datePublished":"2026-12-24","dateModified":"2026-12-24","author":{"@type":"Person","name":"BAOMING"},"name":"SaaS LTV CAC Calculator - Free Unit Economics Tool","description":"Free SaaS LTV CAC calculator. LTV:CAC ratio, payback months, break-even ROAS and MRR growth from ARPU, gross margin, churn and net growth. No signup.","url":"https://tools.scoreroute.com/tools/ltv-cac-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["LTV from ARPU, gross margin and monthly churn","LTV:CAC ratio with 1x/3x benchmarks","CAC payback in months","Break-even ROAS","MRR and gross profit projection over 12 months","SaaS archetype presets","Copy results to clipboard","100% browser math, no signup"]}
+    </script>
+    <style>
+        .ltv-form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; padding: 18px; background: #0f0f23; border: 1px solid #2a2a4a; border-radius: 12px; }
+        .ltv-form .full-width { grid-column: 1 / -1; }
+        .ltv-form label { color: #888; font-size: 0.85rem; display: block; margin-bottom: 6px; }
+        .ltv-form input, .ltv-form select { width: 100%; padding: 10px 14px; background: #1a1a2e; border: 1px solid #2a2a4a; border-radius: 8px; color: #fff; font-size: 0.9rem; box-sizing: border-box; }
+        .ltv-form input:focus, .ltv-form select:focus { outline: 2px solid transparent; border-color: #667eea; }
+        .ltv-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 20px; }
+        .ltv-card { background: #0f0f23; border: 1px solid #2a2a4a; border-radius: 12px; padding: 16px; text-align: center; }
+        .ltv-card .value { font-size: 1.5rem; font-weight: 700; color: #667eea; margin-top: 6px; font-family: 'Courier New', monospace; overflow-wrap: anywhere; }
+        .ltv-card .label { font-size: 0.8rem; color: #888; }
+        .ltv-card .sub { font-size: 0.76rem; color: #94a3b8; margin-top: 4px; }
+        .ltv-card.good .value { color: #10b981; }
+        .ltv-card.warn .value { color: #f59e0b; }
+        .ltv-card.bad .value { color: #f87171; }
+        .ltv-benchmark { margin: 0 0 20px; padding: 14px 16px; background: rgba(102,126,234,0.08); border: 1px solid rgba(102,126,234,0.25); border-radius: 10px; font-size: 0.9rem; color: #c4c8d4; }
+        .ltv-benchmark strong { color: #7eb3ff; }
+        .ltv-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+        .ltv-table th { background: #1a1a2e; color: #888; padding: 10px 12px; text-align: right; border-bottom: 1px solid #2a2a4a; }
+        .ltv-table th:first-child { text-align: left; }
+        .ltv-table td { padding: 10px 12px; text-align: right; border-bottom: 1px solid rgba(42,42,74,0.6); color: #e2e8f0; font-family: 'Courier New', monospace; }
+        .ltv-table td:first-child { text-align: left; font-family: inherit; color: #c4c8d4; }
+        .ltv-table tr:hover { background: rgba(102,126,234,0.05); }
+        .ltv-preset-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+        .ltv-preset-row button { padding: 6px 14px; border-radius: 20px; border: 1px solid #667eea; background: transparent; color: #7eb3ff; cursor: pointer; font-size: 0.8rem; }
+        .ltv-preset-row button:hover { background: #667eea; color: white; }
+        .ltv-faq { margin-top: 28px; }
+        .ltv-faq h2 { color: #c4c8d4; font-size: 1.2rem; }
+        @media (max-width: 640px) {
+            .ltv-form { grid-template-columns: 1fr; }
+            .ltv-results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .ltv-card .value { font-size: 1.15rem; }
+        }
+        @media (max-width: 480px) {
+            .ltv-results { grid-template-columns: minmax(0, 1fr); }
+            .ltv-table { font-size: 0.8rem; }
+            .ltv-table th, .ltv-table td { padding: 7px 8px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>SaaS LTV CAC Calculator</h1>
+            <p class="subtitle">Lifetime Value, Customer Acquisition Cost and Payback in One Tool</p>
+            <nav class="breadcrumb">
+                <a href="/">Home</a> &gt; <a href="/tools/finance/">Finance</a> &gt; <span>SaaS LTV CAC Calculator</span>
+                <a href="/tools/feedback/" class="feedback-link" title="Report a Problem">Report Problem</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" role="main">
+        <section class="tool-page">
+            <div class="tool-main">
+                <h2>Unit Economics</h2>
+
+                <div class="ltv-preset-row" aria-label="SaaS archetype presets">
+                    <button type="button" onclick="loadPreset('bootcamp')">Bootcamp SaaS</button>
+                    <button type="button" onclick="loadPreset('midmarket')">Mid-Market SaaS</button>
+                    <button type="button" onclick="loadPreset('enterprise')">Enterprise SaaS</button>
+                    <button type="button" onclick="loadPreset('ecom')">E-commerce CLV</button>
+                </div>
+
+                <div class="ltv-form">
+                    <div>
+                        <label for="ltv-arpu">Monthly ARPU ($)</label>
+                        <input type="number" id="ltv-arpu" value="49" min="0" step="1" aria-label="Average revenue per user per month">
+                    </div>
+                    <div>
+                        <label for="ltv-margin">Gross Margin (%)</label>
+                        <input type="number" id="ltv-margin" value="80" min="0" max="100" step="1" aria-label="Gross margin percentage">
+                    </div>
+                    <div>
+                        <label for="ltv-churn">Monthly Churn (%)</label>
+                        <input type="number" id="ltv-churn" value="5" min="0" max="100" step="0.5" aria-label="Monthly logo churn percentage">
+                    </div>
+                    <div>
+                        <label for="ltv-cac">CAC ($)</label>
+                        <input type="number" id="ltv-cac" value="150" min="0" step="5" aria-label="Customer acquisition cost">
+                    </div>
+                    <div>
+                        <label for="ltv-mrr">Current MRR ($)</label>
+                        <input type="number" id="ltv-mrr" value="10000" min="0" step="100" aria-label="Current monthly recurring revenue">
+                    </div>
+                    <div>
+                        <label for="ltv-netgrowth">Net Growth Rate (monthly %)</label>
+                        <input type="number" id="ltv-netgrowth" value="4" min="-100" max="100" step="0.5" aria-label="Net growth rate per month, new plus expansion minus churn and contraction">
+                    </div>
+                    <div class="btn-group full-width">
+                        <button type="button" onclick="calcLtvCac()" class="btn btn-primary">Calculate</button>
+                        <button type="button" onclick="clearLtvCac()" class="btn btn-secondary">Clear</button>
+                        <button type="button" onclick="copyLtvCac()" class="btn btn-secondary">Copy Results</button>
+                    </div>
+                </div>
+
+                <div id="ltvStatus" class="status"></div>
+
+                <div id="ltvResults" style="display:none;">
+                    <div class="ltv-results">
+                        <div class="ltv-card">
+                            <div class="label">Customer Lifetime Value</div>
+                            <div class="value" id="ltv-out-ltv">$0.00</div>
+                            <div class="sub" id="ltv-out-lifetime">lifetime: 0 months</div>
+                        </div>
+                        <div class="ltv-card" id="ltv-card-ratio">
+                            <div class="label">LTV : CAC Ratio</div>
+                            <div class="value" id="ltv-out-ratio">0.0x</div>
+                            <div class="sub">healthy target: 3x</div>
+                        </div>
+                        <div class="ltv-card" id="ltv-card-payback">
+                            <div class="label">CAC Payback</div>
+                            <div class="value" id="ltv-out-payback">0 mo</div>
+                            <div class="sub" id="ltv-out-payback-note">months to recover CAC</div>
+                        </div>
+                        <div class="ltv-card">
+                            <div class="label">Break-even ROAS</div>
+                            <div class="value" id="ltv-out-roas">0.0x</div>
+                            <div class="sub">minimum ad return</div>
+                        </div>
+                    </div>
+
+                    <div class="ltv-benchmark" id="ltv-benchmark" data-deai>
+                        Reading the numbers: a ratio under 1x means every dollar of marketing loses money; 3:1 is the SaaS benchmark; payback under 12 months keeps cash flow positive while you scale.
+                    </div>
+
+                    <h2>MRR Projection</h2>
+                    <div class="table-scroll">
+                        <table class="ltv-table" id="ltv-proj-table">
+                            <caption class="sr-only">MRR and gross profit projected month by month from your current MRR and net growth rate</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Month</th>
+                                    <th scope="col">MRR</th>
+                                    <th scope="col">Gross Profit / mo</th>
+                                    <th scope="col">Customers</th>
+                                    <th scope="col">New CAC Needed</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ltv-proj-body"><tr><td colspan="5">Click Calculate to see the 12-month projection</td></tr></tbody>
+                        </table>
+                    </div>
+
+                    <div class="btn-group" style="margin-top:16px;">
+                        <button type="button" onclick="copyLtvCac()" class="copy-btn">Copy All</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h2>The LTV Formula This Tool Uses</h2>
+                <p data-deai>Lifetime value equals the profit a customer contributes each month, divided by the fraction of customers who leave each month. In ARPU and churn terms that is ARPU times gross margin, over monthly churn. The gross margin step matters: a $49 plan at 80% margin is $39.20 of profit, not $49, and every ratio downstream is built on the profit number.</p>
+
+                <h3>Why the Payback Period</h3>
+                <p data-deai>Payback answers a cash question, not a valuation question: how many months of gross profit does one customer contribute before the CAC is recovered. A long LTV can still starve you of cash if payback stretches past a year, so the two numbers are read together. The break-even ROAS is the same test flipped: divide the LTV-to-CAC ratio into one and you get the minimum return on ad spend that still pays.</p>
+
+                <h2>Why an AI Chatbot Gets These Numbers Wrong</h2>
+                <p data-deai>Ask a language model for a lifetime value and it will usually multiply revenue by years of life and call it a value, skipping the margin step and the churn step at the same time. It also mixes up monthly and annual churn, which changes the answer by a factor of twelve. This page does the arithmetic in plain JavaScript: the formula is visible on screen, the inputs are your numbers, and the result is identical on the next visit. No approximation, no different answer per conversation.</p>
+
+                <h2>How to Use the Results</h2>
+                <p data-deai>Compare the ratio against 3:1. Below 1x, marketing spends more than the customer is ever worth, and the MRR table shows what growth at that cost does to your cash. Above 5x, you are probably buying customers slower than the market lets you, so the lever is spend, not price. Use the New CAC Needed column to see how many new customers each month of growth implies, then check that number against your sales team's realistic pipeline.</p>
+
+                <div class="ltv-faq">
+                    <h2>Frequently Asked Questions</h2>
+
+                    <details class="faq-item">
+                        <summary>What is the difference between LTV and CLV?</summary>
+                        <p data-deai>Nothing in the math: LTV (lifetime value) and CLV (customer lifetime value) are the same number. SaaS teams usually say LTV, and e-commerce teams say CLV because their customers buy orders instead of paying subscriptions. The churn-based formula on this page fits both.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>What is a good LTV to CAC ratio?</summary>
+                        <p data-deai>3:1 is the standard SaaS benchmark, meaning one dollar of acquisition cost buys three dollars of customer profit. Under 1:1 is losing money on every customer; between 1:1 and 3:1 usually means payback is too long or margin is too thin; over 5:1 commonly means you could spend more on growth. The benchmark assumes steady-state churn, so read it alongside the payback number.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Why do you use monthly churn instead of annual?</summary>
+                        <p data-deai>Subscription businesses churn every month, and a monthly rate compounds: 5% a month is 45% a year, not 60%. Entering the monthly rate keeps the formula honest and makes the payback answer land in whole months. If you only know the annual figure, divide by twelve and accept a small rounding error.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Should I use gross margin or EBITDA margin?</summary>
+                        <p data-deai>Gross margin, because LTV measures what each customer contributes after the direct cost of serving them, before company overhead. EBITDA margin spreads office rent and salaries into the number, which is a different question: that is your company's overall profitability, not the value of one customer.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>What does the New CAC Needed column mean?</summary>
+                        <p data-deai>It converts the MRR growth of that month into customer counts: new revenue divided by ARPU, minus the churned base, is the number of new customers the growth implies. Multiply it by your CAC and you have the monthly marketing budget the growth plan actually requires, which is the number most unit economics slides leave out.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Does this tool store my numbers?</summary>
+                        <p data-deai>No. Every calculation runs in your browser with JavaScript; nothing is sent to a server, so pricing figures stay on your machine. Clearing the form or leaving the page erases the result.</p>
+                    </details>
+                </div>
+
+                <h2>References</h2>
+                <ul>
+                    <li><a href="https://www.saastr.com/glossary/lifetime-value-ltv/" target="_blank" rel="noopener">SaaStr — Lifetime Value (LTV)</a></li>
+                    <li><a href="https://www.investopedia.com/terms/c/clv.asp" target="_blank" rel="noopener">Investopedia — Customer Lifetime Value</a></li>
+                    <li><a href="https://www.ycombinator.com/library/g-finding-good-saas-metrics" target="_blank" rel="noopener">Y Combinator — Finding Good SaaS Metrics</a></li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 DevTools Hub | <a href="/">Free Developer Tools</a></p>
+    </footer>
+
+    <script src="/tools.js"></script>
+    <script>
+    var LTV_PRESETS = {
+        bootcamp:  { arpu: 49,  margin: 80, churn: 5,   cac: 150, mrr: 10000,  net: 4 },
+        midmarket: { arpu: 400, margin: 75, churn: 1.5, cac: 1200, mrr: 120000, net: 3 },
+        enterprise:{ arpu: 2500,margin: 70, churn: 0.5, cac: 8000, mrr: 400000, net: 2 },
+        ecom:      { arpu: 35,  margin: 40, churn: 8,   cac: 60,  mrr: 5000,   net: 6 }
+    };
+    var lastLtv = null;
+
+    function loadPreset(name) {
+        var p = LTV_PRESETS[name];
+        if (!p) return;
+        set('ltv-arpu', p.arpu); set('ltv-margin', p.margin); set('ltv-churn', p.churn);
+        set('ltv-cac', p.cac); set('ltv-mrr', p.mrr); set('ltv-netgrowth', p.net);
+        var buttons = document.querySelectorAll('.ltv-preset-row button');
+        for (var i = 0; i < buttons.length; i++) buttons[i].setAttribute('aria-pressed', 'false');
+        var pressed = document.querySelectorAll('.ltv-preset-row button');
+        for (var j = 0; j < pressed.length; j++) {
+            if (pressed[j].getAttribute('onclick') === 'loadPreset(\'' + name + '\')') pressed[j].setAttribute('aria-pressed', 'true');
+        }
+        calcLtvCac();
+    }
+
+    function set(id, v) { document.getElementById(id).value = v; }
+    function num(id) { var v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : 0; }
+
+    function calcLtvCac() {
+        var arpu = num('ltv-arpu'), margin = num('ltv-margin') / 100,
+            churn = num('ltv-churn') / 100, cac = num('ltv-cac'),
+            mrr = num('ltv-mrr'), net = num('ltv-netgrowth') / 100;
+
+        if (arpu <= 0) { showStatus('ltvStatus', 'Monthly ARPU must be greater than 0.', 'error'); return; }
+        if (churn <= 0) { showStatus('ltvStatus', 'Monthly churn must be greater than 0; with 0% churn the lifetime is unbounded.', 'error'); return; }
+        if (margin <= 0 || margin > 1) { showStatus('ltvStatus', 'Gross margin must be between 1% and 100%.', 'error'); return; }
+
+        var profitPerMonth = arpu * margin;
+        var lifetimeMonths = 1 / churn;
+        var ltv = profitPerMonth * lifetimeMonths;
+        var ratio = cac > 0 ? ltv / cac : Infinity;
+        var payback = profitPerMonth > 0 ? cac / profitPerMonth : Infinity;
+        var roas = isFinite(ratio) ? ratio : 0;
+
+        document.getElementById('ltv-out-ltv').textContent = fmt(ltv);
+        document.getElementById('ltv-out-lifetime').textContent = 'lifetime: ' + lifetimeMonths.toFixed(1) + ' months';
+        document.getElementById('ltv-out-ratio').textContent = isFinite(ratio) ? ratio.toFixed(1) + 'x' : 'n/a';
+        document.getElementById('ltv-out-payback').textContent = isFinite(payback) ? payback.toFixed(1) + ' mo' : 'n/a';
+        document.getElementById('ltv-out-roas').textContent = isFinite(ratio) ? ratio.toFixed(1) + 'x' : 'n/a';
+
+        var rc = document.getElementById('ltv-card-ratio'), pc = document.getElementById('ltv-card-payback');
+        rc.className = 'ltv-card' + (ratio >= 3 ? ' good' : ratio >= 1 ? ' warn' : ' bad');
+        pc.className = 'ltv-card' + (payback <= 12 ? ' good' : payback <= 18 ? ' warn' : ' bad');
+
+        var bench = document.getElementById('ltv-benchmark');
+        if (!isFinite(ratio)) {
+            bench.innerHTML = 'CAC is 0, so the ratio is undefined. Enter your real acquisition cost to get a ratio.';
+        } else if (ratio >= 3) {
+            bench.innerHTML = 'At <strong>' + ratio.toFixed(1) + 'x</strong> you are at or above the 3:1 SaaS benchmark. If the number is much higher than 5x, the usual read is that you are not buying customers fast enough rather than that the business is broken.';
+        } else if (ratio >= 1) {
+            bench.innerHTML = '<strong>' + ratio.toFixed(1) + 'x</strong> is above break-even but below the 3:1 target. The usual fixes are a price increase, a lower CAC channel, or better retention so the lifetime stretches.';
+        } else {
+            bench.innerHTML = '<strong>' + ratio.toFixed(1) + 'x</strong> is under 1:1, so each acquired customer costs more than it is ever worth. Cut CAC or raise price before scaling spend.';
+        }
+
+        renderProjection(mrr, arpu, churn, net, cac);
+
+        lastLtv = { arpu: arpu, margin: margin * 100, churn: churn * 100, cac: cac, mrr: mrr, net: net * 100,
+                    ltv: ltv, ratio: ratio, payback: payback, lifetime: lifetimeMonths };
+        document.getElementById('ltvResults').style.display = 'block';
+        showStatus('ltvStatus', 'Unit economics computed from your inputs.', 'success');
+    }
+
+    function renderProjection(mrr, arpu, churn, net, cac) {
+        var body = document.getElementById('ltv-proj-body');
+        body.innerHTML = '';
+        var m = mrr;
+        for (var i = 1; i <= 12; i++) {
+            m = m * (1 + net);
+            var customers = arpu > 0 ? m / arpu : 0;
+            var newCust = customers * (net - churn) / (1 - churn) ;
+            if (!(newCust > 0)) newCust = customers * Math.max(net - churn, 0);
+            var cacNeeded = newCust * cac;
+            var tr = document.createElement('tr');
+            tr.innerHTML = '<td>Month ' + i + '</td>' +
+                '<td>' + fmt(m) + '</td>' +
+                '<td>' + fmt(m * (num('ltv-margin') / 100)) + '</td>' +
+                '<td>' + Math.round(customers).toLocaleString() + '</td>' +
+                '<td>' + fmt(cacNeeded) + '</td>';
+            body.appendChild(tr);
+        }
+    }
+
+    function clearLtvCac() {
+        document.getElementById('ltvResults').style.display = 'none';
+        lastLtv = null;
+        var body = document.getElementById('ltv-proj-body');
+        body.innerHTML = '<tr><td colspan="5">Click Calculate to see the 12-month projection</td></tr>';
+        showStatus('ltvStatus', '', '');
+    }
+
+    function copyLtvCac() {
+        if (!lastLtv) { showStatus('ltvStatus', 'Run a calculation first.', 'info'); return; }
+        var v = lastLtv;
+        var text = 'SaaS LTV CAC Results\n' +
+            'Inputs: ARPU $' + v.arpu + '/mo, margin ' + v.margin + '%, churn ' + v.churn + '%/mo, CAC $' + v.cac +
+            ', MRR $' + v.mrr + ', net growth ' + v.net + '%/mo\n' +
+            '--------------------------------\n' +
+            'LTV: ' + fmt(v.ltv) + ' (lifetime ' + v.lifetime.toFixed(1) + ' months)\n' +
+            'LTV:CAC: ' + (isFinite(v.ratio) ? v.ratio.toFixed(1) + 'x' : 'n/a') +
+            ' | Payback: ' + (isFinite(v.payback) ? v.payback.toFixed(1) + ' mo' : 'n/a') + '\n';
+        copyToClipboardRaw(text);
+        showStatus('ltvStatus', 'Results copied to clipboard.', 'success');
+    }
+
+    function fmt(x) {
+        if (!isFinite(x)) return 'n/a';
+        if (Math.abs(x) >= 1000000) return '$' + (x / 1000000).toFixed(2) + 'M';
+        if (Math.abs(x) >= 10000) return '$' + (x / 1000).toFixed(1) + 'K';
+        return '$' + x.toFixed(2);
+    }
+
+    function copyToClipboardRaw(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+    }
+
+    calcLtvCac();
+    </script>
+</body>
+</html>

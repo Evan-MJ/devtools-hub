@@ -1,7 +1,6 @@
 # Manifest updated: 2026-11-30
 # DevTools Hub manifest — single source of truth for all tool metadata
 # Format: slug|category|featured|isnew|name|description|tags|example_input
-# To add a tool: append a line above. The function uses this directly (no per-tool fetch).
 
 age-calculator|calculators|no|no|Age Calculator - Months, Days, Birthday & Countdown|Free age calculator. Your exact age in years, months, days, hours and minutes, plus the next birthday countdown and milestone dates.|age,calculator,birthday,countdown,milestone,months,days,hours,free|1990-05-15
 ai-chat|ai-language|yes|no|Free AI Chat - No Login, No Signup|Free AI chat powered by Groq and NVIDIA models. No login, no signup, no tracking. Coding, writing, math, brainstorming. Conversations stay in your browser.|chat,llama,coding,writing,math|How do I center a div in CSS?
@@ -445,3 +444,4 @@ geo-audit|network|no|yes|GEO Audit - Free AI Visibility Checker for ChatGPT|Free
 content-quality-analyzer|ai-language|no|yes|Website Content Quality Analyzer|Free website content analyzer evaluating AI detectability, humanization quality, and SEO elements, with actionable recommendations for content improvement.|content,ai,seo,analysis,humanizer,detector
 oauth-pkce-generator|network|no|yes|OAuth PKCE Generator - Free Code Verifier & Challenge|Free OAuth PKCE generator creates secure code verifier, S256 challenge, and state for Authorization Code flow. Runs in browser, no signup.|oauth,pkce,generator,code,verifier,challenge,s256,auth,flow,security
 ssh-key-generator|network|no|yes|SSH Key Generator - Ed25519, RSA, ECDSA Keys Free Online|Free online SSH key generator. Create Ed25519, RSA-4096, ECDSA keys in your browser with passphrase encryption. No upload, 100% private.|ssh,key,generator,ed25519,rsa,ecdsa,openssh,pem,passphrase
+ltv-cac-calculator|finance|no|yes|SaaS LTV CAC Calculator - Free Unit Economics Tool|Free SaaS LTV CAC calculator. LTV:CAC ratio, payback months, break-even ROAS and MRR growth from ARPU, gross margin, churn and net growth. No signup.|ltv,cac,ltv cac calculator,lifetime value,clv,customer acquisition cost,unit economics,saas,saas metrics,growth,payback period,roas,mrr,net growth,churn,gross margin,no signup,private|29 per month ARPU
