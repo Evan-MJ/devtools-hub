@@ -1,6 +1,6 @@
 # DevTools Hub
 
-> 438 free browser-based developer tools across 11 categories. No signup, no tracking.
+> 439 free browser-based developer tools across 11 categories. No signup, no tracking.
 
 > Full catalog: [/llms-full.txt](/llms-full.txt)
 
@@ -429,6 +429,7 @@
 - [Rent vs Buy Calculator - Find Your Break-even Year](/tools/rent-vs-buy-calculator/.md)[HTML](/tools/rent-vs-buy-calculator/)
 - [Car Lease Calculator - Monthly Payment & Lease vs Buy](/tools/car-lease-calculator/.md)[HTML](/tools/car-lease-calculator/)
 - [APR Calculator - Real Loan Cost Including Fees](/tools/apr-calculator/.md)[HTML](/tools/apr-calculator/)
+- [SaaS LTV CAC Calculator - Free Unit Economics Tool](/tools/ltv-cac-calculator/.md)[HTML](/tools/ltv-cac-calculator/)
 ## AI Language
 - [Free AI Chat - No Login, No Signup](/tools/ai-chat/.md)[HTML](/tools/ai-chat/)
 - [AI Detector - Check If Text Is AI Generated](/tools/ai-detector/.md)[HTML](/tools/ai-detector/)

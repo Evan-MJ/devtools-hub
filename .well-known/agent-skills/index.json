@@ -3,7 +3,7 @@
   "description": "Free collection of browser-based developer tools. No signup, no tracking, all client-side.",
   "version": "1.0.0",
   "homepage": "https://tools.scoreroute.com/",
-  "tool_count": 438,
+  "tool_count": 439,
   "categories": [
     "ai-language",
     "calculators",
@@ -3086,6 +3086,13 @@
       "category": "network",
       "markdown_url": "https://tools.scoreroute.com/tools/ssh-key-generator/.md",
       "description": "Free online SSH key generator. Create Ed25519, RSA-4096, ECDSA keys in your browser with passphrase encryption. No up..."
+    },
+    {
+      "name": "SaaS LTV CAC Calculator - Free Unit Economics Tool",
+      "url": "https://tools.scoreroute.com/tools/ltv-cac-calculator/",
+      "category": "finance",
+      "markdown_url": "https://tools.scoreroute.com/tools/ltv-cac-calculator/.md",
+      "description": "Free SaaS LTV CAC calculator. LTV:CAC ratio, payback months, break-even ROAS and MRR growth from ARPU, gross margin, ..."
     }
   ],
   "skills": [
@@ -6154,6 +6161,13 @@
       "category": "network",
       "markdown_url": "https://tools.scoreroute.com/tools/ssh-key-generator/.md",
       "description": "Free online SSH key generator. Create Ed25519, RSA-4096, ECDSA keys in your browser with passphrase encryption. No up..."
+    },
+    {
+      "name": "SaaS LTV CAC Calculator - Free Unit Economics Tool",
+      "url": "https://tools.scoreroute.com/tools/ltv-cac-calculator/",
+      "category": "finance",
+      "markdown_url": "https://tools.scoreroute.com/tools/ltv-cac-calculator/.md",
+      "description": "Free SaaS LTV CAC calculator. LTV:CAC ratio, payback months, break-even ROAS and MRR growth from ARPU, gross margin, ..."
     }
   ]
 }

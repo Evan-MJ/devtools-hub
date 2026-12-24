@@ -1,6 +1,6 @@
 # DevTools Hub - Full Catalog
 
-> Complete catalog of 438 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
+> Complete catalog of 439 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
 
 ## Site Information
 
@@ -8,9 +8,9 @@
 - URL: https://tools.scoreroute.com/
 - Owner: BAOMING
 - Host: Cloudflare Pages
-- Total tools: 438
+- Total tools: 439
 - Categories: 11
-- Last updated: 2026-12-23
+- Last updated: 2026-12-24
 - License: Free to use, no signup, no tracking, 100% client-side
 
 ## Code Formatters (14 tools)
@@ -3397,7 +3397,7 @@ Free air quality index checker. Live AQI for any city or your location, a pollut
 
 Draw names for your Secret Santa gift exchange right in the browser. Exclusion pairs keep couples apart, no email or signup, and nothing is stored online.
 
-## Money & Markets (24 tools)
+## Money & Markets (25 tools)
 
 Browse all: [Money & Markets](https://tools.scoreroute.com/tools/finance/.md)
 
@@ -3616,6 +3616,15 @@ Free car lease calculator. Work out monthly payments from MSRP, residual value, 
 - Tags: apr calculator, annual percentage rate, loan apr, car loan apr, apr rate, interest rate, loan fees, finance
 
 Free APR calculator. Work out the real yearly cost of a loan once fees are included, compare up to three offers, and see every payment.
+
+### SaaS LTV CAC Calculator - Free Unit Economics Tool
+
+- URL: https://tools.scoreroute.com/tools/ltv-cac-calculator/
+- Markdown: https://tools.scoreroute.com/tools/ltv-cac-calculator/.md
+- Category: Money & Markets
+- Tags: ltv, cac, ltv cac calculator, lifetime value, clv, customer acquisition cost, unit economics, saas, saas metrics, growth, payback period, roas, mrr, net growth, churn, gross margin, no signup, private
+
+Free SaaS LTV CAC calculator. LTV:CAC ratio, payback months, break-even ROAS and MRR growth from ARPU, gross margin, churn and net growth. No signup.
 
 ## AI Language (42 tools)
 
@@ -4001,7 +4010,7 @@ Free website content analyzer evaluating AI detectability, humanization quality,
 
 ## Pages
 
-- [Homepage](https://tools.scoreroute.com/): Browse all 438 tools
+- [Homepage](https://tools.scoreroute.com/): Browse all 439 tools
 - [About](https://tools.scoreroute.com/about/): Mission, technology stack, contact
 - [Privacy Policy](https://tools.scoreroute.com/privacy/): No tracking, no personal data collection
 - [Contact](https://tools.scoreroute.com/contact/): Report a bug, request a tool, or send feedback
