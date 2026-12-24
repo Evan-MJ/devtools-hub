@@ -1,6 +1,6 @@
 # DevTools Hub
 
-> 439 free browser-based developer tools across 11 categories. No signup, no tracking.
+> 440 free browser-based developer tools across 11 categories. No signup, no tracking.
 
 > Full catalog: [/llms-full.txt](/llms-full.txt)
 
@@ -195,6 +195,7 @@
 - [PDF to Markdown Converter - Free Online PDF to MD](/tools/pdf-to-markdown/.md)[HTML](/tools/pdf-to-markdown/)
 - [JSON to Excel Converter - Free JSON CSV to XLSX](/tools/json-to-excel/.md)[HTML](/tools/json-to-excel/)
 - [Meeting Time Zone Planner - Best Time to Meet Online](/tools/meeting-time-zone-planner/.md)[HTML](/tools/meeting-time-zone-planner/)
+- [GZip Compressor - Shrink Any File to .gz in Your Browser](/tools/gzip-compressor/.md)[HTML](/tools/gzip-compressor/)
 ## Media Tools
 - [Audio Cutter & Trimmer](/tools/audio-cutter/.md)[HTML](/tools/audio-cutter/)
 - [Audio to Text Converter - Free Online Speech to Text](/tools/audio-to-text/.md)[HTML](/tools/audio-to-text/)

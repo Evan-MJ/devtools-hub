@@ -1,6 +1,6 @@
 # DevTools Hub - Full Catalog
 
-> Complete catalog of 439 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
+> Complete catalog of 440 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
 
 ## Site Information
 
@@ -8,7 +8,7 @@
 - URL: https://tools.scoreroute.com/
 - Owner: BAOMING
 - Host: Cloudflare Pages
-- Total tools: 439
+- Total tools: 440
 - Categories: 11
 - Last updated: 2026-12-24
 - License: Free to use, no signup, no tracking, 100% client-side
@@ -1087,7 +1087,7 @@ Free llms.txt generator. Build a clean markdown site index with grouped page lin
 
 Generate Open Graph and Twitter meta tags for social sharing and AI citability. Validate character budgets (120-155 chars decoded) and image dimensions.
 
-## Converters (50 tools)
+## Converters (51 tools)
 
 Browse all: [Converters](https://tools.scoreroute.com/tools/converters/.md)
 
@@ -1540,6 +1540,15 @@ Free JSON/CSV to Excel converter. Convert to XLSX with formatting, types, multip
 - Tags: meeting, time, zone, planner, timezone, world, clock, team, distributed, share
 
 Find the best time to meet across time zones. Add your team's cities, pick working hours, see the overlapping window that works for everyone.
+
+### GZip Compressor - Shrink Any File to .gz in Your Browser
+
+- URL: https://tools.scoreroute.com/tools/gzip-compressor/
+- Markdown: https://tools.scoreroute.com/tools/gzip-compressor/.md
+- Category: Converters
+- Tags: gzip, compressor, gzip file, decompress, gunzip, zip compression, deflate, file compression, browser, private, no upload, free
+
+Compress any file to .gz or decompress .gz back to its original form, right in your browser. Real byte savings shown per level, no upload.
 
 ## Media Tools (82 tools)
 
@@ -4010,7 +4019,7 @@ Free website content analyzer evaluating AI detectability, humanization quality,
 
 ## Pages
 
-- [Homepage](https://tools.scoreroute.com/): Browse all 439 tools
+- [Homepage](https://tools.scoreroute.com/): Browse all 440 tools
 - [About](https://tools.scoreroute.com/about/): Mission, technology stack, contact
 - [Privacy Policy](https://tools.scoreroute.com/privacy/): No tracking, no personal data collection
 - [Contact](https://tools.scoreroute.com/contact/): Report a bug, request a tool, or send feedback
