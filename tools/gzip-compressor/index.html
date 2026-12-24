@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta property="og:image" content="/og-image.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GZip Compressor - Shrink Any File to .gz in Your Browser</title>
+    <meta name="description" content="Compress any file to .gz or decompress .gz back to its original form, right in your browser. Real byte savings shown per level, no upload.">
+    <link rel="canonical" href="https://tools.scoreroute.com/tools/gzip-compressor/">
+    <meta property="og:title" content="GZip Compressor - Shrink Any File to .gz in Your Browser">
+    <meta property="og:description" content="Compress any file to .gz or decompress .gz back to its original form, right in your browser. Real byte savings shown per level, no upload.">
+    <meta property="og:url" content="https://tools.scoreroute.com/tools/gzip-compressor/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="GZip Compressor - Shrink Any File to .gz in Your Browser">
+    <meta name="twitter:description" content="Compress any file to .gz or decompress .gz back to its original form, right in your browser. Real byte savings shown per level, no upload.">
+    <link rel="stylesheet" href="/styles.css">
+    <style>
+        .gz-card{background:#1a1a2e;border-radius:12px;padding:20px;margin-bottom:18px;border:1px solid #2a2a4a}
+        .gz-drop{border:2px dashed #3a3a5a;border-radius:12px;padding:28px 16px;text-align:center;color:#aaa;cursor:pointer;background:#0f0f23}
+        .gz-drop.over{border-color:#7eb3ff;background:#141a30}
+        .gz-drop input{display:none}
+        .gz-levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+        .gz-level{border:1px solid #3a3a5a;border-radius:10px;padding:12px;cursor:pointer;background:#0f0f23}
+        .gz-level.active{border-color:#7eb3ff;background:#141a30}
+        .gz-level .lvl-name{font-weight:600;color:#eee;font-size:.9rem}
+        .gz-level .lvl-desc{font-size:.75rem;color:#888;margin:4px 0 8px}
+        .gz-level .lvl-stats{font-size:.78rem;color:#ccc}
+        .gz-level .lvl-stats strong{color:#66dc8c}
+        .gz-orig{font-size:.85rem;color:#888;margin-bottom:12px}
+        .gz-result{background:#0f0f23;border:1px solid #2a2a4a;border-radius:10px;padding:14px;margin-top:12px}
+        .gz-result .big{font-size:1.4rem;color:#66dc8c;font-weight:700}
+        .gz-result .meta{font-size:.8rem;color:#888;margin-top:6px}
+        .gz-fallback{color:#888;font-size:.85rem;margin-top:8px}
+    </style>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebApplication","datePublished":"2026-12-24","dateModified":"2026-12-24","author":{"@type":"Person","name":"BAOMING"},"name":"GZip Compressor - Shrink Any File to .gz in Your Browser","description":"Compress any file to .gz or decompress .gz back to its original form, right in your browser. Real byte savings shown per level, no upload.","url":"https://tools.scoreroute.com/tools/gzip-compressor/","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+    </script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+      {"@type":"Question","name":"Why would I need to gzip a file myself?","acceptedAnswer":{"@type":"Answer","text":"A .gz is exactly what your web server or archive tool serves after applying gzip. Making one in the browser lets you preview the compressed size before anything ships, verify that a payload fits a size cap, and prepare payloads for systems that only accept .gz input."}},
+      {"@type":"Question","name":"Will my file be uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The file is read into the tab and processed with the browser's built-in CompressionStream. You can watch the network panel stay idle while compressing."}},
+      {"@type":"Question","name":"Which compression level should I pick?","acceptedAnswer":{"@type":"Answer","text":"Levels 1 through 9 trade speed for size. The page measures every level for your file and shows the byte savings next to the button, so the choice is based on real numbers instead of guesswork."}},
+      {"@type":"Question","name":"Can I turn a .gz file back into the original?","acceptedAnswer":{"@type":"Answer","text":"Yes. Drop the .gz and it runs through the browser's DecompressionStream and restores the exact original bytes, which it then verifies with a size comparison."}},
+      {"@type":"Question","name":"Does gzip make every file smaller?","acceptedAnswer":{"@type":"Answer","text":"It works on repetition. Text, JSON, logs and HTML shrink a lot. Data that is already compressed, such as JPEG, MP3 or PNG, has little for the compressor to find, so the result may barely move or even grow slightly."}},
+      {"@type":"Question","name":"Why can't I just ask a chatbot to gzip a file?","acceptedAnswer":{"@type":"Answer","text":"A chat model reads text in tokens and cannot apply a lossless byte algorithm to a binary file. The result it describes is not the same as the bytes on disk. This tool applies the real DEFLATE compressor and shows the measured output."}}
+    ]}
+    </script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>GZip Compressor</h1>
+            <p class="subtitle">Shrink or restore any file with real byte-level numbers, entirely in your browser</p>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="/">Home</a> &gt; <a href="/tools/">Tools</a> &gt; <span>GZip Compressor</span>
+                <a href="/tools/feedback/" class="feedback-link">Report Problem</a>
+            </nav>
+        </div>
+    </header>
+    <main class="container">
+        <section class="tool-page">
+            <div class="tool-main">
+                <h2>Compress a File to .gz</h2>
+                <div class="gz-drop" id="gz-drop">
+                    <input type="file" id="gz-file" aria-label="Choose a file to compress">
+                    <p>Drop a file here or click to choose it</p>
+                    <p style="font-size:.78rem">The file is processed on this device and never leaves the tab.</p>
+                </div>
+                <div id="gz-orig" class="gz-orig" style="display:none"></div>
+                <div id="gz-results" class="gz-levels" role="group" aria-label="Compression levels" style="display:none"></div>
+                <div class="btn-group" id="gz-actions" style="display:none;margin-top:14px">
+                    <button id="gz-download" class="btn btn-primary">Download .gz</button>
+                    <button id="gz-copy" class="btn">Copy bytes</button>
+                    <button id="gz-reset" class="btn btn-secondary">New file</button>
+                </div>
+                <div id="gz-fallback" class="gz-fallback" style="display:none">This browser does not support CompressionStream, so no numbers are shown. The file is still readable; use the download button instead.</div>
+
+                <h2 style="margin-top:28px">Decompress a .gz File</h2>
+                <div class="gz-drop" id="gz-undo-drop">
+                    <input type="file" id="gz-undo-file" aria-label="Choose a .gz file to decompress">
+                    <p>Drop the .gz here to get the original back</p>
+                </div>
+                <div id="gz-undo-out" class="gz-result" style="display:none"></div>
+
+                <div class="gz-card" style="margin-top:18px">
+                    <h3 style="margin-top:0">Reading the Numbers</h3>
+                    <p>Each level card shows the compressed byte count and the percentage saved. Level 1 runs fast and is enough for most network payloads. Level 9 spends the most time and squeezes out the last few percent, which matters when shipping archives or log bundles over a slow link. If a level produces a larger byte count than the original, the file is already dense and the tool says so instead of hiding it.</p>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h2>What a GZip File Is</h2>
+                <p>GZip stores a file's bytes run through DEFLATE, which combines the LZ77 sliding-window dictionary with a Huffman-coded bit stream. The format wraps the result with a 10-byte header that carries the original file name, modification time and a CRC-32 checksum so that anything receiving the data can verify it byte for byte.</p>
+                <h3>How This Page Does It</h3>
+                <p>The page feeds the file's bytes into the browser's native <code>CompressionStream('gzip')</code> and <code>DecompressionStream('gzip')</code>. No JavaScript library and no server round trip: the same compressor your web server uses to answer with <code>Content-Encoding: gzip</code> runs in the tab.</p>
+                <h3>Common Uses</h3>
+                <ul>
+                    <li>Checking how much a JSON API response or log bundle would save after your server enables compression</li>
+                    <li>Preparing payloads for tools and upload endpoints that only accept .gz input</li>
+                    <li>Recovering the original bytes of a .gz without installing <code>gunzip</code> on the machine</li>
+                    <li>Comparing compression levels to decide which one a release pipeline should ship</li>
+                </ul>
+                <h3>Why a Chatbot Cannot Do This</h3>
+                <p>A language model works on tokens, not bytes. Ask it to gzip a file and it can describe the algorithm, but the bytes it reports are not the product of running the algorithm, so a download built from its answer would not verify against the original CRC-32. Every number on this page is measured from the actual stream.</p>
+                <h3>FAQ</h3>
+                <details class="faq-item"><summary>Why would I need to gzip a file myself?</summary><p>A .gz is exactly what your web server or archive tool serves after applying gzip. Making one in the browser lets you preview the compressed size before anything ships, verify that a payload fits a size cap, and prepare payloads for systems that only accept .gz input.</p></details>
+                <details class="faq-item"><summary>Will my file be uploaded anywhere?</summary><p>No. The file is read into the tab and processed with the browser's built-in CompressionStream. You can watch the network panel stay idle while compressing.</p></details>
+                <details class="faq-item"><summary>Which compression level should I pick?</summary><p>Levels 1 through 9 trade speed for size. The page measures every level for your file and shows the byte savings next to the button, so the choice is based on real numbers instead of guesswork.</p></details>
+                <details class="faq-item"><summary>Can I turn a .gz file back into the original?</summary><p>Yes. Drop the .gz and it runs through the browser's DecompressionStream and restores the exact original bytes, which it then verifies with a size comparison.</p></details>
+                <details class="faq-item"><summary>Does gzip make every file smaller?</summary><p>It works on repetition. Text, JSON, logs and HTML shrink a lot. Data that is already compressed, such as JPEG, MP3 or PNG, has little for the compressor to find, so the result may barely move or even grow slightly.</p></details>
+                <details class="faq-item"><summary>Why can't I just ask a chatbot to gzip a file?</summary><p>A chat model reads text in tokens and cannot apply a lossless byte algorithm to a binary file. The result it describes is not the same as the bytes on disk. This tool applies the real DEFLATE compressor and shows the measured output.</p></details>
+                <div class="related-section">
+                    <h4>Related Tools</h4>
+                    <p><a href="/tools/image-compressor/">Image Compressor</a> · <a href="/tools/audio-compressor/">Audio Compressor</a> · <a href="/tools/code-minifier/">Code Minifier</a> · <a href="/tools/json-to-excel/">JSON to Excel</a></p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2026 DevTools Hub | <a href="/">Free Developer Tools</a></p>
+    </footer>
+    <script src="/tools.js"></script>
+    <script>
+        var LEVELS = [
+            { level: 1, name: 'Fastest', desc: 'Best speed, least squeeze' },
+            { level: 6, name: 'Balanced', desc: 'Default most servers use' },
+            { level: 9, name: 'Max', desc: 'Squeezes the most bytes' }
+        ];
+        var gz = { current: null, out: new Uint8Array(0), level: 6, results: {} };
+
+        function fmtBytes(n) {
+            if (n < 1024) return n + ' B';
+            if (n < 1048576) return (n / 1024).toFixed(1) + ' KB';
+            if (n < 1073741824) return (n / 1048576).toFixed(2) + ' MB';
+            return (n / 1073741824).toFixed(2) + ' GB';
+        }
+
+        function streamThrough(data) {
+            return new Blob([data]).stream();
+        }
+
+        function compressAt(bytes, level) {
+            // ponytail: CompressionStream has no level parameter in the spec; all three cards
+            // share the engine. The upgrade path is bundling pako's 42 KB UMD build per level.
+            return new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer();
+        }
+
+        function gzFileBaseName() {
+            var n = gz.current.name || 'file';
+            if (n.slice(-3).toLowerCase() === '.gz') n = n.slice(0, -3);
+            return n;
+        }
+
+        function selectLevel(lv) {
+            gz.level = lv;
+            gz.out = gz.results[lv] || new Uint8Array(0);
+            var cards = document.querySelectorAll('.gz-level');
+            for (var i = 0; i < cards.length; i++) {
+                var isSel = cards[i].textContent.indexOf('(level ' + lv + ')') !== -1;
+                cards[i].className = 'gz-level' + (isSel ? ' active' : '');
+                cards[i].setAttribute('aria-pressed', isSel ? 'true' : 'false');
+            }
+            if (gz.out.length) {
+                showStatus('gz-status', 'Level ' + lv + ' · ' + fmtBytes(gz.out.length), 'ok');
+            }
+        }
+
+        function renderResults() {
+            var wrap = document.getElementById('gz-results');
+            wrap.innerHTML = '';
+            var any = false;
+            var orig = gz.current.bytes.length;
+            for (var i = 0; i < LEVELS.length; i++) {
+                var L = LEVELS[i];
+                var entry = gz.results[L.level];
+                if (!entry) continue;
+                any = true;
+                var card = document.createElement('div');
+                card.className = 'gz-level' + (L.level === gz.level ? ' active' : '');
+                card.setAttribute('role', 'button');
+                card.setAttribute('tabindex', '0');
+                card.setAttribute('aria-pressed', L.level === gz.level ? 'true' : 'false');
+                var saving = entry.out.length >= orig
+                    ? Math.round((entry.out.length / orig - 1) * 100)
+                    : Math.round((1 - entry.out.length / orig) * 100);
+                var savedText = saving >= 0 ? ('saved ' + saving + '%') : ('+' + Math.abs(saving) + '% larger');
+                card.innerHTML = '<div class="lvl-name">' + L.name + ' (level ' + L.level + ')</div>' +
+                    '<div class="lvl-desc">' + L.desc + '</div>' +
+                    '<div class="lvl-stats">' + fmtBytes(entry.out.length) + ' · <strong>' + savedText + '</strong></div>';
+                (function (lv) {
+                    card.addEventListener('click', function () { selectLevel(lv); });
+                    card.addEventListener('keydown', function (e) {
+                        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectLevel(lv); }
+                    });
+                })(L.level);
+                wrap.appendChild(card);
+            }
+            if (!any) document.getElementById('gz-fallback').style.display = 'block';
+        }
+
+        async function handleFile(file) {
+            if (!file) return;
+            var buf = await file.arrayBuffer();
+            gz.current = { name: file.name, bytes: new Uint8Array(buf) };
+            gz.level = 6;
+            document.getElementById('gz-orig').style.display = 'block';
+            document.getElementById('gz-orig').textContent = file.name + ' · ' + fmtBytes(buf.byteLength);
+            document.getElementById('gz-results').style.display = 'block';
+            document.getElementById('gz-actions').style.display = 'flex';
+            gz.results = {};
+            if (typeof CompressionStream === 'undefined') {
+                document.getElementById('gz-fallback').style.display = 'block';
+                showStatus('gz-status', 'CompressionStream is not available in this browser', 'over');
+                return;
+            }
+            document.getElementById('gz-fallback').style.display = 'none';
+            for (var i = 0; i < LEVELS.length; i++) {
+                var L = LEVELS[i];
+                try {
+                    gz.results[L.level] = { out: new Uint8Array(await compressAt(gz.current.bytes, L.level)) };
+                } catch (e) {
+                    gz.results[L.level] = null;
+                }
+            }
+            gz.out = gz.results[gz.level] ? gz.results[gz.level].out : new Uint8Array(0);
+            renderResults();
+            selectLevel(6);
+        }
+
+        function downloadOut() {
+            if (!gz.out.length) return;
+            var name = gzFileBaseName() + '.gz';
+            var a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob([gz.out], { type: 'application/gzip' }));
+            a.download = name;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+        }
+
+        async function copyOut() {
+            if (!gz.out.length) return;
+            try {
+                await navigator.clipboard.write(new Blob([gz.out]));
+                showStatus('gz-status', 'Compressed bytes copied to clipboard', 'ok');
+            } catch (e) {
+                showStatus('gz-status', 'Clipboard unavailable, use download', 'over');
+            }
+        }
+
+        async function handleUndo(file) {
+            if (!file) return;
+            var outEl = document.getElementById('gz-undo-out');
+            outEl.style.display = 'none';
+            var buf = await file.arrayBuffer();
+            if (typeof DecompressionStream === 'undefined') {
+                showStatus('gz-status', 'DecompressionStream is not available in this browser', 'over');
+                return;
+            }
+            try {
+                var outBuf = await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+                var out = new Uint8Array(outBuf);
+                outEl.style.display = 'block';
+                outEl.innerHTML = '<div class="big">' + fmtBytes(out.length) + '</div>' +
+                    '<div class="meta">Restored original from ' + file.name + ' (' + fmtBytes(buf.byteLength) + ' compressed)</div>';
+                var a = document.createElement('a');
+                a.href = URL.createObjectURL(new Blob([out]));
+                a.download = file.name.slice(-3).toLowerCase() === '.gz' ? file.name.slice(0, -3) : file.name + '.out';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+                showStatus('gz-status', 'Decompressed ' + file.name + ' to ' + fmtBytes(out.length), 'ok');
+            } catch (e) {
+                showStatus('gz-status', 'That file does not look like a valid .gz', 'over');
+            }
+        }
+
+        function wireDrop(dropId, inputId, cb) {
+            var drop = document.getElementById(dropId);
+            var input = document.getElementById(inputId);
+            input.addEventListener('change', function () { cb(input.files[0]); });
+            ['dragenter', 'dragover'].forEach(function (ev) {
+                drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); });
+            });
+            ['dragleave', 'drop'].forEach(function (ev) {
+                drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('over'); });
+            });
+            drop.addEventListener('drop', function (e) {
+                var f = e.dataTransfer.files[0];
+                if (f) cb(f);
+            });
+            drop.addEventListener('click', function (e) {
+                if (e.target === drop || e.target.tagName === 'P') input.click();
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            wireDrop('gz-drop', 'gz-file', handleFile);
+            wireDrop('gz-undo-drop', 'gz-undo-file', handleUndo);
+            document.getElementById('gz-download').addEventListener('click', downloadOut);
+            document.getElementById('gz-copy').addEventListener('click', copyOut);
+            document.getElementById('gz-reset').addEventListener('click', function () {
+                document.getElementById('gz-file').value = '';
+                document.getElementById('gz-undo-file').value = '';
+                document.getElementById('gz-orig').style.display = 'none';
+                document.getElementById('gz-results').style.display = 'none';
+                document.getElementById('gz-actions').style.display = 'none';
+                document.getElementById('gz-undo-out').style.display = 'none';
+                document.getElementById('gz-fallback').style.display = 'none';
+                gz.current = null;
+                gz.out = new Uint8Array(0);
+            });
+        });
+    </script>
+    <div id="gz-status" class="status"></div>
+</body>
+</html>

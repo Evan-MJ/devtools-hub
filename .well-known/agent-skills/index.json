@@ -3,7 +3,7 @@
   "description": "Free collection of browser-based developer tools. No signup, no tracking, all client-side.",
   "version": "1.0.0",
   "homepage": "https://tools.scoreroute.com/",
-  "tool_count": 439,
+  "tool_count": 440,
   "categories": [
     "ai-language",
     "calculators",
@@ -3093,6 +3093,13 @@
       "category": "finance",
       "markdown_url": "https://tools.scoreroute.com/tools/ltv-cac-calculator/.md",
       "description": "Free SaaS LTV CAC calculator. LTV:CAC ratio, payback months, break-even ROAS and MRR growth from ARPU, gross margin, ..."
+    },
+    {
+      "name": "GZip Compressor - Shrink Any File to .gz in Your Browser",
+      "url": "https://tools.scoreroute.com/tools/gzip-compressor/",
+      "category": "converters",
+      "markdown_url": "https://tools.scoreroute.com/tools/gzip-compressor/.md",
+      "description": "Compress any file to .gz or decompress .gz back to its original form, right in your browser. Real byte savings shown ..."
     }
   ],
   "skills": [
@@ -6168,6 +6175,13 @@
       "category": "finance",
       "markdown_url": "https://tools.scoreroute.com/tools/ltv-cac-calculator/.md",
       "description": "Free SaaS LTV CAC calculator. LTV:CAC ratio, payback months, break-even ROAS and MRR growth from ARPU, gross margin, ..."
+    },
+    {
+      "name": "GZip Compressor - Shrink Any File to .gz in Your Browser",
+      "url": "https://tools.scoreroute.com/tools/gzip-compressor/",
+      "category": "converters",
+      "markdown_url": "https://tools.scoreroute.com/tools/gzip-compressor/.md",
+      "description": "Compress any file to .gz or decompress .gz back to its original form, right in your browser. Real byte savings shown ..."
     }
   ]
 }
