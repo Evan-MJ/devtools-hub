@@ -1,6 +1,6 @@
 # DevTools Hub
 
-> 440 free browser-based developer tools across 11 categories. No signup, no tracking.
+> 441 free browser-based developer tools across 11 categories. No signup, no tracking.
 
 > Full catalog: [/llms-full.txt](/llms-full.txt)
 
@@ -367,6 +367,7 @@
 - [PDF to Text Extractor - Free Online PDF Text Reader](/tools/pdf-to-text/.md)[HTML](/tools/pdf-to-text/)
 - [PDF to CSV Converter - Free Online PDF Tables to CSV](/tools/pdf-to-csv/.md)[HTML](/tools/pdf-to-csv/)
 - [PDF to PowerPoint Converter - Free Online PDF to PPTX](/tools/pdf-to-ppt/.md)[HTML](/tools/pdf-to-ppt/)
+- [PDF Metadata Editor - View, Edit and Strip PDF Metadata](/tools/pdf-metadata-editor/.md)[HTML](/tools/pdf-metadata-editor/)
 ## Daily Life
 - [Astronomy Calendar - Moon Phases & Meteor Showers](/tools/astronomy-calendar/.md)[HTML](/tools/astronomy-calendar/)
 - [Blood Type Calculator - Child Blood Type](/tools/blood-type-calculator/.md)[HTML](/tools/blood-type-calculator/)

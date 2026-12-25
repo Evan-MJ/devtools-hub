@@ -3,7 +3,7 @@
   "description": "Free collection of browser-based developer tools. No signup, no tracking, all client-side.",
   "version": "1.0.0",
   "homepage": "https://tools.scoreroute.com/",
-  "tool_count": 440,
+  "tool_count": 441,
   "categories": [
     "ai-language",
     "calculators",
@@ -3100,6 +3100,13 @@
       "category": "converters",
       "markdown_url": "https://tools.scoreroute.com/tools/gzip-compressor/.md",
       "description": "Compress any file to .gz or decompress .gz back to its original form, right in your browser. Real byte savings shown ..."
+    },
+    {
+      "name": "PDF Metadata Editor - View, Edit and Strip PDF Metadata",
+      "url": "https://tools.scoreroute.com/tools/pdf-metadata-editor/",
+      "category": "pdf-tools",
+      "markdown_url": "https://tools.scoreroute.com/tools/pdf-metadata-editor/.md",
+      "description": "Read, edit and remove PDF metadata in your browser. Inspect the XMP packet, audit what your file leaks, and strip it...."
     }
   ],
   "skills": [
@@ -6182,6 +6189,13 @@
       "category": "converters",
       "markdown_url": "https://tools.scoreroute.com/tools/gzip-compressor/.md",
       "description": "Compress any file to .gz or decompress .gz back to its original form, right in your browser. Real byte savings shown ..."
+    },
+    {
+      "name": "PDF Metadata Editor - View, Edit and Strip PDF Metadata",
+      "url": "https://tools.scoreroute.com/tools/pdf-metadata-editor/",
+      "category": "pdf-tools",
+      "markdown_url": "https://tools.scoreroute.com/tools/pdf-metadata-editor/.md",
+      "description": "Read, edit and remove PDF metadata in your browser. Inspect the XMP packet, audit what your file leaks, and strip it...."
     }
   ]
 }

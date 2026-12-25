@@ -11,3 +11,12 @@ dist/
 # Python bytecode from the gate sync helper
 __pycache__/
 *.pyc
+
+# Operator working state, never site content and never published.
+# devtools-hub-docs/ holds the hand-written docs, the search-watch snapshots and the
+# IndexNow state file; the snapshots are a multi-megabyte export of search terms and
+# query data, so the directory must not be part of the upload set (BUG-301 / BUG-309).
+# scripts/build.sh removes it from dist/ as well, because .gitignore does not stop an upload.
+devtools-hub-docs/
+test-results/
+tmp/

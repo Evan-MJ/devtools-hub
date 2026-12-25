@@ -146,6 +146,11 @@ rm -f dist/test-*.js dist/test-*.html dist/test-*.txt \
       dist/*-playwright-test.js dist/*-local-test.js dist/*-prod-test.js \
       dist/*-gate.js dist/tools-auto-test.js
 
+# devtools-hub-docs/ and tmp/ are operator working state (hand-written docs, the
+# search-watch snapshots, scratch files). They are gitignored, but .gitignore does not
+# stop an upload (BUG-301 / BUG-309), so the upload set has to drop them here as well.
+rm -rf dist/devtools-hub-docs dist/tmp
+
 # The autonomous-signup helpers are operator tooling (mailbox IMAP/SMTP, Playwright
 # signup). They live under tools/ but are not tools: they are not in manifest.txt,
 # they carry the box address, and they read the local credential store. They
