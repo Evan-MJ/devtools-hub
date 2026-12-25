@@ -1,6 +1,6 @@
 # DevTools Hub - Full Catalog
 
-> Complete catalog of 440 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
+> Complete catalog of 441 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
 
 ## Site Information
 
@@ -8,9 +8,9 @@
 - URL: https://tools.scoreroute.com/
 - Owner: BAOMING
 - Host: Cloudflare Pages
-- Total tools: 440
+- Total tools: 441
 - Categories: 11
-- Last updated: 2026-12-24
+- Last updated: 2026-12-25
 - License: Free to use, no signup, no tracking, 100% client-side
 
 ## Code Formatters (14 tools)
@@ -2822,7 +2822,7 @@ Free system design interview simulator with AI feedback, scoring rubric, and pro
 
 Free CSS layout debugger. Paste HTML/CSS, click elements, get fixes for centering, flexbox, grid, overflow. Private, no signup.
 
-## PDF Tools (27 tools)
+## PDF Tools (28 tools)
 
 Browse all: [PDF Tools](https://tools.scoreroute.com/tools/pdf-tools/.md)
 
@@ -3068,6 +3068,15 @@ Free online PDF to CSV converter. Extract tables from PDF files to CSV format. 1
 - Tags: pdf, powerpoint, pptx, convert, slides, private
 
 Free online PDF to PowerPoint converter. Convert PDF to PPTX in your browser with zero upload. 16:9, 4:3, and match-page layouts. 100% private.
+
+### PDF Metadata Editor - View, Edit and Strip PDF Metadata
+
+- URL: https://tools.scoreroute.com/tools/pdf-metadata-editor/
+- Markdown: https://tools.scoreroute.com/tools/pdf-metadata-editor/.md
+- Category: PDF Tools
+- Tags: pdf, metadata, pdf metadata, metadata editor, remove metadata, strip metadata, xmp, exif, privacy, document properties, author, keywords, producer, creator, sanitize, browser, private, no upload, free
+
+Read, edit and remove PDF metadata in your browser. Inspect the XMP packet, audit what your file leaks, and strip it. 100% private, no upload.
 
 ## Daily Life (37 tools)
 
@@ -4019,7 +4028,7 @@ Free website content analyzer evaluating AI detectability, humanization quality,
 
 ## Pages
 
-- [Homepage](https://tools.scoreroute.com/): Browse all 440 tools
+- [Homepage](https://tools.scoreroute.com/): Browse all 441 tools
 - [About](https://tools.scoreroute.com/about/): Mission, technology stack, contact
 - [Privacy Policy](https://tools.scoreroute.com/privacy/): No tracking, no personal data collection
 - [Contact](https://tools.scoreroute.com/contact/): Report a bug, request a tool, or send feedback

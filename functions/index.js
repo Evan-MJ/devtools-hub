@@ -287,7 +287,7 @@ export async function onRequest(context) {
   const pagedTools = sorted.slice(start, end);
 
   const popHtml = popular.map(t =>
-    '<div class="tool-card" data-search="' + searchData(t) + '"><h3><a href="/tools/' + t.slug + '/">' + esc(t.name) + '</a></h3><p>' + esc(t.desc) + '</p>' + (t.isnew ? '<span class="tool-tag">New</span>' : '') + '</div>'
+    '<div class="tool-card" data-search="' + searchData(t) + '"><h3><a href="/tools/' + t.slug + '/">' + esc(t.name) + '</a></h3><p>' + esc(t.desc) + '</p>' + (t.isnew ? '<span class="tool-tag">New</span>' : (t.featured ? '<span class="tool-tag">Popular</span>' : '')) + '</div>'
   ).join('');
 
   const recentHtml = recentOnly.length > 0

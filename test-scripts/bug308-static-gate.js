@@ -232,6 +232,7 @@ const LEDGER = {
   "tools/logo-maker/index.html": 2,
   "tools/lorem-ipsum-generator/index.html": 2,
   "tools/lottery-number-generator/index.html": 1,
+  "tools/ltv-cac-calculator/index.html": 1,
   "tools/margin-calculator/index.html": 1,
   "tools/markdown-editor/index.html": 1,
   "tools/markdown-to-pdf/index.html": 1,

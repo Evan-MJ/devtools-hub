@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Metadata Editor - View, Edit and Strip PDF Metadata</title>
+    <meta name="description" content="Read, edit and remove PDF metadata in your browser. Inspect the XMP packet, audit what your file leaks, and strip it. 100% private, no upload.">
+    <link rel="canonical" href="https://tools.scoreroute.com/tools/pdf-metadata-editor/">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta property="og:image" content="/og-image.png">
+    <meta property="og:title" content="PDF Metadata Editor - View, Edit and Strip PDF Metadata">
+    <meta property="og:description" content="Read, edit and remove PDF metadata in your browser. Inspect the XMP packet, audit what your file leaks, and strip it. 100% private, no upload.">
+    <meta property="og:url" content="https://tools.scoreroute.com/tools/pdf-metadata-editor/">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "datePublished": "2026-12-25",
+        "dateModified": "2026-12-25",
+        "author": {"@type": "Person", "name": "BAOMING"},
+        "name": "PDF Metadata Editor - View, Edit and Strip PDF Metadata",
+        "description": "Read, edit and remove PDF metadata in your browser. Inspect the XMP packet, audit what your file leaks, and strip it. 100% private, no upload.",
+        "url": "https://tools.scoreroute.com/tools/pdf-metadata-editor/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Modern browser with JavaScript",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "featureList": [
+            "Reads the PDF Document Info dictionary: title, author, subject, keywords, creator, producer, creation and modification dates",
+            "Reads the XMP metadata packet, including properties no properties panel displays",
+            "Privacy audit that grades what each field exposes instead of just listing field names",
+            "Flags location and device properties such as GPS coordinates, camera model and serial number",
+            "Edit, clear or keep every document property, plus custom key and value pairs",
+            "Three XMP outcomes: keep the packet, rebuild it from the edited fields, or remove it",
+            "One-click strip that removes the properties and the XMP packet together",
+            "Batch handling with a separate audit for every file",
+            "Exports the audit as JSON for a handover note or an audit trail",
+            "100% browser processing with no upload and no account"
+        ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": "What is PDF metadata?", "acceptedAnswer": {"@type": "Answer", "text": "PDF metadata is the set of hidden properties stored inside the file rather than on the page. It lives in the Document Info dictionary, which holds title, author, subject, keywords, creator, producer and the creation and modification dates, and in an optional XMP packet, an XML block that modern applications keep alongside it. The text you see when you open the document is not metadata, and removing metadata never changes what the document says."}},
+            {"@type": "Question", "name": "Do I have to remove both the document properties and the XMP packet?", "acceptedAnswer": {"@type": "Answer", "text": "Both places, because they are separate. The Document Info dictionary and the XMP packet each carry their own copy of the title, author and creation date, and they do not have to agree. Cleaning only the properties panel leaves the XMP packet in the file with the old values intact. This tool reads both, shows you both, and the strip option removes both, which is the part that most one-click cleaners leave undone."}},
+            {"@type": "Question", "name": "Is my PDF uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your file is read with a PDF library running inside this page and written back in the same page. Nothing is sent to a server, nothing is stored, and there is no account to create. Closing the tab discards everything. It also means the tool works on a file you are not allowed to upload anywhere, such as a contract, a medical record or anything under a confidentiality agreement."}},
+            {"@type": "Question", "name": "How do I remove metadata from a PDF completely?", "acceptedAnswer": {"@type": "Answer", "text": "Clearing the title, author, subject, keywords, creator and producer and replacing the two timestamps with a fixed neutral date removes the identifying content. The strip option also removes the XMP packet outright, which is the step that closes the gap described above. What remains is the page content and the internal structure of the document, and no tool can remove those without changing the document itself."}},
+            {"@type": "Question", "name": "Does the tool guess the values it shows me?", "acceptedAnswer": {"@type": "Answer", "text": "No. The values shown are read out of your file in the browser, so what you see is what is actually stored, including values that no properties panel would display. The audit is a plain reading of the structures in the file. It does not guess, and it does not fill in anything that is not there."}},
+            {"@type": "Question", "name": "When should I strip PDF metadata before sharing a file?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, and it is worth doing before you send a file to anybody outside your organisation. The people most likely to care are legal and contracts teams sending drafts, recruiters and HR staff circulating resumes, and anyone publishing a document that was drafted under a working title. Run the audit first, read the findings, then decide which fields you want to keep. A title you wrote on purpose is usually fine to leave in place."}},
+            {"@type": "Question", "name": "Is the edited PDF still a normal PDF file?", "acceptedAnswer": {"@type": "Answer", "text": "The copy is written in the page and downloaded like any other file. Because nothing leaves your machine, the output is not signed, watermarked or stored on our side. One practical note: if you then open the copy and save it again from a desktop application, that application will write its own properties back in. Strip the file last, after every other edit is finished."}},
+            {"@type": "Question", "name": "Can I export the audit for somebody else to check?", "acceptedAnswer": {"@type": "Answer", "text": "The audit is written as a JSON file containing the fields that were found, the values that were stored in them, the exposure grade and the list of findings, together with the name of the file it came from. It is a record you can attach to a handover note, keep for an audit trail, or hand to a colleague so they can check the copy they received without having to run the tool themselves."}}
+        ]
+    }
+    </script>
+    <style>
+        .pm-visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+        .pm-dropzone { border: 2px dashed rgba(127,127,127,.35); border-radius: 14px; padding: 34px 20px; text-align: center; background: rgba(127,127,127,.04); margin: 22px 0 18px; transition: border-color .15s, background-color .15s; }
+        .pm-dropzone.dragover { border-color: #7eb3ff; background: rgba(126,179,255,.08); }
+        .pm-dropzone-title { font-size: 1.1rem; font-weight: 600; color: var(--text, #fff); margin: 0 0 4px; }
+        .pm-dropzone-sub { color: var(--text-secondary, #9aa0a6); margin: 4px 0 14px; font-size: .9rem; }
+        .pm-dropzone-note { color: var(--text-secondary, #9aa0a6); font-size: .8rem; margin: 16px 0 0; }
+        .pm-file-list { display: grid; gap: 10px; margin: 18px 0; }
+        .pm-file { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 12px 14px; border: 1px solid rgba(127,127,127,.22); border-radius: 10px; background: rgba(127,127,127,.03); cursor: pointer; text-align: left; width: 100%; color: inherit; font-family: inherit; font-size: 1rem; }
+        .pm-file:hover { border-color: #7eb3ff; }
+        .pm-file[aria-pressed="true"] { border-color: #7eb3ff; background: rgba(126,179,255,.08); }
+        .pm-file-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1 1 260px; }
+        .pm-file-name { font-weight: 600; color: var(--text, #fff); overflow-wrap: anywhere; }
+        .pm-file-meta { color: var(--text-secondary, #9aa0a6); font-size: .82rem; }
+        .pm-badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: .74rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; border: 1px solid transparent; }
+        .pm-badge--high { background: rgba(239,68,68,.16); color: #fca5a5; border-color: rgba(239,68,68,.45); }
+        .pm-badge--medium { background: rgba(245,158,11,.16); color: #fcd34d; border-color: rgba(245,158,11,.45); }
+        .pm-badge--low { background: rgba(56,189,248,.14); color: #7dd3fc; border-color: rgba(56,189,248,.4); }
+        .pm-badge--clean { background: rgba(16,185,129,.16); color: #6ee7b7; border-color: rgba(16,185,129,.45); }
+        .pm-panel { border: 1px solid rgba(127,127,127,.22); border-radius: 12px; padding: 20px; margin: 18px 0; background: rgba(127,127,127,.03); }
+        .pm-panel h3 { margin-top: 0; }
+        .pm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+        .pm-field { display: flex; flex-direction: column; gap: 6px; }
+        .pm-field label { font-size: .86rem; font-weight: 600; color: var(--text, #fff); }
+        .pm-field input, .pm-field select, .pm-field textarea { width: 100%; padding: 10px 12px; background: rgba(127,127,127,.08); border: 1px solid rgba(127,127,127,.3); border-radius: 8px; color: var(--text, #fff); font-family: inherit; font-size: .92rem; }
+        .pm-field input:focus, .pm-field select:focus, .pm-field textarea:focus { outline: 2px solid #7eb3ff; outline-offset: 1px; border-color: #7eb3ff; }
+        .pm-hint { color: var(--text-secondary, #9aa0a6); font-size: .78rem; }
+        .pm-findings { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+        .pm-finding { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; padding: 12px 14px; border: 1px solid rgba(127,127,127,.2); border-radius: 10px; background: rgba(0,0,0,.18); }
+        .pm-finding-value { font-family: 'JetBrains Mono', 'Monaco', 'Menlo', monospace; font-size: .85rem; color: #a3c8ff; overflow-wrap: anywhere; margin: 3px 0; }
+        .pm-finding-why { color: var(--text-secondary, #9aa0a6); font-size: .85rem; line-height: 1.55; }
+        .pm-kv { width: 100%; border-collapse: collapse; font-size: .86rem; }
+        .pm-kv th, .pm-kv td { padding: 8px 10px; border-bottom: 1px solid rgba(127,127,127,.18); text-align: left; vertical-align: top; }
+        .pm-kv th { color: var(--text, #fff); font-weight: 600; white-space: nowrap; }
+        .pm-kv td { color: var(--text-secondary, #9aa0a6); overflow-wrap: anywhere; }
+        .pm-table-wrap { overflow-x: auto; }
+        .pm-custom-row { display: grid; grid-template-columns: 1fr 1.6fr auto; gap: 10px; margin-bottom: 8px; align-items: center; }
+        .pm-custom-row input { width: 100%; padding: 9px 11px; background: rgba(127,127,127,.08); border: 1px solid rgba(127,127,127,.3); border-radius: 8px; color: var(--text, #fff); font-family: inherit; font-size: .88rem; }
+        .pm-custom-row input:focus { outline: 2px solid #7eb3ff; outline-offset: 1px; }
+        .pm-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+        .pm-btnrow { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+        .pm-btn { padding: 9px 14px; border-radius: 8px; border: 1px solid rgba(127,127,127,.3); background: rgba(127,127,127,.08); color: var(--text, #fff); cursor: pointer; font-family: inherit; font-size: .86rem; }
+        .pm-btn:hover { border-color: #7eb3ff; }
+        .pm-btn:focus-visible { outline: 3px solid #7eb3ff; outline-offset: 2px; }
+        .pm-btn--danger { border-color: rgba(239,68,68,.5); color: #fca5a5; }
+        .pm-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: .86rem; }
+        .pm-table th, .pm-table td { padding: 9px 11px; border: 1px solid rgba(127,127,127,.2); text-align: left; vertical-align: top; }
+        .pm-table th { background: rgba(127,127,127,.08); color: var(--text, #fff); }
+        .pm-table td { color: var(--text-secondary, #9aa0a6); }
+        .pm-table code { font-family: 'JetBrains Mono', 'Monaco', 'Menlo', monospace; font-size: .84em; color: #a3c8ff; }
+        @media (max-width: 700px) {
+            .pm-custom-row { grid-template-columns: 1fr; }
+            .pm-finding { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>PDF Metadata Editor</h1>
+            <p class="subtitle">Read, Audit, Edit and Strip PDF Metadata - 100% in Your Browser</p>
+            <nav class="breadcrumb">
+                <a href="/">Home</a> &gt; <a href="/">Tools</a> &gt; <a href="/tools/pdf-tools/">PDF Tools</a> &gt; <span>PDF Metadata Editor</span>
+                <a href="/tools/feedback/" class="feedback-link" title="Report a Problem">Report Problem</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="tool-page">
+            <div class="tool-main">
+                <h2>Check What Your PDF Reveals Before You Send It</h2>
+                <p>Every PDF carries a hidden identity card. When a document leaves your machine, the author name, the company that produced it, the software version, the exact moment it was created and sometimes a physical location travel with it. Those fields sit in two different places inside the file, and most quick clean-up tools only look at one of them. This page reads both, tells you exactly what your file is going to reveal, and hands you a copy with the parts you choose removed.</p>
+
+                <div id="dropzone" class="pm-dropzone">
+                    <input type="file" id="file-input" accept="application/pdf,.pdf" multiple class="pm-visually-hidden" aria-label="Choose PDF files to inspect">
+                    <p class="pm-dropzone-title">Drop PDF files here</p>
+                    <p class="pm-dropzone-sub">or</p>
+                    <button type="button" id="browse-btn" class="btn btn-primary">Choose PDF files</button>
+                    <p class="pm-dropzone-note">One file or a whole batch. Everything is read in this page - nothing is uploaded.</p>
+                </div>
+
+                <div id="alert-area" aria-live="polite"></div>
+
+                <div id="file-list" class="pm-file-list"></div>
+
+                <div id="workspace" hidden>
+                    <h3 id="ws-title">Selected file</h3>
+                    <p id="ws-summary" class="pm-hint"></p>
+
+                    <div class="pm-panel">
+                        <h3>Privacy audit</h3>
+                        <p id="audit-verdict"></p>
+                        <ul id="findings" class="pm-findings"></ul>
+                    </div>
+
+                    <div class="pm-panel">
+                        <h3>Document properties (Info dictionary)</h3>
+                        <p class="pm-hint">Leave a box empty to remove that property from the saved copy.</p>
+                        <div class="pm-grid">
+                            <div class="pm-field">
+                                <label for="f-title">Title</label>
+                                <input type="text" id="f-title" autocomplete="off">
+                            </div>
+                            <div class="pm-field">
+                                <label for="f-author">Author</label>
+                                <input type="text" id="f-author" autocomplete="off">
+                            </div>
+                            <div class="pm-field">
+                                <label for="f-subject">Subject</label>
+                                <input type="text" id="f-subject" autocomplete="off">
+                            </div>
+                            <div class="pm-field">
+                                <label for="f-keywords">Keywords</label>
+                                <input type="text" id="f-keywords" autocomplete="off" placeholder="comma separated">
+                            </div>
+                            <div class="pm-field">
+                                <label for="f-creator">Creator</label>
+                                <input type="text" id="f-creator" autocomplete="off">
+                            </div>
+                            <div class="pm-field">
+                                <label for="f-producer">Producer</label>
+                                <input type="text" id="f-producer" autocomplete="off">
+                            </div>
+                            <div class="pm-field">
+                                <label for="f-creation">Creation date (UTC)</label>
+                                <input type="text" id="f-creation" autocomplete="off" placeholder="YYYY-MM-DDTHH:MM:SSZ">
+                            </div>
+                            <div class="pm-field">
+                                <label for="f-modification">Modification date (UTC)</label>
+                                <input type="text" id="f-modification" autocomplete="off" placeholder="YYYY-MM-DDTHH:MM:SSZ">
+                            </div>
+                        </div>
+                        <div class="pm-btnrow" style="margin-top:12px;">
+                            <button type="button" id="neutral-dates-btn" class="pm-btn">Set both dates to a fixed neutral value</button>
+                        </div>
+                    </div>
+
+                    <div class="pm-panel">
+                        <h3>XMP metadata packet</h3>
+                        <p id="xmp-state" class="pm-hint"></p>
+                        <div class="pm-table-wrap">
+                            <table class="pm-kv" id="xmp-table-wrap" hidden>
+                                <caption>XMP properties found in the metadata packet of this PDF</caption>
+                                <thead>
+                                    <tr><th scope="col">Property</th><th scope="col">Value</th></tr>
+                                </thead>
+                                <tbody id="xmp-rows">
+                                    <tr><th scope="row">-</th><td>The properties found in the file are listed here once a PDF is loaded.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="pm-field" style="max-width:420px;margin-top:14px;">
+                            <label for="xmp-mode">When saving an edited copy</label>
+                            <select id="xmp-mode">
+                                <option value="keep">Keep the XMP packet as it is</option>
+                                <option value="sync">Rebuild the XMP packet from the fields above</option>
+                                <option value="remove">Remove the XMP packet</option>
+                            </select>
+                            <p class="pm-hint">Rebuilding writes a clean packet that matches the properties above. Removing deletes it outright, which is the step that most one-click cleaners leave undone.</p>
+                        </div>
+                    </div>
+
+                    <div class="pm-panel">
+                        <h3>Custom properties</h3>
+                        <p class="pm-hint">Extra key and value pairs stored in the Info dictionary. Blank values are removed.</p>
+                        <div id="custom-rows"></div>
+                        <button type="button" id="add-custom-btn" class="pm-btn">Add a custom property</button>
+                    </div>
+
+                    <div class="pm-actions">
+                        <button type="button" id="save-btn" class="btn btn-primary">Save edited copy</button>
+                        <button type="button" id="strip-btn" class="btn pm-btn--danger pm-btn">Strip all metadata</button>
+                        <button type="button" id="audit-btn" class="btn btn-secondary">Download audit (JSON)</button>
+                        <button type="button" id="reset-btn" class="btn btn-secondary">Reset the form</button>
+                    </div>
+                </div>
+
+                <h2>How to Use the PDF Metadata Editor</h2>
+                <p>Drop one or more PDF files onto the panel above, or use the button to pick them from disk. Nothing is uploaded. Each file is read in the page, and the audit appears under the file name. Edit any field you want to keep or change, then choose one of three outcomes: write the edited copy with your changes, strip everything and get a copy with no properties and no XMP packet at all, or export the audit as JSON for a record or for a colleague to check. The original file on your disk is never modified, so you can compare the two afterwards and confirm that the copy you are about to send really is clean.</p>
+                <ol>
+                    <li>Add one file or a batch of files.</li>
+                    <li>Read the audit for each file and pick the one you want to work on.</li>
+                    <li>Edit the fields, or leave them empty to remove them.</li>
+                    <li>Choose what happens to the XMP packet, then save the edited copy or strip everything.</li>
+                    <li>Download the audit as JSON if you need a record of what was found.</li>
+                </ol>
+            </div>
+
+            <div class="info-section">
+                <h2>Why PDF Metadata Matters</h2>
+                <p>A PDF looks like a fixed document because you read it as one. Underneath, it is a container that still remembers how it was made: which machine wrote it, which application wrote it, when, and often for whom. None of that appears on the page, and all of it is handed to whoever opens the file next.</p>
+
+                <h3>Where PDF metadata lives</h3>
+                <p>PDF metadata lives in two separate structures, and this is the part that trips people up. The first is the Document Info dictionary, the classic set of properties your reader shows under File, then Properties: title, author, subject, keywords, creator, producer and two timestamps. The second is an XMP packet, an XML blob that modern tools such as Adobe Acrobat, Word and Photoshop keep writing alongside it. XMP carries its own title, author, creation date and creator tool, and it can also hold anything the producing application felt like recording, including a city, a country or GPS coordinates pulled from a camera. If you clear the properties panel and stop there, the XMP packet is still sitting in the file with your name in it. Tools that advertise a one-click clean but leave the packet behind give you a document that looks sanitised in one viewer and still leaks in another.</p>
+
+                <h3>What each standard field reveals</h3>
+                <p>The table below lists the standard Document Info fields, what each one is for, and what it tells somebody who receives the file. The right column is the part most people have never thought about. Producer and Creator sound harmless but they fingerprint the exact build of the application that made the file, which narrows down the operating system and the patch level, and that is useful to somebody who wants to know which exploits were available on the machine the file came from. The two dates are quietly revealing in a different way, because a creation date that sits hours before the modification date on a document you supposedly wrote yesterday tells a story you did not mean to tell.</p>
+                <div class="pm-table-wrap">
+                    <table class="pm-table">
+                        <caption>PDF Document Info fields, their purpose and the information each one discloses to the recipient</caption>
+                        <thead>
+                            <tr><th scope="col">Field</th><th scope="col">What it holds</th><th scope="col">What it tells the recipient</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><code>Title</code></td><td>The document title shown in the reader window and in the file list.</td><td>Often the working title of the document, which can name an internal project, a client, a case or a codename that was never meant to leave the building.</td></tr>
+                            <tr><td><code>Author</code></td><td>The name of the person or system credited with the document.</td><td>A personal name. This is the single field most often overlooked and the one most likely to be the reason you did not want to send the file yet.</td></tr>
+                            <tr><td><code>Subject</code></td><td>A short description of the topic of the document.</td><td>Usually harmless, but it is free text and often contains the subject of a private matter, for example a case reference or a medical term.</td></tr>
+                            <tr><td><code>Keywords</code></td><td>A list of search terms attached to the document.</td><td>Search terms written by whoever prepared the file. They often contain the project name, the customer name and the internal shorthand used for the work.</td></tr>
+                            <tr><td><code>Creator</code></td><td>The application that created the original document.</td><td>The name and version of the software that made the file, which narrows down the operating system and the build that was running.</td></tr>
+                            <tr><td><code>Producer</code></td><td>The application that wrote the PDF itself, which is often a different program from the creator.</td><td>The PDF-writing software and its version. This is a hardware and software fingerprint, and it is the field most often left in place by tools that only handle the obvious ones.</td></tr>
+                            <tr><td><code>CreationDate</code></td><td>When the file was first written.</td><td>The exact moment the document was produced, down to the second. On a document that claims to be newer than it is, the gap between this and the modification date is the interesting part.</td></tr>
+                            <tr><td><code>ModDate</code></td><td>When the file was last changed.</td><td>When the work stopped, which on a draft reveals how long it sat before anyone sent it, and on a repeatedly edited file shows how many hands touched it.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>The audit grades exposure, it does not count fields</h3>
+                <p>The audit below is the part that changes how you use the tool. Instead of showing a form with eight empty boxes, it reads the file and grades the exposure. Each finding says what the field is, what it currently holds, what a stranger could infer from it and how much it matters. A name in the author field is a different kind of problem from a creator string naming a software version. A title reading Internal draft, revised, do not distribute is a different kind of problem again, because it describes the document rather than the person, and the person may not care who knows about the software but does care who learns about the draft.</p>
+
+                <h3>XMP packets carry more than the properties panel</h3>
+                <p>XMP packets carry more than the properties panel shows. Applications record extra properties under their own namespaces: Photoshop writes a city and a state, camera software writes a camera model and a serial number, and document tools write a document identifier, an instance identifier and a history log. The tool lists the properties it finds as a flat name and value table, and flags the ones that describe a place or a device, because those are the fields that turn a document into a location record.</p>
+
+                <h3>Why chat assistants cannot do this</h3>
+                <p>Chat assistants are good at describing what PDF metadata is and bad at dealing with an actual file. They cannot open a document, they cannot read the Document Info dictionary, and they cannot find the XMP packet inside the byte stream. Ask one to strip metadata and you get a paragraph of instructions for a desktop application you may not have. Ask one what is in the properties of your particular PDF and you get a plausible guess, because it has no way of knowing. The values in the table above are read out of the file itself, in your browser, so they are the values that are really there.</p>
+
+                <h3>Working through a batch</h3>
+                <p>Batches matter because the file that leaks is rarely the one you remember. A contract set downloaded from a portal, a folder of scanned receipts exported from a phone, a bundle of reports saved from a shared drive. Drop several files at once and the tool reads each one separately, keeps a per-file audit, and lets you write a corrected copy of any file without touching the others.</p>
+
+                <h3>Technical details</h3>
+                <ul>
+                    <li><strong>Document Info dictionary</strong>: the classic eight properties plus any custom keys, read from the trailer's Info reference and written back into the same dictionary.</li>
+                    <li><strong>XMP packet</strong>: found by locating the metadata stream in the file, not by guessing, and parsed as XML so that properties outside the usual set are listed too.</li>
+                    <li><strong>Removal</strong>: the XMP packet is detached from the document catalogue and the underlying object is dropped, so the values are gone from the file rather than merely hidden from the panel.</li>
+                    <li><strong>Dates</strong>: written in the PDF date format, which records the second and an optional time zone offset.</li>
+                    <li><strong>Custom properties</strong>: stored as text values in the Info dictionary, which is what the PDF specification allows for keys the standard does not define.</li>
+                    <li><strong>Verifiable output</strong>: the copy is written without compressed object streams, so the properties dictionary stays readable as plain text inside the file and the field names can be found with a text search. Opening the copy in any reader and checking File, Properties shows exactly what is left.</li>
+                    <li><strong>Nothing leaves the page</strong>: parsing, editing and writing all happen in the browser, and the original file is never modified.</li>
+                </ul>
+
+                <h3>Authoritative references</h3>
+                <ul>
+                    <li><a href="https://en.wikipedia.org/wiki/PDF" target="_blank" rel="noopener">PDF specification overview (ISO 32000) - the Document Info dictionary and the metadata stream</a></li>
+                    <li><a href="https://www.adobe.com/devnet/xmp.html" target="_blank" rel="noopener">Adobe XMP specification - the metadata packet format</a></li>
+                    <li><a href="https://www.iso.org/standard/75820.html" target="_blank" rel="noopener">ISO 32000-2 - PDF 2.0 specification</a></li>
+                    <li><a href="https://github.com/Hopding/pdf-lib" target="_blank" rel="noopener">pdf-lib - the PDF library used to read and write the file</a></li>
+                    <li><a href="https://github.com/mozilla/pdf.js" target="_blank" rel="noopener">Mozilla pdf.js - the open-source PDF engine used by most browsers</a></li>
+                    <li><a href="https://www.iana.org/assignments/media-types/application/pdf" target="_blank" rel="noopener">IANA media type registry - application/pdf</a></li>
+                </ul>
+
+                <h3>Related Free Tools</h3>
+                <ul>
+                    <li><a href="/tools/pdf-redactor/">PDF Redactor</a> - Permanently remove text and sensitive data from a PDF</li>
+                    <li><a href="/tools/pdf-editor/">PDF Editor</a> - Rotate, delete, reorder and annotate PDF pages</li>
+                    <li><a href="/tools/pdf-compressor/">PDF Compressor</a> - Shrink a PDF without losing the page content</li>
+                    <li><a href="/tools/exif-viewer/">EXIF Viewer</a> - Read the metadata embedded in a photo</li>
+                    <li><a href="/tools/exif-remover/">EXIF Remover</a> - Strip location and camera data from images</li>
+                    <li><a href="/tools/pdf-accessibility-checker/">PDF Accessibility Checker</a> - Find the problems that block a PDF from being read aloud</li>
+                </ul>
+
+                <h2>Frequently Asked Questions</h2>
+                <details class="faq-item">
+                    <summary>What is PDF metadata?</summary>
+                    <p>PDF metadata is the set of hidden properties stored inside the file rather than on the page. It lives in the Document Info dictionary, which holds title, author, subject, keywords, creator, producer and the creation and modification dates, and in an optional XMP packet, an XML block that modern applications keep alongside it. The text you see when you open the document is not metadata, and removing metadata never changes what the document says.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Do I have to remove both the document properties and the XMP packet?</summary>
+                    <p>Both places, because they are separate. The Document Info dictionary and the XMP packet each carry their own copy of the title, author and creation date, and they do not have to agree. Cleaning only the properties panel leaves the XMP packet in the file with the old values intact. This tool reads both, shows you both, and the strip option removes both, which is the part that most one-click cleaners leave undone.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Is my PDF uploaded anywhere?</summary>
+                    <p>No. Your file is read with a PDF library running inside this page and written back in the same page. Nothing is sent to a server, nothing is stored, and there is no account to create. Closing the tab discards everything. It also means the tool works on a file you are not allowed to upload anywhere, such as a contract, a medical record or anything under a confidentiality agreement.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>How do I remove metadata from a PDF completely?</summary>
+                    <p>Clearing the title, author, subject, keywords, creator and producer and replacing the two timestamps with a fixed neutral date removes the identifying content. The strip option also removes the XMP packet outright, which is the step that closes the gap described above. What remains is the page content and the internal structure of the document, and no tool can remove those without changing the document itself.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Does the tool guess the values it shows me?</summary>
+                    <p>No. The values shown are read out of your file in the browser, so what you see is what is actually stored, including values that no properties panel would display. The audit is a plain reading of the structures in the file. It does not guess, and it does not fill in anything that is not there.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>When should I strip PDF metadata before sharing a file?</summary>
+                    <p>Yes, and it is worth doing before you send a file to anybody outside your organisation. The people most likely to care are legal and contracts teams sending drafts, recruiters and HR staff circulating resumes, and anyone publishing a document that was drafted under a working title. Run the audit first, read the findings, then decide which fields you want to keep. A title you wrote on purpose is usually fine to leave in place.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Is the edited PDF still a normal PDF file?</summary>
+                    <p>The copy is written in the page and downloaded like any other file. Because nothing leaves your machine, the output is not signed, watermarked or stored on our side. One practical note: if you then open the copy and save it again from a desktop application, that application will write its own properties back in. Strip the file last, after every other edit is finished.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Can I export the audit for somebody else to check?</summary>
+                    <p>The audit is written as a JSON file containing the fields that were found, the values that were stored in them, the exposure grade and the list of findings, together with the name of the file it came from. It is a record you can attach to a handover note, keep for an audit trail, or hand to a colleague so they can check the copy they received without having to run the tool themselves.</p>
+                </details>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 DevTools Hub | <a href="/">Free Developer Tools</a></p>
+    </footer>
+
+    <script src="/tools.js"></script>
+    <script>
+    (function() {
+        'use strict';
+
+        var PDFLib = window.PDFLib;
+        var $ = function(id) { return document.getElementById(id); };
+
+        var entries = [];
+        var activeIndex = -1;
+
+        var STANDARD_KEYS = {
+            '/Title': 1, '/Author': 1, '/Subject': 1, '/Keywords': 1,
+            '/Creator': 1, '/Producer': 1, '/CreationDate': 1, '/ModDate': 1,
+            '/Trapped': 1
+        };
+
+        /* ---------------------------------------------------------- helpers */
+
+        function latin1(u8) {
+            var out = '', CH = 0x8000;
+            for (var i = 0; i < u8.length; i += CH) {
+                out += String.fromCharCode.apply(null, u8.subarray(i, Math.min(i + CH, u8.length)));
+            }
+            return out;
+        }
+
+        function readFile(file) {
+            return new Promise(function(resolve, reject) {
+                var fr = new FileReader();
+                fr.onload = function() { resolve(fr.result); };
+                fr.onerror = function() { reject(fr.error || new Error('The file could not be read.')); };
+                fr.readAsArrayBuffer(file);
+            });
+        }
+
+        function pdfVersion(bytes) {
+            var head = latin1(bytes.subarray(0, 8));
+            var m = head.match(/%PDF-(\d+\.\d+)/);
+            return m ? m[1] : 'unknown';
+        }
+
+        function escapeXml(s) {
+            return String(s)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+        }
+
+        function formatBytes(n) {
+            if (n < 1024) return n + ' B';
+            if (n < 1048576) return (n / 1024).toFixed(1) + ' KB';
+            return (n / 1048576).toFixed(2) + ' MB';
+        }
+
+        function download(blob, filename) {
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(function() { URL.revokeObjectURL(url); }, 2000);
+        }
+
+        function baseName(name) {
+            return name.replace(/\.pdf$/i, '').replace(/[\\/:*?"<>|]+/g, '_');
+        }
+
+        /* --------------------------------------------------- reading a file */
+
+        function readInfo(doc) {
+            var out = {
+                title: doc.getTitle() || '',
+                author: doc.getAuthor() || '',
+                subject: doc.getSubject() || '',
+                keywords: '',
+                creator: doc.getCreator() || '',
+                producer: doc.getProducer() || '',
+                creationDate: '',
+                modificationDate: '',
+                custom: []
+            };
+            var kw = doc.getKeywords();
+            if (Array.isArray(kw)) out.keywords = kw.join(', ');
+            else if (typeof kw === 'string') out.keywords = kw;
+
+            var cd = doc.getCreationDate();
+            if (cd) out.creationDate = cd.toISOString();
+            var md = doc.getModificationDate();
+            if (md) out.modificationDate = md.toISOString();
+
+            var ref = doc.context.trailerInfo && doc.context.trailerInfo.Info;
+            if (ref) {
+                var dict = doc.context.lookup(ref);
+                if (dict && typeof dict.entries === 'function') {
+                    var pairs = [];
+                    try { pairs = Array.prototype.slice.call(dict.entries()); } catch (e) { pairs = []; }
+                    for (var i = 0; i < pairs.length; i++) {
+                        var key = pairs[i][0].toString();
+                        if (STANDARD_KEYS[key]) continue;
+                        var raw;
+                        try { raw = pairs[i][1].toString(); } catch (e) { raw = ''; }
+                        var m = raw.match(/^\((.*)\)$/s);
+                        out.custom.push({ key: key.replace(/^\//, ''), value: m ? m[1] : raw });
+                    }
+                }
+            }
+            return out;
+        }
+
+        function readXmp(doc) {
+            var text = null;
+            var objs = doc.context.enumerateIndirectObjects();
+            for (var i = 0; i < objs.length; i++) {
+                var obj = objs[i][1];
+                if (!(obj instanceof PDFLib.PDFRawStream)) continue;
+                var type = null;
+                try { type = String(obj.dict.get(PDFLib.PDFName.of('Type'))); } catch (e) { type = null; }
+                var body;
+                try { body = latin1(obj.getContents()); } catch (e) { continue; }
+                if (type === '/Metadata' || body.indexOf('xmpmeta') !== -1 || body.indexOf('<?xpacket') !== -1) {
+                    if (body.indexOf('xmpmeta') !== -1 || body.indexOf('<?xpacket') !== -1) { text = body; break; }
+                }
+            }
+            if (!text) return { present: false, raw: '', props: [] };
+            return { present: true, raw: text, props: parseXmp(text) };
+        }
+
+        function parseXmp(text) {
+            var props = [];
+            var parsed;
+            try {
+                parsed = new DOMParser().parseFromString(text, 'application/xml');
+            } catch (e) { return props; }
+            if (!parsed || !parsed.documentElement) return props;
+            if (parsed.getElementsByTagName('parsererror').length) return props;
+
+            var all = parsed.getElementsByTagName('*');
+            for (var i = 0; i < all.length; i++) {
+                var el = all[i];
+                if (el.localName !== 'Description') continue;
+                var kids = el.childNodes;
+                for (var j = 0; j < kids.length; j++) {
+                    var node = kids[j];
+                    if (node.nodeType !== 1) continue;
+                    if (node.localName === 'Description' || node.localName === 'about') continue;
+                    props.push({ key: node.tagName, value: propValue(node) });
+                }
+            }
+            return props;
+        }
+
+        function propValue(el) {
+            var all = el.getElementsByTagName('*');
+            var lis = [];
+            for (var i = 0; i < all.length; i++) {
+                if (all[i].localName === 'li') lis.push(all[i]);
+            }
+            if (lis.length) {
+                var out = [];
+                for (var j = 0; j < lis.length; j++) {
+                    var t = (lis[j].textContent || '').trim();
+                    if (t) out.push(t);
+                }
+                return out.join('; ');
+            }
+            return (el.textContent || '').trim();
+        }
+
+        /* ------------------------------------------------------- the audit */
+
+        function classifyXmpKey(key) {
+            var k = key.toLowerCase();
+            if (k.indexOf('gps') !== -1) return { severity: 'high', why: 'A GPS coordinate records where the file was made.' };
+            if (k.indexOf('serialnumber') !== -1 || k.indexOf('serial') !== -1) return { severity: 'high', why: 'A device serial number identifies the machine that produced the file.' };
+            if (k.indexOf('city') !== -1 || k.indexOf('country') !== -1 || k.indexOf('state') !== -1 || k.indexOf('location') !== -1 || k.indexOf('region') !== -1) return { severity: 'high', why: 'A place name in the metadata turns the document into a location record.' };
+            if (k.indexOf('cameramodel') !== -1 || k.indexOf('lens') !== -1 || k.indexOf('device') !== -1) return { severity: 'medium', why: 'The camera or device model narrows down the equipment that made the file.' };
+            if (k.indexOf('creator') !== -1 || k.indexOf('author') !== -1 || k.indexOf('dc:creator') !== -1) return { severity: 'high', why: 'This names the person or the system that produced the document.' };
+            if (k.indexOf('title') !== -1) return { severity: 'medium', why: 'The title is often the working name of the document, which can name an internal project or a client.' };
+            if (k.indexOf('description') !== -1 || k.indexOf('subject') !== -1) return { severity: 'medium', why: 'Free-text descriptions often mention the subject of a private matter.' };
+            if (k.indexOf('keyword') !== -1) return { severity: 'medium', why: 'Keywords are search terms written by whoever prepared the file and often name the project.' };
+            if (k.indexOf('tool') !== -1 || k.indexOf('producer') !== -1) return { severity: 'low', why: 'The producing software is a fingerprint of the application and the machine behind it.' };
+            if (k.indexOf('date') !== -1 || k.indexOf('time') !== -1) return { severity: 'low', why: 'A timestamp records exactly when the file was produced or last changed.' };
+            return { severity: 'low', why: 'An application-specific property that a reader may never display.' };
+        }
+
+        function buildFindings(info, xmp) {
+            var findings = [];
+            var std = [
+                ['/Author', info.author, 'high', 'A personal name. This is the field people forget to check before sending a file.'],
+                ['/Title', info.title, 'medium', 'Often the working title of the document, which can name an internal project, a client or a case.'],
+                ['/Subject', info.subject, 'medium', 'Free text about the subject of the document, which can carry a reference or a medical term.'],
+                ['/Keywords', info.keywords, 'medium', 'Search terms written by whoever prepared the file. They often contain project or customer names.'],
+                ['/Creator', info.creator, 'low', 'The application that created the document, which narrows down the software and the system behind it.'],
+                ['/Producer', info.producer, 'low', 'The software that wrote the PDF, including its version. This is a hardware and software fingerprint.'],
+                ['/CreationDate', info.creationDate, 'low', 'The exact moment the file was produced, down to the second.'],
+                ['/ModDate', info.modificationDate, 'low', 'When the work last changed, which shows how long a draft sat before it was sent.']
+            ];
+            for (var i = 0; i < std.length; i++) {
+                var val = std[i][1];
+                if (!val || !String(val).trim()) continue;
+                findings.push({ source: 'Document Info', field: std[i][0].replace(/^\//, ''), value: String(val), severity: std[i][2], why: std[i][3] });
+            }
+            for (var j = 0; j < info.custom.length; j++) {
+                if (!String(info.custom[j].value).trim()) continue;
+                findings.push({ source: 'Custom', field: info.custom[j].key, value: info.custom[j].value, severity: 'medium', why: 'A custom property stored in the Info dictionary. It is not shown by most readers but it travels with the file.' });
+            }
+            if (xmp.present) {
+                for (var k = 0; k < xmp.props.length; k++) {
+                    var p = xmp.props[k];
+                    if (!p.value) continue;
+                    var cls = classifyXmpKey(p.key);
+                    findings.push({ source: 'XMP', field: p.key, value: p.value, severity: cls.severity, why: cls.why });
+                }
+            }
+            return findings;
+        }
+
+        function gradeOf(findings) {
+            var high = 0, medium = 0, low = 0;
+            for (var i = 0; i < findings.length; i++) {
+                if (findings[i].severity === 'high') high++;
+                else if (findings[i].severity === 'medium') medium++;
+                else low++;
+            }
+            if (high > 0) return 'high';
+            if (medium > 0) return 'medium';
+            if (low > 0) return 'low';
+            return 'clean';
+        }
+
+        var GRADE_TEXT = {
+            high: 'High exposure - this file identifies a person, a place or a device. Strip it before sending it to anyone outside your organisation.',
+            medium: 'Medium exposure - the metadata names projects, clients or internal wording rather than a person, but it is still information you did not choose to publish.',
+            low: 'Low exposure - the file only carries software and timestamp details, which is what most documents already leak.',
+            clean: 'No metadata found. There is nothing in the properties or the XMP packet to remove.'
+        };
+
+        /* ------------------------------------------------------ inspection */
+
+        function inspect(file) {
+            return readFile(file).then(function(buf) {
+                var bytes = new Uint8Array(buf);
+                var version = pdfVersion(bytes);
+                return PDFLib.PDFDocument.load(bytes, { ignoreEncryption: true, updateMetadata: false }).then(function(doc) {
+                    var info = readInfo(doc);
+                    var xmp = readXmp(doc);
+                    var findings = buildFindings(info, xmp);
+                    return {
+                        file: file,
+                        name: file.name,
+                        size: file.size,
+                        version: version,
+                        pages: doc.getPageCount(),
+                        info: info,
+                        xmp: xmp,
+                        findings: findings,
+                        grade: gradeOf(findings)
+                    };
+                }).catch(function(err) {
+                    var msg = err && err.message ? err.message : String(err);
+                    if (err && err.name === 'EncryptedPDFError' || /encrypted|password/i.test(msg)) {
+                        return { file: file, name: file.name, size: file.size, version: version, error: 'This PDF is password protected. Unlock it and save an unprotected copy first, then load that copy here.' };
+                    }
+                    return { file: file, name: file.name, size: file.size, version: version, error: 'This file could not be parsed as a PDF (' + msg + ').' };
+                });
+            });
+        }
+
+        /* -------------------------------------------------------- rendering */
+
+        function alertBox(kind, text) {
+            var area = $('alert-area');
+            area.innerHTML = '';
+            if (!text) return;
+            var div = document.createElement('div');
+            div.className = 'tool-alert tool-alert--' + kind;
+            div.textContent = text;
+            area.appendChild(div);
+        }
+
+        function renderFileList() {
+            var list = $('file-list');
+            list.innerHTML = '';
+            for (var i = 0; i < entries.length; i++) {
+                var e = entries[i];
+                var btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'pm-file';
+                btn.setAttribute('aria-pressed', i === activeIndex ? 'true' : 'false');
+                btn.setAttribute('data-index', String(i));
+
+                var main = document.createElement('div');
+                main.className = 'pm-file-main';
+                var name = document.createElement('span');
+                name.className = 'pm-file-name';
+                name.textContent = e.name;
+                var meta = document.createElement('span');
+                meta.className = 'pm-file-meta';
+                meta.textContent = e.error
+                    ? formatBytes(e.size) + ' - PDF ' + e.version
+                    : formatBytes(e.size) + ' - PDF ' + e.version + ' - ' + e.pages + (e.pages === 1 ? ' page' : ' pages');
+                main.appendChild(name);
+                main.appendChild(meta);
+
+                btn.appendChild(main);
+
+                if (e.error) {
+                    var errBadge = document.createElement('span');
+                    errBadge.className = 'pm-badge pm-badge--high';
+                    errBadge.textContent = 'Unreadable';
+                    btn.appendChild(errBadge);
+                } else {
+                    var badge = document.createElement('span');
+                    badge.className = 'pm-badge pm-badge--' + e.grade;
+                    badge.textContent = e.grade;
+                    btn.appendChild(badge);
+                }
+
+                btn.addEventListener('click', function() {
+                    activeIndex = parseInt(this.getAttribute('data-index'), 10);
+                    renderFileList();
+                    renderWorkspace();
+                });
+                list.appendChild(btn);
+            }
+        }
+
+        function renderWorkspace() {
+            var ws = $('workspace');
+            if (activeIndex < 0 || !entries[activeIndex]) {
+                ws.hidden = true;
+                return;
+            }
+            var e = entries[activeIndex];
+            ws.hidden = false;
+            $('ws-title').textContent = e.name;
+            if (e.error) {
+                $('ws-summary').textContent = e.error;
+                $('audit-verdict').textContent = e.error;
+                $('findings').innerHTML = '';
+                $('xmp-state').textContent = 'Not available for this file.';
+                $('xmp-table-wrap').hidden = true;
+                $('xmp-rows').innerHTML = '';
+                $('custom-rows').innerHTML = '';
+                return;
+            }
+            $('ws-summary').textContent = 'PDF ' + e.version + ' - ' + e.pages + (e.pages === 1 ? ' page' : ' pages') + ' - ' + formatBytes(e.size) + ' - ' + e.findings.length + ' metadata ' + (e.findings.length === 1 ? 'item' : 'items') + ' found.';
+
+            var verdict = $('audit-verdict');
+            verdict.innerHTML = '';
+            var badge = document.createElement('span');
+            badge.className = 'pm-badge pm-badge--' + e.grade;
+            badge.textContent = e.grade;
+            verdict.appendChild(badge);
+            var txt = document.createTextNode(' ' + GRADE_TEXT[e.grade]);
+            verdict.appendChild(txt);
+
+            var list = $('findings');
+            list.innerHTML = '';
+            if (!e.findings.length) {
+                var empty = document.createElement('li');
+                empty.className = 'pm-finding';
+                empty.textContent = 'Nothing found. Neither the properties nor the XMP packet hold anything.';
+                list.appendChild(empty);
+            }
+            for (var i = 0; i < e.findings.length; i++) {
+                var f = e.findings[i];
+                var li = document.createElement('li');
+                li.className = 'pm-finding';
+                var sev = document.createElement('span');
+                sev.className = 'pm-badge pm-badge--' + f.severity;
+                sev.textContent = f.severity;
+                var body = document.createElement('div');
+                var title = document.createElement('strong');
+                title.textContent = f.source + ' - ' + f.field;
+                var val = document.createElement('div');
+                val.className = 'pm-finding-value';
+                val.textContent = f.value;
+                var why = document.createElement('div');
+                why.className = 'pm-finding-why';
+                why.textContent = f.why;
+                body.appendChild(title);
+                body.appendChild(val);
+                body.appendChild(why);
+                li.appendChild(sev);
+                li.appendChild(body);
+                list.appendChild(li);
+            }
+
+            $('f-title').value = e.info.title;
+            $('f-author').value = e.info.author;
+            $('f-subject').value = e.info.subject;
+            $('f-keywords').value = e.info.keywords;
+            $('f-creator').value = e.info.creator;
+            $('f-producer').value = e.info.producer;
+            $('f-creation').value = e.info.creationDate;
+            $('f-modification').value = e.info.modificationDate;
+
+            if (e.xmp.present) {
+                $('xmp-state').textContent = 'This file carries an XMP metadata packet with ' + e.xmp.props.length + (e.xmp.props.length === 1 ? ' property' : ' properties').toString() + '.';
+                var rows = $('xmp-rows');
+                rows.innerHTML = '';
+                if (!e.xmp.props.length) {
+                    var tr = document.createElement('tr');
+                    var td = document.createElement('td');
+                    td.setAttribute('colspan', '2');
+                    td.textContent = 'The packet is present but holds no readable properties.';
+                    tr.appendChild(td);
+                    rows.appendChild(tr);
+                }
+                for (var j = 0; j < e.xmp.props.length; j++) {
+                    var r = document.createElement('tr');
+                    var k = document.createElement('th');
+                    k.setAttribute('scope', 'row');
+                    k.textContent = e.xmp.props[j].key;
+                    var v = document.createElement('td');
+                    v.textContent = e.xmp.props[j].value;
+                    r.appendChild(k);
+                    r.appendChild(v);
+                    rows.appendChild(r);
+                }
+                $('xmp-table-wrap').hidden = false;
+            } else {
+                $('xmp-state').textContent = 'This file has no XMP metadata packet.';
+                $('xmp-table-wrap').hidden = true;
+                $('xmp-rows').innerHTML = '';
+            }
+
+            renderCustomRows(e.info.custom);
+        }
+
+        function renderCustomRows(custom) {
+            var wrap = $('custom-rows');
+            wrap.innerHTML = '';
+            var rows = custom && custom.length ? custom.slice() : [];
+            if (!rows.length) rows.push({ key: '', value: '' });
+            for (var i = 0; i < rows.length; i++) {
+                wrap.appendChild(customRow(rows[i].key, rows[i].value));
+            }
+        }
+
+        function customRow(key, value) {
+            var row = document.createElement('div');
+            row.className = 'pm-custom-row';
+            var k = document.createElement('input');
+            k.type = 'text';
+            k.className = 'pm-custom-key';
+            k.value = key || '';
+            k.placeholder = 'Property name';
+            k.setAttribute('aria-label', 'Custom property name');
+            var v = document.createElement('input');
+            v.type = 'text';
+            v.className = 'pm-custom-value';
+            v.value = value || '';
+            v.placeholder = 'Property value';
+            v.setAttribute('aria-label', 'Custom property value');
+            var rm = document.createElement('button');
+            rm.type = 'button';
+            rm.className = 'pm-btn pm-btn--danger';
+            rm.textContent = 'Remove';
+            rm.setAttribute('aria-label', 'Remove this custom property');
+            rm.addEventListener('click', function() { row.remove(); });
+            row.appendChild(k);
+            row.appendChild(v);
+            row.appendChild(rm);
+            return row;
+        }
+
+        /* --------------------------------------------------------- writing */
+
+        function loadDoc(entry) {
+            return readFile(entry.file).then(function(buf) {
+                return PDFLib.PDFDocument.load(new Uint8Array(buf), { ignoreEncryption: true, updateMetadata: false });
+            });
+        }
+
+        function setInfoField(doc, infoDict, setter, keyName, value) {
+            if (value) {
+                doc[setter](value);
+            } else if (infoDict) {
+                try { infoDict.delete(PDFLib.PDFName.of(keyName)); } catch (e) { /* key already gone */ }
+            }
+        }
+
+        function removeXmp(doc) {
+            var ctx = doc.context;
+            var ref = doc.catalog.get(PDFLib.PDFName.of('Metadata'));
+            doc.catalog.delete(PDFLib.PDFName.of('Metadata'));
+            if (ref) { try { ctx.delete(ref); } catch (e) { /* already detached */ } }
+        }
+
+        function buildXmpPacket(info) {
+            var props = [];
+            if (info.title) props.push('   <dc:title><rdf:Alt><rdf:li xml:lang="x-default">' + escapeXml(info.title) + '</rdf:li></rdf:Alt></dc:title>');
+            if (info.author) props.push('   <dc:creator><rdf:Seq><rdf:li>' + escapeXml(info.author) + '</rdf:li></rdf:Seq></dc:creator>');
+            if (info.subject) props.push('   <dc:description><rdf:Alt><rdf:li xml:lang="x-default">' + escapeXml(info.subject) + '</rdf:li></rdf:Alt></dc:description>');
+            if (info.keywords) props.push('   <pdf:Keywords>' + escapeXml(info.keywords) + '</pdf:Keywords>');
+            if (info.creator) props.push('   <xmp:CreatorTool>' + escapeXml(info.creator) + '</xmp:CreatorTool>');
+            if (info.creationDate) props.push('   <xmp:CreateDate>' + escapeXml(info.creationDate) + '</xmp:CreateDate>');
+            if (info.modificationDate) props.push('   <xmp:ModifyDate>' + escapeXml(info.modificationDate) + '</xmp:ModifyDate>');
+            if (!props.length) return null;
+            return '<?xpacket begin="\uFEFF" id="W5M0MpCehiHzreSzNTczkc9d"?>\n' +
+                '<x:xmpmeta xmlns:x="adobe:ns:meta/" x:xmptk="DevTools Hub">\n' +
+                ' <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">\n' +
+                '  <rdf:Description rdf:about=""\n' +
+                '    xmlns:dc="http://purl.org/dc/elements/1.1/"\n' +
+                '    xmlns:xmp="http://ns.adobe.com/xap/1.0/"\n' +
+                '    xmlns:pdf="http://ns.adobe.com/pdf/1.3/">\n' +
+                props.join('\n') + '\n' +
+                '  </rdf:Description>\n' +
+                ' </rdf:RDF>\n' +
+                '</x:xmpmeta>\n' +
+                '<?xpacket end="w"?>';
+        }
+
+        function installXmp(doc, text) {
+            var ctx = doc.context;
+            var oldRef = doc.catalog.get(PDFLib.PDFName.of('Metadata'));
+            var bytes = new TextEncoder().encode(text);
+            var stream = PDFLib.PDFRawStream.of(ctx.obj({ Type: 'Metadata', Subtype: 'XML' }), bytes);
+            var ref = ctx.nextRef();
+            ctx.assign(ref, stream);
+            doc.catalog.set(PDFLib.PDFName.of('Metadata'), ref);
+            if (oldRef) { try { ctx.delete(oldRef); } catch (e) { /* already detached */ } }
+        }
+
+        function formInfo() {
+            return {
+                title: $('f-title').value.trim(),
+                author: $('f-author').value.trim(),
+                subject: $('f-subject').value.trim(),
+                keywords: $('f-keywords').value.trim(),
+                creator: $('f-creator').value.trim(),
+                producer: $('f-producer').value.trim(),
+                creationDate: $('f-creation').value.trim(),
+                modificationDate: $('f-modification').value.trim()
+            };
+        }
+
+        function formCustom() {
+            var out = [];
+            var rows = document.querySelectorAll('#custom-rows .pm-custom-row');
+            for (var i = 0; i < rows.length; i++) {
+                var k = rows[i].querySelector('.pm-custom-key').value.trim();
+                var v = rows[i].querySelector('.pm-custom-value').value.trim();
+                if (!k && !v) continue;
+                if (!k) continue;
+                out.push({ key: k, value: v });
+            }
+            return out;
+        }
+
+        function parseDate(str) {
+            if (!str) return null;
+            var d = new Date(str);
+            if (isNaN(d.getTime())) return null;
+            return d;
+        }
+
+        function saveCopy(strip) {
+            var e = entries[activeIndex];
+            if (!e || e.error) { alertBox('error', 'Select a file that could be read first.'); return; }
+
+            var btn = strip ? $('strip-btn') : $('save-btn');
+            var label = btn.textContent;
+            btn.disabled = true;
+            btn.textContent = strip ? 'Stripping...' : 'Writing...';
+
+            loadDoc(e).then(function(doc) {
+                var ctx = doc.context;
+                var infoRef = ctx.trailerInfo && ctx.trailerInfo.Info;
+                var infoDict = infoRef ? ctx.lookup(infoRef) : null;
+
+                if (strip) {
+                    if (infoDict && typeof infoDict.entries === 'function') {
+                        var pairs = [];
+                        try { pairs = Array.prototype.slice.call(infoDict.entries()); } catch (err) { pairs = []; }
+                        for (var i = 0; i < pairs.length; i++) {
+                            try { infoDict.delete(pairs[i][0]); } catch (err) { /* key already gone */ }
+                        }
+                    }
+                    removeXmp(doc);
+                } else {
+                    var f = formInfo();
+                    setInfoField(doc, infoDict, 'setTitle', 'Title', f.title);
+                    setInfoField(doc, infoDict, 'setAuthor', 'Author', f.author);
+                    setInfoField(doc, infoDict, 'setSubject', 'Subject', f.subject);
+                    setInfoField(doc, infoDict, 'setCreator', 'Creator', f.creator);
+                    setInfoField(doc, infoDict, 'setProducer', 'Producer', f.producer);
+
+                    if (f.keywords) {
+                        var kws = f.keywords.split(',').map(function(s) { return s.trim(); }).filter(Boolean);
+                        doc.setKeywords(kws);
+                    } else if (infoDict) {
+                        try { infoDict.delete(PDFLib.PDFName.of('Keywords')); } catch (err) { /* key already gone */ }
+                    }
+
+                    var cd = parseDate(f.creationDate);
+                    if (cd) doc.setCreationDate(cd);
+                    else if (infoDict) { try { infoDict.delete(PDFLib.PDFName.of('CreationDate')); } catch (err) { /* key already gone */ } }
+
+                    var md = parseDate(f.modificationDate);
+                    if (md) doc.setModificationDate(md);
+                    else if (infoDict) { try { infoDict.delete(PDFLib.PDFName.of('ModDate')); } catch (err) { /* key already gone */ } }
+
+                    var desired = formCustom();
+                    if (infoDict && typeof infoDict.entries === 'function') {
+                        var existing = [];
+                        try { existing = Array.prototype.slice.call(infoDict.entries()); } catch (err) { existing = []; }
+                        for (var j = 0; j < existing.length; j++) {
+                            var key = existing[j][0].toString();
+                            if (STANDARD_KEYS[key]) continue;
+                            try { infoDict.delete(existing[j][0]); } catch (err) { /* key already gone */ }
+                        }
+                    }
+                    for (var c = 0; c < desired.length; c++) {
+                        var safeKey = desired[c].key.replace(/[^A-Za-z0-9_.-]/g, '_');
+                        if (!safeKey) continue;
+                        if (desired[c].value) {
+                            infoDict.set(PDFLib.PDFName.of(safeKey), PDFLib.PDFString.of(desired[c].value));
+                        }
+                    }
+
+                    var mode = $('xmp-mode').value;
+                    if (mode === 'remove') {
+                        removeXmp(doc);
+                    } else if (mode === 'sync') {
+                        var packet = buildXmpPacket(f);
+                        if (packet) installXmp(doc, packet);
+                        else removeXmp(doc);
+                    }
+                }
+
+                return doc.save({ useObjectStreams: false }).then(function(bytes) {
+                    var name = baseName(e.name) + (strip ? '-stripped.pdf' : '-edited.pdf');
+                    download(new Blob([bytes], { type: 'application/pdf' }), name);
+                    alertBox('success', 'Written ' + name + '. The original file on disk was not changed.');
+                });
+            }).catch(function(err) {
+                alertBox('error', 'Could not write the file: ' + (err && err.message ? err.message : String(err)));
+            }).then(function() {
+                btn.disabled = false;
+                btn.textContent = label;
+            });
+        }
+
+        function exportAudit() {
+            var e = entries[activeIndex];
+            if (!e || e.error) { alertBox('error', 'Select a file that could be read first.'); return; }
+            var report = {
+                tool: 'PDF Metadata Editor',
+                generatedAt: new Date().toISOString(),
+                file: e.name,
+                sizeBytes: e.size,
+                pdfVersion: e.version,
+                pages: e.pages,
+                exposure: e.grade,
+                properties: {
+                    title: e.info.title,
+                    author: e.info.author,
+                    subject: e.info.subject,
+                    keywords: e.info.keywords,
+                    creator: e.info.creator,
+                    producer: e.info.producer,
+                    creationDate: e.info.creationDate,
+                    modificationDate: e.info.modificationDate
+                },
+                customProperties: e.info.custom,
+                xmpPresent: e.xmp.present,
+                xmpProperties: e.xmp.props,
+                findings: e.findings
+            };
+            var blob = new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' });
+            download(blob, baseName(e.name) + '-metadata-audit.json');
+            alertBox('success', 'Audit exported as JSON.');
+        }
+
+        /* ---------------------------------------------------------- wiring */
+
+        function addFiles(files) {
+            var list = [];
+            for (var i = 0; i < files.length; i++) {
+                var f = files[i];
+                if (f.type && f.type !== 'application/pdf' && !/\.pdf$/i.test(f.name)) continue;
+                list.push(f);
+            }
+            if (!list.length) {
+                alertBox('error', 'Those files are not PDFs. Choose one or more PDF files.');
+                return;
+            }
+            alertBox('info', 'Reading ' + list.length + (list.length === 1 ? ' file' : ' files') + ' in this page...');
+            var chain = Promise.resolve();
+            var added = [];
+            list.forEach(function(f) {
+                chain = chain.then(function() {
+                    return inspect(f).then(function(entry) {
+                        entries.push(entry);
+                        added.push(entry);
+                        renderFileList();
+                        if (!entry.error) {
+                            activeIndex = entries.length - 1;
+                            renderFileList();
+                        }
+                        renderWorkspace();
+                    });
+                });
+            });
+            chain.then(function() {
+                var readable = 0, broken = 0;
+                for (var i = 0; i < added.length; i++) {
+                    if (added[i].error) broken++;
+                    else readable++;
+                }
+                if (readable > 0) {
+                    alertBox('success', 'Read ' + readable + (readable === 1 ? ' PDF' : ' PDFs') + '. The audit is under each file name.' +
+                        (broken ? ' ' + broken + (broken === 1 ? ' file' : ' files') + ' could not be read - the card says Unreadable.' : ''));
+                } else {
+                    alertBox('error', 'None of those files could be read as a PDF. The card for each one says Unreadable.');
+                }
+            });
+        }
+
+        $('browse-btn').addEventListener('click', function() { $('file-input').click(); });
+        $('file-input').addEventListener('change', function() {
+            if (this.files && this.files.length) addFiles(this.files);
+            this.value = '';
+        });
+
+        var dz = $('dropzone');
+        ['dragenter', 'dragover'].forEach(function(ev) {
+            dz.addEventListener(ev, function(e) { e.preventDefault(); dz.classList.add('dragover'); });
+        });
+        ['dragleave', 'drop'].forEach(function(ev) {
+            dz.addEventListener(ev, function(e) { e.preventDefault(); dz.classList.remove('dragover'); });
+        });
+        dz.addEventListener('drop', function(e) {
+            var dt = e.dataTransfer;
+            if (dt && dt.files && dt.files.length) addFiles(dt.files);
+        });
+
+        $('add-custom-btn').addEventListener('click', function() {
+            $('custom-rows').appendChild(customRow('', ''));
+        });
+        $('neutral-dates-btn').addEventListener('click', function() {
+            $('f-creation').value = '2000-01-01T00:00:00Z';
+            $('f-modification').value = '2000-01-01T00:00:00Z';
+        });
+        $('save-btn').addEventListener('click', function() { saveCopy(false); });
+        $('strip-btn').addEventListener('click', function() { saveCopy(true); });
+        $('audit-btn').addEventListener('click', exportAudit);
+        $('reset-btn').addEventListener('click', function() {
+            renderWorkspace();
+            alertBox('info', 'The form was reset to the values found in the file.');
+        });
+    })();
+    </script>
+</body>
+</html>

@@ -25,7 +25,7 @@
   </url>
   <url>
     <loc>https://tools.scoreroute.com/tools/age-calculator/</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-11-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -79,7 +79,7 @@
   </url>
   <url>
     <loc>https://tools.scoreroute.com/tools/ai-crawler-log-analyzer/</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-11-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -123,7 +123,7 @@
     <loc>https://tools.scoreroute.com/tools/ai-image-generator/</loc>
     <lastmod>2026-10-07</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://tools.scoreroute.com/tools/ai-pdf-summarizer/</loc>
@@ -151,7 +151,7 @@
   </url>
   <url>
     <loc>https://tools.scoreroute.com/tools/ai-story-animator/</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-11-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -253,7 +253,7 @@
   </url>
   <url>
     <loc>https://tools.scoreroute.com/tools/audio-cutter/</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-11-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -277,7 +277,7 @@
   </url>
   <url>
     <loc>https://tools.scoreroute.com/tools/audio-to-text/</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-11-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -301,7 +301,7 @@
   </url>
   <url>
     <loc>https://tools.scoreroute.com/tools/background-remover/</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-11-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -337,7 +337,7 @@
   </url>
   <url>
     <loc>https://tools.scoreroute.com/tools/binary-hex-converter/</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-11-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -487,7 +487,7 @@
   </url>
   <url>
     <loc>https://tools.scoreroute.com/tools/color-palette-extractor/</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-11-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -571,7 +571,7 @@
   </url>
   <url>
     <loc>https://tools.scoreroute.com/tools/crypto-price-tracker/</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-11-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -763,7 +763,7 @@
   </url>
   <url>
     <loc>https://tools.scoreroute.com/tools/email-verifier/</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-11-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1081,7 +1081,7 @@
   </url>
   <url>
     <loc>https://tools.scoreroute.com/tools/image-compressor/</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-11-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1105,7 +1105,7 @@
   </url>
   <url>
     <loc>https://tools.scoreroute.com/tools/image-format-converter/</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-11-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1321,7 +1321,7 @@
   </url>
   <url>
     <loc>https://tools.scoreroute.com/tools/loan-calculator/</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-11-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1543,7 +1543,7 @@
   </url>
   <url>
     <loc>https://tools.scoreroute.com/tools/online-timer/</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-11-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1603,7 +1603,7 @@
   </url>
   <url>
     <loc>https://tools.scoreroute.com/tools/pdf-accessibility-checker/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1640,6 +1640,12 @@
   <url>
     <loc>https://tools.scoreroute.com/tools/pdf-merger/</loc>
     <lastmod>2026-05-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://tools.scoreroute.com/tools/pdf-metadata-editor/</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1765,7 +1771,7 @@
   </url>
   <url>
     <loc>https://tools.scoreroute.com/tools/ping-test/</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-11-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1831,7 +1837,7 @@
   </url>
   <url>
     <loc>https://tools.scoreroute.com/tools/proxy-checker/</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-11-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1975,7 +1981,7 @@
   </url>
   <url>
     <loc>https://tools.scoreroute.com/tools/screen-recorder/</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-11-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -2419,13 +2425,13 @@
   </url>
   <url>
     <loc>https://tools.scoreroute.com/tools/video-compressor/</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-11-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://tools.scoreroute.com/tools/video-converter/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -2449,7 +2455,7 @@
   </url>
   <url>
     <loc>https://tools.scoreroute.com/tools/video-to-audio/</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-11-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -2473,7 +2479,7 @@
   </url>
   <url>
     <loc>https://tools.scoreroute.com/tools/virtual-piano/</loc>
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2026-11-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -2503,7 +2509,7 @@
   </url>
   <url>
     <loc>https://tools.scoreroute.com/tools/weather-forecast/</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-11-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -2539,7 +2545,7 @@
   </url>
   <url>
     <loc>https://tools.scoreroute.com/tools/whois-lookup/</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-11-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
