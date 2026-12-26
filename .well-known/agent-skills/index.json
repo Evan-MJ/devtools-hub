@@ -3,7 +3,7 @@
   "description": "Free collection of browser-based developer tools. No signup, no tracking, all client-side.",
   "version": "1.0.0",
   "homepage": "https://tools.scoreroute.com/",
-  "tool_count": 441,
+  "tool_count": 442,
   "categories": [
     "ai-language",
     "calculators",
@@ -3107,6 +3107,13 @@
       "category": "pdf-tools",
       "markdown_url": "https://tools.scoreroute.com/tools/pdf-metadata-editor/.md",
       "description": "Read, edit and remove PDF metadata in your browser. Inspect the XMP packet, audit what your file leaks, and strip it...."
+    },
+    {
+      "name": "Child Support Calculator - US State Guidelines",
+      "url": "https://tools.scoreroute.com/tools/child-support-calculator/",
+      "category": "life",
+      "markdown_url": "https://tools.scoreroute.com/tools/child-support-calculator/.md",
+      "description": "Free child support calculator using each state's actual guideline percentages, income caps and add-on rules. No signu..."
     }
   ],
   "skills": [
@@ -6196,6 +6203,13 @@
       "category": "pdf-tools",
       "markdown_url": "https://tools.scoreroute.com/tools/pdf-metadata-editor/.md",
       "description": "Read, edit and remove PDF metadata in your browser. Inspect the XMP packet, audit what your file leaks, and strip it...."
+    },
+    {
+      "name": "Child Support Calculator - US State Guidelines",
+      "url": "https://tools.scoreroute.com/tools/child-support-calculator/",
+      "category": "life",
+      "markdown_url": "https://tools.scoreroute.com/tools/child-support-calculator/.md",
+      "description": "Free child support calculator using each state's actual guideline percentages, income caps and add-on rules. No signu..."
     }
   ]
 }

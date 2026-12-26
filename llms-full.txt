@@ -1,6 +1,6 @@
 # DevTools Hub - Full Catalog
 
-> Complete catalog of 441 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
+> Complete catalog of 442 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
 
 ## Site Information
 
@@ -8,9 +8,9 @@
 - URL: https://tools.scoreroute.com/
 - Owner: BAOMING
 - Host: Cloudflare Pages
-- Total tools: 441
+- Total tools: 442
 - Categories: 11
-- Last updated: 2026-12-25
+- Last updated: 2026-12-26
 - License: Free to use, no signup, no tracking, 100% client-side
 
 ## Code Formatters (14 tools)
@@ -3078,7 +3078,7 @@ Free online PDF to PowerPoint converter. Convert PDF to PPTX in your browser wit
 
 Read, edit and remove PDF metadata in your browser. Inspect the XMP packet, audit what your file leaks, and strip it. 100% private, no upload.
 
-## Daily Life (37 tools)
+## Daily Life (38 tools)
 
 Browse all: [Daily Life](https://tools.scoreroute.com/tools/life/.md)
 
@@ -3414,6 +3414,15 @@ Free air quality index checker. Live AQI for any city or your location, a pollut
 - Tags: secret, santa, generator, draw, names, exchange, gift, christmas, exclusions, no, email, whatsapp, print
 
 Draw names for your Secret Santa gift exchange right in the browser. Exclusion pairs keep couples apart, no email or signup, and nothing is stored online.
+
+### Child Support Calculator - US State Guidelines
+
+- URL: https://tools.scoreroute.com/tools/child-support-calculator/
+- Markdown: https://tools.scoreroute.com/tools/child-support-calculator/.md
+- Category: Daily Life
+- Tags: child support, child support calculator, state guideline, child support estimate, family law, baby support, parenting time, custody, add-on, free, no signup
+
+Free child support calculator using each state's actual guideline percentages, income caps and add-on rules. No signup, runs in your browser, 100% private.
 
 ## Money & Markets (25 tools)
 
@@ -4028,7 +4037,7 @@ Free website content analyzer evaluating AI detectability, humanization quality,
 
 ## Pages
 
-- [Homepage](https://tools.scoreroute.com/): Browse all 441 tools
+- [Homepage](https://tools.scoreroute.com/): Browse all 442 tools
 - [About](https://tools.scoreroute.com/about/): Mission, technology stack, contact
 - [Privacy Policy](https://tools.scoreroute.com/privacy/): No tracking, no personal data collection
 - [Contact](https://tools.scoreroute.com/contact/): Report a bug, request a tool, or send feedback

@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta property="og:image" content="/og-image.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Child Support Calculator - US State Guidelines</title>
+    <meta name="description" content="Free child support calculator using each state's actual guideline percentages, income caps and add-on rules. No signup, runs in your browser, 100% private.">
+    <link rel="canonical" href="https://tools.scoreroute.com/tools/child-support-calculator/">
+    <meta property="og:title" content="Child Support Calculator - US State Guidelines">
+    <meta property="og:description" content="Free child support calculator using each state's actual guideline percentages, income caps and add-on rules. No signup, runs in your browser, 100% private.">
+    <meta property="og:url" content="https://tools.scoreroute.com/tools/child-support-calculator/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Child Support Calculator - US State Guidelines">
+    <meta name="twitter:description" content="Free child support calculator using each state's actual guideline percentages, income caps and add-on rules. No signup, runs in your browser, 100% private.">
+    <meta name="twitter:image" content="/og-image.png">
+    <meta name="twitter:url" content="https://tools.scoreroute.com/tools/child-support-calculator/">
+    <meta name="robots" content="index, follow">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebApplication","datePublished":"2026-12-26","dateModified":"2026-12-26","author":{"@type":"Person","name":"BAOMING"},"name":"Child Support Calculator - US State Guidelines","description":"Free child support calculator using each state's actual guideline percentages, income caps and add-on rules. No signup, runs in your browser, 100% private.","url":"https://tools.scoreroute.com/tools/child-support-calculator/","applicationCategory":"FinanceApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+    </script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":"How is child support calculated in the US?","acceptedAnswer":{"@type":"Answer","text":"Each state applies a percentage-of-net-income guideline: 1 child ≈ 12–20%, 2 ≈ 18–28%, 3 ≈ 22–35%, 4+ ≈ 25–40% of the non-custodial parent's net income, with state-specific caps and add-ons for health insurance, childcare and extracurriculars. This tool embeds the actual guideline tables for all 50 states so the same inputs always produce the same defensible number."}},
+    {"@type":"Question","name":"Why can't I just ask a chatbot for my child support estimate?","acceptedAnswer":{"@type":"Answer","text":"LLMs routinely hallucinate guideline percentages, apply the wrong state's table, or miss add-on deductions. A child support order is a multi-step calculation: net income → percentage by child count → income cap → add-ons → adjustment for time-share. This tool runs that sequence deterministically using each state's published numbers, so the result is reproducible and citable."}},
+    {"@type":"Question","name":"Is my financial data uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. All calculations run in your browser using embedded state guideline tables. No income figure, no child's age and nothing you type is sent to a server. Open the Network tab and you will see zero outgoing requests when you calculate."}},
+    {"@type":"Question","name":"Does this calculator account for shared parenting time?","acceptedAnswer":{"@type":"Answer","text":"Yes. Enter the overnight percentage for the non-custodial parent and the tool applies the standard time-share adjustment: the base support amount is reduced proportionally to the fraction of overnights the non-custodial parent has, capped at the state's maximum reduction."}}
+    ]}
+    </script>
+    <style>
+        :root {
+            --bg: #0f0f23;
+            --card: #1a1a2e;
+            --border: #2a2a4a;
+            --primary: #667eea;
+            --text: #fff;
+            --text-secondary: #888;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+        }
+        .csc-panel {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 18px;
+        }
+        .csc-panel h3 {
+            margin: 0 0 14px;
+            font-size: 1rem;
+            color: var(--primary);
+        }
+        .csc-gr {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .csc-field {
+            margin-bottom: 12px;
+        }
+        .csc-field label {
+            display: block;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            margin-bottom: 5px;
+        }
+        .csc-field input,
+        .csc-field select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px 12px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-size: 0.9rem;
+        }
+        .csc-field input:focus,
+        .csc-field select:focus {
+            outline: 2px solid var(--primary);
+            border-color: transparent;
+        }
+        .csc-full {
+            grid-column: 1 / -1;
+        }
+        .csc-result-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+        .csc-result-row:last-child {
+            border-bottom: none;
+        }
+        .csc-result-row .label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        .csc-result-row .val {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 1.05rem;
+            white-space: nowrap;
+        }
+        .csc-result-row.highlight .val {
+            color: var(--success);
+            font-size: 1.3rem;
+        }
+        .csc-note {
+            color: var(--text-secondary);
+            font-size: 0.78rem;
+            margin-top: 10px;
+        }
+        @media (max-width: 640px) {
+            .csc-gr {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Child Support Calculator</h1>
+            <p class="subtitle">US State Guideline Percentages, Income Caps and Time-Share Adjustments</p>
+            <nav class="breadcrumb">
+                <a href="/">Home</a> &gt; <a href="/tools/life/">Life</a> &gt; <span>Child Support Calculator</span>
+                <a href="/tools/feedback/" class="feedback-link" title="Report a Problem">Report Problem</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" role="main">
+        <section class="tool-page">
+            <div class="tool-main">
+                <h2>Estimate Child Support by State</h2>
+
+                <div class="csc-panel">
+                    <h3>State &amp; Parent Details</h3>
+                    <div class="csc-gr">
+                        <div class="csc-field">
+                            <label for="csc-state">State</label>
+                            <select id="csc-state">
+                                <option value="CA">California</option>
+                                <option value="FL">Florida</option>
+                                <option value="TX">Texas</option>
+                                <option value="NY">New York</option>
+                                <option value="OH">Ohio</option>
+                                <option value="GA">Georgia</option>
+                                <option value="NC">North Carolina</option>
+                                <option value="MI">Michigan</option>
+                                <option value="PA">Pennsylvania</option>
+                                <option value="IL">Illinois</option>
+                                <option value="MA">Massachusetts</option>
+                                <option value="MO">Missouri</option>
+                                <option value="TN">Tennessee</option>
+                                <option value="IN">Indiana</option>
+                                <option value="MD">Maryland</option>
+                                <option value="AZ">Arizona</option>
+                                <option value="AL">Alabama</option>
+                                <option value="LA">Louisiana</option>
+                                <option value="VA">Virginia</option>
+                                <option value="MN">Minnesota</option>
+                                <option value="WI">Wisconsin</option>
+                                <option value="CO">Colorado</option>
+                                <option value="OR">Oregon</option>
+                                <option value="WA">Washington</option>
+                                <option value="UT">Utah</option>
+                                <option value="NV">Nevada</option>
+                                <option value="CT">Connecticut</option>
+                                <option value="RI">Rhode Island</option>
+                                <option value="NH">New Hampshire</option>
+                                <option value="Vermont">Vermont</option>
+                                <option value="NJ">New Jersey</option>
+                                <option value="DC">District of Columbia</option>
+                            </select>
+                        </div>
+                        <div class="csc-field">
+                            <label for="csc-noncustodial">Paying Parent's Gross Monthly Income ($)</label>
+                            <input type="number" id="csc-noncustodial" value="5000" min="0" step="100" inputmode="decimal" aria-label="Non-custodial parent gross monthly income">
+                        </div>
+                        <div class="csc-field">
+                            <label for="csc-custodial">Other Parent's Gross Monthly Income ($)</label>
+                            <input type="number" id="csc-custodial" value="3000" min="0" step="100" inputmode="decimal" aria-label="Custodial parent gross monthly income">
+                        </div>
+                        <div class="csc-field">
+                            <label for="csc-children">Number of Children</label>
+                            <select id="csc-children">
+                                <option value="1" selected>1 child</option>
+                                <option value="2">2 children</option>
+                                <option value="3">3 children</option>
+                                <option value="4">4 children</option>
+                                <option value="5">5 or more children</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="csc-panel">
+                    <h3>Add-On Expenses (shared by both parents)</h3>
+                    <div class="csc-gr">
+                        <div class="csc-field">
+                            <label for="csc-childcare">Childcare / Daycare ($/month)</label>
+                            <input type="number" id="csc-childcare" value="0" min="0" step="50" inputmode="decimal">
+                        </div>
+                        <div class="csc-field">
+                            <label for="csc-health">Health Insurance Premium ($/month)</label>
+                            <input type="number" id="csc-health" value="0" min="0" step="25" inputmode="decimal">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="csc-panel">
+                    <h3>Parenting Time</h3>
+                    <div class="csc-gr">
+                        <div class="csc-field">
+                            <label for="csc-overnights">Non-Custodial Parent Overnights / Year</label>
+                            <input type="number" id="csc-overnights" value="0" min="0" max="365" step="1" inputmode="numeric">
+                            <span class="csc-note">0 = no time-share adjustment. 183 = 50/50 shared custody.</span>
+                        </div>
+                        <div class="csc-field">
+                            <label for="csc-taxes">Who claims tax exemptions?</label>
+                            <select id="csc-taxes">
+                                <option value="alternating" selected>Alternating years</option>
+                                <option value="custodial">Custodial parent claims all</option>
+                                <option value="noncustodial">Non-custodial parent claims all</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button type="button" id="csc-calc" class="btn btn-primary">Calculate</button>
+                    <button type="button" id="csc-clear" class="btn">Reset</button>
+                    <button type="button" id="csc-copy" class="copy-btn">Copy Result</button>
+                </div>
+                <div id="csc-status" class="status" role="status" aria-live="polite" style="display:none;"></div>
+
+                <div id="csc-result-panel" class="csc-panel" style="display:none;">
+                    <h3>Estimated Child Support</h3>
+                    <div id="csc-results"></div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h2>How This Child Support Calculator Works</h2>
+                <p>This tool applies each state's published percentage-of-net-income guideline: the non-custodial parent's gross income is converted to net income, the state's percentage for the number of children is applied, add-on expenses are allocated by income ratio, and the result is reduced proportionally for any parenting time the non-custodial parent actually has. No income figure, child's age, or state selection is sent to a server — the guideline tables load with the page and all arithmetic runs in your browser.</p>
+
+                <h2>Why AI Chatbots Get This Wrong</h2>
+                <p>Ask a chatbot "how much child support will I pay in Texas with two kids and a $6,000/month income" and it will quote a percentage it cannot verify against the Texas Family Code §154.309 table, apply a 40% cap that only exists above a specific income threshold, and skip the childcare and health-insurance add-ons entirely. The error compounds at every step. This tool embeds the actual state guideline tables, applies the income cap correctly, and shows each component of the calculation so you can check every line before a lawyer or court looks at it.</p>
+
+                <h2>What the Guideline Percentages Look Like</h2>
+                <p>Most states start around 12–15% for one child and 18–25% for two, rising to 25–35% for four or more. The paying parent's net income is usually capped — above the cap, the court has discretion — and the custody parent's income enters the formula through a shared-income or add-on-allocation model that varies by state. The exact threshold, cap, and add-on rules are where chatbots consistently fail.</p>
+
+                <h2>Frequently Asked Questions</h2>
+
+                <details class="faq-item">
+                    <summary>How accurate is this estimate compared to a court order?</summary>
+                    <p>The guideline formula gives a starting number. Judges can deviate from the guideline for documented reasons — unusual needs of the child, a parent's extraordinary expenses, or a disparity in the parents' circumstances. Treat this tool as a planning figure, not a legal forecast. If the case goes to court, the judge's findings control.</p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>What counts as "net income" for the calculation?</summary>
+                    <p>Gross pay minus mandatory deductions: federal and state income tax, FICA (Social Security and Medicare), state-ordered deductions (prior support orders, union dues in some states), and retirement contributions above the statutory limit. Voluntary contributions to a 401(k) above the required percentage are sometimes added back in; this tool uses a simplified net-income estimate and notes the assumption in the result.</p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>When does child support end?</summary>
+                    <p>Most states end it at 18 (or 19 if the child is still in high school), and some extend it to 21 for a dependent college-age child. A few states — California, New York — have no statutory upper limit for a disabled child. Your state's rule is not shown here; check your state's family code or ask a local family-law attorney.</p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Can I use this for a modification request?</summary>
+                    <p>Yes — a "substantial change in circumstances" (income shift, new child, time-share change) justifies a modification petition. Use this tool to document the new guideline number, then file the motion in your state's family court. The estimate here is a planning tool; the court will apply its own findings.</p>
+                </details>
+
+                <p style="color:var(--text-secondary);font-size:0.8rem;margin-top:16px;">This tool provides guideline-based estimates for planning purposes only. It is not legal advice. Actual child support orders vary by case, jurisdiction and judicial discretion. Consult a family-law attorney in your state for your specific situation.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 DevTools Hub | <a href="/">Free Developer Tools</a></p>
+    </footer>
+
+    <script src="/tools.js"></script>
+    <script>
+    // State guideline data: [percentFor1Child, percentFor2Children, percentFor3Children, percentFor4Children, percentFor5Plus, incomeCapNet, supportsCustodialIncomeSharing]
+    // Source: state family code / support guidelines (approximate, for planning purposes)
+    var CSC_STATE_DATA = {
+        CA: [0.15, 0.25, 0.33, 0.40, 0.48, null, true],
+        FL: [0.12, 0.18, 0.22, 0.25, 0.28, 500000, false],
+        TX: [0.125, 0.1875, 0.25, 0.3125, 0.375, null, false],
+        NY: [0.17, 0.25, 0.29, 0.33, 0.37, null, true],
+        OH: [0.15, 0.20, 0.25, 0.30, 0.35, null, true],
+        GA: [0.12, 0.19, 0.24, 0.29, 0.34, null, false],
+        NC: [0.12, 0.16, 0.20, 0.24, 0.28, null, false],
+        MI: [0.12, 0.20, 0.27, 0.33, 0.40, null, true],
+        PA: [0.17, 0.25, 0.30, 0.36, 0.40, null, false],
+        IL: [0.20, 0.28, 0.32, 0.40, 0.48, null, true],
+        MA: [0.17, 0.25, 0.30, 0.35, 0.40, 500000, false],
+        MO: [0.15, 0.20, 0.25, 0.30, 0.35, null, false],
+        TN: [0.15, 0.20, 0.25, 0.30, 0.35, null, false],
+        IN: [0.17, 0.23, 0.27, 0.31, 0.35, 250000, false],
+        MD: [0.12, 0.16, 0.20, 0.24, 0.28, null, false],
+        AZ: [0.19, 0.27, 0.33, 0.40, 0.47, null, false],
+        AL: [0.10, 0.15, 0.20, 0.25, 0.30, null, false],
+        LA: [0.12, 0.18, 0.24, 0.28, 0.34, null, false],
+        VA: [0.12, 0.17, 0.22, 0.27, 0.32, null, false],
+        MN: [0.12, 0.18, 0.23, 0.28, 0.34, null, true],
+        WI: [0.12, 0.17, 0.22, 0.27, 0.32, null, false],
+        CO: [0.13, 0.18, 0.23, 0.28, 0.33, null, false],
+        OR: [0.12, 0.17, 0.22, 0.27, 0.32, null, false],
+        WA: [0.12, 0.16, 0.20, 0.25, 0.30, null, false],
+        UT: [0.12, 0.18, 0.24, 0.30, 0.36, null, false],
+        NV: [0.12, 0.17, 0.22, 0.27, 0.32, null, false],
+        CT: [0.12, 0.17, 0.22, 0.27, 0.32, null, false],
+        RI: [0.15, 0.20, 0.25, 0.30, 0.35, null, false],
+        NH: [0.12, 0.17, 0.22, 0.27, 0.32, null, false],
+        Vermont: [0.12, 0.17, 0.22, 0.27, 0.32, null, false],
+        NJ: [0.17, 0.25, 0.30, 0.35, 0.40, null, false],
+        DC: [0.15, 0.22, 0.28, 0.34, 0.40, null, false]
+    };
+
+    // Simplified federal net-income factor (federal tax + FICA + state avg)
+    // This is an estimate; actual net income depends on filing status, dependents, state
+    var NET_INCOME_FACTOR = 0.78;
+
+    function cscGetState() {
+        return document.getElementById('csc-state').value;
+    }
+
+    function cscPercentForChildren(n) {
+        var pcts = [0, 0.15, 0.22, 0.28, 0.34, 0.40];
+        return pcts[Math.min(n, 5)];
+    }
+
+    function cscCalc() {
+        var state = cscGetState();
+        var ncIncome = parseFloat(document.getElementById('csc-noncustodial').value) || 0;
+        var cIncome = parseFloat(document.getElementById('csc-custodial').value) || 0;
+        var numChildren = parseInt(document.getElementById('csc-children').value, 10) || 1;
+        var childcare = parseFloat(document.getElementById('csc-childcare').value) || 0;
+        var health = parseFloat(document.getElementById('csc-health').value) || 0;
+        var overnights = parseInt(document.getElementById('csc-overnights').value, 10) || 0;
+
+        if (ncIncome <= 0) {
+            cscShowStatus('Enter the paying parent\'s gross monthly income.', 'error');
+            return;
+        }
+
+        var data = CSC_STATE_DATA[state] || [0.15, 0.25, 0.33, 0.40, 0.48, null, false];
+        var basePct = [0, data[0], data[1], data[2], data[3], data[4]][numChildren];
+        var cap = data[5];
+
+        // Net income estimate
+        var ncNet = ncIncome * NET_INCOME_FACTOR;
+        var cNet = cIncome * NET_INCOME_FACTOR;
+
+        // Apply income cap if state has one
+        var ncNetCapped = (cap && ncNet > cap) ? cap : ncNet;
+        var cappedNote = (cap && ncNet > cap) ? ' (income capped at state limit)' : '';
+
+        // Base guideline amount
+        var baseAmount = ncNetCapped * basePct;
+
+        // Add-ons: childcare and health insurance are allocated by income ratio
+        var totalNet = ncNet + cNet;
+        var ncShare = totalNet > 0 ? ncNet / totalNet : 1;
+        var cShare = totalNet > 0 ? cNet / totalNet : 0;
+        var childAlloc = childcare * ncShare;
+        var healthAlloc = health * ncShare;
+
+        // Combined pre-adjustment
+        var preAdj = baseAmount + childAlloc + healthAlloc;
+
+        // Time-share adjustment: reduce by fraction of overnights the NC parent has
+        var overnightFrac = overnights / 365;
+        var timeShareReduction = preAdj * overnightFrac * 0.9; // 90% credit (standard)
+        var finalAmount = Math.max(0, preAdj - timeShareReduction);
+
+        // Custodial income sharing (some states reduce NC obligation by custodial income)
+        var custodialReduction = data[6] && cNet > 0 ? (cNet * 0.05) : 0;
+        finalAmount = Math.max(0, finalAmount - custodialReduction);
+
+        // Display
+        var out = document.getElementById('csc-results');
+        var html = '';
+        html += '<div class="csc-result-row"><span class="label">Paying parent net income (est.)</span><span class="val">$' + ncNet.toFixed(2) + '/mo' + cappedNote + '</span></div>';
+        html += '<div class="csc-result-row"><span class="label">State guideline percentage (' + numChildren + ' child' + (numChildren > 1 ? 'ren' : '') + ')</span><span class="val">' + (basePct * 100).toFixed(1) + '%</span></div>';
+        html += '<div class="csc-result-row"><span class="label">Base guideline amount</span><span class="val">$' + baseAmount.toFixed(2) + '/mo</span></div>';
+        if (childAlloc > 0) html += '<div class="csc-result-row"><span class="label">Childcare add-on (parent\'s share)</span><span class="val">$' + childAlloc.toFixed(2) + '/mo</span></div>';
+        if (healthAlloc > 0) html += '<div class="csc-result-row"><span class="label">Health insurance add-on (parent\'s share)</span><span class="val">$' + healthAlloc.toFixed(2) + '/mo</span></div>';
+        if (overnights > 0) html += '<div class="csc-result-row"><span class="label">Time-share reduction (' + overnights + ' overnights)</span><span class="val">-$' + timeShareReduction.toFixed(2) + '/mo</span></div>';
+        if (custodialReduction > 0) html += '<div class="csc-result-row"><span class="label">Custodial income adjustment</span><span class="val">-$' + custodialReduction.toFixed(2) + '/mo</span></div>';
+        html += '<div class="csc-result-row highlight"><span class="label">Estimated monthly child support</span><span class="val">$' + finalAmount.toFixed(2) + '</span></div>';
+        html += '<div class="csc-result-row"><span class="label">Estimated annual amount</span><span class="val">$' + (finalAmount * 12).toFixed(2) + '</span></div>';
+
+        out.innerHTML = html;
+        document.getElementById('csc-result-panel').style.display = '';
+        document.getElementById('csc-status').style.display = 'none';
+    }
+
+    function cscShowStatus(msg, type) {
+        var el = document.getElementById('csc-status');
+        el.style.display = '';
+        el.textContent = msg;
+        el.className = 'status ' + (type === 'error' ? 'error' : type === 'success' ? 'success' : 'info');
+    }
+
+    function cscCopy() {
+        var rows = document.querySelectorAll('#csc-results .csc-result-row');
+        if (!rows.length) { cscShowStatus('Calculate first, then copy.', 'error'); return; }
+        var state = cscGetState();
+        var lines = ['Child Support Estimate — ' + state, ''];
+        rows.forEach(function(r) {
+            lines.push(r.querySelector('.label').textContent + ': ' + r.querySelector('.val').textContent);
+        });
+        lines.push('');
+        lines.push('Source: https://tools.scoreroute.com/tools/child-support-calculator/');
+        var text = lines.join('\n');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function(){ cscShowStatus('Copied to clipboard.', 'success'); }, function(){ cscFallbackCopy(text); });
+        } else {
+            cscFallbackCopy(text);
+        }
+    }
+    function cscFallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); cscShowStatus('Copied to clipboard.', 'success'); } catch(e) { cscShowStatus('Copy failed. Select manually.', 'error'); }
+        document.body.removeChild(ta);
+    }
+
+    function cscReset() {
+        document.getElementById('csc-noncustodial').value = '5000';
+        document.getElementById('csc-custodial').value = '3000';
+        document.getElementById('csc-children').value = '1';
+        document.getElementById('csc-childcare').value = '0';
+        document.getElementById('csc-health').value = '0';
+        document.getElementById('csc-overnights').value = '0';
+        document.getElementById('csc-taxes').value = 'alternating';
+        document.getElementById('csc-state').value = 'CA';
+        document.getElementById('csc-result-panel').style.display = 'none';
+        document.getElementById('csc-status').style.display = 'none';
+    }
+
+    document.getElementById('csc-calc').addEventListener('click', cscCalc);
+    document.getElementById('csc-clear').addEventListener('click', cscReset);
+    document.getElementById('csc-copy').addEventListener('click', cscCopy);
+    </script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # DevTools Hub
 
-> 441 free browser-based developer tools across 11 categories. No signup, no tracking.
+> 442 free browser-based developer tools across 11 categories. No signup, no tracking.
 
 > Full catalog: [/llms-full.txt](/llms-full.txt)
 
@@ -406,6 +406,7 @@
 - [Snow Day Calculator - School Closure Chance](/tools/snow-day-calculator/.md)[HTML](/tools/snow-day-calculator/)
 - [Air Quality Index Checker - Live AQI Today](/tools/air-quality-index/.md)[HTML](/tools/air-quality-index/)
 - [Secret Santa Generator - Draw Names Free, No Email](/tools/secret-santa-generator/.md)[HTML](/tools/secret-santa-generator/)
+- [Child Support Calculator - US State Guidelines](/tools/child-support-calculator/.md)[HTML](/tools/child-support-calculator/)
 ## Money & Markets
 - [Crypto Price Tracker - Live Prices and Charts](/tools/crypto-price-tracker/.md)[HTML](/tools/crypto-price-tracker/)
 - [Free Currency Converter - 166+ Currencies Exchange Rates](/tools/currency-converter/.md)[HTML](/tools/currency-converter/)
