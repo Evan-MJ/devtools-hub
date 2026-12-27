@@ -3,8 +3,8 @@
   "generated_at": "2026-11-11",
   "source_repo": "devtools-hub-docs (parent repo: evan-ip-ddns-com)",
   "source_commit": "b788ed2a359100a2cb21d889e73d207543c23de4",
-  "source_note": "53 gates are byte-identical to that commit after path migration. bug480-permissions-policy-gate.js and text-summarizer-splitter-test.js were copied from the docs working tree (not yet committed there).",
-  "fingerprint": "912dca05d6d9a84674f92fbfeabd40cc56c31893af2e87f4683e6829f82951df",
+  "source_note": "53 gates are byte-identical to that commit after path migration. bug480-permissions-policy-gate.js and text-summarizer-splitter-test.js were copied from the docs working tree (not yet committed there). | BUG-618 gate added 2026-12-27 (category hub H1 keyword rule).",
+  "fingerprint": "3784ca294e6d5ea584265ef83105d723b003eff9db7e36839735cd6fee380902",
   "excluded": [
     {
       "gate": "bug452-plaintext-credentials-gate.js",
@@ -88,6 +88,7 @@
     "bug480-permissions-policy-gate.js",
     "bug532-benign-guard-gate.js",
     "bug623-homepage-md-alternate-gate.js",
+    "bug618-category-h1-gate.js",
     "compliance-claims-gate.js",
     "cron-evaluator-selftest.js",
     "excel-formula-translator-gate.js",

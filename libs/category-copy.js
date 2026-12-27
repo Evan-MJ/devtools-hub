@@ -89,18 +89,32 @@ export const CAT_NOUNS = {
 // Title Case noun phrases for category page H1 — matches CAT_LABELS capitalization
 // to avoid "Title/H1 keyword capitalization inconsistency" (SquirrelScan content-quality).
 // Used by [[catchall]].js for the category page H1: "Category Name — N Free Online [noun phrase]".
+//
+// BUG-618 (2026-12-27): every one of these used to be a COPY of CAT_LABELS, so the H1 read
+// "Code Formatters — 14 Free Online Code Formatters" — the primary keyword phrase printed twice
+// in one heading, on 10 of the 11 category hubs. The review bot named it as a content-quality
+// defect on 6 pages ("H1 repeats the primary keyword phrase \"Code Formatters\" twice within the
+// same heading" / "H1 nearly duplicates title tag" / "H1 repeats 'Generators' redundantly").
+//
+// The tail is now a DIFFERENT noun phrase, so the heading says the keyword once and adds a
+// second, complementary term (semantic variety instead of a duplicated keyword). Two rules to
+// keep when editing this map:
+//   1. no word of the category's own CAT_LABELS may appear in its tail (that is the repetition);
+//   2. the tail must not repeat CAT_TITLE_KEYWORDS either — those live in the <title>, and
+//      reusing them is what made the H1 a near-duplicate of the title.
+// The gate that enforces both: test-scripts/bug618-category-h1-gate.js.
 export const CAT_H1_NOUNS = {
-  'formatters': 'Code Formatters',
-  'calculators': 'Calculators',
-  'generators': 'Generators',
-  'converters': 'Converters',
-  'media': 'Media Tools',
-  'network': 'Network Tools',
-  'code-testing': 'Code Testing Tools',
-  'pdf-tools': 'PDF Tools',
-  'life': 'Everyday Utilities',
-  'finance': 'Finance Tools',
-  'ai-language': 'AI Language Tools'
+  'formatters': 'Beautifiers & Validators',
+  'calculators': 'Everyday Solvers',
+  'generators': 'Secrets & Identifiers',
+  'converters': 'Transformers & Translators',
+  'media': 'Editors & Compressors',
+  'network': 'Diagnostics & Lookups',
+  'code-testing': 'Runners & Validators',
+  'pdf-tools': 'Editors & Signers',
+  'life': 'Clocks & Everyday Helpers',
+  'finance': 'Calculators & Price Trackers',
+  'ai-language': 'Writers & Summarizers'
 };
 
 // SEO: Key format/tool keywords to include in category page <title> for long-tail visibility.
