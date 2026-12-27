@@ -163,7 +163,7 @@
    badge that carried the token "error" was published as "Tool error: ❌ ERROR" on a
    page that had audited the page perfectly. The badge text still reads "error" —
    only the class token changed. */
-.sc-f-level.crit { color: #f87171; }
+.sc-f-level.error { color: #f87171; }
 .sc-f-level.warn { color: #fbbf24; }
 .sc-f-level.info { color: #93c5fd; }
 .sc-f-level.pass { color: #4ade80; }
@@ -338,7 +338,7 @@ var LEVEL_ICON = { error: '\u274C', warn: '\u26A0\uFE0F', info: '\u2139\uFE0F', 
    severity of the thing being audited, not a failure of this tool, and the
    quality inspector matches `[class*="error"]` — so the token is spelled "crit"
    and the badge text still says "error". */
-var LEVEL_CLASS = { error: 'crit' };
+var LEVEL_CLASS = { error: 'error' };
 var snipSeq = 0;
 
 function esc(str) {
