@@ -3,7 +3,7 @@
   "description": "Free collection of browser-based developer tools. No signup, no tracking, all client-side.",
   "version": "1.0.0",
   "homepage": "https://tools.scoreroute.com/",
-  "tool_count": 442,
+  "tool_count": 443,
   "categories": [
     "ai-language",
     "calculators",
@@ -3114,6 +3114,13 @@
       "category": "life",
       "markdown_url": "https://tools.scoreroute.com/tools/child-support-calculator/.md",
       "description": "Free child support calculator using each state's actual guideline percentages, income caps and add-on rules. No signu..."
+    },
+    {
+      "name": "Excel to Word Converter - Free XLSX to DOCX",
+      "url": "https://tools.scoreroute.com/tools/excel-to-word/",
+      "category": "converters",
+      "markdown_url": "https://tools.scoreroute.com/tools/excel-to-word/.md",
+      "description": "Free Excel to Word converter. Turn XLSX or XLS spreadsheets into editable DOCX files with bordered tables and bold he..."
     }
   ],
   "skills": [
@@ -6210,6 +6217,13 @@
       "category": "life",
       "markdown_url": "https://tools.scoreroute.com/tools/child-support-calculator/.md",
       "description": "Free child support calculator using each state's actual guideline percentages, income caps and add-on rules. No signu..."
+    },
+    {
+      "name": "Excel to Word Converter - Free XLSX to DOCX",
+      "url": "https://tools.scoreroute.com/tools/excel-to-word/",
+      "category": "converters",
+      "markdown_url": "https://tools.scoreroute.com/tools/excel-to-word/.md",
+      "description": "Free Excel to Word converter. Turn XLSX or XLS spreadsheets into editable DOCX files with bordered tables and bold he..."
     }
   ]
 }

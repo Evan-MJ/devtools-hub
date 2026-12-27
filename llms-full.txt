@@ -1,6 +1,6 @@
 # DevTools Hub - Full Catalog
 
-> Complete catalog of 442 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
+> Complete catalog of 443 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
 
 ## Site Information
 
@@ -8,9 +8,9 @@
 - URL: https://tools.scoreroute.com/
 - Owner: BAOMING
 - Host: Cloudflare Pages
-- Total tools: 442
+- Total tools: 443
 - Categories: 11
-- Last updated: 2026-12-26
+- Last updated: 2026-12-27
 - License: Free to use, no signup, no tracking, 100% client-side
 
 ## Code Formatters (14 tools)
@@ -1087,7 +1087,7 @@ Free llms.txt generator. Build a clean markdown site index with grouped page lin
 
 Generate Open Graph and Twitter meta tags for social sharing and AI citability. Validate character budgets (120-155 chars decoded) and image dimensions.
 
-## Converters (51 tools)
+## Converters (52 tools)
 
 Browse all: [Converters](https://tools.scoreroute.com/tools/converters/.md)
 
@@ -1549,6 +1549,15 @@ Find the best time to meet across time zones. Add your team's cities, pick worki
 - Tags: gzip, compressor, gzip file, decompress, gunzip, zip compression, deflate, file compression, browser, private, no upload, free
 
 Compress any file to .gz or decompress .gz back to its original form, right in your browser. Real byte savings shown per level, no upload.
+
+### Excel to Word Converter - Free XLSX to DOCX
+
+- URL: https://tools.scoreroute.com/tools/excel-to-word/
+- Markdown: https://tools.scoreroute.com/tools/excel-to-word/.md
+- Category: Converters
+- Tags: excel, word, xlsx, docx, converter, spreadsheet, table, office, free, no signup
+
+Free Excel to Word converter. Turn XLSX or XLS spreadsheets into editable DOCX files with bordered tables and bold headers. No upload, no signup.
 
 ## Media Tools (82 tools)
 
@@ -4037,7 +4046,7 @@ Free website content analyzer evaluating AI detectability, humanization quality,
 
 ## Pages
 
-- [Homepage](https://tools.scoreroute.com/): Browse all 442 tools
+- [Homepage](https://tools.scoreroute.com/): Browse all 443 tools
 - [About](https://tools.scoreroute.com/about/): Mission, technology stack, contact
 - [Privacy Policy](https://tools.scoreroute.com/privacy/): No tracking, no personal data collection
 - [Contact](https://tools.scoreroute.com/contact/): Report a bug, request a tool, or send feedback

@@ -4,7 +4,7 @@
   "source_repo": "devtools-hub-docs (parent repo: evan-ip-ddns-com)",
   "source_commit": "b788ed2a359100a2cb21d889e73d207543c23de4",
   "source_note": "53 gates are byte-identical to that commit after path migration. bug480-permissions-policy-gate.js and text-summarizer-splitter-test.js were copied from the docs working tree (not yet committed there).",
-  "fingerprint": "912dca05d6d9a84674f92fbfeabd40cc56c31893af2e87f4683e6829f82951df",
+  "fingerprint": "8403697c3a8f840d459dc367bb7874c6fa0151b1bf51dbf89feb94f22b90b343",
   "excluded": [
     {
       "gate": "bug452-plaintext-credentials-gate.js",
@@ -88,6 +88,7 @@
     "bug480-permissions-policy-gate.js",
     "bug532-benign-guard-gate.js",
     "bug623-homepage-md-alternate-gate.js",
+    "bug696-md-url-alias-gate.js",
     "compliance-claims-gate.js",
     "cron-evaluator-selftest.js",
     "excel-formula-translator-gate.js",
