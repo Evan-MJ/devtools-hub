@@ -1,7 +1,7 @@
 // BUG-356: the 5 top-level info pages ignored `Accept: text/markdown` while every tool page,
 // `/` and `/tools/` have honoured it since BUG-109/161. Answering here is the one place that
 // does not depend on how Pages routes a bare `/about` against functions/about/[path].js.
-import { serveNegotiatedMarkdown } from '../libs/page-md.js';
+import { serveNegotiatedMarkdown, serveAliasedMarkdown } from '../libs/page-md.js';
 // BUG-423: the 11 category pages are not in manifest.txt (it lists TOOLS), but their
 // no-slash variant is a duplicate URL of the same page. This lib is the single source
 // of truth for the category list, so the middleware reads it from here.
@@ -319,7 +319,10 @@ export async function onRequest(context) {
     });
   }
 
-  let response = (await serveNegotiatedMarkdown(context)) || (await context.next());
+  // BUG-696: `/about.md` must answer with the same markdown as `/about/.md` —
+  // see libs/page-md.js. The six root-level directory pages only had the
+  // slashed form, so an agent that normalises the URL got an HTML 404.
+  let response = (await serveNegotiatedMarkdown(context)) || (await serveAliasedMarkdown(context)) || (await context.next());
   try {
     // GA4 tag first, so the content-hash ETag below describes the bytes the
     // browser actually receives (tag included) instead of the pre-injection body.

@@ -95,6 +95,51 @@ const NEGOTIATED_PAGES = new Set(['/about/', '/privacy/', '/subprocessors/', '/c
 // html has to come from its own Function — the same call functions/whats-new/[path].js makes.
 const FUNCTION_RENDERED = new Set(['/whats-new/']);
 
+// BUG-696: `{path}.md` must serve the SAME mirror as `{path}/.md`.
+//
+// The tool pages answer both forms — the catchall strips the suffix whether the
+// URL is /tools/x.md or /tools/x/.md — but the root-level directory pages only
+// answered the slashed form. Measured over all 459 sitemap URLs on 2026-12-26:
+// /about.md, /privacy.md, /contact.md, /subprocessors.md, /whats-new.md and
+// /tools.md answered HTTP 404 with an HTML error page, while their /.md
+// siblings answered 200 text/markdown. An agent that normalises a URL — drops
+// the trailing slash, appends .md — got a 404 on 6 of the site's pages, and
+// that is the concrete root cause behind `agentimization/markdown-url-support`
+// ("9/10 sampled pages support .md URLs").
+//
+// The alias serves the CANONICAL mirror instead of building a second copy: one
+// builder, so the two URL forms cannot drift. /whats-new/.md already fetches
+// its own page for the same reason (that page is Function-rendered, so it has
+// no static file to read).
+const ALIAS_MIRROR_PAGES = ['about', 'privacy', 'contact', 'subprocessors', 'whats-new', 'tools'];
+
+// Returns a Response to serve instead of running the normal pipeline, or null
+// to carry on. Same contract as serveNegotiatedMarkdown().
+export async function serveAliasedMarkdown(context) {
+  const url = new URL(context.request.url);
+  const m = url.pathname.match(/^\/([a-z-]+)\.md$/);
+  if (!m || !ALIAS_MIRROR_PAGES.includes(m[1])) return null;
+  const target = new URL('/' + m[1] + '/.md', url);
+
+  // BUG-168: HEAD must not reach a body constructor, and it must NOT be
+  // answered from the GET cache — an empty body cached under the same key
+  // would empty the GET answer too.
+  if (context.request.method === 'HEAD') {
+    const head = await fetch(target, { method: 'HEAD' }).catch(() => null);
+    return head && head.ok ? head : null;
+  }
+
+  const cache = caches.default;
+  const cacheKey = new Request(context.request.url, context.request);
+  const cached = await cache.match(cacheKey);
+  if (cached) return cached;
+
+  const res = await fetch(target).catch(() => null);
+  if (!res || !res.ok) return null;
+  await cache.put(cacheKey, res.clone());
+  return res;
+}
+
 // One predicate, so this surface cannot drift from the tools' (BUG-109's rule).
 export function prefersMarkdown(request) {
   const accept = request.headers.get('Accept') || '';
