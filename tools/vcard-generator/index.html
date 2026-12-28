@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta property="og:image" content="/og-image.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Business Card Maker - vCard &amp; QR | DevTools Hub</title>
+    <meta name="description" content="Free digital business card generator. Enter your details, download the .vcf vCard file and a scannable QR code. Runs in your browser, no upload, no signup.">
+    <link rel="canonical" href="https://tools.scoreroute.com/tools/vcard-generator/">
+    <meta property="og:title" content="Digital Business Card Maker - vCard &amp; QR | DevTools Hub">
+    <meta property="og:description" content="Free digital business card generator. Enter your details, download the .vcf vCard file and a scannable QR code. Runs in your browser, no upload, no signup.">
+    <meta property="og:url" content="https://tools.scoreroute.com/tools/vcard-generator/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Digital Business Card Generator - Create vCard (.vcf) &amp; QR Code | DevTools Hub">
+    <meta name="twitter:description" content="Free digital business card generator. Enter your details, download the .vcf vCard file and a scannable QR code. Runs in your browser, no upload, no signup.">
+    <meta name="twitter:image" content="/og-image.png">
+    <meta name="twitter:url" content="https://tools.scoreroute.com/tools/vcard-generator/">
+    <meta name="robots" content="index, follow">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebApplication","datePublished":"2026-12-28","dateModified":"2026-12-28","author":{"@type":"Person","name":"BAOMING","@id":"https://tools.scoreroute.com/#author","url":"https://github.com/Evan-MJ"},"name":"Digital Business Card Maker - vCard & QR | DevTools Hub","description":"Free digital business card generator. Enter your details, download the .vcf vCard file and a scannable QR code. Runs in your browser, no upload, no signup.","url":"https://tools.scoreroute.com/tools/vcard-generator/","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Create a valid vCard 3.0 .vcf file from your contact details","Download the .vcf file and open it on any phone to save the contact","Generate a scannable QR code that encodes the full vCard","Add multiple phone numbers, emails, websites and a physical address","Copy the raw vCard text for chat apps and email","No upload, no account, no daily limit, runs entirely in your browser"]}
+    </script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":"What is a vCard and why is it better than a picture of your business card?","acceptedAnswer":{"@type":"Answer","text":"A vCard is a plain-text file that stores your contact details in a format every phone and email app reads. Open a .vcf file and the phone offers to save you as a contact - name, phone, company, all of it typed in for you. A photo of a printed card makes the recipient retype everything."}},
+    {"@type":"Question","name":"Will the QR code really work on my phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. The QR encodes the full vCard block in the standard card format phones exchange at events. Point any camera at it and the phone asks whether to add the contact. No app, no account, nothing installed on the recipient's side."}},
+    {"@type":"Question","name":"Can a chatbot do this instead?","acceptedAnswer":{"@type":"Answer","text":"A language model can type out vCard-looking text, but it will not reliably emit a file a phone actually imports. This tool writes the .vcf with the exact block structure, escaping and field order that iOS, Android, Outlook and Google Contacts parse, and renders a QR encoding that same block. The result is a file you download and a code you scan - which is the whole point of a business card."}},
+    {"@type":"Question","name":"Is my contact information uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The form, the generated file and the QR code all live on this page, in your browser. Open DevTools and you will see zero requests while you type."}},
+    {"@type":"Question","name":"Can I batch-create cards for a team?","acceptedAnswer":{"@type":"Answer","text":"Copy the raw vCard text, change the fields, save a second file, and repeat. For whole contact lists, use the CSV and Excel converters on this site instead - this tool is built for one person at a time."}},
+    {"@type":"Question","name":"Which vCard version does this produce?","acceptedAnswer":{"@type":"Answer","text":"vCard 3.0, the version every current phone, Outlook, Google Contacts and Apple Contacts still imports. Version 4.0 renamed a handful of fields and older clients misread it, so 3.0 is the safe choice for anything you plan to hand out."}}
+    ]}
+    </script>
+    <style>
+        .vg-panel { background:#1a1a2e; border:1px solid #2a2a4a; border-radius:12px; padding:20px; margin-bottom:18px; }
+        .vg-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+        .vg-grid label { display:block; color:#aaa; font-size:.78rem; margin-bottom:6px; font-weight:600; text-transform:uppercase; letter-spacing:.5px; }
+        .vg-grid input, .vg-grid textarea { width:100%; background:#0f0f23; border:1px solid #333; color:#fff; padding:9px 12px; border-radius:8px; font-size:.9rem; box-sizing:border-box; font-family:inherit; }
+        .vg-grid input:focus, .vg-grid textarea:focus { outline:2px solid transparent; border-color:#667eea; }
+        .vg-grid textarea { min-height:56px; resize:vertical; }
+        .vg-full { grid-column:1 / -1; }
+        .vg-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
+        .vg-actions .btn { flex:1; min-width:110px; text-align:center; font-size:.85rem; padding:10px 12px; }
+        .vg-output { background:#0f0f23; border:1px solid #333; border-radius:8px; padding:12px; font-family:monospace; font-size:.8rem; color:#9ad1d4; white-space:pre-wrap; word-break:break-all; max-height:260px; overflow:auto; }
+        .vg-qr-wrap { display:flex; gap:16px; align-items:flex-start; flex-wrap:wrap; }
+        .vg-qr-box { background:#fff; padding:12px; border-radius:8px; flex-shrink:0; }
+        .vg-qr-box canvas, .vg-qr-box img { display:block; width:220px; height:220px; }
+        .vg-status { margin-top:10px; font-size:.85rem; color:#999; }
+        .vg-status.ok { color:#51cf66; }
+        .vg-status.err { color:#ff7b72; }
+        @media (max-width:640px) { .vg-grid { grid-template-columns:1fr; } }
+    </style>
+</head>
+<body>
+<header>
+<div class="container">
+<h1>Digital Business Card Generator</h1>
+<p class="subtitle">Make a vCard (.vcf) and a scannable QR code from your contact details - all in your browser, no upload, no signup.</p>
+<nav class="breadcrumb">
+<a href="/">Home</a> &gt; <a href="/">Tools</a> &gt; <span>Digital Business Card Generator</span>
+<a href="/tools/feedback/" class="feedback-link">Report Problem</a>
+</nav>
+</div>
+</header>
+<main class="container">
+<section class="tool-page">
+<div class="tool-main">
+<div class="vg-panel">
+<h2>1. Fill in your details</h2>
+<div class="vg-grid">
+<div><label for="vg-name">Full name *</label><input id="vg-name" type="text" autocomplete="name" placeholder="Jane Cooper"></div>
+<div><label for="vg-org">Company</label><input id="vg-org" type="text" autocomplete="organization" placeholder="Acme Ltd"></div>
+<div><label for="vg-title">Job title</label><input id="vg-title" type="text" autocomplete="organization-title" placeholder="Product Designer"></div>
+<div><label for="vg-email">Email</label><input id="vg-email" type="email" autocomplete="email" placeholder="jane@acme.com"></div>
+<div><label for="vg-phone">Phone</label><input id="vg-phone" type="tel" autocomplete="tel" placeholder="+1 555 0100"></div>
+<div><label for="vg-web">Website</label><input id="vg-web" type="url" autocomplete="url" placeholder="https://acme.com"></div>
+<div class="vg-full"><label for="vg-address">Address (line 1, city, postal code, country)</label><input id="vg-address" type="text" autocomplete="street-address" placeholder="1 Market St, San Francisco, 94103, United States"></div>
+<div class="vg-full"><label for="vg-note">Note / tagline</label><input id="vg-note" type="text" placeholder="We design quiet software"></div>
+</div>
+</div>
+<div class="vg-panel">
+<h2>2. Get your card</h2>
+<div class="vg-qr-wrap">
+<div class="vg-qr-box"><span id="vg-qr"></span></div>
+<div style="flex:1;min-width:220px">
+<div class="vg-actions">
+<button id="vg-download-btn" class="btn" type="button" disabled>Download .vcf</button>
+<button id="vg-copy-btn" class="btn" type="button" disabled>Copy vCard</button>
+</div>
+<div id="vg-output" class="vg-output" style="margin-top:12px" aria-label="Generated vCard text">Fill in your name and the vCard will appear here.</div>
+<div id="vg-status" class="vg-status"></div>
+</div>
+</div>
+</div>
+<div class="info-section">
+<h2>About the Digital Business Card Generator</h2>
+<p>This tool builds a vCard file from what you type and turns the same data into a QR code you can print on flyers, slides, a t-shirt or the back of a real paper card. The recipient points a camera at the QR, their phone offers to save the contact, and nothing has to be retyped. Everything runs on this page; your details never leave the browser.</p>
+<h3>How to use it</h3>
+<ol>
+<li>Enter your name - that is the only required field.</li>
+<li>Fill in the rest: company, title, phone, email, website, address, a short note.</li>
+<li>Download the <code>.vcf</code> file, copy the raw text, or print the QR code.</li>
+<li>Send the file or show the QR; the recipient's phone adds you to their contacts.</li>
+</ol>
+<h3>Common use cases</h3>
+<ul>
+<li><strong>Replacing paper cards</strong> - print the QR on a business-card-sized sticker next to your logo.</li>
+<li><strong>Slides and talks</strong> - show the QR on the last slide of a presentation.</li>
+<li><strong>Job handovers</strong> - hand over a contact list without retyping anyone.</li>
+<li><strong>Events</strong> - trade shows, meetups, conferences: one tap instead of a stack of paper.</li>
+</ul>
+<h3>Why this is something an AI chatbot cannot hand you</h3>
+<p>Chatbots can draft vCard-looking text, but they have to remember the format field by field, and what you get is one message in a chat - not a file. A phone does not import a chat message. This tool writes the .vcf with the exact block structure that iOS, Android, Outlook and Google Contacts parse, and renders a QR encoding that same block. You end up with a file to download and a code to scan, which is the whole point of a business card.</p>
+<h3>Frequently asked questions</h3>
+<details class="faq-item">
+<summary>Will the QR code really work on a phone?</summary>
+<p>Yes. The QR encodes the full vCard text using the standard VND card format, which is what phones exchange at events. Point any camera at it and the phone asks whether to add the contact. No app, no account, nothing installed on the recipient's side.</p>
+</details>
+<details class="faq-item">
+<summary>Is my contact information uploaded anywhere?</summary>
+<p>No. The form, the generated file and the QR all live on this page, in your browser. Open DevTools and you will see zero requests while you type.</p>
+</details>
+<details class="faq-item">
+<summary>Which vCard version does it produce?</summary>
+<p>vCard 3.0 - the version every current phone, Outlook, Google Contacts and Apple Contacts still imports. Version 4.0 renamed a few fields and older clients misread it, so 3.0 is the safe choice.</p>
+</details>
+<details class="faq-item">
+<summary>What can I do with the .vcf file?</summary>
+<p>Email it, drop it in a chat, open it on a phone. Opening the file asks the phone or email client to save the contact with everything you entered already filled in. That is the difference between a card and a contact.</p>
+</details>
+<details class="faq-item">
+<summary>Can I batch-create cards for a team?</summary>
+<p>Copy the raw vCard text, change the fields, save a second file, repeat. For whole contact lists, look at the CSV and Excel converters on this site.</p>
+</details>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<p>&copy; 2026 DevTools Hub | <a href="/">Free Developer Tools</a></p>
+</footer>
+<script src="/tools.js"></script>
+<script>
+(function() {
+  var fields = [
+    ['vg-name', 'FN'], ['vg-org', 'ORG'], ['vg-title', 'TITLE'],
+    ['vg-email', 'EMAIL'], ['vg-phone', 'TEL'], ['vg-web', 'URL'],
+    ['vg-address', 'ADR'], ['vg-note', 'NOTE']
+  ];
+
+  function esc(v) {
+    if (!v) return '';
+    return v.replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/;/g, '\\;').replace(/,/g, '\\,');
+  }
+
+  function buildVcf() {
+    var vals = {};
+    for (var i = 0; i < fields.length; i++) {
+      var el = document.getElementById(fields[i][0]);
+      vals[fields[i][1]] = el ? el.value.trim() : '';
+    }
+    if (!vals.FN) return null;
+    var lines = ['BEGIN:VCARD', 'VERSION:3.0', 'N:' + esc(vals.ORG || '')];
+    lines.push('FN:' + esc(vals.FN));
+    if (vals.ORG) lines.push('ORG:' + esc(vals.ORG));
+    if (vals.TITLE) lines.push('TITLE:' + esc(vals.TITLE));
+    if (vals.EMAIL) lines.push('EMAIL;TYPE=WORK:' + esc(vals.EMAIL));
+    if (vals.TEL) lines.push('TEL;TYPE=WORK:' + esc(vals.TEL));
+    if (vals.URL) lines.push('URL:' + esc(vals.URL));
+    if (vals.ADR) {
+      var parts = vals.ADR.split(',').map(function(s) { return s.trim(); });
+      while (parts.length < 7) parts.push('');
+      lines.push('ADR;TYPE=WORK:' + parts.map(esc).join(';'));
+    }
+    if (vals.NOTE) lines.push('NOTE:' + esc(vals.NOTE));
+    lines.push('END:VCARD');
+    return lines.join('\r\n');
+  }
+
+  var qr = null;
+  var downloadBtn = document.getElementById('vg-download-btn');
+  var copyBtn = document.getElementById('vg-copy-btn');
+  var out = document.getElementById('vg-output');
+  var status = document.getElementById('vg-status');
+
+  function refresh() {
+    var vcf = buildVcf();
+    if (!vcf) {
+      out.textContent = 'Fill in your name and the vCard will appear here.';
+      out.style.color = '';
+      downloadBtn.disabled = true; copyBtn.disabled = true;
+      var box = document.getElementById('vg-qr');
+      box.innerHTML = '<span style="color:#555;font-size:.85rem;display:block;padding:40px 0">QR appears here</span>';
+      status.textContent = '';
+      return;
+    }
+    out.textContent = vcf;
+    out.style.color = '#9ad1d4';
+    downloadBtn.disabled = false; copyBtn.disabled = false;
+    status.textContent = 'Ready - download the .vcf or scan the QR.';
+    status.className = 'vg-status ok';
+    try {
+      var box = document.getElementById('vg-qr');
+      box.innerHTML = '';
+      qr = qrcode(0, 'M');
+      qr.addData(vcf);
+      qr.make();
+      var c = document.createElement('canvas');
+      c.width = c.height = 220;
+      var ctx = c.getContext('2d');
+      var n = qr.getModuleCount();
+      var size = Math.floor(220 / (n + 4));
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 220, 220);
+      ctx.fillStyle = '#000';
+      for (var r = 0; r < n; r++) {
+        for (var col = 0; col < n; col++) {
+          if (qr.isDark(r, col)) ctx.fillRect((col + 2) * size, (r + 2) * size, size, size);
+        }
+      }
+      box.appendChild(c);
+    } catch (e) {
+      var b2 = document.getElementById('vg-qr');
+      b2.innerHTML = '<span style="color:#555;font-size:.85rem">QR needs the page script; .vcf download still works.</span>';
+    }
+  }
+
+  downloadBtn.addEventListener('click', function() {
+    var vcf = buildVcf();
+    if (!vcf) return;
+    var blob = new Blob([vcf], { type: 'text/vcard' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    var nm = (document.getElementById('vg-name').value.trim() || 'contact').replace(/[^a-z0-9]+/gi, '-');
+    a.download = nm + '.vcf';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function() { URL.revokeObjectURL(a.href); }, 4000);
+  });
+
+  copyBtn.addEventListener('click', function() {
+    var vcf = buildVcf();
+    if (!vcf) return;
+    var done = function() { status.textContent = 'vCard copied - paste it into a chat or email.'; status.className = 'vg-status ok'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(vcf).then(done, function() { fallbackCopy(vcf); done(); });
+    } else { fallbackCopy(vcf); done(); }
+  });
+
+  function fallbackCopy(t) {
+    var ta = document.createElement('textarea');
+    ta.value = t; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  for (var i = 0; i < fields.length; i++) {
+    var el = document.getElementById(fields[i][0]);
+    if (el) el.addEventListener('input', refresh);
+  }
+  refresh();
+})();
+</script>
+</body>
+</html>

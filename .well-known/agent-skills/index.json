@@ -3,7 +3,7 @@
   "description": "Free collection of browser-based developer tools. No signup, no tracking, all client-side.",
   "version": "1.0.0",
   "homepage": "https://tools.scoreroute.com/",
-  "tool_count": 443,
+  "tool_count": 444,
   "categories": [
     "ai-language",
     "calculators",
@@ -3121,6 +3121,13 @@
       "category": "converters",
       "markdown_url": "https://tools.scoreroute.com/tools/excel-to-word/.md",
       "description": "Free Excel to Word converter. Turn XLSX or XLS spreadsheets into editable DOCX files with bordered tables and bold he..."
+    },
+    {
+      "name": "Digital Business Card Maker - vCard & QR",
+      "url": "https://tools.scoreroute.com/tools/vcard-generator/",
+      "category": "generators",
+      "markdown_url": "https://tools.scoreroute.com/tools/vcard-generator/.md",
+      "description": "Free digital business card generator. Enter your details, download the .vcf vCard file and a scannable QR code. Runs ..."
     }
   ],
   "skills": [
@@ -6224,6 +6231,13 @@
       "category": "converters",
       "markdown_url": "https://tools.scoreroute.com/tools/excel-to-word/.md",
       "description": "Free Excel to Word converter. Turn XLSX or XLS spreadsheets into editable DOCX files with bordered tables and bold he..."
+    },
+    {
+      "name": "Digital Business Card Maker - vCard & QR",
+      "url": "https://tools.scoreroute.com/tools/vcard-generator/",
+      "category": "generators",
+      "markdown_url": "https://tools.scoreroute.com/tools/vcard-generator/.md",
+      "description": "Free digital business card generator. Enter your details, download the .vcf vCard file and a scannable QR code. Runs ..."
     }
   ]
 }
