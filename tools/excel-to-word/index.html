@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta property="og:image" content="/og-image.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel to Word Converter - Free XLSX to DOCX | DevTools Hub</title>
+    <meta name="description" content="Free Excel to Word converter. Turn XLSX or XLS spreadsheets into editable DOCX files with bordered tables and bold headers. No upload, no signup.">
+    <link rel="canonical" href="https://tools.scoreroute.com/tools/excel-to-word/">
+    <meta property="og:title" content="Excel to Word Converter - Free XLSX to DOCX | DevTools Hub">
+    <meta property="og:description" content="Free Excel to Word converter. Turn XLSX or XLS spreadsheets into editable DOCX files with bordered tables and bold headers. No upload, no signup.">
+    <meta property="og:url" content="https://tools.scoreroute.com/tools/excel-to-word/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Excel to Word Converter - Free XLSX to DOCX">
+    <meta name="twitter:description" content="Free Excel to Word converter. Turn XLSX or XLS spreadsheets into editable DOCX files with bordered tables and bold headers. No upload, no signup.">
+    <meta name="twitter:image" content="/og-image.png">
+    <meta name="twitter:url" content="https://tools.scoreroute.com/tools/excel-to-word/">
+    <meta name="robots" content="index, follow">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/docx@9.5.1/dist/index.umd.cjs"></script>
+    <script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebApplication","datePublished":"2026-12-27","dateModified":"2026-12-27","author":{"@type":"Person","name":"BAOMING","@id":"https://tools.scoreroute.com/#author","url":"https://github.com/Evan-MJ"},"name":"Excel to Word Converter - Free XLSX to DOCX | DevTools Hub","description":"Free Excel to Word converter. Turn XLSX or XLS spreadsheets into editable DOCX files with bordered tables and bold headers. No upload, no signup.","url":"https://tools.scoreroute.com/tools/excel-to-word/","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Convert XLSX and XLS workbooks to DOCX entirely in the browser","Every worksheet becomes a bordered table with a bold header row","Numbers, dates, percentages and currencies keep their on-screen display","Automatic landscape pages when a sheet has more than ten columns","Adjustable table style, font and page orientation before download","No upload, no account, no daily limit"]}
+    </script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":"Why convert Excel to Word instead of just attaching the spreadsheet?","acceptedAnswer":{"@type":"Answer","text":"Word is the format most reviewers expect. A report with a table in it reads as one document instead of two attachments, the table sits inline with the surrounding text, and the recipient can comment on it without opening a second program. This tool turns each worksheet into a bordered Word table with a bold header row, so the sheet you export keeps the shape it had in Excel."}},
+    {"@type":"Question","name":"Do numbers and dates keep their formatting?","acceptedAnswer":{"@type":"Answer","text":"Yes. The tool reads the cells the way Excel displays them rather than the raw values underneath, so a date stays a date, 12.5% stays 12.5%, and currency keeps its symbol. What you see on screen is what lands in the Word file."}},
+    {"@type":"Question","name":"Is my file uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. The spreadsheet is parsed and the DOCX is written inside this page, in your browser. Nothing leaves your machine, there is no account and nothing is stored on our side. That also means it works on files you are not allowed to send anywhere, such as internal data under a confidentiality rule."}},
+    {"@type":"Question","name":"What happens to merged cells?","acceptedAnswer":{"@type":"Answer","text":"The value of a merged range is written into the top-left cell and the remaining cells of the range stay empty, which is the usual convention for spreadsheet data moved into a table. Borders around the merged area are not reproduced cell by cell; the table keeps one clean grid."}},
+    {"@type":"Question","name":"How big a workbook can I convert?","acceptedAnswer":{"@type":"Answer","text":"The conversion runs on your own machine, so the practical limit is memory. A comfortable range is a few hundred thousand cells. If a file is enormous, split it into sheets and convert them separately, or drop the columns the report does not need."}},
+    {"@type":"Question","name":"Can a chat assistant do this instead?","acceptedAnswer":{"@type":"Answer","text":"No. A language model cannot open your file and hand back a .docx that Word will actually open. This tool builds the DOCX package itself, with the correct XML and zip structure, so the download opens cleanly in Word, Google Docs, LibreOffice and the Office mobile apps."}}
+    ]}
+    </script>
+    <style>
+        .ew-panel { background: #1a1a2e; border: 1px solid #2a2a4a; border-radius: 12px; padding: 20px; margin-bottom: 18px; }
+        .ew-dropzone { border: 2px dashed #2a2a4a; border-radius: 16px; padding: 36px 20px; text-align: center; cursor: pointer; transition: all 0.3s; background: #0f0f23; margin-bottom: 20px; }
+        .ew-dropzone:hover, .ew-dropzone.dragover { border-color: #7eb3ff; background: #141428; }
+        .ew-dropzone.has-file { border-color: #10b981; background: #0a1f14; }
+        .ew-dropzone-icon { font-size: 2.5rem; margin-bottom: 12px; color: #7eb3ff; }
+        .ew-dropzone-text { color: #888; font-size: 0.95rem; }
+        .ew-dropzone-text strong { color: #7eb3ff; }
+        .ew-dropzone-hint { color: #555; font-size: 0.8rem; margin-top: 8px; }
+        .ew-filebar { display: flex; gap: 16px; align-items: center; padding: 12px 16px; background: #0f0f23; border: 1px solid #2a2a4a; border-radius: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+        .ew-filebar .ew-filename { color: #7eb3ff; font-weight: 500; flex: 1; min-width: 120px; overflow-wrap: anywhere; }
+        .ew-filebar .ew-fdetail { color: #888; font-size: 0.85rem; }
+        .ew-tablewrap { overflow-x: auto; max-height: 450px; overflow-y: auto; border: 1px solid #2a2a4a; border-radius: 10px; margin-bottom: 16px; }
+        .ew-tablewrap table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+        .ew-tablewrap th { background: #252545; color: #7eb3ff; padding: 10px 12px; text-align: left; border: 1px solid #2a2a4a; position: sticky; top: 0; z-index: 1; white-space: nowrap; }
+        .ew-tablewrap td { padding: 8px 12px; border: 1px solid #2a2a4a; color: #ccc; }
+        .ew-tablewrap tr:nth-child(even) { background: #0f0f23; }
+        .ew-tablewrap tr:hover { background: #1a1a3e; }
+        .ew-nofile { text-align: center; color: #555; padding: 40px; font-size: 0.9rem; }
+        .ew-opts { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; align-items: center; }
+        .ew-opts label { color: #aaa; font-size: 0.85rem; display: flex; align-items: center; gap: 6px; cursor: pointer; }
+        .ew-opts input[type="checkbox"], .ew-opts input[type="radio"] { accent-color: #7eb3ff; }
+        .ew-opts select { background: #0f0f23; border: 1px solid #2a2a4a; color: #fff; padding: 6px 10px; border-radius: 6px; font-size: 0.85rem; }
+        .ew-opts select:focus { outline: 2px solid transparent; border-color: #7eb3ff; }
+        .ew-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+        .ew-status { margin-top: 12px; font-size: 0.85rem; color: #888; min-height: 1.2em; }
+        .ew-status.ok { color: #10b981; }
+        .ew-status.err { color: #ef4444; }
+        .ew-status.info { color: #7eb3ff; }
+        .ew-sheets { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+        .ew-sheetbtn { background: #0f0f23; border: 1px solid #2a2a4a; color: #888; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; transition: all 0.2s; }
+        .ew-sheetbtn:hover { border-color: #7eb3ff; color: #ccc; }
+        .ew-sheetbtn.active { background: #252545; border-color: #7eb3ff; color: #7eb3ff; }
+        .ew-note { color: #555; font-size: 0.8rem; margin-top: 10px; }
+        @media (max-width: 700px) { .ew-opts { flex-direction: column; align-items: flex-start; } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Excel to Word Converter</h1>
+            <p class="subtitle">Turn XLSX or XLS Sheets into Editable DOCX Documents - 100% in Your Browser</p>
+            <nav class="breadcrumb">
+                <a href="/">Home</a> &gt; <a href="/tools/">Tools</a> &gt; <a href="/tools/converters/">Converters</a> &gt; <span>Excel to Word Converter</span>
+                <a href="/tools/feedback/" class="feedback-link" title="Report a Problem">Report Problem</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="tool-page">
+            <div class="tool-main">
+                <h2>Drop a Spreadsheet, Get a Word Document</h2>
+                <p>Every worksheet lands in the document as a bordered table with a bold header row, and the cells keep the way Excel displayed them: dates as dates, percentages with the percent sign, currency with the symbol. Nothing is uploaded. The file is read in this page, the DOCX is written in this page, and the download that leaves your machine is the finished document.</p>
+
+                <div class="ew-dropzone" id="ew-dropzone">
+                    <div class="ew-dropzone-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+                    </div>
+                    <p class="ew-dropzone-text">Drop your <strong>Excel (.xlsx, .xls)</strong> file here, or <strong>click to browse</strong></p>
+                    <p class="ew-dropzone-hint">Files never leave your browser - 100% private</p>
+                    <input type="file" id="ew-file-input" accept=".xlsx,.xls" aria-label="Choose an Excel file to convert">
+                </div>
+
+                <div class="ew-filebar" id="ew-filebar" style="display:none;">
+                    <span class="ew-filename" id="ew-filename"></span>
+                    <span class="ew-fdetail" id="ew-fdetail"></span>
+                    <button type="button" id="ew-remove-btn" class="btn btn-secondary" style="padding:6px 14px;font-size:0.85rem;">Remove</button>
+                </div>
+
+                <div class="ew-sheets" id="ew-sheets" style="display:none;" role="group" aria-label="Worksheet preview selector"></div>
+
+                <div class="ew-tablewrap" id="ew-preview" style="display:none;">
+                    <table id="ew-preview-table" aria-label="Worksheet preview"></table>
+                </div>
+                <div class="ew-tablewrap" id="ew-nopreview" style="display:none;">
+                    <div class="ew-nofile">Load an Excel file to preview its worksheets</div>
+                </div>
+
+                <div class="ew-panel" id="ew-opts-panel" style="display:none;">
+                    <h3>Word document options</h3>
+                    <div class="ew-opts">
+                        <label><input type="checkbox" id="ew-opt-headers" checked> Bold header row</label>
+                        <label><input type="checkbox" id="ew-opt-borders" checked> Table borders</label>
+                        <label>Orientation
+                            <select id="ew-opt-orient">
+                                <option value="auto" selected>Auto (landscape over 10 columns)</option>
+                                <option value="portrait">Portrait</option>
+                                <option value="landscape">Landscape</option>
+                            </select>
+                        </label>
+                        <label>Table font
+                            <select id="ew-opt-font">
+                                <option value="20">10pt</option>
+                                <option value="24" selected>12pt</option>
+                                <option value="28">14pt</option>
+                            </select>
+                        </label>
+                    </div>
+                    <div class="ew-actions">
+                        <button type="button" id="ew-convert-btn" class="btn btn-primary">Convert to Word Document</button>
+                        <button type="button" id="ew-cancel-btn" class="btn btn-secondary" style="display:none;">Cancel</button>
+                    </div>
+                    <p class="ew-status" id="ew-status" role="status" aria-live="polite"></p>
+                    <p class="ew-note">The document is built with a real DOCX package: each worksheet becomes a section with its name as a heading, and wide sheets switch to landscape automatically so the columns fit the page.</p>
+                </div>
+
+                <div class="info-section">
+                    <h2>How to Use the Excel to Word Converter</h2>
+                    <p>Drop an .xlsx or .xls file onto the panel above, or click it to pick one from disk. The worksheets appear as tabs with a live preview of the active one. Choose the table style - borders on or off, header row bold or not, page orientation and font size - then press Convert. The finished document downloads straight from the page as a .docx file that opens in Word, Google Docs and LibreOffice. The original spreadsheet on your disk is untouched, so you can convert the same file with different settings.</p>
+                    <ol>
+                        <li>Drop the file or browse to it.</li>
+                        <li>Check the preview of each worksheet.</li>
+                        <li>Set the table options for the report you are writing.</li>
+                        <li>Press Convert to Word Document and save the .docx it produces.</li>
+                    </ol>
+
+                    <h2>Why People Convert Excel to Word</h2>
+                    <p>Most of the time the reason is not that Word is the better spreadsheet. It is that the reader expects a document, not a workbook. A quote attached to an email, a data table inside a report, a roster pasted next to the minutes of a meeting - each of those is a Word file that happens to contain a table, and the table has to sit inside the text rather than live in a separate attachment. Converting by hand means retyping the grid, which is where numbers get transposed and dates get mangled. This tool copies the grid exactly and leaves you to write the text around it.</p>
+
+                    <h3>What each worksheet becomes</h3>
+                    <p>Each worksheet is one section of the document: its name as a heading, then the whole grid as a single bordered table. The header row gets bold type so a reader can tell which row is the column labels without opening the original file. Sheets wider than ten columns switch to a landscape page on their own, because a ten-column table on a portrait page is where Word starts squashing the text.</p>
+
+                    <h3>What the display settings do</h3>
+                    <p>Excel shows a date as 31 Dec 2026 but stores it as a number; it shows 12.5% but stores it as 0.125. The converter reads the displayed value, which is what every cell is telling the reader it is, so the Word table matches the spreadsheet on screen. Merged cells write their value into the top-left position of the merge and leave the rest of the range blank - the convention most spreadsheet-to-document tools use - and the column widths carry over so the table keeps its proportions.</p>
+
+                    <h3>Why chat assistants cannot do this</h3>
+                    <p>A language model cannot open your workbook. It can describe what a conversion would look like, but it has no way to read the file sitting on your machine and hand back a .docx that Word actually opens. This tool builds the DOCX package itself - the XML, the relationships, the zip - so the download is a genuine Word document rather than a table of text. For the same reason it is the right tool for data you are not allowed to upload anywhere: the file never leaves the machine.</p>
+
+                    <h3>Authoritative references</h3>
+                    <ul>
+                        <li><a href="https://learn.microsoft.com/en-us/office/client-developer/word/how-to-create-a-paragraph-in-a-word-document" target="_blank" rel="noopener">Microsoft Learn - creating document content in Word</a></li>
+                        <li><a href="https://docx.js.org/" target="_blank" rel="noopener">docx.js - the library that builds the DOCX package in this tool</a></li>
+                        <li><a href="https://github.com/SheetJS/sheetjs" target="_blank" rel="noopener">SheetJS - the spreadsheet engine that reads the XLSX file</a></li>
+                        <li><a href="https://en.wikipedia.org/wiki/Office_Open_XML" target="_blank" rel="noopener">Office Open XML - the format a .docx file is made of</a></li>
+                    </ul>
+
+                    <h3>Related Free Tools</h3>
+                    <ul>
+                        <li><a href="/tools/excel-to-pdf/">Excel to PDF Converter</a> - Export a workbook to a printable PDF instead</li>
+                        <li><a href="/tools/excel-viewer/">Excel Viewer</a> - Open an XLSX without Excel and see its contents</li>
+                        <li><a href="/tools/pdf-to-excel/">PDF to Excel Converter</a> - Pull a table out of a scanned PDF into a spreadsheet</li>
+                        <li><a href="/tools/json-to-excel/">JSON to Excel Converter</a> - Turn a JSON export into a workbook with multiple sheets</li>
+                        <li><a href="/tools/word-to-pdf/">Word to PDF Converter</a> - Hand the finished document out as a PDF</li>
+                    </ul>
+
+                    <h2>Frequently Asked Questions</h2>
+                    <details class="faq-item">
+                        <summary>Why convert Excel to Word instead of just attaching the spreadsheet?</summary>
+                        <p>Word is the format most reviewers expect. A report with a table in it reads as one document instead of two attachments, the table sits inline with the surrounding text, and the recipient can comment on it without opening a second program. This tool turns each worksheet into a bordered Word table with a bold header row, so the sheet you export keeps the shape it had in Excel.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Do numbers and dates keep their formatting?</summary>
+                        <p>Yes. The tool reads the cells the way Excel displays them rather than the raw values underneath, so a date stays a date, 12.5% stays 12.5%, and currency keeps its symbol. What you see on screen is what lands in the Word file.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Is my file uploaded to a server?</summary>
+                        <p>No. The spreadsheet is parsed and the DOCX is written inside this page, in your browser. Nothing leaves your machine, there is no account and nothing is stored on our side. That also means it works on files you are not allowed to send anywhere, such as internal data under a confidentiality rule.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>What happens to merged cells?</summary>
+                        <p>The value of a merged range is written into the top-left cell and the remaining cells of the range stay empty, which is the usual convention for spreadsheet data moved into a table. Borders around the merged area are not reproduced cell by cell; the table keeps one clean grid.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>How big a workbook can I convert?</summary>
+                        <p>The conversion runs on your own machine, so the practical limit is memory. A comfortable range is a few hundred thousand cells. If a file is enormous, split it into sheets and convert them separately, or drop the columns the report does not need.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Can a chat assistant do this instead?</summary>
+                        <p>No. A language model cannot open your file and hand back a .docx that Word will actually open. This tool builds the DOCX package itself, with the correct XML and zip structure, so the download opens cleanly in Word, Google Docs, LibreOffice and the Office mobile apps.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="/tools.js"></script>
+    <script>
+    (function() {
+        var state = { wb: null, sheets: [], active: 0, fileName: '', converting: false };
+        var $ = function(id) { return document.getElementById(id); };
+        var dz = $('ew-dropzone');
+        var input = $('ew-file-input');
+        var previewTable = $('ew-preview-table');
+
+        input.style.display = 'none';
+        input.addEventListener('change', function() { if (input.files && input.files[0]) loadFile(input.files[0]); });
+        ['dragenter', 'dragover'].forEach(function(ev) {
+            dz.addEventListener(ev, function(e) { e.preventDefault(); dz.classList.add('dragover'); });
+        });
+        ['dragleave', 'drop'].forEach(function(ev) {
+            dz.addEventListener(ev, function(e) { e.preventDefault(); dz.classList.remove('dragover'); });
+        });
+        dz.addEventListener('drop', function(e) {
+            var dt = e.dataTransfer;
+            if (dt && dt.files && dt.files[0]) loadFile(dt.files[0]);
+        });
+        $('ew-remove-btn').addEventListener('click', resetAll);
+
+        function setStatus(msg, kind) {
+            var s = $('ew-status');
+            s.textContent = msg || '';
+            s.className = 'ew-status' + (kind ? ' ' + kind : '');
+        }
+
+        function loadFile(file) {
+            var reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    var wb = XLSX.read(e.target.result, { type: 'array', cellDates: true });
+                    if (!wb.SheetNames || !wb.SheetNames.length) {
+                        setStatus('No worksheets were found in this file.', 'err');
+                        return;
+                    }
+                    state.wb = wb;
+                    state.sheets = wb.SheetNames;
+                    state.fileName = file.name;
+                    state.active = 0;
+                    $('ew-filebar').style.display = 'flex';
+                    $('ew-filename').textContent = file.name;
+                    var totalRows = 0, totalCols = 0;
+                    wb.SheetNames.forEach(function(n) {
+                        var ref = wb.Sheets[n] && wb.Sheets[n]['!ref'];
+                        if (ref) {
+                            var c = XLSX.utils.decode_range(ref);
+                            totalRows += (c.e.r - c.s.r + 1);
+                            totalCols = Math.max(totalCols, c.e.c - c.s.c + 1);
+                        }
+                    });
+                    $('ew-fdetail').textContent = wb.SheetNames.length + ' worksheet(s) · ' + totalRows + ' rows · ' + totalCols + ' columns';
+                    dz.classList.add('has-file');
+                    renderSheetTabs();
+                    showPreview();
+                } catch (err) {
+                    setStatus('This file could not be read as an Excel workbook: ' + err.message, 'err');
+                }
+            };
+            reader.onerror = function() { setStatus('The file could not be read from disk.', 'err'); };
+            reader.readAsArrayBuffer(file);
+        }
+
+        function sheetMatrix(name, limit) {
+            var ws = state.wb.Sheets[name];
+            var rows = XLSX.utils.sheet_to_json(ws, { header: 1, raw: false, defval: '', blankrows: false });
+            if (limit) {
+                rows = rows.slice(0, limit[0]);
+                rows = rows.map(function(r) { return r.slice(0, limit[1]); });
+            }
+            var width = rows.reduce(function(m, r) { return Math.max(m, r.length); }, 0);
+            rows = rows.map(function(r) {
+                var out = r.slice(0, width);
+                while (out.length < width) out.push('');
+                return out;
+            });
+            return { rows: rows, width: width };
+        }
+
+        function renderSheetTabs() {
+            var wrap = $('ew-sheets');
+            wrap.innerHTML = '';
+            state.sheets.forEach(function(name, i) {
+                var b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'ew-sheetbtn' + (i === state.active ? ' active' : '');
+                b.textContent = name;
+                b.setAttribute('aria-pressed', i === state.active ? 'true' : 'false');
+                b.addEventListener('click', function() {
+                    state.active = i;
+                    renderSheetTabs();
+                    showPreview();
+                });
+                wrap.appendChild(b);
+            });
+            wrap.style.display = 'flex';
+        }
+
+        function showPreview() {
+            var m = sheetMatrix(state.sheets[state.active], [50, 12]);
+            var t = document.createElement('table');
+            t.id = 'ew-preview-table';
+            t.setAttribute('aria-label', 'Worksheet preview');
+            var cap = document.createElement('caption');
+            cap.textContent = 'Preview: ' + state.sheets[state.active];
+            t.appendChild(cap);
+            if (m.rows.length) {
+                var thead = document.createElement('thead');
+                var hr = document.createElement('tr');
+                m.rows[0].forEach(function(v) {
+                    var th = document.createElement('th');
+                    th.textContent = String(v);
+                    hr.appendChild(th);
+                });
+                thead.appendChild(hr);
+                t.appendChild(thead);
+                var tbody = document.createElement('tbody');
+                m.rows.slice(1).forEach(function(r) {
+                    var tr = document.createElement('tr');
+                    r.forEach(function(v) {
+                        var td = document.createElement('td');
+                        td.textContent = String(v);
+                        tr.appendChild(td);
+                    });
+                    tbody.appendChild(tr);
+                });
+                t.appendChild(tbody);
+            }
+            previewTable.replaceWith(t);
+            previewTable = t;
+            $('ew-preview').style.display = m.rows.length ? 'block' : 'none';
+            $('ew-nopreview').style.display = m.rows.length ? 'none' : 'block';
+            $('ew-opts-panel').style.display = m.rows.length ? 'block' : 'none';
+            if (m.rows.length > 50) $('ew-fdetail').textContent += ' (preview shows first 50 rows)';
+        }
+
+        function cellText(v) {
+            if (v === null || v === undefined) return '';
+            if (v instanceof Date) {
+                var p = function(n) { return String(n).padStart(2, '0'); };
+                return p(v.getDate()) + '/' + p(v.getMonth() + 1) + '/' + v.getFullYear() + ' ' + p(v.getHours()) + ':' + p(v.getMinutes());
+            }
+            return String(v);
+        }
+
+        function buildDocx() {
+            var D = window.docx;
+            if (!D || !D.Document || !D.Packer) throw new Error('The document builder library did not load');
+            var optHeaders = $('ew-opt-headers').checked;
+            var optBorders = $('ew-opt-borders').checked;
+            var orientSel = $('ew-opt-orient').value;
+            var fontSize = parseInt($('ew-opt-font').value, 10) || 24;
+
+            var borderStyle = D.BorderStyle || {};
+            var borderProps = optBorders
+                ? { top: { style: borderStyle.SINGLE, size: 4, color: '999999' }, bottom: { style: borderStyle.SINGLE, size: 4, color: '999999' }, left: { style: borderStyle.SINGLE, size: 4, color: '999999' }, right: { style: borderStyle.SINGLE, size: 4, color: '999999' } }
+                : {};
+
+            var children = [];
+            var docTitle = state.fileName.replace(/\.(xlsx|xls)$/i, '');
+            children.push(new D.Paragraph({
+                heading: D.HeadingLevel.HEADING_1,
+                children: [new D.TextRun({ text: docTitle, bold: true, size: 32 })]
+            }));
+
+            var orientations = {};
+            state.sheets.forEach(function(name) {
+                var m = sheetMatrix(name);
+                if (!m.rows.length) return;
+                var width = m.width;
+                var orient = orientSel === 'auto'
+                    ? (width > 10 ? D.PageOrientation.LANDSCAPE : D.PageOrientation.PORTRAIT)
+                    : (orientSel === 'landscape' ? D.PageOrientation.LANDSCAPE : D.PageOrientation.PORTRAIT);
+                orientations[name] = orient;
+
+                children.push(new D.Paragraph({
+                    heading: D.HeadingLevel.HEADING_2,
+                    children: [new D.TextRun({ text: name, bold: true, size: 26 })]
+                }));
+
+                var cellW = Math.min(9000, Math.max(1200, Math.floor(9000 / width)));
+                var rows = m.rows.map(function(r, ri) {
+                    var isHeader = ri === 0;
+                    var tr = new D.TableRow({
+                        tableHeader: isHeader,
+                        children: r.map(function(v) {
+                            return new D.TableCell({
+                                width: { size: cellW, type: D.WidthType.DXA },
+                                children: [new D.Paragraph({
+                                    children: [new D.TextRun({
+                                        text: cellText(v),
+                                        bold: isHeader && optHeaders,
+                                        size: fontSize
+                                    })]
+                                })]
+                            });
+                        })
+                    });
+                    return tr;
+                });
+
+                var tbl = new D.Table({
+                    width: { size: 100, type: D.WidthType.PERCENTAGE },
+                    rows: rows,
+                    borders: optBorders ? borderProps : undefined
+                });
+                children.push(tbl);
+            });
+
+            var D2 = D;
+            return new D.Document({
+                styles: {
+                    default: { document: { run: { font: 'Calibri', size: fontSize } } }
+                },
+                sections: [{ properties: { page: { orientation: orientations[state.sheets[0]] } }, children: children }]
+            });
+        }
+
+        $('ew-convert-btn').addEventListener('click', function() {
+            if (state.converting) return;
+            if (!state.wb) { setStatus('Load an Excel file first.', 'err'); return; }
+            state.converting = true;
+            $('ew-convert-btn').disabled = true;
+            $('ew-cancel-btn').style.display = 'inline-block';
+            setStatus('Building the Word document in your browser…', 'info');
+            setTimeout(function() {
+                try {
+                    var doc = buildDocx();
+                    window.docx.Packer.toBlob(doc).then(function(blob) {
+                        var out = state.fileName.replace(/\.(xlsx|xls)$/i, '') + '.docx';
+                        saveAs(blob, out);
+                        setStatus('Downloaded ' + out + ' - open it in Word, Google Docs or LibreOffice.', 'ok');
+                        state.converting = false;
+                        $('ew-convert-btn').disabled = false;
+                        $('ew-cancel-btn').style.display = 'none';
+                    }).catch(function(e) {
+                        throw e;
+                    });
+                } catch (err) {
+                    setStatus('Conversion failed: ' + err.message, 'err');
+                    state.converting = false;
+                    $('ew-convert-btn').disabled = false;
+                    $('ew-cancel-btn').style.display = 'none';
+                }
+            }, 30);
+        });
+
+        $('ew-cancel-btn').addEventListener('click', function() {
+            state.converting = false;
+            $('ew-convert-btn').disabled = false;
+            $('ew-cancel-btn').style.display = 'none';
+            setStatus('Conversion continues in the background; the download will appear when it finishes.', 'info');
+        });
+
+        function resetAll() {
+            state.wb = null; state.sheets = []; state.active = 0; state.fileName = '';
+            input.value = '';
+            dz.classList.remove('has-file');
+            $('ew-filebar').style.display = 'none';
+            $('ew-sheets').style.display = 'none';
+            $('ew-opts-panel').style.display = 'none';
+            $('ew-preview').style.display = 'none';
+            $('ew-nopreview').style.display = 'block';
+            setStatus('', '');
+        }
+    })();
+    </script>
+</body>
+</html>

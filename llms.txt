@@ -1,6 +1,6 @@
 # DevTools Hub
 
-> 441 free browser-based developer tools across 11 categories. No signup, no tracking.
+> 444 free browser-based developer tools across 11 categories. No signup, no tracking.
 
 > Full catalog: [/llms-full.txt](/llms-full.txt)
 
@@ -144,6 +144,7 @@
 - [Architecture Diagram Generator](/tools/architecture-diagram-generator/.md)[HTML](/tools/architecture-diagram-generator/)
 - [llms.txt Generator - Free AI Site Index Tool](/tools/llms-txt-generator/.md)[HTML](/tools/llms-txt-generator/)
 - [Open Graph Meta Tag Generator](/tools/og-meta-generator/.md)[HTML](/tools/og-meta-generator/)
+- [Digital Business Card Maker - vCard & QR](/tools/vcard-generator/.md)[HTML](/tools/vcard-generator/)
 ## Converters
 - [Base64 Encoder/Decoder - Encode Data](/tools/base64-encoder/.md)[HTML](/tools/base64-encoder/)
 - [Base64 to Image Converter - Convert Base64 String to Image](/tools/base64-to-image/.md)[HTML](/tools/base64-to-image/)
@@ -196,6 +197,7 @@
 - [JSON to Excel Converter - Free JSON CSV to XLSX](/tools/json-to-excel/.md)[HTML](/tools/json-to-excel/)
 - [Meeting Time Zone Planner - Best Time to Meet Online](/tools/meeting-time-zone-planner/.md)[HTML](/tools/meeting-time-zone-planner/)
 - [GZip Compressor - Shrink Any File to .gz in Your Browser](/tools/gzip-compressor/.md)[HTML](/tools/gzip-compressor/)
+- [Excel to Word Converter - Free XLSX to DOCX](/tools/excel-to-word/.md)[HTML](/tools/excel-to-word/)
 ## Media Tools
 - [Audio Cutter & Trimmer](/tools/audio-cutter/.md)[HTML](/tools/audio-cutter/)
 - [Audio to Text Converter - Free Online Speech to Text](/tools/audio-to-text/.md)[HTML](/tools/audio-to-text/)
@@ -406,6 +408,7 @@
 - [Snow Day Calculator - School Closure Chance](/tools/snow-day-calculator/.md)[HTML](/tools/snow-day-calculator/)
 - [Air Quality Index Checker - Live AQI Today](/tools/air-quality-index/.md)[HTML](/tools/air-quality-index/)
 - [Secret Santa Generator - Draw Names Free, No Email](/tools/secret-santa-generator/.md)[HTML](/tools/secret-santa-generator/)
+- [Child Support Calculator - US State Guidelines](/tools/child-support-calculator/.md)[HTML](/tools/child-support-calculator/)
 ## Money & Markets
 - [Crypto Price Tracker - Live Prices and Charts](/tools/crypto-price-tracker/.md)[HTML](/tools/crypto-price-tracker/)
 - [Free Currency Converter - 166+ Currencies Exchange Rates](/tools/currency-converter/.md)[HTML](/tools/currency-converter/)

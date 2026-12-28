@@ -331,7 +331,7 @@
   </url>
   <url>
     <loc>https://tools.scoreroute.com/tools/batch-ai-humanizer/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -440,6 +440,12 @@
   <url>
     <loc>https://tools.scoreroute.com/tools/chess-move-validator/</loc>
     <lastmod>2026-06-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://tools.scoreroute.com/tools/child-support-calculator/</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -800,6 +806,12 @@
   <url>
     <loc>https://tools.scoreroute.com/tools/excel-to-pdf/</loc>
     <lastmod>2026-07-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://tools.scoreroute.com/tools/excel-to-word/</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1513,7 +1525,7 @@
   </url>
   <url>
     <loc>https://tools.scoreroute.com/tools/og-meta-generator/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -2023,7 +2035,7 @@
   </url>
   <url>
     <loc>https://tools.scoreroute.com/tools/seo-checker/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -2414,6 +2426,12 @@
   <url>
     <loc>https://tools.scoreroute.com/tools/uuid-generator/</loc>
     <lastmod>2026-05-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://tools.scoreroute.com/tools/vcard-generator/</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

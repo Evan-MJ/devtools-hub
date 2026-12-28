@@ -1229,26 +1229,59 @@ function normalizeCopyrightYear(html, year) {
 // MAINT-2026-09-22: Auto-pick related tools for a tool page.
 // Same-category first (prioritizing featured + new, deterministic), then top featured across categories.
 // Returns array of {slug, name, desc, category} of length `count` (or fewer if not enough).
+//
+// BUG-625 (2026-12-25): this ran a 440-element sort (with `localeCompare`) on EVERY request,
+// and the first `localeCompare` of an isolate pays the ICU collator construction — ~12 ms on
+// the first tool page an isolate serves, ~2 ms on every one after it. The sort only depends on
+// the manifest, which is already cached per isolate, so it is now built ONCE per manifest and
+// reused (a WeakMap keyed by the manifest object, so a redeploy's fresh manifest gets a fresh
+// index and nothing is kept alive by the cache).
+//
+// The index keeps the manifest's own key order (the "featured showcase" step walks it in that
+// order) and a name-sorted copy, so the selection is byte-identical to the old code.
+const _relatedIndexCache = new WeakMap();
+function relatedIndex(manifest) {
+  let idx = _relatedIndexCache.get(manifest);
+  if (idx) return idx;
+  const all = [];
+  for (const slug in manifest) {
+    const t = manifest[slug];
+    if (!t) continue;
+    all.push({
+      slug: slug,
+      name: t.name || slug,
+      desc: t.desc || '',
+      category: t.category || 'other',
+      // The catch-all's manifest object does not carry the featured/isnew flags (they are not
+      // in its row contract), so this is undefined for every tool — exactly what the old
+      // comparator read out of the manifest. Kept identical on purpose.
+      featured: !!(t.featured || t.isnew)
+    });
+  }
+  // Deterministic cross-category ordering: featured first, then alphabetical
+  const allSorted = all.slice().sort(function(a, b) {
+    if (a.featured !== b.featured) return a.featured ? -1 : 1;
+    return a.name.localeCompare(b.name);
+  });
+  const byCategory = {};
+  const byCategoryName = {};
+  for (const t of all) {
+    (byCategory[t.category] = byCategory[t.category] || []).push(t);
+    (byCategoryName[t.category] = byCategoryName[t.category] || []).push(t);
+  }
+  for (const c in byCategoryName) {
+    byCategoryName[c].sort(function(a, b) { return a.name.localeCompare(b.name); });
+  }
+  idx = { all: all, allSorted: allSorted, byCategory: byCategory, byCategoryName: byCategoryName };
+  _relatedIndexCache.set(manifest, idx);
+  return idx;
+}
 function pickRelatedTools(manifest, currentSlug, currentCategory, count) {
   if (!manifest || !currentCategory) return [];
   const cap = count || 6;
-  const sameCat = [];
-  const otherCat = [];
-  for (const slug in manifest) {
-    if (slug === currentSlug) continue;
-    const t = manifest[slug];
-    if (!t) continue;
-    const enriched = { slug: slug, name: t.name || slug, desc: t.desc || '', category: t.category || 'other' };
-    if (t.category === currentCategory) sameCat.push(enriched);
-    else otherCat.push(enriched);
-  }
-  // Deterministic cross-category ordering: featured first, then alphabetical
-  otherCat.sort(function(a, b) {
-    const aF = (manifest[a.slug] && (manifest[a.slug].featured || manifest[a.slug].isnew)) ? 0 : 1;
-    const bF = (manifest[b.slug] && (manifest[b.slug].featured || manifest[b.slug].isnew)) ? 0 : 1;
-    if (aF !== bF) return aF - bF;
-    return a.name.localeCompare(b.name);
-  });
+  const idx = relatedIndex(manifest);
+  const sameCat = (idx.byCategory[currentCategory] || []).filter(function(t) { return t.slug !== currentSlug; });
+  const otherCat = idx.allSorted.filter(function(t) { return t.category !== currentCategory && t.slug !== currentSlug; });
   // BUG-435 (2026-11-04): the same-category list used to be "featured first, then alphabetical,
   // take the first `cap`", so the 12 links every page carried came from the same head of the
   // category. Measured over the whole catalogue, 57 of the 107 non-indexed tool pages had
@@ -1408,6 +1441,12 @@ function injectComments(html, slug, initialComments, totalCount, average) {
     'var form=document.getElementById("comment-form");',
     'var msg=document.getElementById("comment-msg");',
     'var btn=document.getElementById("comment-submit");',
+    // BUG-626 (2026-12-26): the browser's HTML parser DROPS a <form> that appears inside another
+    // open <form>, so a tool page whose own <form> is never closed loses the injected comment form
+    // — `form` was null and this script died with "Cannot read properties of null" before it could
+    // do anything. Guard here, at the one injection point every tool page goes through, instead of
+    // per page: without the whole comment UI there is nothing for this script to do.
+    'if(!form||!list||!msg||!btn)return;',
     'function escHtml(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/\'/g,"&#39;");}',
     'function stars(n){if(!n)return"";var s="";for(var i=0;i<5;i++)s+=i<n?"★":"☆";return s;}',
     'function timeFmt(iso){try{var d=new Date(iso);return d.toLocaleDateString()+" "+d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});}catch(e){return iso;}}',
@@ -1791,103 +1830,39 @@ function insertBeforeClose(html, tag, content) {
 // Find the offset of the FIRST real <footer> open tag.
 // Must NOT be inside: <textarea>...</textarea>, <script>, <style>,
 // <pre>, <code>, <!-- comment -->, or any HTML attribute.
-// Quotes (", ') only count as attribute quotes when we're inside a tag
-// (between '<' and the matching '>'). Otherwise (in text) they're ignored.
+//
+// BUG-625 (2026-12-25): the implementation below used to walk the document ONE CHARACTER AT A
+// TIME (`html[i]` allocates a string per position, and the scanner probes six tags per
+// position). It was the hottest function on the tool-page path — 12 ms of a 65 ms render on
+// age-calculator, and it runs 4x per page (related tools, comments, references, FAQ) —
+// which is how a single tool page could cross the Workers 10 ms CPU limit and die with
+// "error code: 1102" on ~20% of requests.
+//
+// The scan is replaced by indexOf('<footer'): the candidates are few (1-3 per page), so the
+// document is no longer walked, only probed. The three exclusions are kept, each as a local
+// check around the candidate:
+//   - inside a raw-text region (script/style/pre/textarea) or a comment -> inertRanges()
+//   - inside a tag's attribute value (e.g. a placeholder that literally contains "<footer>")
+//     -> the nearest '<' before the candidate is still open (no '>' between them)
+//   - not a tag at all ("<footerish>") -> the character after the tag must be a tag terminator
+// The old scanner matched the tag case-SENSITIVELY (its `startsAt` helper's fallback branch
+// tested the character AT the offset, which is '<', so it never fired), so `indexOf('<footer')`
+// has exactly the same match set.
 function findFirstRealFooter(html) {
-  let i = 0;
-  const len = html.length;
-  let inTextarea = 0;
-  let inPre = 0;
-  let inScript = 0;
-  let inStyle = 0;
-  let inComment = false;
-  let inTag = false; // inside <...> tag (between '<' and matching '>')
-  let tagQuote = null; // null | '"' | "'" — quote inside current open tag
-
-  // BUG-360 (CPU): the old body was `html.slice(idx, idx + tag.length).toLowerCase() === tag`,
-  // which allocated one string PER CHARACTER. The top-level branch below probes 6 tags at every
-  // position, so a 100 KB page allocated ~600k short-lived strings per scan, and 2-4 injection
-  // helpers scan the document per request. `startsWith` allocates nothing; the slice path is kept
-  // only for the rare uppercase-tag case (every probe tag is a lowercase literal, so a non-letter
-  // first char can never match case-insensitively).
-  function startsAt(idx, tag) {
-    if (html.startsWith(tag, idx)) return true;
-    const c = html.charCodeAt(idx);
-    if (c < 65 || c > 90) return false; // not an ASCII uppercase letter -> no case-insensitive match
-    return html.slice(idx, idx + tag.length).toLowerCase() === tag;
-  }
-
-  while (i < len) {
-    // Inside comment
-    if (inComment) {
-      if (startsAt(i, '-->')) { inComment = false; i += 3; }
-      i++; continue;
+  const ranges = inertRanges(html);
+  let i = html.indexOf('<footer');
+  while (i !== -1) {
+    const after = i + 7 >= html.length ? '' : html.charAt(i + 7);
+    const isTag = after === '' || after === '>' || after === ' ' || after === '\t' ||
+                  after === '\n' || after === '\r' || after === '/';
+    if (isTag && !inInert(ranges, i)) {
+      // Inside an open tag? The nearest '<' before the candidate is still open when no '>'
+      // appears between them.
+      const lt = html.lastIndexOf('<', i - 1);
+      const gt = html.lastIndexOf('>', i - 1);
+      if (lt === -1 || gt > lt) return i;
     }
-    // Inside tag, with quoted attribute
-    if (inTag && tagQuote) {
-      if (html[i] === '\\' && tagQuote !== '`') { i += 2; continue; }
-      if (html[i] === tagQuote) tagQuote = null;
-      i++; continue;
-    }
-    // Inside <textarea>
-    if (inTextarea > 0) {
-      if (startsAt(i, '</textarea>')) { inTextarea--; i += 10; }
-      else i++; continue;
-    }
-    if (inPre > 0) {
-      if (startsAt(i, '</pre>')) { inPre--; i += 5; }
-      else i++; continue;
-    }
-    if (inScript > 0) {
-      if (startsAt(i, '</script>')) { inScript--; i += 8; }
-      else i++; continue;
-    }
-    if (inStyle > 0) {
-      if (startsAt(i, '</style>')) { inStyle--; i += 7; }
-      else i++; continue;
-    }
-    // Inside an open tag (between '<' and '>')
-    if (inTag) {
-      if (html[i] === '>') {
-        inTag = false;
-        i++;
-        continue;
-      }
-      if (html[i] === '"' || html[i] === "'") {
-        tagQuote = html[i];
-        i++; continue;
-      }
-      // Found <footer inside current tag attributes? Skip.
-      if (startsAt(i, '<footer')) {
-        // Not a real footer element start — it's inside an attribute value
-        // (rare). Skip past it.
-        i += 7;
-        continue;
-      }
-      i++; continue;
-    }
-    // At top level (outside any tag).
-    // BUG-360 (CPU): every probe tag below starts with '<', so one charCode check replaces six
-    // `startsWith` calls at each of the ~100k text positions of a page. Equivalent, not a
-    // behaviour change: at a position where html[i] !== '<' none of the six can match.
-    if (html.charCodeAt(i) === 60 /* < */) {
-      if (startsAt(i, '<!--')) { inComment = true; i += 4; continue; }
-      if (startsAt(i, '<textarea') && !startsAt(i, '<textarean')) { inTextarea++; i += 9; continue; }
-      if (startsAt(i, '<pre') && !startsAt(i, '<pre>') && !startsAt(i, '<preview')) { inPre++; i += 3; continue; }
-      if (startsAt(i, '<script') && !startsAt(i, '<scriptlet')) { inScript++; i += 6; continue; }
-      if (startsAt(i, '<style') && !startsAt(i, '<style>') && !startsAt(i, '<styled')) { inStyle++; i += 5; continue; }
-      // Real <footer at top level
-      if (startsAt(i, '<footer')) {
-        const after = html[i + 7];
-        if (!after || after === '>' || after === ' ' || after === '\t' || after === '\n' || after === '\r' || after === '/') {
-          return i;
-        }
-      }
-      inTag = true;
-      i++; continue;
-    }
-    // Text content — quotes are just punctuation, not attribute quotes.
-    i++;
+    i = html.indexOf('<footer', i + 1);
   }
   return -1;
 }
