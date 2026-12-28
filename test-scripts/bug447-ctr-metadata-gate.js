@@ -115,12 +115,12 @@ const CTR = {
     title: ['Age Calculator', 'Birthday'],
     desc: ['birthday countdown', 'milestone', 'months'],
   },
-  'cron-generator': {
-    h1: 'Cron Generator',
-    title: ['Cron Generator', 'Cron Expressions'],
-    desc: ['next 5 runs'],
-    forbidden: ['next 10'],
-  },
+'cron-generator': {
+  h1: 'Cron Generator',
+  title: ['Cron Generator', 'Cron Expressions'],
+  desc: ['Generate cron expressions interactively. Pick minute, hour, day, month and weekday, then preview the next 5 runs your schedule will produce.'],
+  forbidden: ['next 10'],
+},
   'ai-crawler-checker': {
     h1: 'AI Crawler Checker',
     title: ['AI Crawler Checker', 'GPTBot'],

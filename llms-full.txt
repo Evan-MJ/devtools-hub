@@ -1,6 +1,6 @@
 # DevTools Hub - Full Catalog
 
-> Complete catalog of 441 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
+> Complete catalog of 444 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
 
 ## Site Information
 
@@ -8,9 +8,9 @@
 - URL: https://tools.scoreroute.com/
 - Owner: BAOMING
 - Host: Cloudflare Pages
-- Total tools: 441
+- Total tools: 444
 - Categories: 11
-- Last updated: 2026-12-25
+- Last updated: 2026-12-28
 - License: Free to use, no signup, no tracking, 100% client-side
 
 ## Code Formatters (14 tools)
@@ -534,7 +534,7 @@ Free mouse sensitivity converter for FPS games. Convert sens between Valorant, C
 
 Free GTIN check digit calculator for UPC, EAN, GTIN-14, ITF-14 and ISBN. Validate a code, work out the missing check digit and see the full weighted sum.
 
-## Generators (61 tools)
+## Generators (62 tools)
 
 Browse all: [Generators](https://tools.scoreroute.com/tools/generators/.md)
 
@@ -1087,7 +1087,16 @@ Free llms.txt generator. Build a clean markdown site index with grouped page lin
 
 Generate Open Graph and Twitter meta tags for social sharing and AI citability. Validate character budgets (120-155 chars decoded) and image dimensions.
 
-## Converters (51 tools)
+### Digital Business Card Maker - vCard & QR
+
+- URL: https://tools.scoreroute.com/tools/vcard-generator/
+- Markdown: https://tools.scoreroute.com/tools/vcard-generator/.md
+- Category: Generators
+- Tags: vcard, vcf, digital business card, business card qr, contact card, qr code contact, vcf generator, contact exchange, share contact, no upload, private, free
+
+Free digital business card generator. Enter your details, download the .vcf vCard file and a scannable QR code. Runs in your browser, no upload, no signup.
+
+## Converters (52 tools)
 
 Browse all: [Converters](https://tools.scoreroute.com/tools/converters/.md)
 
@@ -1549,6 +1558,15 @@ Find the best time to meet across time zones. Add your team's cities, pick worki
 - Tags: gzip, compressor, gzip file, decompress, gunzip, zip compression, deflate, file compression, browser, private, no upload, free
 
 Compress any file to .gz or decompress .gz back to its original form, right in your browser. Real byte savings shown per level, no upload.
+
+### Excel to Word Converter - Free XLSX to DOCX
+
+- URL: https://tools.scoreroute.com/tools/excel-to-word/
+- Markdown: https://tools.scoreroute.com/tools/excel-to-word/.md
+- Category: Converters
+- Tags: excel, word, xlsx, docx, converter, spreadsheet, table, office, free, no signup
+
+Free Excel to Word converter. Turn XLSX or XLS spreadsheets into editable DOCX files with bordered tables and bold headers. No upload, no signup.
 
 ## Media Tools (82 tools)
 
@@ -3078,7 +3096,7 @@ Free online PDF to PowerPoint converter. Convert PDF to PPTX in your browser wit
 
 Read, edit and remove PDF metadata in your browser. Inspect the XMP packet, audit what your file leaks, and strip it. 100% private, no upload.
 
-## Daily Life (37 tools)
+## Daily Life (38 tools)
 
 Browse all: [Daily Life](https://tools.scoreroute.com/tools/life/.md)
 
@@ -3414,6 +3432,15 @@ Free air quality index checker. Live AQI for any city or your location, a pollut
 - Tags: secret, santa, generator, draw, names, exchange, gift, christmas, exclusions, no, email, whatsapp, print
 
 Draw names for your Secret Santa gift exchange right in the browser. Exclusion pairs keep couples apart, no email or signup, and nothing is stored online.
+
+### Child Support Calculator - US State Guidelines
+
+- URL: https://tools.scoreroute.com/tools/child-support-calculator/
+- Markdown: https://tools.scoreroute.com/tools/child-support-calculator/.md
+- Category: Daily Life
+- Tags: child support, child support calculator, state guideline, child support estimate, family law, baby support, parenting time, custody, add-on, free, no signup
+
+Free child support calculator using each state's actual guideline percentages, income caps and add-on rules. No signup, runs in your browser, 100% private.
 
 ## Money & Markets (25 tools)
 
@@ -4028,7 +4055,7 @@ Free website content analyzer evaluating AI detectability, humanization quality,
 
 ## Pages
 
-- [Homepage](https://tools.scoreroute.com/): Browse all 441 tools
+- [Homepage](https://tools.scoreroute.com/): Browse all 444 tools
 - [About](https://tools.scoreroute.com/about/): Mission, technology stack, contact
 - [Privacy Policy](https://tools.scoreroute.com/privacy/): No tracking, no personal data collection
 - [Contact](https://tools.scoreroute.com/contact/): Report a bug, request a tool, or send feedback
