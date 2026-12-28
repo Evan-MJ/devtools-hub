@@ -243,7 +243,7 @@
   copyBtn.addEventListener('click', function() {
     var vcf = buildVcf();
     if (!vcf) return;
-    var done = function() { status.textContent = 'vCard copied - paste it into a chat or email.'; status.className = 'vg-status ok'; };
+    var done = function() { status.textContent = 'vCard text copied - paste it into a chat or email.'; status.className = 'vg-status ok'; };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(vcf).then(done, function() { fallbackCopy(vcf); done(); });
     } else { fallbackCopy(vcf); done(); }
