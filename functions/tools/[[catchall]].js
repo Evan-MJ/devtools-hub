@@ -2890,6 +2890,13 @@ const _today = new Date().toISOString().split('T')[0];
         // branch — the mirror and the page must show the same tools (the mirror reads
         // _gridSlugs, which is derived from this same list).
         _html += '<section class="all-tools-section"><div class="section-header"><h2>All Tools</h2><span class="section-count">Alphabetical</span></div>' + '\n' +
+          '<div class="cat-filter-chips" role="group" aria-label="Filter by category">' +
+          '<button type="button" class="cat-chip active" data-cat="all">All (' + _totalCount + ')</button>' +
+          CAT_ORDER.map(c => {
+            const cCount = _tools.filter(t => t.category === c[0]).length;
+            return '<button type="button" class="cat-chip" data-cat="' + c[0] + '">' + _esc(c[1]) + ' (' + cCount + ')</button>';
+          }).join('') +
+          '</div>' + '\n' +
           '<div class="search-container cat-search">' + '\n' +
           '<input type="search" id="cat-tool-search" class="cat-search-input" placeholder="Search all ' + _totalCount + ' tools by name or keyword..." aria-label="Search all ' + _totalCount + ' tools" role="combobox" aria-autocomplete="list" aria-controls="search-results" aria-expanded="false">' + '\n' +
           '<button onclick="catClearSearch()" class="btn btn-secondary" id="cat-clear-search-btn" style="display:none;">Clear</button>' + '\n' +
@@ -2899,7 +2906,7 @@ const _today = new Date().toISOString().split('T')[0];
           '<div class="tools-grid">';
         for (const t of _slice) {
           const _hay = (t.slug + ' ' + t.name + ' ' + t.desc + ' ' + (t.tags || '')).toLowerCase().replace(/[|]/g, ',');
-          _html += '<div class="tool-card" data-search="' + _esc(_hay) + '"><h3><a href="/tools/' + t.slug + '/">' + _esc(t.name) + '</a></h3><p>' + _esc(t.desc) + '</p>' + (t.isnew ? '<span class="tool-tag">New</span>' : (t.featured ? '<span class="tool-tag">Popular</span>' : '')) + '</div>';
+          _html += '<div class="tool-card" data-cat="' + _esc(t.category) + '" data-search="' + _esc(_hay) + '"><h3><a href="/tools/' + t.slug + '/">' + _esc(t.name) + '</a></h3><p>' + _esc(t.desc) + '</p>' + (t.isnew ? '<span class="tool-tag">New</span>' : (t.featured ? '<span class="tool-tag">Popular</span>' : '')) + '</div>';
         }
         _html += '</div>';
         if (_pages > 1) {
@@ -3017,9 +3024,27 @@ const _today = new Date().toISOString().split('T')[0];
           'else if(e.key==="Enter"){e.preventDefault();if(highlightedIndex>=0&&options[highlightedIndex]){var slug=options[highlightedIndex].getAttribute("data-slug");window.location.href="/tools/"+encodeURIComponent(slug)+"/";}}' + '\n' +
           'else if(e.key==="Escape"){si.value="";filt();closeDropdown();si.blur();}' + '\n' +
           '});' + '\n' +
-          'si.addEventListener("focus",function(){if(si.value.trim())filt();});' + '\n' +
-          'document.addEventListener("click",function(e){if(!si.contains(e.target)&&!dropdown.contains(e.target))closeDropdown();});' + '\n' +
-          'window.catClearSearch=function(){si.value="";filt();si.focus();};' + '\n' +
+            'si.addEventListener("focus",function(){if(si.value.trim())filt();});' + '\n' +
+            'document.addEventListener("click",function(e){if(!si.contains(e.target)&&!dropdown.contains(e.target))closeDropdown();});' + '\n' +
+            'window.catClearSearch=function(){si.value="";filt();si.focus();};' + '\n' +
+            // Category filter chips
+            'var chips=document.querySelectorAll(".cat-chip");' + '\n' +
+            'chips.forEach(function(chip) {' + '\n' +
+            'chip.addEventListener("click",function() {' + '\n' +
+            'chips.forEach(function(c){c.classList.remove("active");});' + '\n' +
+            'chip.classList.add("active");' + '\n' +
+            'var cat=chip.getAttribute("data-cat");' + '\n' +
+            'var visible=0;' + '\n' +
+            'orig.forEach(function(c) {' + '\n' +
+            'if(cat==="all"||c.getAttribute("data-cat")===cat){c.style.display="";visible++;}else{c.style.display="none";}' + '\n' +
+            '});' + '\n' +
+            'if(pag)pag.style.display=cat==="all"?"":"none";' + '\n' +
+            'cnt.textContent=cat==="all"?"":"Showing "+visible+" "+(cat==="all"?"":"tools in "+chip.textContent.replace(/\\s*\\(\\d+\\)$/,""));' + '\n' +
+            'if(cat!=="all"){var p=new URLSearchParams(window.location.search);p.set("cat",cat);history.replaceState(null,"","/tools/"+p.toString());}' + '\n' +
+            '});' + '\n' +
+            '});' + '\n' +
+            'var _initCat=new URLSearchParams(window.location.search).get("cat");' + '\n' +
+            'if(_initCat&&_initCat!=="all"){var _btn=document.querySelector(".cat-chip[data-cat="+JSON.stringify(_initCat)+"]");if(_btn)_btn.click();}' + '\n' +
             // Category nav buttons - scroll to categories section
             'var catNavButtons = document.querySelectorAll(".category-nav .nav-btn");' + '\n' +
             'catNavButtons.forEach(function(btn) {' + '\n' +
