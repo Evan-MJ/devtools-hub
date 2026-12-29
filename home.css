@@ -135,6 +135,19 @@ body { margin: 0; background: #0a0d14; color: #e8eaed; font-family: 'IBM Plex Sa
 .hub-page .cat-search-input:focus { outline: none; border-color: #7eb3ff; box-shadow: 0 0 0 3px rgba(126, 179, 255, 0.2); }
 .hub-page .cat-search-input:focus-visible { outline: 3px solid #7eb3ff; outline-offset: 2px; }
 .hub-page .search-results-count { color: #8a8f99; font-size: 0.85rem; }
+.hub-page .cat-filter-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+@media (max-width: 720px) {
+  .hub-page .cat-filter-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+  .hub-page .cat-filter-chips::-webkit-scrollbar { display: none; }
+}
+.hub-page .cat-chip {
+  background: #131826; color: #b3b8c0; border: 1px solid #1f2638;
+  padding: 5px 12px; border-radius: 16px; font-size: 0.82rem; font-family: inherit;
+  cursor: pointer; white-space: nowrap; transition: all 0.15s; flex-shrink: 0;
+}
+.hub-page .cat-chip:hover { border-color: #7eb3ff; color: #fff; background: #161c2c; }
+.hub-page .cat-chip:focus-visible { outline: 3px solid #7eb3ff; outline-offset: 2px; }
+.hub-page .cat-chip.active { background: #7eb3ff; color: #0a0d14; border-color: #7eb3ff; font-weight: 600; }
 .hub-page .about-section { background: #0d111c; border: 1px solid #1f2638; border-radius: 8px; padding: 24px 20px; }
 .hub-page .about-section .section-header { border-bottom-color: #1f2638; }
 .hub-page .cat-howto p { color: #b3b8c0; line-height: 1.65; margin: 0; font-size: 0.95rem; }
