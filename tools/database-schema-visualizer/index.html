@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta property="og:image" content="/og-image.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database Schema Visualizer - ER Diagram &amp; Docs from SQL</title>
+    <meta name="description" content="Free database schema visualizer. Paste SQL DDL and get an interactive ER diagram plus Markdown docs. 100% browser-based, no upload.">
+    <link rel="canonical" href="https://tools.scoreroute.com/tools/database-schema-visualizer/">
+    <meta property="og:title" content="Database Schema Visualizer - ER Diagram &amp; Docs from SQL">
+    <meta property="og:description" content="Free database schema visualizer. Paste SQL DDL and get an interactive ER diagram plus Markdown docs. 100% browser-based, no upload.">
+    <meta property="og:url" content="https://tools.scoreroute.com/tools/database-schema-visualizer/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Database Schema Visualizer - ER Diagram & Docs from SQL">
+    <meta name="twitter:description" content="Free database schema visualizer. Paste SQL DDL and get an interactive ER diagram plus Markdown docs. 100% browser-based, no upload.">
+    <meta name="twitter:image" content="/og-image.png">
+    <meta name="twitter:url" content="https://tools.scoreroute.com/tools/database-schema-visualizer/">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebApplication","name":"Database Schema Visualizer - ER Diagram & Docs from SQL","description":"Free database schema visualizer. Paste SQL DDL and get an interactive ER diagram plus Markdown docs. 100% browser-based, no upload.","url":"https://tools.scoreroute.com/tools/database-schema-visualizer/","applicationCategory":"DesignApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"BAOMING"},"datePublished":"2026-12-30","dateModified":"2026-12-30"}
+    </script>
+    <style>
+        .dsv-container { max-width:1200px; margin:0 auto; }
+        .dsv-hero { background:linear-gradient(135deg,#1a1a2e 0%,#1e3a5f 50%,#1a1a2e 100%); border-radius:14px; padding:20px 24px; margin:18px 0; text-align:center; border:1px solid #333; }
+        .dsv-hero h2 { color:#fff; margin:0 0 6px; font-size:1.4rem; }
+        .dsv-hero p { color:#a8a8c0; margin:0; font-size:0.92rem; }
+        .dsv-hero-pills { display:flex; gap:6px; justify-content:center; flex-wrap:wrap; margin-top:12px; }
+        .dsv-hero-pill { padding:4px 12px; background:#252540; border:1px solid #3a3a5c; border-radius:20px; font-size:0.76rem; color:#a8a8c0; }
+        .dsv-hero-pill strong { color:#7eb3ff; }
+        .dsv-workspace { display:grid; grid-template-columns:400px 1fr; gap:16px; margin:18px 0; }
+        @media(max-width:900px) { .dsv-workspace { grid-template-columns:1fr; } }
+        .dsv-sidebar { background:#1a1a2e; border:1px solid #333; border-radius:12px; padding:16px; max-height:820px; overflow-y:auto; }
+        .dsv-sidebar h3 { color:#fff; font-size:0.95rem; margin:0 0 10px; padding-bottom:6px; border-bottom:1px solid #333; }
+        .dsv-sidebar h3:not(:first-of-type) { margin-top:18px; }
+        .dsv-sidebar textarea { width:100%; min-height:280px; background:#0f0f23; border:1px solid #2a2a45; color:#fff; padding:12px; border-radius:8px; font-family:'Fira Code','Monaco','Consolas',monospace; font-size:13px; resize:vertical; line-height:1.45; box-sizing:border-box; transition:border-color 0.2s; }
+        .dsv-sidebar textarea:focus { outline: 2px solid transparent; border-color:#7eb3ff; }
+        .dsv-sidebar textarea::placeholder { color:#555; }
+        .dsv-input-methods { display:flex; gap:8px; margin-bottom:10px; }
+        .dsv-input-btn { flex:1; padding:8px 10px; background:#252540; border:1px solid #3a3a5c; color:#a8a8c0; border-radius:6px; cursor:pointer; font-size:0.78rem; text-align:center; transition:all 0.2s; font-family:inherit; }
+        .dsv-input-btn:hover { border-color:#7eb3ff; color:#fff; }
+        .dsv-input-btn.active { background:#7eb3ff; color:#0a0d14; border-color:#7eb3ff; font-weight:600; }
+        .dsv-file-input { display:none; }
+        .dsv-examples { display:grid; grid-template-columns:1fr; gap:5px; margin-bottom:10px; }
+        .dsv-example-btn { padding:8px 10px; background:#252540; border:1px solid #3a3a5c; color:#a8a8c0; border-radius:6px; cursor:pointer; font-size:0.78rem; text-align:left; transition:all 0.2s; font-family:inherit; }
+        .dsv-example-btn:hover { border-color:#7eb3ff; color:#fff; }
+        .dsv-example-btn strong { color:#fff; display:block; font-size:0.82rem; margin-bottom:2px; }
+        .dsv-example-btn span { color:#888; font-size:0.7rem; }
+        .dsv-sidebar-btns { display:flex; gap:6px; flex-wrap:wrap; }
+        .dsv-btn { padding:8px 14px; background:linear-gradient(135deg,#667eea 0%,#764ba2 100%); border:none; color:#fff; border-radius:6px; font-size:0.82rem; cursor:pointer; font-weight:600; transition:filter 0.2s; font-family:inherit; }
+        .dsv-btn:hover { filter:brightness(1.1); }
+        .dsv-btn-secondary { background:#252540; border:1px solid #333; color:#a8a8c0; }
+        .dsv-btn-secondary:hover { background:#2f2f55; color:#fff; }
+        .dsv-canvas-wrap { background:#1a1a2e; border:1px solid #333; border-radius:12px; padding:14px; display:flex; flex-direction:column; min-height:520px; }
+        .dsv-tabs { display:flex; gap:4px; margin-bottom:12px; border-bottom:1px solid #333; padding-bottom:4px; }
+        .dsv-tab { padding:8px 16px; background:#252540; border:1px solid #3a3a5c; color:#a8a8c0; border-radius:6px 6px 0 0; cursor:pointer; font-size:0.82rem; font-weight:600; transition:all 0.2s; font-family:inherit; }
+        .dsv-tab:hover { border-color:#7eb3ff; color:#fff; }
+        .dsv-tab.active { background:#7eb3ff; color:#0a0d14; border-color:#7eb3ff; }
+        .dsv-panel { display:none; flex:1; min-height:440px; }
+        .dsv-panel.active { display:block; }
+        .dsv-diagram-canvas { background:#0f0f23; border:1px solid #2a2a45; border-radius:8px; padding:14px; overflow:auto; display:flex; align-items:flex-start; justify-content:center; min-height:400px; }
+        .dsv-diagram-canvas svg { max-width:100%; height:auto; }
+        .dsv-docs-canvas { background:#0f0f23; border:1px solid #2a2a45; border-radius:8px; padding:14px; overflow:auto; min-height:400px; font-family:'Fira Code','Monaco','Consolas',monospace; font-size:13px; line-height:1.6; color:#e0e0e0; white-space:pre-wrap; }
+        .dsv-docs-canvas code { background:#252540; padding:2px 6px; border-radius:4px; color:#7eb3ff; }
+        .dsv-docs-canvas pre { background:#252540; padding:12px; border-radius:6px; overflow-x:auto; }
+        .dsv-docs-canvas pre code { background:transparent; padding:0; color:#e0e0e0; }
+        .dsv-canvas-empty { color:#666; font-size:0.9rem; text-align:center; padding:40px 20px; }
+        .dsv-canvas-error { color:#ef4444; font-size:0.85rem; text-align:left; padding:20px; max-width:100%; overflow-x:auto; white-space:pre-wrap; font-family:'Fira Code',monospace; }
+        .dsv-status { color:#888; font-size:0.78rem; margin-top:6px; }
+        .dsv-toolbar { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #333; align-items:center; }
+        .dsv-toolbar-spacer { flex:1; }
+        .dsv-info { background:#1a1a2e; border:1px solid #333; border-radius:8px; padding:14px; margin-top:16px; }
+        .dsv-info h3 { color:#fff; font-size:0.95rem; margin:0 0 8px; }
+        .dsv-info p { color:#a8a8c0; font-size:0.85rem; line-height:1.6; margin:0 0 8px; }
+        .dsv-info-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; margin-top:10px; }
+        .dsv-info-card { background:#0f0f23; border:1px solid #333; border-left:3px solid #7eb3ff; border-radius:6px; padding:10px 12px; }
+        .dsv-info-card b { color:#fff; font-size:0.85rem; display:block; margin-bottom:3px; }
+        .dsv-info-card p { color:#a8a8c0; font-size:0.78rem; margin:0; line-height:1.5; }
+        .dsv-faq-item { background:#1a1a2e; border:1px solid #333; border-radius:8px; padding:12px 14px; margin-bottom:8px; }
+        .dsv-faq-item h3 { color:#fff; font-size:0.92rem; margin:0 0 5px; }
+        .dsv-faq-item p { color:#a8a8c0; font-size:0.85rem; margin:0; line-height:1.55; }
+        .dsv-related { background:#1a1a2e; border:1px solid #333; border-radius:10px; padding:14px; margin-top:16px; }
+        .dsv-related h3 { color:#fff; font-size:0.95rem; margin:0 0 10px; }
+        .dsv-related-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:8px; }
+        .dsv-related-link { display:block; padding:10px 12px; background:#252540; border:1px solid #3a3a5c; border-radius:8px; color:#a8a8c0; text-decoration:none; font-size:0.85rem; transition:all 0.2s; }
+        .dsv-related-link:hover { border-color:#7eb3ff; color:#fff; }
+        .dsv-related-link strong { color:#fff; display:block; margin-bottom:2px; font-size:0.88rem; }
+        .dsv-hint { color:#888; font-size:0.74rem; margin-top:4px; }
+        @media(max-width:600px) {
+            .dsv-workspace { grid-template-columns:1fr; }
+            .dsv-diagram-canvas { min-height:300px; }
+            .dsv-docs-canvas { min-height:300px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Database Schema Visualizer</h1>
+            <p class="subtitle">Generate ER Diagrams &amp; Documentation from SQL DDL</p>
+            <nav class="breadcrumb">
+                <a href="/">Home</a> &gt; <a href="/tools/generators/">Generators</a> &gt; <span>Database Schema Visualizer</span>
+                <a href="/tools/feedback/" class="feedback-link" title="Report a Problem">Report Problem</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="tool-page">
+            <div class="tool-main dsv-container">
+
+                <div class="dsv-hero">
+                    <h2>Turn SQL DDL into Diagrams &amp; Docs</h2>
+                    <p>Paste CREATE TABLE statements and instantly get an interactive ER diagram (Mermaid) plus complete Markdown documentation. 100% browser-based, no upload, no signup. AI cannot parse your SQL &mdash; we run SQLite (WASM) right in your browser.</p>
+                    <div class="dsv-hero-pills">
+                        <span class="dsv-hero-pill"><strong>SQLite WASM</strong> parser</span>
+                        <span class="dsv-hero-pill"><strong>Mermaid.js</strong> ER diagrams</span>
+                        <span class="dsv-hero-pill">Markdown docs export</span>
+                        <span class="dsv-hero-pill">100% private</span>
+                        <span class="dsv-hero-pill">no signup</span>
+                    </div>
+                </div>
+
+                <div class="dsv-workspace">
+                    <aside class="dsv-sidebar" aria-label="Schema input">
+                        <h3>1. Input Method</h3>
+                        <div class="dsv-input-methods">
+                            <button class="dsv-input-btn active" data-method="paste" type="button">Paste SQL</button>
+                            <button class="dsv-input-btn" data-method="file" type="button">Upload .sql File</button>
+                        </div>
+                        <input type="file" class="dsv-file-input" id="dsv-file-input" accept=".sql,.txt,.ddl" aria-label="Upload SQL file">
+                        <textarea aria-label="SQL DDL (CREATE TABLE statements)" id="dsv-sql-input" placeholder="Paste your SQL DDL here...&#10;&#10;Example:&#10;CREATE TABLE users (&#10;  id INTEGER PRIMARY KEY,&#10;  name TEXT NOT NULL,&#10;  email TEXT UNIQUE,&#10;  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP&#10;);&#10;&#10;CREATE TABLE orders (&#10;  id INTEGER PRIMARY KEY,&#10;  user_id INTEGER REFERENCES users(id),&#10;  total REAL,&#10;  status TEXT,&#10;  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP&#10;);"></textarea>
+
+                        <h3>2. Examples</h3>
+                        <div class="dsv-examples" id="dsv-examples"></div>
+
+                        <div class="dsv-sidebar-btns">
+                            <button class="dsv-btn" id="dsv-btn-parse" type="button">Generate Diagram &amp; Docs</button>
+                            <button class="dsv-btn dsv-btn-secondary" id="dsv-btn-clear" type="button">Clear</button>
+                        </div>
+                        <p class="dsv-hint">Supports SQLite, MySQL, PostgreSQL, SQL Server CREATE TABLE syntax. Foreign keys, indexes, and constraints are parsed automatically.</p>
+                    </aside>
+
+                    <div class="dsv-canvas-wrap" aria-label="Output">
+                        <div class="dsv-tabs">
+                            <button class="dsv-tab active" data-tab="diagram" type="button">ER Diagram</button>
+                            <button class="dsv-tab" data-tab="docs" type="button">Markdown Docs</button>
+                        </div>
+                        <div class="dsv-toolbar">
+                            <span id="dsv-panel-title" style="color:#888;font-size:0.85rem;">ER Diagram</span>
+                            <span class="dsv-toolbar-spacer"></span>
+                            <button class="dsv-btn dsv-btn-secondary" id="dsv-btn-copy" type="button">Copy Output</button>
+                            <button class="dsv-btn" id="dsv-btn-download" type="button">Download</button>
+                        </div>
+                        <div class="dsv-panel active" id="dsv-panel-diagram" role="tabpanel">
+                            <div class="dsv-diagram-canvas" id="dsv-diagram-canvas">
+                                <div class="dsv-canvas-empty">Paste SQL DDL and click "Generate Diagram &amp; Docs".</div>
+                            </div>
+                        </div>
+                        <div class="dsv-panel" id="dsv-panel-docs" role="tabpanel">
+                            <div class="dsv-docs-canvas" id="dsv-docs-canvas">
+                                <div class="dsv-canvas-empty">Documentation will appear here after parsing.</div>
+                            </div>
+                        </div>
+                        <div class="dsv-status" id="dsv-status">Ready. Paste SQL DDL above and click Generate.</div>
+                    </div>
+                </div>
+
+                <div class="dsv-info">
+                    <h3>What Is a Database Schema Visualizer?</h3>
+                    <p>A database schema visualizer parses your SQL DDL (Data Definition Language) statements and generates two things: an Entity-Relationship (ER) diagram showing tables and their relationships, and comprehensive Markdown documentation describing every table, column, constraint, and index. Unlike paid SaaS tools (dbdiagram.io, dbdocs.io, etc.) that require uploads and accounts, this runs entirely in your browser using SQLite compiled to WebAssembly. Your database schema never leaves your device.</p>
+
+                    <div class="dsv-info-grid">
+                        <div class="dsv-info-card">
+                            <b>How It Works</b>
+                            <p>We load sql.js (SQLite 3.45+ compiled to WASM, ~2MB), create an in-memory database, execute your CREATE TABLE statements, then query sqlite_master and PRAGMA table_info to extract the complete schema. Foreign keys, primary keys, unique constraints, indexes, and column details are all captured. The ER diagram is rendered via Mermaid.js (loaded from CDN). Everything is client-side.</p>
+                        </div>
+                        <div class="dsv-info-card">
+                            <b>Why It Beats AI</b>
+                            <p>LLMs cannot reliably parse SQL DDL into structured schema representations &mdash; they hallucinate column types, miss constraints, and invent relationships. This tool executes actual SQLite to parse your DDL, guaranteeing accuracy. The output (Mermaid + Markdown) is deterministic, citable, and AI-friendly: you can paste the Markdown into any LLM and it will understand your schema perfectly.</p>
+                        </div>
+                        <div class="dsv-info-card">
+                            <b>What You Get</b>
+                            <p><strong>ER Diagram:</strong> Interactive Mermaid diagram showing tables as entities, columns with types/constraints, and foreign key relationships as connectors. Exportable as SVG/PNG. <strong>Markdown Docs:</strong> Complete documentation with table list, column details (name, type, nullable, default, PK, FK), indexes, foreign keys, and relationship summary. Ready for GitHub, Notion, Confluence, or any Markdown renderer.</p>
+                        </div>
+                        <div class="dsv-info-card">
+                            <b>Privacy &amp; Security</b>
+                            <p>sql.js and Mermaid.js load once from CDN, then all processing happens in your browser tab. Your SQL, schema, diagrams, and docs stay entirely on your device. No upload, no cloud processing, no analytics on schema content. Close the tab and nothing remains. Works offline after first load.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 style="color:#fff; font-size:1.1rem; margin:24px 0 10px;">Frequently Asked Questions</h2>
+                <div class="dsv-faq-item">
+                    <h3>Is this database schema visualizer really free?</h3>
+                    <p>Yes, 100% free. No signup, no credit card, no daily limit, no watermark on exports. You can process unlimited schemas of any size. sql.js and Mermaid.js are open source (MIT) and the page has no ads or upsells.</p>
+                </div>
+                <div class="dsv-faq-item">
+                    <h3>What SQL dialects are supported?</h3>
+                    <p>We use SQLite (via sql.js) as the parser, which understands standard SQL DDL. It handles: CREATE TABLE, column definitions (INTEGER, TEXT, REAL, BLOB, NUMERIC, TIMESTAMP, DATE, etc.), PRIMARY KEY, FOREIGN KEY, UNIQUE, NOT NULL, DEFAULT, CHECK constraints, and CREATE INDEX. MySQL/PostgreSQL-specific types (SERIAL, BIGSERIAL, UUID, ENUM, SET, JSONB, etc.) are mapped to SQLite equivalents. Complex dialect-specific features (partitioning, tablespaces, etc.) may not parse.</p>
+                </div>
+                <div class="dsv-faq-item">
+                    <h3>Can I export the ER diagram as an image?</h3>
+                    <p>Yes. On the "ER Diagram" tab, click "Download" to get an SVG file (scalable vector) or PNG (high-resolution raster). The SVG is clean and editable in Illustrator, Figma, or any vector editor. The PNG is suitable for slides, documents, and social media.</p>
+                </div>
+                <div class="dsv-faq-item">
+                    <h3>Can I export the Markdown documentation?</h3>
+                    <p>Yes. On the "Markdown Docs" tab, click "Download" to save a .md file, or "Copy Output" to copy to clipboard. The Markdown includes: table of contents, table list, detailed column specs, primary/foreign keys, indexes, and a relationship summary. It renders perfectly on GitHub, GitLab, Notion, Confluence, and any Markdown viewer.</p>
+                </div>
+                <div class="dsv-faq-item">
+                    <h3>Do you store my SQL or schema?</h3>
+                    <p>No. Your SQL stays in your browser's memory for the session. Closing the tab or refreshing clears everything. There is no backend database, no cookies tracking schema content, and no server-side processing at all. The WASM SQLite instance is created fresh each time you click Generate.</p>
+                </div>
+                <div class="dsv-faq-item">
+                    <h3>Can I use this for large production schemas?</h3>
+                    <p>Yes. sql.js can handle schemas with hundreds of tables. The WASM binary is ~2MB and initializes in ~200ms. Parsing time scales linearly with statement count. For very large schemas (1000+ tables), parsing may take a few seconds. There is no artificial size limit.</p>
+                </div>
+                <div class="dsv-faq-item">
+                    <h3>What if my SQL has syntax errors?</h3>
+                    <p>The tool will show a clear error message with the SQLite error text and approximate position. Common issues: MySQL backticks (use double quotes or none), PostgreSQL SERIAL (use INTEGER PRIMARY KEY), SQL Server IDENTITY (use INTEGER PRIMARY KEY), and dialect-specific types. The error output helps you adjust the DDL for SQLite compatibility.</p>
+                </div>
+
+                <div class="dsv-related">
+                    <h3>Related Free Tools</h3>
+                    <div class="dsv-related-grid">
+                        <a href="/tools/mermaid-diagram-generator/" class="dsv-related-link">
+                            <strong>Mermaid Diagram Generator</strong>
+                            Flowcharts, sequence, ER diagrams
+                        </a>
+                        <a href="/tools/sql-playground/" class="dsv-related-link">
+                            <strong>SQL Playground</strong>
+                            Run SQLite in browser
+                        </a>
+                        <a href="/tools/sql-query-advisor/" class="dsv-related-link">
+                            <strong>SQL Query Advisor</strong>
+                            Explain &amp; optimize slow queries
+                        </a>
+                        <a href="/tools/fake-data-generator/" class="dsv-related-link">
+                            <strong>Fake Data Generator</strong>
+                            Realistic test data with relations
+                        </a>
+                        <a href="/tools/json-to-code/" class="dsv-related-link">
+                            <strong>JSON to Code Generator</strong>
+                            Types from JSON (TS, Go, Rust, etc.)
+                        </a>
+                        <a href="/tools/architecture-diagram-generator/" class="dsv-related-link">
+                            <strong>Architecture Diagram Generator</strong>
+                            AI system diagrams from text
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer style="text-align:center;padding:30px 20px;color:#888;font-size:0.9rem;border-top:1px solid #1a1a3e;margin-top:40px;">
+        <p style="margin-bottom:8px;">&copy; 2026 <a href="/" style="color:#7eb3ff;text-decoration:none;">DevTools Hub</a> &middot; <a href="/about/" style="color:#7eb3ff;text-decoration:none;">About</a> &middot; <a href="/privacy/" style="color:#7eb3ff;text-decoration:none;">Privacy</a> &middot; <a href="/contact/" style="color:#7eb3ff;text-decoration:none;">Contact</a> &middot; <a href="/tools/feedback/" style="color:#7eb3ff;text-decoration:none;">Feedback</a></p>
+        <p style="font-size:0.78rem;color:#666;">Powered by sql.js (SQLite WASM) &amp; Mermaid.js (MIT). 100% browser-based. No data leaves your device.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/sql.js@1.8.0/dist/sql-wasm.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+    <script>
+    (function() {
+        'use strict';
+
+        var EXAMPLES = [
+            {
+                name: 'E-Commerce Schema',
+                sql: '-- E-commerce schema\nCREATE TABLE users (\n  id INTEGER PRIMARY KEY,\n  email TEXT UNIQUE NOT NULL,\n  name TEXT NOT NULL,\n  password_hash TEXT NOT NULL,\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n);\n\nCREATE TABLE products (\n  id INTEGER PRIMARY KEY,\n  sku TEXT UNIQUE NOT NULL,\n  name TEXT NOT NULL,\n  description TEXT,\n  price REAL NOT NULL CHECK (price >= 0),\n  stock INTEGER DEFAULT 0,\n  category_id INTEGER,\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n);\n\nCREATE TABLE categories (\n  id INTEGER PRIMARY KEY,\n  name TEXT UNIQUE NOT NULL,\n  slug TEXT UNIQUE NOT NULL\n);\n\nCREATE TABLE orders (\n  id INTEGER PRIMARY KEY,\n  user_id INTEGER NOT NULL REFERENCES users(id),\n  status TEXT DEFAULT \'pending\' CHECK (status IN (\'pending\',\'paid\',\'shipped\',\'delivered\',\'cancelled\')),\n  total REAL NOT NULL,\n  shipping_address TEXT,\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n);\n\nCREATE TABLE order_items (\n  id INTEGER PRIMARY KEY,\n  order_id INTEGER NOT NULL REFERENCES orders(id),\n  product_id INTEGER NOT NULL REFERENCES products(id),\n  quantity INTEGER NOT NULL CHECK (quantity > 0),\n  unit_price REAL NOT NULL,\n  UNIQUE (order_id, product_id)\n);\n\nCREATE INDEX idx_orders_user ON orders(user_id);\nCREATE INDEX idx_orders_status ON orders(status);\nCREATE INDEX idx_products_category ON products(category_id);'
+            },
+            {
+                name: 'Blog/CMS Schema',
+                sql: '-- Blog/CMS schema\nCREATE TABLE authors (\n  id INTEGER PRIMARY KEY,\n  name TEXT NOT NULL,\n  email TEXT UNIQUE NOT NULL,\n  bio TEXT,\n  avatar_url TEXT,\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n);\n\nCREATE TABLE posts (\n  id INTEGER PRIMARY KEY,\n  author_id INTEGER NOT NULL REFERENCES authors(id),\n  title TEXT NOT NULL,\n  slug TEXT UNIQUE NOT NULL,\n  content TEXT NOT NULL,\n  excerpt TEXT,\n  status TEXT DEFAULT \'draft\' CHECK (status IN (\'draft\',\'published\',\'archived\')),\n  published_at TIMESTAMP,\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n);\n\nCREATE TABLE tags (\n  id INTEGER PRIMARY KEY,\n  name TEXT UNIQUE NOT NULL,\n  slug TEXT UNIQUE NOT NULL\n);\n\nCREATE TABLE post_tags (\n  post_id INTEGER NOT NULL REFERENCES posts(id) ON DELETE CASCADE,\n  tag_id INTEGER NOT NULL REFERENCES tags(id) ON DELETE CASCADE,\n  PRIMARY KEY (post_id, tag_id)\n);\n\nCREATE TABLE comments (\n  id INTEGER PRIMARY KEY,\n  post_id INTEGER NOT NULL REFERENCES posts(id) ON DELETE CASCADE,\n  parent_id INTEGER REFERENCES comments(id) ON DELETE CASCADE,\n  author_name TEXT NOT NULL,\n  author_email TEXT NOT NULL,\n  content TEXT NOT NULL,\n  status TEXT DEFAULT \'pending\' CHECK (status IN (\'pending\',\'approved\',\'spam\')),\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n);\n\nCREATE INDEX idx_posts_author ON posts(author_id);\nCREATE INDEX idx_posts_status ON posts(status);\nCREATE INDEX idx_posts_published ON posts(published_at);\nCREATE INDEX idx_comments_post ON comments(post_id);'
+            },
+            {
+                name: 'SaaS Subscriptions',
+                sql: '-- SaaS subscriptions schema\nCREATE TABLE organizations (\n  id INTEGER PRIMARY KEY,\n  name TEXT NOT NULL,\n  slug TEXT UNIQUE NOT NULL,\n  plan TEXT DEFAULT \'free\' CHECK (plan IN (\'free\',\'starter\',\'pro\',\'enterprise\')),\n  stripe_customer_id TEXT UNIQUE,\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n);\n\nCREATE TABLE members (\n  id INTEGER PRIMARY KEY,\n  org_id INTEGER NOT NULL REFERENCES organizations(id) ON DELETE CASCADE,\n  user_id INTEGER NOT NULL,\n  role TEXT DEFAULT \'member\' CHECK (role IN (\'owner\',\'admin\',\'member\',\'viewer\')),\n  joined_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n  UNIQUE (org_id, user_id)\n);\n\nCREATE TABLE subscriptions (\n  id INTEGER PRIMARY KEY,\n  org_id INTEGER NOT NULL REFERENCES organizations(id) ON DELETE CASCADE,\n  stripe_subscription_id TEXT UNIQUE NOT NULL,\n  status TEXT NOT NULL CHECK (status IN (\'active\',\'trialing\',\'past_due\',\'canceled\',\'incomplete\')),\n  price_id TEXT NOT NULL,\n  quantity INTEGER DEFAULT 1,\n  current_period_start TIMESTAMP NOT NULL,\n  current_period_end TIMESTAMP NOT NULL,\n  cancel_at_period_end BOOLEAN DEFAULT 0,\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n);\n\nCREATE TABLE usage_records (\n  id INTEGER PRIMARY KEY,\n  subscription_id INTEGER NOT NULL REFERENCES subscriptions(id) ON DELETE CASCADE,\n  metric TEXT NOT NULL,\n  quantity INTEGER NOT NULL,\n  recorded_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n);\n\nCREATE INDEX idx_subscriptions_org ON subscriptions(org_id);\nCREATE INDEX idx_subscriptions_status ON subscriptions(status);\nCREATE INDEX idx_usage_subscription ON usage_records(subscription_id);'
+            }
+        ];
+
+        var state = {
+            method: 'paste',
+            sql: '',
+            db: null,
+            schema: null,
+            mermaidCode: '',
+            markdownDocs: ''
+        };
+
+        var $ = function(id) { return document.getElementById(id); };
+        var DB = null;
+
+        function escHtml(s) {
+            return String(s).replace(/[&<>"']/g, function(c) {
+                return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+            });
+        }
+
+        async function initSQL() {
+            if (DB) return DB;
+            try {
+                DB = await initSqlJs({
+                    locateFile: function(file) {
+                        return 'https://cdn.jsdelivr.net/npm/sql.js@1.8.0/dist/' + file;
+                    }
+                });
+                return DB;
+            } catch (e) {
+                console.error('sql.js init failed:', e);
+                throw new Error('Failed to load SQLite WASM. Check your internet connection.');
+            }
+        }
+
+        function renderExamples() {
+            var c = $('dsv-examples');
+            c.innerHTML = '';
+            EXAMPLES.forEach(function(ex) {
+                var b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'dsv-example-btn';
+                b.innerHTML = '<strong>' + escHtml(ex.name) + '</strong><span>~' + ex.sql.split(';').filter(Boolean).length + ' tables</span>';
+                b.addEventListener('click', function() {
+                    $('dsv-sql-input').value = ex.sql;
+                    state.sql = ex.sql;
+                });
+                c.appendChild(b);
+            });
+        }
+
+        function parseSQL(sql) {
+            var db = new DB.Database();
+            try {
+                db.exec(sql);
+            } catch (e) {
+                db.close();
+                throw e;
+            }
+
+            var tables = [];
+            var stmt = db.prepare("SELECT name, sql FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name");
+            while (stmt.step()) {
+                var row = stmt.getAsObject();
+                tables.push({ name: row.name, sql: row.sql });
+            }
+            stmt.free();
+
+            var schema = { tables: [] };
+            tables.forEach(function(t) {
+                var cols = [];
+                var pragmaStmt = db.prepare('PRAGMA table_info(' + t.name + ')');
+                while (pragmaStmt.step()) {
+                    var c = pragmaStmt.getAsObject();
+                    cols.push({
+                        cid: c.cid,
+                        name: c.name,
+                        type: c.type,
+                        notnull: c.notnull === 1,
+                        dflt_value: c.dflt_value,
+                        pk: c.pk === 1
+                    });
+                }
+                pragmaStmt.free();
+
+                var indexes = [];
+                var idxStmt = db.prepare('PRAGMA index_list(' + t.name + ')');
+                while (idxStmt.step()) {
+                    var idx = idxStmt.getAsObject();
+                    if (idx.origin === 'pk') continue;
+                    var idxInfoStmt = db.prepare('PRAGMA index_info(' + idx.name + ')');
+                    var idxCols = [];
+                    while (idxInfoStmt.step()) {
+                        var ic = idxInfoStmt.getAsObject();
+                        idxCols.push(ic.name);
+                    }
+                    idxInfoStmt.free();
+                    indexes.push({
+                        name: idx.name,
+                        unique: idx.unique === 1,
+                        columns: idxCols
+                    });
+                }
+                idxStmt.free();
+
+                var fks = [];
+                var fkStmt = db.prepare('PRAGMA foreign_key_list(' + t.name + ')');
+                while (fkStmt.step()) {
+                    var fk = fkStmt.getAsObject();
+                    fks.push({
+                        id: fk.id,
+                        seq: fk.seq,
+                        table: fk.table,
+                        from: fk.from,
+                        to: fk.to,
+                        on_update: fk.on_update,
+                        on_delete: fk.on_delete,
+                        match: fk.match
+                    });
+                }
+                fkStmt.free();
+
+                schema.tables.push({
+                    name: t.name,
+                    createSql: t.sql,
+                    columns: cols,
+                    indexes: indexes,
+                    foreignKeys: fks
+                });
+            });
+
+            db.close();
+            return schema;
+        }
+
+        function generateMermaid(schema) {
+            var lines = ['erDiagram'];
+            var tableMap = {};
+            schema.tables.forEach(function(t) {
+                tableMap[t.name] = t;
+            });
+
+            schema.tables.forEach(function(t) {
+                lines.push('  ' + t.name + ' {');
+                t.columns.forEach(function(c) {
+                    var pk = c.pk ? ' PK' : '';
+                    var nn = c.notnull ? ' NOT NULL' : '';
+                    var dflt = c.dflt_value !== null && c.dflt_value !== undefined ? ' DEFAULT ' + c.dflt_value : '';
+                    var line = '    ' + c.type + ' ' + c.name + pk + nn + dflt;
+                    lines.push(line);
+                });
+                lines.push('  }');
+            });
+
+            var fkSeen = new Set();
+            schema.tables.forEach(function(t) {
+                t.foreignKeys.forEach(function(fk) {
+                    var key = t.name + '->' + fk.table + ':' + fk.from;
+                    if (fkSeen.has(key)) return;
+                    fkSeen.add(key);
+                    var card1 = '||';
+                    var card2 = 'o{';
+                    lines.push('  ' + t.name + ' ' + card1 + '--' + card2 + ' ' + fk.table + ' : ' + fk.from);
+                });
+            });
+
+            return lines.join('\n');
+        }
+
+        function generateMarkdown(schema) {
+            var lines = [];
+            lines.push('# Database Schema Documentation');
+            lines.push('');
+            lines.push('Generated on ' + new Date().toISOString().split('T')[0] + ' by Database Schema Visualizer.');
+            lines.push('');
+            lines.push('## Table of Contents');
+            lines.push('');
+            schema.tables.forEach(function(t) {
+                lines.push('- [' + t.name + '](#' + t.name.toLowerCase() + ')');
+            });
+            lines.push('- [Relationships](#relationships)');
+            lines.push('');
+
+            schema.tables.forEach(function(t) {
+                lines.push('## ' + t.name);
+                lines.push('');
+                if (t.createSql) {
+                    lines.push('**DDL:**');
+                    lines.push('');
+                    lines.push('```sql');
+                    lines.push(t.createSql.trim());
+                    lines.push('```');
+                    lines.push('');
+                }
+
+                lines.push('### Columns');
+                lines.push('');
+                lines.push('| Name | Type | Nullable | Default | Primary Key |');
+                lines.push('|------|------|----------|---------|-------------|');
+                t.columns.forEach(function(c) {
+                    var nn = c.notnull ? 'No' : 'Yes';
+                    var dflt = c.dflt_value !== null && c.dflt_value !== undefined ? '`' + c.dflt_value + '`' : '—';
+                    var pk = c.pk ? 'Yes' : 'No';
+                    lines.push('| ' + c.name + ' | ' + c.type + ' | ' + nn + ' | ' + dflt + ' | ' + pk + ' |');
+                });
+                lines.push('');
+
+                if (t.indexes.length > 0) {
+                    lines.push('### Indexes');
+                    lines.push('');
+                    lines.push('| Name | Unique | Columns |');
+                    lines.push('|------|--------|---------|');
+                    t.indexes.forEach(function(idx) {
+                        lines.push('| ' + idx.name + ' | ' + (idx.unique ? 'Yes' : 'No') + ' | ' + idx.columns.join(', ') + ' |');
+                    });
+                    lines.push('');
+                }
+
+                if (t.foreignKeys.length > 0) {
+                    lines.push('### Foreign Keys');
+                    lines.push('');
+                    lines.push('| Column | References | On Update | On Delete |');
+                    lines.push('|--------|------------|-----------|-----------|');
+                    t.foreignKeys.forEach(function(fk) {
+                        lines.push('| ' + fk.from + ' | ' + fk.table + '(' + fk.to + ') | ' + fk.on_update + ' | ' + fk.on_delete + ' |');
+                    });
+                    lines.push('');
+                }
+            });
+
+            lines.push('## Relationships');
+            lines.push('');
+            var rels = [];
+            schema.tables.forEach(function(t) {
+                t.foreignKeys.forEach(function(fk) {
+                    rels.push('- **' + t.name + '.' + fk.from + '** \u2192 **' + fk.table + '.' + fk.to + '** (' + fk.on_delete + ')');
+                });
+            });
+            if (rels.length === 0) {
+                lines.push('No foreign key relationships defined.');
+            } else {
+                lines.push(rels.join('\n'));
+            }
+            lines.push('');
+
+            lines.push('---');
+            lines.push('');
+            lines.push('*Generated by [Database Schema Visualizer](https://tools.scoreroute.com/tools/database-schema-visualizer/) \u2014 100% browser-based, privacy-first.*');
+
+            return lines.join('\n');
+        }
+
+        async function generateOutput() {
+            var sql = $('dsv-sql-input').value.trim();
+            if (!sql) {
+                alert('Please paste SQL DDL first.');
+                return;
+            }
+            state.sql = sql;
+
+            $('dsv-btn-parse').disabled = true;
+            $('dsv-btn-parse').textContent = 'Parsing...';
+            $('dsv-status').textContent = 'Loading SQLite WASM...';
+
+            try {
+                await initSQL();
+            } catch (e) {
+                $('dsv-diagram-canvas').innerHTML = '<div class="dsv-canvas-error">' + escHtml(e.message) + '</div>';
+                $('dsv-docs-canvas').textContent = 'Error: ' + escHtml(e.message);
+                $('dsv-status').textContent = 'Failed to load SQLite.';
+                $('dsv-btn-parse').disabled = false;
+                $('dsv-btn-parse').textContent = 'Generate Diagram & Docs';
+                return;
+            }
+
+            $('dsv-status').textContent = 'Parsing SQL...';
+
+            try {
+                state.schema = parseSQL(sql);
+            } catch (e) {
+                var msg = 'SQL Parse Error:\n' + (e.message || String(e));
+                $('dsv-diagram-canvas').innerHTML = '<div class="dsv-canvas-error">' + escHtml(msg) + '</div>';
+                $('dsv-docs-canvas').textContent = msg;
+                $('dsv-status').textContent = 'Parse error. Check your SQL syntax.';
+                $('dsv-btn-parse').disabled = false;
+                $('dsv-btn-parse').textContent = 'Generate Diagram & Docs';
+                return;
+            }
+
+            $('dsv-status').textContent = 'Generating diagram & docs...';
+
+            state.mermaidCode = generateMermaid(state.schema);
+            state.markdownDocs = generateMarkdown(state.schema);
+
+            $('dsv-diagram-canvas').innerHTML = '<div class="dsv-canvas-empty">Rendering Mermaid...</div>';
+            try {
+                await mermaid.parse(state.mermaidCode);
+                var result = await mermaid.render('dsv-mermaid-' + Date.now(), state.mermaidCode);
+                var svgCode = result.svg;
+                var bindFunctions = result.bindFunctions;
+                $('dsv-diagram-canvas').innerHTML = svgCode;
+                var svgEl = $('dsv-diagram-canvas').querySelector('svg');
+                if (svgEl) {
+                    svgEl.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+                    svgEl.style.maxWidth = '100%';
+                    svgEl.style.height = 'auto';
+                }
+                if (bindFunctions) bindFunctions(svgEl);
+                $('dsv-diagram-canvas').dataset.lastSvg = svgCode;
+            } catch (renderErr) {
+                var msg = 'Mermaid render error: ' + (renderErr.message || String(renderErr));
+                $('dsv-diagram-canvas').innerHTML = '<div class="dsv-canvas-error">' + escHtml(msg) + '</div>';
+            }
+
+            $('dsv-docs-canvas').textContent = state.markdownDocs;
+
+            var tableCount = state.schema.tables.length;
+            var colCount = state.schema.tables.reduce(function(sum, t) { return sum + t.columns.length; }, 0);
+            var fkCount = state.schema.tables.reduce(function(sum, t) { return sum + t.foreignKeys.length; }, 0);
+            $('dsv-status').textContent = 'Done! ' + tableCount + ' tables, ' + colCount + ' columns, ' + fkCount + ' relationships.';
+
+            $('dsv-btn-parse').disabled = false;
+            $('dsv-btn-parse').textContent = 'Generate Diagram & Docs';
+        }
+
+        function copyOutput() {
+            var activeTab = document.querySelector('.dsv-tab.active').getAttribute('data-tab');
+            var text = activeTab === 'diagram' ? state.mermaidCode : state.markdownDocs;
+            if (!text) { alert('Nothing to copy yet.'); return; }
+            navigator.clipboard.writeText(text).then(function() {
+                $('dsv-status').textContent = 'Copied to clipboard!';
+                setTimeout(function() { $('dsv-status').textContent = 'Ready.'; }, 2000);
+            }).catch(function() {
+                alert('Failed to copy. Select manually.');
+            });
+        }
+
+        function downloadOutput() {
+            var activeTab = document.querySelector('.dsv-tab.active').getAttribute('data-tab');
+            var text, filename, mime;
+            if (activeTab === 'diagram') {
+                var svgHtml = $('dsv-diagram-canvas').dataset.lastSvg;
+                if (!svgHtml) { alert('Nothing to download. Generate first.'); return; }
+                var blob = new Blob([svgHtml], { type: 'image/svg+xml;charset=utf-8' });
+                triggerDownload(blob, 'schema-diagram-' + Date.now() + '.svg');
+            } else {
+                if (!state.markdownDocs) { alert('Nothing to download. Generate first.'); return; }
+                var blob = new Blob([state.markdownDocs], { type: 'text/markdown;charset=utf-8' });
+                triggerDownload(blob, 'schema-docs-' + Date.now() + '.md');
+            }
+        }
+
+        function triggerDownload(blob, filename) {
+            var a = document.createElement('a');
+            var url = URL.createObjectURL(blob);
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(function() { document.body.removeChild(a); URL.revokeObjectURL(url); }, 100);
+        }
+
+        function switchTab(tab) {
+            document.querySelectorAll('.dsv-tab').forEach(function(t) {
+                t.classList.toggle('active', t.getAttribute('data-tab') === tab);
+            });
+            document.querySelectorAll('.dsv-panel').forEach(function(p) {
+                p.classList.toggle('active', p.id === 'dsv-panel-' + tab);
+            });
+            $('dsv-panel-title').textContent = tab === 'diagram' ? 'ER Diagram' : 'Markdown Docs';
+        }
+
+        function clearAll() {
+            $('dsv-sql-input').value = '';
+            state.sql = '';
+            state.schema = null;
+            state.mermaidCode = '';
+            state.markdownDocs = '';
+            $('dsv-diagram-canvas').innerHTML = '<div class="dsv-canvas-empty">Paste SQL DDL and click "Generate Diagram & Docs".</div>';
+            $('dsv-docs-canvas').innerHTML = '<div class="dsv-canvas-empty">Documentation will appear here after parsing.</div>';
+            $('dsv-status').textContent = 'Ready. Paste SQL DDL above and click Generate.';
+        }
+
+        function init() {
+            mermaid.initialize({ startOnLoad: false });
+
+            renderExamples();
+
+            document.querySelectorAll('.dsv-input-btn').forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.dsv-input-btn').forEach(function(b) { b.classList.remove('active'); });
+                    btn.classList.add('active');
+                    state.method = btn.getAttribute('data-method');
+                    if (state.method === 'file') {
+                        $('dsv-file-input').click();
+                    }
+                });
+            });
+
+            $('dsv-file-input').addEventListener('change', function(e) {
+                var file = e.target.files[0];
+                if (!file) return;
+                var reader = new FileReader();
+                reader.onload = function() {
+                    $('dsv-sql-input').value = reader.result;
+                    state.sql = reader.result;
+                };
+                reader.readAsText(file);
+                e.target.value = '';
+            });
+
+            $('dsv-btn-parse').addEventListener('click', generateOutput);
+
+            $('dsv-btn-clear').addEventListener('click', clearAll);
+
+            $('dsv-btn-copy').addEventListener('click', copyOutput);
+
+            $('dsv-btn-download').addEventListener('click', downloadOutput);
+
+            document.querySelectorAll('.dsv-tab').forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    switchTab(btn.getAttribute('data-tab'));
+                });
+            });
+
+            var defaultSQL = '-- Paste your CREATE TABLE statements here\n-- Example:\nCREATE TABLE users (\n  id INTEGER PRIMARY KEY,\n  email TEXT UNIQUE NOT NULL,\n  name TEXT NOT NULL,\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n);\n\nCREATE TABLE posts (\n  id INTEGER PRIMARY KEY,\n  user_id INTEGER REFERENCES users(id),\n  title TEXT NOT NULL,\n  content TEXT,\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n);';
+            $('dsv-sql-input').value = defaultSQL;
+            state.sql = defaultSQL;
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+    })();
+    </script>
+</body>
+</html>

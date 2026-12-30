@@ -62,16 +62,22 @@ const RAW_TEXT_RE = /<(script|textarea)\b[^>]*>[\s\S]*?<\/\1>/gi;
 // LEDGER — the intended no-th population (page → table ids), measured 2026-10-26 from the tree:
 //   ai-crawler-log-analyzer #ac-pivot   columns = the URLs the user's crawl log contains
 //   csv-to-sql             #cs-preview  columns = the user's CSV header
+//   excel-to-word          #ew-preview-table  JS fills table on file load (columns from Excel)
 //   html-table-generator   #htgTable    JS fills <thead> on generate (4 th at runtime)
-//   mock-data-generator    #table-preview JS fills on generate (10 th at runtime)
 //   image-to-excel         #dataTable   columns = the OCR'd header row of the user's image
+//   json-to-excel          #previewTable JS fills table on JSON load (columns from user's data)
+//   mock-data-generator    #table-preview JS fills on generate (10 th at runtime)
+//   sql-playground         #sqlp-results-table  JS fills thead/tbody on query results (columns from user's SQL)
 //   zodiac-compatibility   #zc-matrix   JS builds the whole 13×12 matrix on load (25 th at runtime)
 const LEDGER = {
   'ai-crawler-log-analyzer': ['ac-pivot'],
   'csv-to-sql': ['cs-preview'],
+  'excel-to-word': ['ew-preview-table'],
   'html-table-generator': ['htgTable'],
-  'mock-data-generator': ['table-preview'],
   'image-to-excel': ['dataTable'],
+  'json-to-excel': ['previewTable'],
+  'mock-data-generator': ['table-preview'],
+  'sql-playground': ['sqlp-results-table'],
   'zodiac-compatibility': ['zc-matrix'],
 };
 
