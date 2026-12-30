@@ -1,6 +1,6 @@
 # DevTools Hub
 
-> 444 free browser-based developer tools across 11 categories. No signup, no tracking.
+> 445 free browser-based developer tools across 11 categories. No signup, no tracking.
 
 > Full catalog: [/llms-full.txt](/llms-full.txt)
 
@@ -145,6 +145,7 @@
 - [llms.txt Generator - Free AI Site Index Tool](/tools/llms-txt-generator/.md)[HTML](/tools/llms-txt-generator/)
 - [Open Graph Meta Tag Generator](/tools/og-meta-generator/.md)[HTML](/tools/og-meta-generator/)
 - [Digital Business Card Maker - vCard & QR](/tools/vcard-generator/.md)[HTML](/tools/vcard-generator/)
+- [Database Schema Visualizer - ER Diagram & Docs from SQL](/tools/database-schema-visualizer/.md)[HTML](/tools/database-schema-visualizer/)
 ## Converters
 - [Base64 Encoder/Decoder - Encode Data](/tools/base64-encoder/.md)[HTML](/tools/base64-encoder/)
 - [Base64 to Image Converter - Convert Base64 String to Image](/tools/base64-to-image/.md)[HTML](/tools/base64-to-image/)

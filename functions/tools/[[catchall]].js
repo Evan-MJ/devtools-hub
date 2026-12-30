@@ -3467,14 +3467,15 @@ const _today = new Date().toISOString().split('T')[0];
   const total = tools.length;
 
   // SEO: Enhanced category page title with key format keywords for long-tail visibility.
-  // Format: "Category Name: Key Formats - N Tools | DevTools Hub" (kept under ~60 chars)
+  // Format: "Key Formats - N Tools | DevTools Hub" (kept under ~60 chars, no category label
+  // to avoid near-duplicate with H1 which already carries the category name).
   const catTitleKeywords = CAT_TITLE_KEYWORDS[category] || '';
   const enhancedTitle = catTitleKeywords
-    ? displayName + ': ' + catTitleKeywords + ' - ' + total + ' Tools | DevTools Hub'
-    : displayName + ' - ' + total + ' Free Online Tools | DevTools Hub';
+    ? catTitleKeywords + ' - ' + total + ' Tools | DevTools Hub'
+    : total + ' Free Online Tools | DevTools Hub';
   const enhancedOgTitle = catTitleKeywords
-    ? displayName + ': ' + catTitleKeywords + ' - ' + total + ' Tools'
-    : displayName + ' - ' + total + ' Free Online Tools';
+    ? catTitleKeywords + ' - ' + total + ' Tools'
+    : total + ' Free Online Tools';
   // SEO: Separate H1 from title — H1 is user-focused, title is SEO-focused.
   // H1 format: "Category Name — N Free Online [noun phrase]"
   // Use CAT_H1_NOUNS (Title Case) to match CAT_LABELS capitalization and avoid
