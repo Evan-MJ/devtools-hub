@@ -1,6 +1,6 @@
 # DevTools Hub - Full Catalog
 
-> Complete catalog of 445 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
+> Complete catalog of 446 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
 
 ## Site Information
 
@@ -8,7 +8,7 @@
 - URL: https://tools.scoreroute.com/
 - Owner: BAOMING
 - Host: Cloudflare Pages
-- Total tools: 445
+- Total tools: 446
 - Categories: 11
 - Last updated: 2026-12-30
 - License: Free to use, no signup, no tracking, 100% client-side
@@ -2620,7 +2620,7 @@ Free OAuth PKCE generator creates secure code verifier, S256 challenge, and stat
 
 Free online SSH key generator. Create Ed25519, RSA-4096, ECDSA keys in your browser with passphrase encryption. No upload, 100% private.
 
-## Code Testing (25 tools)
+## Code Testing (26 tools)
 
 Browse all: [Code Testing](https://tools.scoreroute.com/tools/code-testing/.md)
 
@@ -2848,6 +2848,15 @@ Free system design interview simulator with AI feedback, scoring rubric, and pro
 - Tags: css, layout, debugger, fix, centering, flexbox, grid, overflow, z-index, debug
 
 Free CSS layout debugger. Paste HTML/CSS, click elements, get fixes for centering, flexbox, grid, overflow. Private, no signup.
+
+### GitHub Actions Workflow Generator
+
+- URL: https://tools.scoreroute.com/tools/github-actions-workflow-generator/
+- Markdown: https://tools.scoreroute.com/tools/github-actions-workflow-generator/.md
+- Category: Code Testing
+- Tags: github, actions, workflow, ci, cd, yaml, generator, ci-cd, pipeline, workflow yaml, actionlint
+
+Build a GitHub Actions workflow from a form, then paste any workflow YAML to audit it for outdated action versions and secret leaks.
 
 ## PDF Tools (28 tools)
 
@@ -4064,7 +4073,7 @@ Free website content analyzer evaluating AI detectability, humanization quality,
 
 ## Pages
 
-- [Homepage](https://tools.scoreroute.com/): Browse all 445 tools
+- [Homepage](https://tools.scoreroute.com/): Browse all 446 tools
 - [About](https://tools.scoreroute.com/about/): Mission, technology stack, contact
 - [Privacy Policy](https://tools.scoreroute.com/privacy/): No tracking, no personal data collection
 - [Contact](https://tools.scoreroute.com/contact/): Report a bug, request a tool, or send feedback

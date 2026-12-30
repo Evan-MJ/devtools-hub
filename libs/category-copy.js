@@ -105,9 +105,9 @@ export const CAT_NOUNS = {
 // The gate that enforces both: test-scripts/bug618-category-h1-gate.js.
 export const CAT_H1_NOUNS = {
   'formatters': 'Beautifiers & Validators',
-  'calculators': 'Date, Loan & Percentage Solvers',
-  'generators': 'Passwords, QR Codes & UUIDs',
-  'converters': 'Unit, Currency & Format Transformers',
+  'calculators': 'Calculations & Solvers',
+  'generators': 'Secrets & Identifiers',
+  'converters': 'Transformers & Units',
   'media': 'Editors & Compressors',
   'network': 'Diagnostics & Lookups',
   'code-testing': 'Runners & Validators',

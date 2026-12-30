@@ -1,6 +1,6 @@
 # DevTools Hub
 
-> 445 free browser-based developer tools across 11 categories. No signup, no tracking.
+> 446 free browser-based developer tools across 11 categories. No signup, no tracking.
 
 > Full catalog: [/llms-full.txt](/llms-full.txt)
 
@@ -342,6 +342,7 @@
 - [GraphQL Playground - Online Query Explorer](/tools/graphql-playground/.md)[HTML](/tools/graphql-playground/)
 - [System Design Interview Simulator - Practice & Prepare](/tools/system-design-interview/.md)[HTML](/tools/system-design-interview/)
 - [CSS Layout Debugger - Fix Centering, Flexbox, Grid Issues](/tools/css-layout-debugger/.md)[HTML](/tools/css-layout-debugger/)
+- [GitHub Actions Workflow Generator](/tools/github-actions-workflow-generator/.md)[HTML](/tools/github-actions-workflow-generator/)
 ## PDF Tools
 - [PDF Editor - Edit, Rotate, Delete, Annotate PDF Pages](/tools/pdf-editor/.md)[HTML](/tools/pdf-editor/)
 - [PDF Merger - Combine Multiple PDFs into One](/tools/pdf-merger/.md)[HTML](/tools/pdf-merger/)
