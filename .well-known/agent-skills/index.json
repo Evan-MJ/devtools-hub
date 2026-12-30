@@ -3,7 +3,7 @@
   "description": "Free collection of browser-based developer tools. No signup, no tracking, all client-side.",
   "version": "1.0.0",
   "homepage": "https://tools.scoreroute.com/",
-  "tool_count": 444,
+  "tool_count": 445,
   "categories": [
     "ai-language",
     "calculators",
@@ -3128,6 +3128,13 @@
       "category": "generators",
       "markdown_url": "https://tools.scoreroute.com/tools/vcard-generator/.md",
       "description": "Free digital business card generator. Enter your details, download the .vcf vCard file and a scannable QR code. Runs ..."
+    },
+    {
+      "name": "Database Schema Visualizer - ER Diagram & Docs from SQL",
+      "url": "https://tools.scoreroute.com/tools/database-schema-visualizer/",
+      "category": "generators",
+      "markdown_url": "https://tools.scoreroute.com/tools/database-schema-visualizer/.md",
+      "description": "Free database schema visualizer. Paste SQL DDL and get an interactive ER diagram plus Markdown docs. 100% browser-bas..."
     }
   ],
   "skills": [
@@ -6238,6 +6245,13 @@
       "category": "generators",
       "markdown_url": "https://tools.scoreroute.com/tools/vcard-generator/.md",
       "description": "Free digital business card generator. Enter your details, download the .vcf vCard file and a scannable QR code. Runs ..."
+    },
+    {
+      "name": "Database Schema Visualizer - ER Diagram & Docs from SQL",
+      "url": "https://tools.scoreroute.com/tools/database-schema-visualizer/",
+      "category": "generators",
+      "markdown_url": "https://tools.scoreroute.com/tools/database-schema-visualizer/.md",
+      "description": "Free database schema visualizer. Paste SQL DDL and get an interactive ER diagram plus Markdown docs. 100% browser-bas..."
     }
   ]
 }

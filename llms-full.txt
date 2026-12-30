@@ -1,6 +1,6 @@
 # DevTools Hub - Full Catalog
 
-> Complete catalog of 444 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
+> Complete catalog of 445 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
 
 ## Site Information
 
@@ -8,9 +8,9 @@
 - URL: https://tools.scoreroute.com/
 - Owner: BAOMING
 - Host: Cloudflare Pages
-- Total tools: 444
+- Total tools: 445
 - Categories: 11
-- Last updated: 2026-12-28
+- Last updated: 2026-12-30
 - License: Free to use, no signup, no tracking, 100% client-side
 
 ## Code Formatters (14 tools)
@@ -534,7 +534,7 @@ Free mouse sensitivity converter for FPS games. Convert sens between Valorant, C
 
 Free GTIN check digit calculator for UPC, EAN, GTIN-14, ITF-14 and ISBN. Validate a code, work out the missing check digit and see the full weighted sum.
 
-## Generators (62 tools)
+## Generators (63 tools)
 
 Browse all: [Generators](https://tools.scoreroute.com/tools/generators/.md)
 
@@ -1095,6 +1095,15 @@ Generate Open Graph and Twitter meta tags for social sharing and AI citability. 
 - Tags: vcard, vcf, digital business card, business card qr, contact card, qr code contact, vcf generator, contact exchange, share contact, no upload, private, free
 
 Free digital business card generator. Enter your details, download the .vcf vCard file and a scannable QR code. Runs in your browser, no upload, no signup.
+
+### Database Schema Visualizer - ER Diagram & Docs from SQL
+
+- URL: https://tools.scoreroute.com/tools/database-schema-visualizer/
+- Markdown: https://tools.scoreroute.com/tools/database-schema-visualizer/.md
+- Category: Generators
+- Tags: database, schema, visualizer, er, diagram, mermaid, docs, sql, ddl
+
+Free database schema visualizer. Paste SQL DDL and get an interactive ER diagram plus Markdown docs. 100% browser-based, no upload.
 
 ## Converters (52 tools)
 
@@ -4055,7 +4064,7 @@ Free website content analyzer evaluating AI detectability, humanization quality,
 
 ## Pages
 
-- [Homepage](https://tools.scoreroute.com/): Browse all 444 tools
+- [Homepage](https://tools.scoreroute.com/): Browse all 445 tools
 - [About](https://tools.scoreroute.com/about/): Mission, technology stack, contact
 - [Privacy Policy](https://tools.scoreroute.com/privacy/): No tracking, no personal data collection
 - [Contact](https://tools.scoreroute.com/contact/): Report a bug, request a tool, or send feedback
