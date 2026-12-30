@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta property="og:image" content="/og-image.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Actions Workflow Generator | DevTools Hub</title>
+    <meta name="description" content="Build a GitHub Actions workflow from a form, then paste any workflow YAML to audit it for outdated action versions and secret leaks.">
+    <link rel="canonical" href="https://tools.scoreroute.com/tools/github-actions-workflow-generator/">
+    <meta property="og:title" content="GitHub Actions Workflow Generator | DevTools Hub">
+    <meta property="og:description" content="Build a GitHub Actions workflow from a form, then paste any workflow YAML to audit it for outdated action versions and secret leaks.">
+    <meta property="og:url" content="https://tools.scoreroute.com/tools/github-actions-workflow-generator/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="GitHub Actions Workflow Generator | DevTools Hub">
+    <meta name="twitter:description" content="Build a GitHub Actions workflow from a form, then paste any workflow YAML to audit it for outdated action versions and secret leaks.">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "datePublished": "2026-12-30",
+        "dateModified": "2026-12-30",
+        "author": {"@type": "Person", "name": "BAOMING"},
+        "name": "GitHub Actions Workflow Generator | DevTools Hub",
+        "description": "Build a GitHub Actions workflow from a form, then paste any workflow YAML to audit it for outdated action versions and secret leaks.",
+        "url": "https://tools.scoreroute.com/tools/github-actions-workflow-generator/",
+        "applicationCategory": "DeveloperTool",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "operatingSystem": "Any",
+        "permissions": "none",
+        "softwareVersion": "1.0"
+    }
+    </script>
+    <style>
+        .gha-grid {
+            display: grid;
+            grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
+            gap: 20px;
+            align-items: start;
+        }
+        .gha-grid > * {
+            min-width: 0;
+        }
+        .gha-form {
+            background: var(--card-bg, #16161f);
+            border: 1px solid var(--border, #2a2a38);
+            border-radius: 12px;
+            padding: 16px;
+        }
+        .gha-form label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin: 12px 0 4px;
+        }
+        .gha-form select,
+        .gha-form input {
+            width: 100%;
+            padding: 9px 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border, #2a2a38);
+            background: var(--bg, #0f0f16);
+            color: var(--text, #e8e8f0);
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        .gha-form .gha-hint {
+            font-size: 12px;
+            opacity: 0.72;
+            margin: 4px 0 0;
+        }
+        .gha-code {
+            background: var(--bg, #0f0f16);
+            border: 1px solid var(--border, #2a2a38);
+            border-radius: 12px;
+            padding: 14px;
+            overflow-x: auto;
+            font-size: 13px;
+            line-height: 1.55;
+            white-space: pre;
+            margin: 0;
+            min-height: 120px;
+            max-width: 100%;
+        }
+        #gha-audit-input {
+            width: 100%;
+            box-sizing: border-box;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+        .gha-findings {
+            list-style: none;
+            padding: 0;
+            margin: 14px 0 0;
+        }
+        .gha-findings li {
+            border-left: 4px solid #6b7280;
+            background: var(--bg-secondary, #1b1b26);
+            border-radius: 0 8px 8px 0;
+            padding: 10px 14px;
+            margin-bottom: 10px;
+        }
+        .gha-findings li.gha-critical { border-left-color: #ef4444; }
+        .gha-findings li.gha-warning { border-left-color: #f59e0b; }
+        .gha-findings li.gha-info { border-left-color: #38bdf8; }
+        .gha-sev {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin-right: 8px;
+        }
+        .gha-critical .gha-sev { color: #f87171; }
+        .gha-warning .gha-sev { color: #fbbf24; }
+        .gha-info .gha-sev { color: #38bdf8; }
+        .gha-fix {
+            display: block;
+            margin-top: 4px;
+            font-size: 13px;
+            opacity: 0.85;
+        }
+        .gha-versions {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+        .gha-versions th,
+        .gha-versions td {
+            text-align: left;
+            padding: 7px 10px;
+            border-bottom: 1px solid var(--border, #2a2a38);
+        }
+        .gha-versions th {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            opacity: 0.75;
+        }
+        .gha-badge {
+            display: inline-block;
+            font-size: 11px;
+            padding: 1px 7px;
+            border-radius: 999px;
+            border: 1px solid currentColor;
+        }
+        .gha-outdated { color: #fbbf24; }
+        .gha-current { color: #4ade80; }
+        .gha-unknown { color: #94a3b8; }
+        .gha-src {
+            font-size: 12px;
+            opacity: 0.72;
+            margin-top: 8px;
+        }
+        .gha-block {
+            margin-bottom: 34px;
+        }
+        @media (max-width: 760px) {
+            .gha-grid { grid-template-columns: minmax(0, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>GitHub Actions Workflow Generator</h1>
+            <p class="subtitle">Generate a CI workflow, then audit the YAML you already have</p>
+            <nav class="breadcrumb">
+                <a href="/">Home</a> &gt; <a href="/tools/">Tools</a> &gt; <a href="/tools/code-testing/">Code Testing</a> &gt; <span>GitHub Actions Workflow Generator</span>
+                <a href="/tools/feedback/" class="feedback-link" title="Report a Problem">Report Problem</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="tool-page">
+            <div class="tool-main">
+
+                <div class="gha-block">
+                    <h2>1. Generate a workflow</h2>
+                    <p class="deai-prose">Pick a template, set the runtime, and the YAML is written for you. Every action is pinned to the current release line, so the file you copy is not the file that was current when the tutorial was written.</p>
+                    <div class="gha-grid">
+                        <div class="gha-form">
+                            <label for="gha-template">Template</label>
+                            <select id="gha-template" onchange="renderWorkflow()">
+                                <option value="node-ci">Node.js CI</option>
+                                <option value="python-ci">Python CI</option>
+                                <option value="go-ci">Go CI</option>
+                                <option value="rust-ci">Rust CI</option>
+                                <option value="java-ci">Java CI</option>
+                                <option value="matrix">Matrix test</option>
+                                <option value="docker-push">Docker build and push</option>
+                                <option value="release">Release on tag</option>
+                                <option value="schedule">Scheduled job</option>
+                                <option value="pr-checks">Pull request checks</option>
+                                <option value="codeql">CodeQL security scan</option>
+                                <option value="reusable">Reusable workflow caller</option>
+                            </select>
+
+                            <label for="gha-branch">Branch</label>
+                            <input id="gha-branch" type="text" value="main" spellcheck="false" oninput="renderWorkflow()">
+
+                            <label for="gha-runtime">Runtime version</label>
+                            <input id="gha-runtime" type="text" value="22" spellcheck="false" oninput="renderWorkflow()">
+
+                            <label for="gha-command">Test or build command</label>
+                            <input id="gha-command" type="text" value="npm ci &amp;&amp; npm test" spellcheck="false" oninput="renderWorkflow()">
+
+                            <label for="gha-trigger">Trigger</label>
+                            <select id="gha-trigger" onchange="renderWorkflow()">
+                                <option value="push">push</option>
+                                <option value="both">push and pull_request</option>
+                                <option value="manual">workflow_dispatch</option>
+                            </select>
+                            <p class="gha-hint" id="gha-trigger-hint">The workflow starts on this event.</p>
+
+                            <label for="gha-permissions">Token permissions</label>
+                            <select id="gha-permissions" onchange="renderWorkflow()">
+                                <option value="read">Read only (contents: read)</option>
+                                <option value="write">Read and write (contents: write)</option>
+                            </select>
+                            <p class="gha-hint">Read only is enough for a build. Write access is only needed by a job that pushes commits or creates releases.</p>
+                        </div>
+
+                        <div>
+                            <div class="btn-group">
+                                <button type="button" onclick="renderWorkflow()" class="btn btn-primary">Generate workflow</button>
+                                <button type="button" onclick="copyWorkflow()" class="btn">Copy YAML</button>
+                                <button type="button" onclick="downloadWorkflow()" class="btn">Download .yml</button>
+                                <button type="button" onclick="resetGenerator()" class="btn">Reset</button>
+                            </div>
+                            <div class="status" id="gha-gen-status"></div>
+                            <pre class="gha-code" id="gha-output"></pre>
+                            <p class="gha-src" id="gha-gen-src"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gha-block">
+                    <h2>2. Audit a workflow</h2>
+                    <p class="deai-prose">Paste the YAML you already have. The audit reads it in your browser and reports what is wrong with it, including the action versions it pins.</p>
+                    <label for="gha-audit-input" class="sr-only">Paste a workflow YAML</label>
+                    <textarea id="gha-audit-input" rows="14" spellcheck="false" placeholder="name: CI&#10;on: push&#10;jobs:&#10;  build:&#10;    runs-on: ubuntu-latest&#10;    steps:&#10;      - uses: actions/checkout@v4"></textarea>
+                    <div class="btn-group">
+                        <button type="button" onclick="auditWorkflow()" class="btn btn-primary">Audit workflow</button>
+                        <button type="button" onclick="loadExampleWorkflow()" class="btn">Load example</button>
+                        <button type="button" onclick="clearAudit()" class="btn">Clear</button>
+                    </div>
+                    <div class="status" id="gha-audit-status"></div>
+                    <div id="gha-audit-results"></div>
+                </div>
+
+                <div class="gha-block">
+                    <h2>What the audit checks</h2>
+                    <table class="gha-versions">
+                        <caption class="sr-only">Checks performed by the workflow audit</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Severity</th>
+                                <th scope="col">Finding</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="gha-badge gha-outdated">Critical</span></td>
+                                <td>A pull request from a fork is checked out inside a <code>pull_request_target</code> workflow, which gives that code access to your secrets and a write token.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="gha-badge gha-outdated">Critical</span></td>
+                                <td>An untrusted value such as a pull request title is pasted straight into a shell command, which lets anyone who opens a pull request run their own commands on your runner.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="gha-badge gha-outdated">Critical</span></td>
+                                <td>A secret is echoed into a <code>run:</code> block, which writes it into the build log where anyone with read access can see it.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="gha-badge gha-outdated">Critical</span></td>
+                                <td>A <code>self-hosted</code> runner executes code from an untrusted trigger, which puts your own machine in the path of a stranger's pull request.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="gha-badge gha-outdated">Warning</span></td>
+                                <td>An action is pinned to an old major version. The current release line is read live and compared with the version your YAML uses.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="gha-badge gha-outdated">Warning</span></td>
+                                <td>No <code>permissions:</code> block, so the job token keeps whatever broad default your repository uses.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="gha-badge gha-outdated">Warning</span></td>
+                                <td>A step sets <code>continue-on-error: true</code>, which turns a failed test into a green build.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="gha-badge gha-outdated">Warning</span></td>
+                                <td>No <code>timeout-minutes</code>, so a hung job can sit on the runner until the six hour limit.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="gha-badge gha-outdated">Warning</span></td>
+                                <td>A third party action is pinned to a tag instead of a commit hash, and a tag can be moved later to different code.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="gha-badge">Info</span></td>
+                                <td>No <code>concurrency:</code> group, so a second push can still be running while the first one is going.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="gha-badge">Info</span></td>
+                                <td>An artifact is uploaded without <code>retention-days</code>, so it stays in the repository until you delete it.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="gha-badge">Info</span></td>
+                                <td>The cache step has no <code>cache-dependency-path</code>, so the cache key is the whole repository and the hit rate drops.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="info-section">
+                    <div class="gha-block">
+                        <h2>Why audit a workflow instead of asking an AI for one</h2>
+                        <p class="deai-prose">Actions release new major versions on their own schedule. A workflow that pinned <code>actions/checkout@v4</code> was current the day it was written and is now behind the current release line, and nothing in the file warns you. The setup actions, the Docker actions and every other action you depend on move the same way.</p>
+                        <p class="deai-prose">Asking a chatbot for a workflow usually hands back YAML copied from an older tutorial, outdated pins included, because a model cannot look up what shipped today. This page does look it up. It keeps a copy of the current release line for the actions that workflows use most, refreshes it from the public jsDelivr mirror of each action repository when you press Audit, and compares it with the version your YAML pins.</p>
+                        <p class="deai-prose">The same pass looks for the mistakes that turn a routine CI run into a security incident: a fork pull request checked out inside a <code>pull_request_target</code> workflow, an untrusted pull request title pasted into a shell command, a secret echoed into the build log, a self-hosted runner that executes code from a stranger's fork.</p>
+                    </div>
+
+                    <div class="gha-block">
+                        <h2>How the audit works</h2>
+                        <p class="deai-prose">The YAML is parsed in your browser with a JavaScript YAML parser. Nothing you paste is uploaded and no workflow file is stored. The version lookup is the only request this page makes: one small call per action, to the public jsDelivr mirror of that action repository, asking for the list of published versions.</p>
+                        <p class="deai-prose">When that call cannot be made, the page falls back to the version snapshot it shipped with and says so next to the results, so an old answer is never presented as a fresh one.</p>
+                    </div>
+
+                    <div class="faq-section">
+                        <h2>Frequently Asked Questions</h2>
+
+                        <div class="faq-item">
+                            <h3>Does this tool upload my workflow?</h3>
+                            <p class="deai-prose">No. The YAML is parsed in your browser and never leaves the page. The only outbound request is the version lookup, and it carries the name of an action repository, not your workflow.</p>
+                        </div>
+
+                        <div class="faq-item">
+                            <h3>How does it know which action versions are current?</h3>
+                            <p class="deai-prose">Each action is a GitHub repository, and each repository publishes tagged releases. The page asks the jsDelivr mirror of that repository for its published versions and keeps the highest release line it finds. That number matched the latest release on GitHub for every action in the table when it was checked.</p>
+                        </div>
+
+                        <div class="faq-item">
+                            <h3>Can this replace actionlint?</h3>
+                            <p class="deai-prose">No, and it is not trying to be. actionlint is a static checker for workflow files and it needs a Go toolchain or a container. This page runs in a browser tab, so it cannot do shell completion or type checking. What it adds is the version comparison against the live release line and the security checks written for the mistakes that show up in workflows an AI wrote.</p>
+                        </div>
+
+                        <div class="faq-item">
+                            <h3>Which findings should stop me from merging?</h3>
+                            <p class="deai-prose">The critical ones. A workflow that checks out a fork pull request under <code>pull_request_target</code>, pastes a pull request title into a shell command, echoes a secret into the log, or runs fork code on a self-hosted runner is exposing your repository, not just failing a build.</p>
+                        </div>
+
+                        <div class="faq-item">
+                            <h3>Does it work without a network connection?</h3>
+                            <p class="deai-prose">The checks that read the YAML work with no network at all. The version comparison needs one small request per action. When that request fails, the page falls back to the snapshot it shipped with and labels the version column as a snapshot instead of a live lookup.</p>
+                        </div>
+
+                        <div class="faq-item">
+                            <h3>Should I pin actions to a commit hash?</h3>
+                            <p class="deai-prose">For a tag you do not control, yes. A tag is a name that can be moved to different code later, while a commit hash cannot. GitHub's own hardening guide asks for a hash pin on every action outside your own organisation. The generated workflows here use the current release tag, because that is what most repositories use and it keeps the file readable.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 DevTools Hub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
+    <script src="/tools.js"></script>
+    <script>
+    // ── action versions ──────────────────────────────────────────────────────────
+    // SNAPSHOT_VERSIONS is the release line each action was on when this page shipped.
+    // It was read from the GitHub releases API on 2026-12-30 and is only the fallback:
+    // the audit refreshes it from the public jsDelivr mirror of each action repository.
+    const SNAPSHOT_VERSIONS = {
+        'actions/checkout': 7,
+        'actions/setup-node': 7,
+        'actions/setup-python': 7,
+        'actions/setup-go': 7,
+        'actions/setup-java': 6,
+        'actions/setup-dotnet': 6,
+        'actions/cache': 6,
+        'actions/upload-artifact': 7,
+        'actions/download-artifact': 8,
+        'actions/stale': 11,
+        'actions/labeler': 7,
+        'docker/build-push-action': 7,
+        'docker/login-action': 4,
+        'docker/metadata-action': 6,
+        'docker/setup-buildx-action': 4,
+        'softprops/action-gh-release': 3,
+        'dependabot/fetch-metadata': 3,
+        'github/codeql-action': 4
+    };
+    const SNAPSHOT_DATE = '2026-12-30';
+
+    // liveVersions[repo] = { major: n, source: 'live' | 'snapshot' }
+    const liveVersions = {};
+    let liveLookupDone = false;
+
+    // Organisation-owned actions. A tag on one of these can still be moved, but the
+    // risk is far lower than on an action from an unknown account, so it is reported
+    // as a note rather than a warning.
+    const FIRST_PARTY_ORGS = ['actions', 'docker', 'github'];
+
+    function versionFor(repo) {
+        if (liveVersions[repo]) return liveVersions[repo];
+        if (Object.prototype.hasOwnProperty.call(SNAPSHOT_VERSIONS, repo)) {
+            return { major: SNAPSHOT_VERSIONS[repo], source: 'snapshot' };
+        }
+        return null;
+    }
+
+    function majorOf(tag) {
+        var m = /^v?(\d+)/.exec(String(tag || ''));
+        return m ? parseInt(m[1], 10) : null;
+    }
+
+    function semverOf(tag) {
+        var m = /^v?(\d+)(?:\.(\d+))?(?:\.(\d+))?$/.exec(String(tag || ''));
+        if (!m) return null;
+        return [parseInt(m[1], 10), parseInt(m[2] || 0, 10), parseInt(m[3] || 0, 10)];
+    }
+
+    function highestMajor(versions) {
+        var best = null;
+        for (var i = 0; i < versions.length; i++) {
+            var v = semverOf(versions[i]);
+            if (!v) continue;
+            if (!best || v[0] > best[0] || (v[0] === best[0] && v[1] > best[1]) || (v[0] === best[0] && v[1] === best[1] && v[2] > best[2])) best = v;
+        }
+        return best ? best[0] : null;
+    }
+
+    // One request per action repository, to the jsDelivr data API. It answers with the
+    // published version list and sends Access-Control-Allow-Origin: *, so no key and no
+    // rate limit of our own are involved.
+    function refreshVersions(repos) {
+        var list = repos.filter(function (r) { return r && r.indexOf('/') > 0; });
+        if (!list.length) return Promise.resolve({});
+        var jobs = list.map(function (repo) {
+            return fetch('https://data.jsdelivr.com/v1/package/gh/' + repo, { mode: 'cors' })
+                .then(function (r) { return r.ok ? r.json() : null; })
+                .then(function (data) {
+                    if (!data || !data.versions) return null;
+                    var major = highestMajor(data.versions);
+                    if (!major) return null;
+                    liveVersions[repo] = { major: major, source: 'live' };
+                    return repo;
+                })
+                .catch(function () { return null; });
+        });
+        return Promise.all(jobs).then(function () {
+            liveLookupDone = true;
+            return liveVersions;
+        });
+    }
+
+    // ── generator ────────────────────────────────────────────────────────────────
+    // The trigger a template uses. 'standard' means the picker's choice decides;
+    // the others are templates whose whole point is one specific trigger.
+    function onBlock(o) {
+        if (o.trigger === 'manual') {
+            return ['on:', '  workflow_dispatch:'];
+        }
+        if (o.trigger === 'both') {
+            return ['on:', '  push:', '    branches: [' + o.branch + ']', '  pull_request:', '    branches: [' + o.branch + ']'];
+        }
+        return ['on:', '  push:', '    branches: [' + o.branch + ']'];
+    }
+
+    var TEMPLATES = {
+        'node-ci': {
+            label: 'Node.js CI',
+            runtime: '22',
+            command: 'npm ci && npm test',
+            build: function (o) {
+                return onBlock(o).concat([
+                    '',
+                    'permissions:',
+                    '  contents: ' + o.perm,
+                    '',
+                    'jobs:',
+                    '  build:',
+                    '    runs-on: ubuntu-latest',
+                    '    timeout-minutes: 10',
+                    '    steps:',
+                    '      - name: Check out the repository',
+                    '        uses: actions/checkout@v' + versionFor('actions/checkout').major,
+                    '',
+                    '      - name: Set up Node.js',
+                    '        uses: actions/setup-node@v' + versionFor('actions/setup-node').major,
+                    '        with:',
+                    '          node-version: ' + o.runtime,
+                    '          cache: npm',
+                    '',
+                    '      - name: Install dependencies',
+                    '        run: npm ci',
+                    '',
+                    '      - name: Run the test suite',
+                    '        run: ' + o.command
+                ]);
+            }
+        },
+        'python-ci': {
+            label: 'Python CI',
+            runtime: '3.12',
+            command: 'pip install -r requirements.txt && pytest',
+            build: function (o) {
+                return onBlock(o).concat([
+                    '',
+                    'permissions:',
+                    '  contents: ' + o.perm,
+                    '',
+                    'jobs:',
+                    '  test:',
+                    '    runs-on: ubuntu-latest',
+                    '    timeout-minutes: 10',
+                    '    steps:',
+                    '      - name: Check out the repository',
+                    '        uses: actions/checkout@v' + versionFor('actions/checkout').major,
+                    '',
+                    '      - name: Set up Python',
+                    '        uses: actions/setup-python@v' + versionFor('actions/setup-python').major,
+                    '        with:',
+                    '          python-version: ' + o.runtime,
+                    '',
+                    '      - name: Install dependencies',
+                    '        run: pip install -r requirements.txt',
+                    '',
+                    '      - name: Run the test suite',
+                    '        run: ' + o.command
+                ]);
+            }
+        },
+        'go-ci': {
+            label: 'Go CI',
+            runtime: '1.22',
+            command: 'go build ./... && go test ./...',
+            build: function (o) {
+                return onBlock(o).concat([
+                    '',
+                    'permissions:',
+                    '  contents: ' + o.perm,
+                    '',
+                    'jobs:',
+                    '  test:',
+                    '    runs-on: ubuntu-latest',
+                    '    timeout-minutes: 10',
+                    '    steps:',
+                    '      - name: Check out the repository',
+                    '        uses: actions/checkout@v' + versionFor('actions/checkout').major,
+                    '',
+                    '      - name: Set up Go',
+                    '        uses: actions/setup-go@v' + versionFor('actions/setup-go').major,
+                    '        with:',
+                    '          go-version: ' + o.runtime,
+                    '',
+                    '      - name: Run the test suite',
+                    '        run: ' + o.command
+                ]);
+            }
+        },
+        'rust-ci': {
+            label: 'Rust CI',
+            runtime: 'stable',
+            command: 'cargo test --all-features',
+            build: function (o) {
+                return onBlock(o).concat([
+                    '',
+                    'permissions:',
+                    '  contents: ' + o.perm,
+                    '',
+                    'jobs:',
+                    '  test:',
+                    '    runs-on: ubuntu-latest',
+                    '    timeout-minutes: 15',
+                    '    steps:',
+                    '      - name: Check out the repository',
+                    '        uses: actions/checkout@v' + versionFor('actions/checkout').major,
+                    '',
+                    '      - name: Set up the Rust toolchain',
+                    '        uses: dtolnay/rust-toolchain@stable',
+                    '',
+                    '      - name: Run the test suite',
+                    '        run: ' + o.command
+                ]);
+            }
+        },
+        'java-ci': {
+            label: 'Java CI',
+            runtime: '21',
+            command: './mvnw --batch-mode verify',
+            build: function (o) {
+                return onBlock(o).concat([
+                    '',
+                    'permissions:',
+                    '  contents: ' + o.perm,
+                    '',
+                    'jobs:',
+                    '  test:',
+                    '    runs-on: ubuntu-latest',
+                    '    timeout-minutes: 15',
+                    '    steps:',
+                    '      - name: Check out the repository',
+                    '        uses: actions/checkout@v' + versionFor('actions/checkout').major,
+                    '',
+                    '      - name: Set up Java',
+                    '        uses: actions/setup-java@v' + versionFor('actions/setup-java').major,
+                    '        with:',
+                    '          distribution: temurin',
+                    '          java-version: ' + o.runtime,
+                    '          cache: maven',
+                    '',
+                    '      - name: Run the test suite',
+                    '        run: ' + o.command
+                ]);
+            }
+        },
+        'matrix': {
+            label: 'Matrix test',
+            runtime: '22',
+            command: 'npm ci && npm test',
+            build: function (o) {
+                return onBlock(o).concat([
+                    '',
+                    'permissions:',
+                    '  contents: ' + o.perm,
+                    '',
+                    'jobs:',
+                    '  test:',
+                    '    runs-on: ubuntu-latest',
+                    '    timeout-minutes: 20',
+                    '    strategy:',
+                    '      fail-fast: false',
+                    '      matrix:',
+                    '        node-version: [20, 22, 24]',
+                    '    steps:',
+                    '      - name: Check out the repository',
+                    '        uses: actions/checkout@v' + versionFor('actions/checkout').major,
+                    '',
+                    '      - name: Set up Node.js ${{ matrix.node-version }}',
+                    '        uses: actions/setup-node@v' + versionFor('actions/setup-node').major,
+                    '        with:',
+                    '          node-version: ${{ matrix.node-version }}',
+                    '          cache: npm',
+                    '',
+                    '      - name: Run the test suite',
+                    '        run: ' + o.command
+                ]);
+            }
+        },
+        'docker-push': {
+            label: 'Docker build and push',
+            runtime: '22',
+            command: 'docker build -t ${{ github.repository }} .',
+            build: function (o) {
+                return onBlock(o).concat([
+                    '    tags:',
+                    '      - \'v*\'',
+                    '',
+                    'permissions:',
+                    '  contents: ' + o.perm,
+                    '',
+                    'jobs:',
+                    '  build:',
+                    '    runs-on: ubuntu-latest',
+                    '    timeout-minutes: 20',
+                    '    steps:',
+                    '      - name: Check out the repository',
+                    '        uses: actions/checkout@v' + versionFor('actions/checkout').major,
+                    '',
+                    '      - name: Set up Buildx',
+                    '        uses: docker/setup-buildx-action@v' + versionFor('docker/setup-buildx-action').major,
+                    '',
+                    '      - name: Log in to the registry',
+                    '        uses: docker/login-action@v' + versionFor('docker/login-action').major,
+                    '        with:',
+                    '          username: ${{ secrets.REGISTRY_USERNAME }}',
+                    '          password: ${{ secrets.REGISTRY_PASSWORD }}',
+                    '',
+                    '      - name: Read the image metadata',
+                    '        id: meta',
+                    '        uses: docker/metadata-action@v' + versionFor('docker/metadata-action').major,
+                    '        with:',
+                    '          images: ${{ github.repository }}',
+                    '',
+                    '      - name: Build and push the image',
+                    '        uses: docker/build-push-action@v' + versionFor('docker/build-push-action').major,
+                    '        with:',
+                    '          context: .',
+                    '          push: true',
+                    '          tags: ${{ steps.meta.outputs.tags }}',
+                    '          labels: ${{ steps.meta.outputs.labels }}'
+                ]);
+            }
+        },
+        'release': {
+            label: 'Release on tag',
+            runtime: '22',
+            command: 'npm ci && npm test',
+            fixedTrigger: true,
+            build: function (o) {
+                return [
+                    'name: Release',
+                    '',
+                    'on:',
+                    '  push:',
+                    '    tags:',
+                    '      - \'v*\'',
+                    '  workflow_dispatch:',
+                    '',
+                    'permissions:',
+                    '  contents: ' + o.perm,
+                    '',
+                    'jobs:',
+                    '  release:',
+                    '    runs-on: ubuntu-latest',
+                    '    timeout-minutes: 15',
+                    '    steps:',
+                    '      - name: Check out the repository',
+                    '        uses: actions/checkout@v' + versionFor('actions/checkout').major,
+                    '        with:',
+                    '          fetch-depth: 0',
+                    '',
+                    '      - name: Set up Node.js',
+                    '        uses: actions/setup-node@v' + versionFor('actions/setup-node').major,
+                    '        with:',
+                    '          node-version: ' + o.runtime,
+                    '          cache: npm',
+                    '',
+                    '      - name: Run the test suite',
+                    '        run: ' + o.command,
+                    '',
+                    '      - name: Create the release',
+                    '        uses: softprops/action-gh-release@v' + versionFor('softprops/action-gh-release').major,
+                    '        with:',
+                    '          generate_release_notes: true'
+                ];
+            }
+        },
+        'schedule': {
+            label: 'Scheduled job',
+            runtime: '22',
+            command: 'npm ci && npm test',
+            fixedTrigger: true,
+            build: function (o) {
+                return [
+                    'name: Nightly',
+                    '',
+                    'on:',
+                    '  schedule:',
+                    '    - cron: \'0 3 * * *\'',
+                    '  workflow_dispatch:',
+                    '',
+                    'permissions:',
+                    '  contents: ' + o.perm,
+                    '',
+                    'jobs:',
+                    '  nightly:',
+                    '    runs-on: ubuntu-latest',
+                    '    timeout-minutes: 30',
+                    '    steps:',
+                    '      - name: Check out the repository',
+                    '        uses: actions/checkout@v' + versionFor('actions/checkout').major,
+                    '',
+                    '      - name: Set up Node.js',
+                    '        uses: actions/setup-node@v' + versionFor('actions/setup-node').major,
+                    '        with:',
+                    '          node-version: ' + o.runtime,
+                    '          cache: npm',
+                    '',
+                    '      - name: Run the scheduled job',
+                    '        run: ' + o.command
+                ];
+            }
+        },
+        'pr-checks': {
+            label: 'Pull request checks',
+            runtime: '22',
+            command: 'npm ci && npm test',
+            fixedTrigger: true,
+            build: function (o) {
+                return [
+                    'name: Pull request checks',
+                    '',
+                    'on:',
+                    '  pull_request:',
+                    '    branches: [' + o.branch + ']',
+                    '    types: [opened, synchronize, reopened]',
+                    '',
+                    'permissions:',
+                    '  contents: ' + o.perm,
+                    '',
+                    'jobs:',
+                    '  check:',
+                    '    runs-on: ubuntu-latest',
+                    '    timeout-minutes: 10',
+                    '    steps:',
+                    '      - name: Check out the repository',
+                    '        uses: actions/checkout@v' + versionFor('actions/checkout').major,
+                    '',
+                    '      - name: Set up Node.js',
+                    '        uses: actions/setup-node@v' + versionFor('actions/setup-node').major,
+                    '        with:',
+                    '          node-version: ' + o.runtime,
+                    '          cache: npm',
+                    '',
+                    '      - name: Install dependencies',
+                    '        run: npm ci',
+                    '',
+                    '      - name: Run the test suite',
+                    '        run: ' + o.command
+                ];
+            }
+        },
+        'codeql': {
+            label: 'CodeQL security scan',
+            runtime: '22',
+            command: 'npm ci && npm run build',
+            fixedTrigger: true,
+            build: function (o) {
+                return [
+                    'name: CodeQL',
+                    '',
+                    'on:',
+                    '  push:',
+                    '    branches: [' + o.branch + ']',
+                    '  pull_request:',
+                    '    branches: [' + o.branch + ']',
+                    '  schedule:',
+                    '    - cron: \'30 4 * * 1\'',
+                    '',
+                    'permissions:',
+                    '  contents: ' + o.perm,
+                    '  security-events: write',
+                    '',
+                    'jobs:',
+                    '  analyze:',
+                    '    name: Analyze',
+                    '    runs-on: ubuntu-latest',
+                    '    timeout-minutes: 30',
+                    '    permissions:',
+                    '      actions: read',
+                    '      contents: ' + o.perm,
+                    '      security-events: write',
+                    '    steps:',
+                    '      - name: Check out the repository',
+                    '        uses: actions/checkout@v' + versionFor('actions/checkout').major,
+                    '',
+                    '      - name: Initialize CodeQL',
+                    '        uses: github/codeql-action/init@v' + versionFor('github/codeql-action').major,
+                    '        with:',
+                    '          languages: javascript-typescript',
+                    '',
+                    '      - name: Build the project',
+                    '        run: ' + o.command,
+                    '',
+                    '      - name: Perform the CodeQL analysis',
+                    '        uses: github/codeql-action/analyze@v' + versionFor('github/codeql-action').major
+                ];
+            }
+        },
+        'reusable': {
+            label: 'Reusable workflow caller',
+            runtime: '22',
+            command: 'npm ci && npm test',
+            fixedTrigger: true,
+            build: function (o) {
+                return [
+                    'name: Call the shared workflow',
+                    '',
+                    'on:',
+                    '  workflow_call:',
+                    '    inputs:',
+                    '      environment:',
+                    '        description: Which environment to deploy to',
+                    '        required: false',
+                    '        default: staging',
+                    '        type: string',
+                    '',
+                    'permissions:',
+                    '  contents: ' + o.perm,
+                    '',
+                    'jobs:',
+                    '  call:',
+                    '    uses: ./.github/workflows/shared.yml',
+                    '    with:',
+                    '      environment: ${{ inputs.environment }}',
+                    '    secrets: inherit'
+                ];
+            }
+        }
+    };
+
+    function currentOptions() {
+        var branch = (document.getElementById('gha-branch').value || 'main').trim();
+        var trigger = document.getElementById('gha-trigger').value;
+        var permission = document.getElementById('gha-permissions').value;
+        return {
+            branch: branch || 'main',
+            runtime: (document.getElementById('gha-runtime').value || '').trim(),
+            command: (document.getElementById('gha-command').value || '').trim(),
+            trigger: trigger,
+            perm: permission === 'write' ? 'write' : 'read'
+        };
+    }
+
+    var lastTemplate = null;
+
+    function renderWorkflow() {
+        var key = document.getElementById('gha-template').value;
+        var tpl = TEMPLATES[key];
+        if (!tpl) return;
+        // A new template brings its own runtime and command. Leaving the previous
+        // template's values in the form produced a Python workflow that ran
+        // "npm test", so the form is reset whenever the template changes.
+        if (lastTemplate !== key) {
+            lastTemplate = key;
+            document.getElementById('gha-runtime').value = tpl.runtime;
+            document.getElementById('gha-command').value = tpl.command;
+        }
+        // A template with a fixed trigger ignores the picker, so the picker is
+        // disabled rather than left in place as a control that does nothing.
+        var triggerEl = document.getElementById('gha-trigger');
+        triggerEl.disabled = !!tpl.fixedTrigger;
+        document.getElementById('gha-trigger-hint').textContent = tpl.fixedTrigger
+            ? 'This template decides its own trigger, so the picker is off.'
+            : 'The workflow starts on this event.';
+        var o = currentOptions();
+        if (o.trigger === 'manual') {
+            o.triggerManual = true;
+        }
+        var yaml = tpl.build(o).join('\n');
+        document.getElementById('gha-output').textContent = yaml;
+        var src = document.getElementById('gha-gen-src');
+        var live = Object.keys(liveVersions).length > 0;
+        src.textContent = live
+            ? 'Action versions refreshed from the live release line.'
+            : 'Action versions come from the snapshot taken on ' + SNAPSHOT_DATE + '. Press Audit on a workflow to refresh them from the live release line.';
+        showStatus('gha-gen-status', 'Workflow generated', 'success');
+    }
+
+    function copyWorkflow() {
+        var el = document.getElementById('gha-output');
+        if (!el.textContent.trim()) {
+            showStatus('gha-gen-status', 'Generate a workflow first', 'warning');
+            return;
+        }
+        var text = el.textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+                showStatus('gha-gen-status', 'YAML copied to the clipboard', 'success');
+            }, function () {
+                showStatus('gha-gen-status', 'The browser blocked the clipboard, select the YAML and copy it manually', 'error');
+            });
+        } else {
+            showStatus('gha-gen-status', 'This browser has no clipboard API', 'error');
+        }
+    }
+
+    function downloadWorkflow() {
+        var el = document.getElementById('gha-output');
+        if (!el.textContent.trim()) {
+            showStatus('gha-gen-status', 'Generate a workflow first', 'warning');
+            return;
+        }
+        var blob = new Blob([el.textContent], { type: 'text/yaml;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'workflow.yml';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+        showStatus('gha-gen-status', 'workflow.yml downloaded', 'success');
+    }
+
+    function resetGenerator() {
+        lastTemplate = null;
+        document.getElementById('gha-template').value = 'node-ci';
+        document.getElementById('gha-branch').value = 'main';
+        document.getElementById('gha-trigger').value = 'push';
+        document.getElementById('gha-permissions').value = 'read';
+        renderWorkflow();
+        showStatus('gha-gen-status', 'Generator reset', 'success');
+    }
+
+    // ── audit ────────────────────────────────────────────────────────────────────
+    var UNTRUSTED_INPUTS = [
+        'github.event.pull_request.title',
+        'github.event.pull_request.body',
+        'github.event.pull_request.head.ref',
+        'github.event.pull_request.head.label',
+        'github.event.issue.title',
+        'github.event.issue.body',
+        'github.event.comment.body',
+        'github.event.review.body',
+        'github.event.review_comment.body',
+        'github.event.discussion.title',
+        'github.event.discussion.body',
+        'github.event.head_commit.message',
+        'github.event.commits[0].message',
+        'github.head_ref',
+        'github.event.workflow_run.head_branch'
+    ];
+
+    function triggerNames(onValue) {
+        if (!onValue) return [];
+        if (typeof onValue === 'string') return [onValue];
+        if (Array.isArray(onValue)) return onValue.slice();
+        if (typeof onValue === 'object') return Object.keys(onValue);
+        return [];
+    }
+
+    function escapeHtml(s) {
+        return String(s == null ? '' : s)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function addFinding(list, severity, title, fix) {
+        list.push({ severity: severity, title: title, fix: fix });
+    }
+
+    function stepUses(step) {
+        if (!step || typeof step !== 'object') return null;
+        var u = step.uses;
+        if (typeof u !== 'string') return null;
+        var at = u.lastIndexOf('@');
+        if (at < 0) return { repo: u, ref: '' };
+        return { repo: u.slice(0, at), ref: u.slice(at + 1) };
+    }
+
+    function auditWorkflow() {
+        var input = document.getElementById('gha-audit-input');
+        var results = document.getElementById('gha-audit-results');
+        var text = (input.value || '').trim();
+        if (!text) {
+            results.innerHTML = '<p class="gha-src">Paste a workflow YAML, or press Load example.</p>';
+            showStatus('gha-audit-status', 'There is nothing to audit yet', 'warning');
+            return;
+        }
+
+        var doc;
+        try {
+            doc = jsyaml.load(text);
+        } catch (e) {
+            var msg = e.message || 'The YAML could not be parsed';
+            var m = /line (\d+)/i.exec(msg);
+            results.innerHTML = '<ul class="gha-findings"><li class="gha-critical"><span class="gha-sev">Critical</span>The YAML could not be parsed' +
+                (m ? ' on line ' + m[1] : '') + '<span class="gha-fix">' + escapeHtml(msg) + '</span></li></ul>';
+            showStatus('gha-audit-status', 'The YAML could not be parsed', 'error');
+            return;
+        }
+
+        if (!doc || typeof doc !== 'object' || Array.isArray(doc)) {
+            results.innerHTML = '<ul class="gha-findings"><li class="gha-critical"><span class="gha-sev">Critical</span>A workflow file has to be a mapping of keys, and this one is not.</li></ul>';
+            showStatus('gha-audit-status', 'That is not a workflow file', 'error');
+            return;
+        }
+
+        var findings = [];
+        var usedRepos = {};
+        pinnedRefs = {};
+
+        // Top level shape.
+        var allowedTop = ['name', 'on', 'permissions', 'env', 'defaults', 'concurrency', 'jobs', 'run-name'];
+        Object.keys(doc).forEach(function (k) {
+            if (allowedTop.indexOf(k) === -1) {
+                addFinding(findings, 'warning', 'Unknown top level key "' + k + '"',
+                    'GitHub ignores keys it does not know, so this line does nothing. A typo here is usually the reason a workflow never runs.');
+            }
+        });
+
+        var triggers = triggerNames(doc.on);
+        var untrustedTrigger = triggers.some(function (t) {
+            return ['pull_request', 'pull_request_target', 'issue_comment', 'issues', 'fork'].indexOf(t) !== -1;
+        });
+        if (triggers.indexOf('pull_request_target') !== -1) {
+            addFinding(findings, 'critical', 'The workflow runs on pull_request_target',
+                'This trigger gives the workflow a write token and your secrets while it runs code from a fork. Check every step before you keep it.');
+        }
+        if (!doc.permissions) {
+            addFinding(findings, 'warning', 'The workflow has no permissions block',
+                'Without it the job token keeps the default permissions of the repository, which may be read and write on everything. Add "permissions: { contents: read }" and widen it only where a job needs it.');
+        }
+        if (!doc.concurrency) {
+            addFinding(findings, 'info', 'The workflow has no concurrency group',
+                'Two runs can overlap, so a later push can be tested against an older checkout. Add a concurrency group keyed on the branch.');
+        }
+        if (!doc.jobs || typeof doc.jobs !== 'object' || !Object.keys(doc.jobs).length) {
+            addFinding(findings, 'critical', 'The workflow has no jobs',
+                'A workflow without a jobs block does nothing at all when it is triggered.');
+            renderAudit(findings, []);
+            return;
+        }
+
+        Object.keys(doc.jobs).forEach(function (jobName) {
+            var job = doc.jobs[jobName];
+            if (!job || typeof job !== 'object') return;
+            var label = 'Job "' + jobName + '"';
+
+            if (!job['runs-on']) {
+                addFinding(findings, 'critical', label + ' has no runs-on',
+                    'GitHub cannot schedule a job without a runner label.');
+            }
+            if (!job.steps || !job.steps.length) {
+                if (!job.uses) {
+                    addFinding(findings, 'warning', label + ' has no steps',
+                        'A job that calls another workflow needs a "uses" key, and a job that runs commands needs a steps list.');
+                }
+                return;
+            }
+            if (job['timeout-minutes'] === undefined) {
+                addFinding(findings, 'warning', label + ' has no timeout-minutes',
+                    'A hung step keeps the runner until the six hour limit. A job timeout turns that into a failed step.');
+            }
+            if (typeof job['runs-on'] === 'string' && job['runs-on'].indexOf('self-hosted') !== -1 && untrustedTrigger) {
+                addFinding(findings, 'critical', label + ' runs on a self-hosted runner and is triggered by untrusted code',
+                    'A pull request from a fork would run its own commands on a machine that belongs to you, and that machine often holds credentials.');
+            }
+
+            job.steps.forEach(function (step, index) {
+                if (!step || typeof step !== 'object') return;
+                var stepLabel = label + ', step ' + (index + 1);
+                if (step.uses === undefined && step.run === undefined) {
+                    addFinding(findings, 'warning', stepLabel + ' does nothing',
+                        'A step needs either a "uses" key or a "run" key.');
+                    return;
+                }
+
+                var uses = stepUses(step);
+                if (uses) {
+                    usedRepos[uses.repo] = true;
+                    var pinnedMajor = majorOf(uses.ref);
+                    var known = versionFor(uses.repo);
+                    if (pinnedMajor !== null && known && pinnedMajor < known.major) {
+                        addFinding(findings, 'warning',
+                            stepLabel + ' pins ' + uses.repo + ' at v' + pinnedMajor + ', the current release line is v' + known.major,
+                            'Update the pin to v' + known.major + '. The version comparison is ' + (known.source === 'live' ? 'live' : 'from the ' + SNAPSHOT_DATE + ' snapshot') + '.');
+                    }
+                    if (uses.ref && !/^[0-9a-f]{40}$/i.test(uses.ref) && uses.repo.indexOf('/') > 0) {
+                        var org = uses.repo.split('/')[0];
+                        var firstParty = FIRST_PARTY_ORGS.indexOf(org) !== -1;
+                        addFinding(findings, firstParty ? 'info' : 'warning',
+                            stepLabel + ' pins ' + uses.repo + ' to a tag instead of a commit hash',
+                            firstParty
+                                ? 'A tag on a first party action is low risk, but a commit hash cannot be moved later.'
+                                : 'The owner of ' + uses.repo + ' can move the tag to different code at any time, and a commit hash cannot.');
+                    }
+                    if (uses.repo === 'actions/checkout' && step.with && typeof step.with.ref === 'string') {
+                        var ref = step.with.ref;
+                        if (triggers.indexOf('pull_request_target') !== -1 && /pull_request\.head/.test(ref)) {
+                            addFinding(findings, 'critical', stepLabel + ' checks out the head of a pull request inside a pull_request_target workflow',
+                                'That combination gives code from a fork the write token and your secrets. Drop the "ref" line, or use the pull_request trigger instead.');
+                        }
+                    }
+                }
+
+                if (typeof step.run === 'string') {
+                    var run = step.run;
+                    for (var i = 0; i < UNTRUSTED_INPUTS.length; i++) {
+                        if (run.indexOf(UNTRUSTED_INPUTS[i]) !== -1) {
+                            addFinding(findings, 'critical',
+                                stepLabel + ' puts ' + UNTRUSTED_INPUTS[i] + ' straight into a shell command',
+                                'Anyone who can open a pull request controls that value, so they control the command. Pass it through an environment variable instead and quote it.');
+                            break;
+                        }
+                    }
+                    if (/\${{\s*secrets\./.test(run)) {
+                        addFinding(findings, 'critical', stepLabel + ' prints a secret into the build log',
+                            'A secret written into a run block ends up in the log, where everyone with read access can read it. Move the value into an environment variable and reference the variable name.');
+                    }
+                }
+
+                if (step['continue-on-error'] === true) {
+                    addFinding(findings, 'warning', stepLabel + ' sets continue-on-error',
+                        'The step keeps going when it fails, so a broken test or a failed deploy still shows a green build.');
+                }
+
+                if (uses && uses.repo === 'actions/cache' && (!step.with || !step.with['cache-dependency-path'])) {
+                    addFinding(findings, 'info', stepLabel + ' caches without a cache-dependency-path',
+                        'Without it the key covers the whole repository, so the cache misses far more often than it should.');
+                }
+                if (uses && uses.repo === 'actions/upload-artifact' && (!step.with || !step.with['retention-days'])) {
+                    addFinding(findings, 'info', stepLabel + ' uploads an artifact without retention-days',
+                        'The artifact stays in the repository until it is deleted by hand.');
+                }
+            });
+        });
+
+        var repos = Object.keys(usedRepos);
+        renderAudit(findings, repos);
+    }
+
+    function renderFindings(findings) {
+        var html = '';
+        if (!findings.length) {
+            html += '<ul class="gha-findings"><li class="gha-info"><span class="gha-sev">Clear</span>Nothing to report.</li></ul>';
+        } else {
+            var order = { critical: 0, warning: 1, info: 2 };
+            findings.sort(function (a, b) { return order[a.severity] - order[b.severity]; });
+            html += '<ul class="gha-findings">';
+            findings.forEach(function (f) {
+                html += '<li class="gha-' + f.severity + '"><span class="gha-sev">' + f.severity + '</span>' +
+                    escapeHtml(f.title) +
+                    (f.fix ? '<span class="gha-fix">' + escapeHtml(f.fix) + '</span>' : '') + '</li>';
+            });
+            html += '</ul>';
+        }
+        var counts = { critical: 0, warning: 0, info: 0 };
+        findings.forEach(function (f) { counts[f.severity]++; });
+        showStatus('gha-audit-status',
+            'Audit finished: ' + counts.critical + ' critical, ' + counts.warning + ' warning, ' + counts.info + ' note',
+            counts.critical ? 'error' : 'success');
+        return html;
+    }
+
+    var pinnedRefs = {};
+
+    function pinnedRefFor(repo) {
+        if (Object.prototype.hasOwnProperty.call(pinnedRefs, repo)) return pinnedRefs[repo];
+        var text = document.getElementById('gha-audit-input').value || '';
+        var found = null;
+        var re = new RegExp('uses:\\s*' + repo.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '@([^\\s\'"]+)', 'g');
+        var match;
+        while ((match = re.exec(text)) !== null) {
+            var major = majorOf(match[1]);
+            if (major !== null) { found = major; break; }
+        }
+        pinnedRefs[repo] = found;
+        return found;
+    }
+
+    function renderVersionTable(repos) {
+        if (!repos.length) return '';
+        var html = '<h3>Action versions in this workflow</h3>';
+        html += '<table class="gha-versions"><caption class="sr-only">Action versions used by the audited workflow</caption><thead><tr>' +
+            '<th scope="col">Action</th><th scope="col">Pinned</th><th scope="col">Current release line</th><th scope="col">State</th>' +
+            '</tr></thead><tbody>';
+        repos.forEach(function (repo) {
+            var known = versionFor(repo);
+            var pinned = pinnedRefFor(repo);
+            var state;
+            if (!known) {
+                state = '<span class="gha-badge gha-unknown">not in the table</span>';
+            } else if (pinned !== null && pinned < known.major) {
+                state = '<span class="gha-badge gha-outdated">outdated</span>';
+            } else {
+                state = '<span class="gha-badge gha-current">current</span>';
+            }
+            html += '<tr><td><code>' + escapeHtml(repo) + '</code></td>' +
+                '<td>' + (pinned === null ? '<span class="gha-badge gha-unknown">no tag</span>' : 'v' + pinned) + '</td>' +
+                '<td>' + (known ? 'v' + known.major : 'unknown') + '</td>' +
+                '<td>' + state + '</td></tr>';
+        });
+        html += '</tbody></table>';
+        html += '<p class="gha-src" id="gha-version-src">Checking the live release line for ' +
+            repos.length + ' action' + (repos.length === 1 ? '' : 's') + '...</p>';
+        return html;
+    }
+
+    function renderAudit(findings, repos) {
+        document.getElementById('gha-audit-results').innerHTML = renderFindings(findings) + renderVersionTable(repos);
+        if (!repos.length) return;
+        refreshVersions(repos).then(function () {
+            var src = document.getElementById('gha-version-src');
+            if (!src) return;
+            var live = repos.filter(function (r) { return liveVersions[r]; }).length;
+            src.textContent = live === repos.length
+                ? 'Release lines read live from the jsDelivr mirror of each action repository, checked ' + new Date().toISOString().slice(0, 10) + '.'
+                : live + ' of ' + repos.length + ' release lines read live; the rest come from the ' + SNAPSHOT_DATE + ' snapshot.';
+        });
+    }
+
+    var EXAMPLE_WORKFLOW = [
+        'name: CI',
+        'on:',
+        '  pull_request_target:',
+        '    types: [opened]',
+        '',
+        'jobs:',
+        '  build:',
+        '    runs-on: self-hosted',
+        '    steps:',
+        '      - name: Check out the pull request',
+        '        uses: actions/checkout@v4',
+        '        with:',
+        '          ref: ${{ github.event.pull_request.head.sha }}',
+        '',
+        '      - name: Greet the author',
+        '        run: echo "Hello ${{ github.event.pull_request.title }}"',
+        '',
+        '      - name: Print the token',
+        '        run: echo ${{ secrets.NPM_TOKEN }}'
+    ].join('\n');
+
+    function loadExampleWorkflow() {
+        pinnedRefs = {};
+        document.getElementById('gha-audit-input').value = EXAMPLE_WORKFLOW;
+        document.getElementById('gha-audit-results').innerHTML = '';
+        showStatus('gha-audit-status', 'Example loaded, press Audit workflow', 'info');
+    }
+
+    function clearAudit() {
+        pinnedRefs = {};
+        document.getElementById('gha-audit-input').value = '';
+        document.getElementById('gha-audit-results').innerHTML = '';
+        showStatus('gha-audit-status', 'Audit cleared', 'success');
+    }
+
+    // Refresh the action versions in the background so the generator writes current
+    // pins from the first paint, and re-render the preview when they arrive.
+    refreshVersions(Object.keys(SNAPSHOT_VERSIONS)).then(function () {
+        if (document.getElementById('gha-output').textContent) renderWorkflow();
+    });
+
+    renderWorkflow();
+    </script>
+</body>
+</html>

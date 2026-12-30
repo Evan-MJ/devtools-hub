@@ -1103,6 +1103,16 @@ function catIntro(parts, fmt) {
       { name: 'Wikipedia — Universal Product Code', url: 'https://en.wikipedia.org/wiki/Universal_Product_Code' },
       { name: 'Wikipedia — International Standard Book Number', url: 'https://en.wikipedia.org/wiki/International_Standard_Book_Number' },
       { name: 'Wikipedia — List of GS1 country codes', url: 'https://en.wikipedia.org/wiki/List_of_GS1_country_codes' }
+    ],
+    // 2026-12-30. Every URL curl-verified 200 before adding (the GitHub Docs
+    // "publishing Docker images" page moved and answers 404, so it is not cited).
+    'github-actions-workflow-generator': [
+      { name: 'GitHub Docs — Workflow syntax for GitHub Actions', url: 'https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax' },
+      { name: 'GitHub Docs — Events that trigger workflows', url: 'https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows' },
+      { name: 'GitHub Docs — Secure use reference for GitHub Actions', url: 'https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions' },
+      { name: 'GitHub Docs — Contexts reference', url: 'https://docs.github.com/en/actions/reference/workflows-and-actions/contexts' },
+      { name: 'GitHub — actions/checkout', url: 'https://github.com/actions/checkout' },
+      { name: 'rhysd/actionlint — static checker for GitHub Actions workflow files', url: 'https://github.com/rhysd/actionlint' }
     ]
   };
 

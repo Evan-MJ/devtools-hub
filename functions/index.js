@@ -394,7 +394,8 @@ export async function onRequest(context) {
     // BUG-571: stronger CTA in meta description per content quality feedback
     // BUG-579: meta description ≤160 chars (was 166)
     // BUG-618: use 400+ instead of 404 to avoid confusion with HTTP 404 error code
-    '<meta name="description" content="Hundreds of free browser tools: JSON formatter, image compressor, QR generator, AI chat, PDF merger & more. No signup, no upload, no tracking.">' + nl +
+    // BUG-XXX: meta description now starts with brand name "DevTools Hub's" per CONTENT QUALITY feedback (omits brand name)
+    '<meta name="description" content="DevTools Hub\'s 445+ free browser tools: JSON formatter, image compressor, QR generator, AI chat, PDF merger & more. No signup, no upload, no tracking.">' + nl +
     '<link rel="canonical" href="https://tools.scoreroute.com/">' + nl +
     // BUG-623: the homepage advertises its markdown mirror like every other URL does.
     // The injection for tool/category/tools-index pages lives in patchToolHtml()
@@ -407,12 +408,12 @@ export async function onRequest(context) {
     // undiscoverable from the HTML.
     '<link rel="alternate" type="text/markdown" href="https://tools.scoreroute.com/.md">' + nl +
     '<meta property="og:title" content="DevTools Hub - Free Online Developer Tools">' + nl +
-    '<meta property="og:description" content="Hundreds of free browser tools: JSON formatter, image compressor, QR generator, AI chat, PDF merger & more. No signup, no upload, no tracking.">' + nl +
+    '<meta property="og:description" content="DevTools Hub\'s 445+ free browser tools: JSON formatter, image compressor, QR generator, AI chat, PDF merger & more. No signup, no upload, no tracking.">' + nl +
     '<meta property="og:url" content="https://tools.scoreroute.com/">' + nl +
     '<meta property="og:type" content="website">' + nl +
     '<meta name="twitter:card" content="summary_large_image">' + nl +
     '<meta name="twitter:title" content="DevTools Hub - Free Online Developer Tools">' + nl +
-    '<meta name="twitter:description" content="Hundreds of free browser tools: JSON formatter, image compressor, QR generator, AI chat, PDF merger & more. No signup, no upload, no tracking.">' + nl +
+    '<meta name="twitter:description" content="DevTools Hub\'s 445+ free browser tools: JSON formatter, image compressor, QR generator, AI chat, PDF merger & more. No signup, no upload, no tracking.">' + nl +
     '<meta name="twitter:image" content="/og-image.png">' + nl +
     '<meta name="twitter:url" content="https://tools.scoreroute.com/">' + nl +
     '<script type="application/ld+json">' + nl +
@@ -425,7 +426,7 @@ export async function onRequest(context) {
       'author': { '@id': 'https://tools.scoreroute.com/#author', '@type': 'Person', 'name': 'BAOMING', 'url': 'https://github.com/Evan-MJ', 'sameAs': ['https://github.com/Evan-MJ', 'https://github.com/Evan-MJ/devtools-hub'] },
       'publisher': { '@id': 'https://tools.scoreroute.com/#organization', '@type': 'Organization', 'name': 'DevTools Hub', 'url': 'https://tools.scoreroute.com/' },
       'name': 'DevTools Hub',
-      'description': 'Free online developer tools, no signup required. ' + totalCount + '+ browser-based utilities.',
+      'description': 'DevTools Hub\'s ' + totalCount + '+ free browser-based developer tools. No signup, no upload, no tracking.',
       'url': 'https://tools.scoreroute.com/',
       'potentialAction': {
         '@type': 'SearchAction',
@@ -447,7 +448,7 @@ export async function onRequest(context) {
       '@id': 'https://tools.scoreroute.com/#webapp',
       'name': 'DevTools Hub',
       'url': 'https://tools.scoreroute.com/',
-      'description': 'Free browser-based developer tools: JSON formatter, image compressor, QR generator, PDF merger and ' + (totalCount - 4) + ' more. No signup, no upload, runs entirely in your browser.',
+      'description': 'DevTools Hub\'s ' + totalCount + '+ free browser-based developer tools: JSON formatter, image compressor, QR generator, PDF merger and more. No signup, no upload, runs entirely in your browser.',
       'applicationCategory': 'DeveloperApplication',
       'operatingSystem': 'Any',
       'browserRequirements': 'Requires JavaScript',
@@ -479,7 +480,7 @@ export async function onRequest(context) {
       'datePublished': '2026-05-21',
       'dateModified': today,
       'name': totalCount + '+ Free Online Developer Tools',
-      'description': 'A curated collection of ' + totalCount + '+ free browser-based developer tools: JSON formatter, image compressor, QR generator, PDF merger, AI chat and more. No signup, no upload, runs in your browser.',
+      'description': 'DevTools Hub\'s curated collection of ' + totalCount + '+ free browser-based developer tools: JSON formatter, image compressor, QR generator, PDF merger, AI chat and more. No signup, no upload, runs in your browser.',
       'url': 'https://tools.scoreroute.com/',
       'isPartOf': { '@id': 'https://tools.scoreroute.com/#website' },
       'author': { '@id': 'https://tools.scoreroute.com/#author', '@type': 'Person', 'name': 'BAOMING', 'url': 'https://github.com/Evan-MJ', 'sameAs': ['https://github.com/Evan-MJ', 'https://github.com/Evan-MJ/devtools-hub'] },
