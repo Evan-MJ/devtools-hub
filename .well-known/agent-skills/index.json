@@ -3,7 +3,7 @@
   "description": "Free collection of browser-based developer tools. No signup, no tracking, all client-side.",
   "version": "1.0.0",
   "homepage": "https://tools.scoreroute.com/",
-  "tool_count": 445,
+  "tool_count": 446,
   "categories": [
     "ai-language",
     "calculators",
@@ -3135,6 +3135,13 @@
       "category": "generators",
       "markdown_url": "https://tools.scoreroute.com/tools/database-schema-visualizer/.md",
       "description": "Free database schema visualizer. Paste SQL DDL and get an interactive ER diagram plus Markdown docs. 100% browser-bas..."
+    },
+    {
+      "name": "GitHub Actions Workflow Generator",
+      "url": "https://tools.scoreroute.com/tools/github-actions-workflow-generator/",
+      "category": "code-testing",
+      "markdown_url": "https://tools.scoreroute.com/tools/github-actions-workflow-generator/.md",
+      "description": "Build a GitHub Actions workflow from a form, then paste any workflow YAML to audit it for outdated action versions an..."
     }
   ],
   "skills": [
@@ -6252,6 +6259,13 @@
       "category": "generators",
       "markdown_url": "https://tools.scoreroute.com/tools/database-schema-visualizer/.md",
       "description": "Free database schema visualizer. Paste SQL DDL and get an interactive ER diagram plus Markdown docs. 100% browser-bas..."
+    },
+    {
+      "name": "GitHub Actions Workflow Generator",
+      "url": "https://tools.scoreroute.com/tools/github-actions-workflow-generator/",
+      "category": "code-testing",
+      "markdown_url": "https://tools.scoreroute.com/tools/github-actions-workflow-generator/.md",
+      "description": "Build a GitHub Actions workflow from a form, then paste any workflow YAML to audit it for outdated action versions an..."
     }
   ]
 }
