@@ -179,7 +179,7 @@ export const CAT_ORDER = [
 //
 // The invariant is now a POSITION, not a presence check: **the brand is at position 0
 // and the category's primary keyword inside the first 60 characters.** So every
-// description opens "DevTools Hub's <noun phrase> …" and ends with the gate's suffix
+// description opens "DevTools Hub: <noun phrase> …" and ends with the gate's suffix
 // "Browse all {count} free online <noun>." — brand AND keyword both in the window a
 // searcher actually sees, with the suffix shape BUG-359's gate requires untouched.
 // Presence alone was the bug that let round two land: "contains DevTools Hub" was
@@ -188,17 +188,17 @@ export const CAT_ORDER = [
 // Keep both facts when editing: length 120-155 AFTER HTML entity encoding
 // (`esc()` turns & into &amp;, +4 chars) and the suffix shape the gate checks.
 export const CAT_META_DESCRIPTIONS = {
-  'formatters': "DevTools Hub's format, validate and beautify JSON, HTML, SQL, CSS. Exact error positions, zero upload. Browse all {count} free online code formatters.",
-  'calculators': "DevTools Hub's BMI, loan, date and percentage calculators. No signup, runs locally. Browse all {count} free online calculators.",
-  'generators': "DevTools Hub's generate secure passwords, UUIDs, QR codes, citations. Nothing leaves device. Browse all {count} free online generators.",
-  'converters': "DevTools Hub's convert units, currencies, time zones, file formats. Deterministic, no server roundtrip. Browse all {count} free online converters.",
-  'media': "DevTools Hub's compress, resize, crop and transcribe images, video, audio. Private, no upload. Browse all {count} free online media tools.",
-  'network': "DevTools Hub's diagnose DNS, SSL, WHOIS, IP, email, speed. Client-side tools, live endpoints. Browse all {count} free online network tools.",
-  'code-testing': "DevTools Hub's test regex, JWT, grammar, text diffs, math. Instant feedback, zero upload. Browse all {count} free online code testing tools.",
-  'pdf-tools': "DevTools Hub's merge, split, compress, sign, redact PDFs. Browser-based, never leave device. Browse all {count} free online PDF tools.",
-  'life': "DevTools Hub's weather, timer, stopwatch, holidays, astronomy. Real data, no ads. Browse all {count} free online everyday utilities.",
-  'finance': "DevTools Hub's live stock, crypto, gold prices plus loan calculators. Real-time market data. Browse all {count} free online finance tools.",
-  'ai-language': "DevTools Hub's translate, paraphrase, detect AI text, cite sources. Multi-model fallback, private. Browse all {count} free online AI language tools."
+  'formatters': "DevTools Hub: format, validate and beautify JSON, HTML, SQL, CSS. Exact error positions, zero upload. Browse all {count} free online code formatters.",
+  'calculators': "DevTools Hub: BMI, loan, date and percentage calculators. No signup, runs locally. Browse all {count} free online calculators.",
+  'generators': "DevTools Hub: generate secure passwords, UUIDs, QR codes, citations. Nothing leaves device. Browse all {count} free online generators.",
+  'converters': "DevTools Hub: convert units, currencies, time zones, file formats. Deterministic, no server roundtrip. Browse all {count} free online converters.",
+  'media': "DevTools Hub: compress, resize, crop and transcribe images, video, audio. Private, no upload. Browse all {count} free online media tools.",
+  'network': "DevTools Hub: diagnose DNS, SSL, WHOIS, IP, email, speed. Client-side tools, live endpoints. Browse all {count} free online network tools.",
+  'code-testing': "DevTools Hub: test regex, JWT, grammar, text diffs, math. Instant feedback, zero upload. Browse all {count} free online code testing tools.",
+  'pdf-tools': "DevTools Hub: merge, split, compress, sign, redact PDFs. Browser-based, never leave device. Browse all {count} free online PDF tools.",
+  'life': "DevTools Hub: weather, timer, stopwatch, holidays, astronomy. Real data, no ads. Browse all {count} free online everyday utilities.",
+  'finance': "DevTools Hub: live stock, crypto, gold prices plus loan calculators. Real-time market data. Browse all {count} free online finance tools.",
+  'ai-language': "DevTools Hub: translate, paraphrase, detect AI text, cite sources. Multi-model fallback, private. Browse all {count} free online AI language tools."
 };
 
 // BUG-359: cut at the last SENTENCE boundary inside `max`, not the last word.
