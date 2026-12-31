@@ -1,6 +1,6 @@
 # DevTools Hub
 
-> 446 free browser-based developer tools across 11 categories. No signup, no tracking.
+> 447 free browser-based developer tools across 11 categories. No signup, no tracking.
 
 > Full catalog: [/llms-full.txt](/llms-full.txt)
 
@@ -282,6 +282,7 @@
 - [Subtitle Translator - Free AI SRT/VTT Translation](/tools/subtitle-translator/.md)[HTML](/tools/subtitle-translator/)
 - [Document Scanner - Scan to PDF with Camera](/tools/document-scanner/.md)[HTML](/tools/document-scanner/)
 - [Audio Compressor - Reduce MP3 WAV File Size Free](/tools/audio-compressor/.md)[HTML](/tools/audio-compressor/)
+- [Certificate Maker - Free Printable Completion Awards](/tools/certificate-maker/.md)[HTML](/tools/certificate-maker/)
 ## Network Tools
 - [DNS & WHOIS Lookup - Check Domain Records](/tools/dns-lookup/.md)[HTML](/tools/dns-lookup/)
 - [Email Verifier - Verify Email Addresses Instantly](/tools/email-verifier/.md)[HTML](/tools/email-verifier/)

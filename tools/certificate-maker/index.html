@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Certificate Maker - Free Printable Completion Awards</title>
+<meta name="description" content="Free certificate maker. Create completion, achievement or award certificates with a logo, signature and batch CSV names in one print-ready PDF. No signup.">
+<meta name="keywords" content="certificate maker, free certificate maker, certificate of completion, certificate of achievement, certificate of appreciation, award certificate, diploma maker, certificate template, certificate generator, certificate online, make a certificate, certificate pdf, no watermark">
+<link rel="canonical" href="https://tools.scoreroute.com/tools/certificate-maker/">
+<meta property="og:title" content="Certificate Maker - Free Printable Completion Awards">
+<meta property="og:description" content="Free certificate maker. Create completion, achievement or award certificates with a logo, signature and batch CSV names in one print-ready PDF. No signup.">
+<meta property="og:url" content="https://tools.scoreroute.com/tools/certificate-maker/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Certificate Maker - Free Printable Completion Awards">
+<meta name="twitter:description" content="Free certificate maker. Create completion, achievement or award certificates with a logo, signature and batch CSV names in one print-ready PDF. No signup.">
+<meta name="twitter:image" content="/og-image.png">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1, ai-train:no, ai-input:no">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Certificate Maker - Free Printable Completion Awards","description":"Free certificate maker. Create completion, achievement or award certificates with a logo, signature and batch CSV names in one print-ready PDF. No signup.","url":"https://tools.scoreroute.com/tools/certificate-maker/","applicationCategory":"DesignApplication","operatingSystem":"All","browserRequirements":"Requires HTML5 Canvas, modern browser with ES2017 support","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["7 certificate types: Completion, Achievement, Appreciation, Participation, Award, Diploma, Recognition","6 templates: Classic, Modern, Elegant, Minimal, Award, Diploma","5 paper sizes (A4, US Letter, 8x10, 11x17, custom mm) in landscape or portrait","7 Google Fonts for the name and title","8 color themes","Upload a seal, crest or logo (PNG, JPG, WebP or SVG)","Upload issuer and witness signature images","Optional offline QR code that carries the certificate details","Certificate serial number / ID","Live WYSIWYG canvas preview","PNG export at 300 DPI (print-ready)","PDF export at exact print dimensions","JPG export for sharing","Batch mode: paste names or upload CSV/TSV with name, course, date and serial columns; export one multi-page PDF or a ZIP of PNGs","100% private browser processing","No upload to any server","No signup required","No watermark on output","No daily limits"],"author":{"@type":"Person","name":"BAOMING"},"datePublished":"2026-12-31","dateModified":"2026-12-31"}</script>
+<link rel="stylesheet" href="/styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Playfair+Display:wght@400;600;700;900&family=Great+Vibes&family=Lora:ital,wght@0,400;0,600;1,400&family=Raleway:wght@300;400;500;700&family=Montserrat:wght@400;600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+--cm-surface:#1a1a2e;--cm-border:#2a2a4e;--cm-text:#e8e8f0;--cm-muted:#9090b0;
+--cm-accent:#667eea;--cm-accent2:#764ba2;--cm-success:#10b981;--cm-error:#ef4444;--cm-radius:10px;
+}
+*{box-sizing:border-box}
+.cm-wrap{display:grid;grid-template-columns:330px 1fr;gap:16px;margin-bottom:16px}
+@media(max-width:1100px){.cm-wrap{grid-template-columns:1fr}}
+.cm-panel{background:var(--cm-surface);border:1px solid var(--cm-border);border-radius:var(--cm-radius);padding:14px}
+.cm-panel-title{font-size:.78rem;font-weight:700;color:var(--cm-muted);margin:0 0 10px;text-transform:uppercase;letter-spacing:.05em;padding-bottom:6px;border-bottom:1px solid var(--cm-border)}
+.cm-section{margin-bottom:16px}
+.cm-section:last-child{margin-bottom:0}
+.cm-control{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+.cm-control label{font-size:.72rem;color:var(--cm-muted)}
+.cm-control input[type=text],.cm-control input[type=date],.cm-control textarea,.cm-control select{
+background:#0d0d1e;border:1px solid var(--cm-border);color:var(--cm-text);padding:7px 9px;border-radius:5px;font-size:.8rem;width:100%;font-family:inherit}
+.cm-control input:focus,.cm-control textarea:focus,.cm-control select:focus{outline:2px solid transparent;border-color:var(--cm-accent)}
+.cm-control textarea{min-height:56px;resize:vertical}
+.cm-control input[type=color]{width:100%;height:34px;padding:2px;border:1px solid var(--cm-border);border-radius:5px;background:#0d0d1e;cursor:pointer}
+.cm-row{display:flex;gap:8px}.cm-row>*{flex:1}
+.cm-btn{background:#0d0d1e;color:var(--cm-text);border:1px solid var(--cm-border);padding:8px 12px;border-radius:6px;font-size:.8rem;cursor:pointer;transition:all .15s;width:100%}
+.cm-btn:hover{border-color:var(--cm-accent);color:#fff}
+.cm-btn-primary{background:var(--cm-accent);color:#fff;border-color:var(--cm-accent)}
+.cm-btn-primary:hover{background:#5568d3}
+.cm-btn-success{background:var(--cm-success);color:#fff;border-color:var(--cm-success)}
+.cm-btn-success:hover{background:#0d9668}
+.cm-tpl-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.cm-tpl-card{background:#0d0d1e;border:1px solid var(--cm-border);border-radius:6px;padding:6px;cursor:pointer;text-align:center;font-size:.7rem;color:var(--cm-muted);transition:all .15s}
+.cm-tpl-card:hover{border-color:var(--cm-accent)}
+.cm-tpl-card.active{border-color:var(--cm-accent);box-shadow:0 0 0 1px var(--cm-accent);color:var(--cm-text)}
+.cm-size-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.cm-color-swatches{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
+.cm-swatch{width:100%;aspect-ratio:1;border-radius:5px;cursor:pointer;border:2px solid transparent}
+.cm-swatch.active{border-color:var(--cm-text)}
+.cm-canvas-stage{background:#2a2a3e;border-radius:var(--cm-radius);padding:16px;display:flex;align-items:center;justify-content:center;min-height:420px;overflow:auto;position:relative}
+.cm-frame{position:relative;background:#fff;box-shadow:0 8px 32px rgba(0,0,0,.5);transform-origin:top left}
+.cm-frame canvas{display:block;max-width:100%}
+.cm-zoom-controls{position:absolute;bottom:10px;right:10px;display:flex;gap:4px;background:var(--cm-surface);border-radius:18px;padding:4px;border:1px solid var(--cm-border)}
+.cm-zoom-btn{background:transparent;color:var(--cm-text);border:none;width:26px;height:26px;border-radius:50%;cursor:pointer;font-size:.85rem}
+.cm-zoom-btn:hover{background:var(--cm-accent)}
+.cm-info{background:#0d0d1e;border-radius:6px;padding:9px 11px;font-size:.74rem;color:var(--cm-muted);margin-top:8px;line-height:1.5}
+.cm-info strong{color:var(--cm-text)}
+.cm-stats{display:flex;gap:8px;margin-top:8px;font-size:.72rem;color:var(--cm-muted);flex-wrap:wrap}
+.cm-pill{background:#0d0d1e;border:1px solid var(--cm-border);border-radius:12px;padding:3px 9px}
+.cm-pill strong{color:var(--cm-text)}
+.cm-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--cm-success);color:#fff;padding:10px 18px;border-radius:8px;font-size:.85rem;box-shadow:0 4px 18px rgba(0,0,0,.4);z-index:1000;opacity:0;transition:opacity .25s}
+.cm-toast.show{opacity:1}
+.cm-toast.error{background:var(--cm-error)}
+@media(max-width:600px){.cm-tpl-grid{grid-template-columns:1fr 1fr}.cm-canvas-stage{padding:8px;min-height:320px}}
+</style>
+</head>
+<body>
+<header>
+<div class="container">
+<h1>Free Certificate Maker</h1>
+<p class="subtitle">Completion, Award &amp; Achievement Certificates - No Signup, No Watermark</p>
+<nav class="breadcrumb">
+<a href="/">Home</a> &gt; <a href="/tools/">Tools</a> &gt; <span>Certificate Maker</span>
+<a href="/tools/feedback/" class="feedback-link">Report Problem</a>
+</nav>
+</div>
+</header>
+<main class="container">
+<section class="tool-page">
+<div class="tool-main">
+<h2>Create Your Certificate</h2>
+<div class="cm-wrap">
+<div class="cm-panel cm-left-col">
+<div class="cm-section">
+<div class="cm-panel-title">Certificate</div>
+<div class="cm-control">
+<label for="cm-type">Type</label>
+<select id="cm-type">
+<option value="completion">Completion</option>
+<option value="achievement">Achievement</option>
+<option value="appreciation">Appreciation</option>
+<option value="participation">Participation</option>
+<option value="award">Award</option>
+<option value="diploma">Diploma</option>
+<option value="recognition">Recognition</option>
+</select>
+</div>
+<div class="cm-control">
+<label for="cm-name">Recipient Name</label>
+<input type="text" id="cm-name" value="Jane Doe" aria-label="Recipient name">
+</div>
+<div class="cm-control">
+<label for="cm-fortext">Presented For</label>
+<textarea id="cm-fortext">Completing the 2026 Frontend Engineering Course with Distinction</textarea>
+</div>
+<div class="cm-control">
+<label for="cm-org">Organization</label>
+<input type="text" id="cm-org" value="DevTools Academy" aria-label="Organization">
+</div>
+<div class="cm-row">
+<div class="cm-control">
+<label for="cm-date">Date</label>
+<input type="date" id="cm-date" value="2026-12-31">
+</div>
+<div class="cm-control">
+<label for="cm-serial">Serial / ID</label>
+<input type="text" id="cm-serial" value="CD-2026-0001" aria-label="Certificate serial number">
+</div>
+</div>
+</div>
+<div class="cm-section">
+<div class="cm-panel-title">Signatures</div>
+<div class="cm-row">
+<div class="cm-control">
+<label for="cm-issuer">Issuer Name</label>
+<input type="text" id="cm-issuer" value="Alex Morgan" aria-label="Issuer name">
+</div>
+<div class="cm-control">
+<label for="cm-issuer-title">Issuer Title</label>
+<input type="text" id="cm-issuer-title" value="Program Director" aria-label="Issuer title">
+</div>
+</div>
+<div class="cm-row">
+<div class="cm-control">
+<label for="cm-witness">Witness Name</label>
+<input type="text" id="cm-witness" value="Sam Rivera" aria-label="Witness name">
+</div>
+<div class="cm-control">
+<label for="cm-witness-title">Witness Title</label>
+<input type="text" id="cm-witness-title" value="Examiner" aria-label="Witness title">
+</div>
+</div>
+<div class="cm-control">
+<label><input type="checkbox" id="cm-signatures" checked style="width:auto;margin-right:6px;vertical-align:middle"> Show signature lines</label>
+</div>
+<div class="cm-control">
+<label for="cm-sig-issuer-file">Issuer signature image (optional)</label>
+<input type="file" id="cm-sig-issuer-file" accept="image/png,image/jpeg,image/webp" style="display:none">
+<div class="cm-row">
+<button class="cm-btn" type="button" onclick="document.getElementById('cm-sig-issuer-file').click()">Upload Issuer Signature</button>
+<button class="cm-btn" type="button" id="cm-sig-issuer-clear" onclick="cmClearSig('issuer')" style="display:none">Clear</button>
+</div>
+</div>
+<div class="cm-control">
+<label for="cm-sig-witness-file">Witness signature image (optional)</label>
+<input type="file" id="cm-sig-witness-file" accept="image/png,image/jpeg,image/webp" style="display:none">
+<div class="cm-row">
+<button class="cm-btn" type="button" onclick="document.getElementById('cm-sig-witness-file').click()">Upload Witness Signature</button>
+<button class="cm-btn" type="button" id="cm-sig-witness-clear" onclick="cmClearSig('witness')" style="display:none">Clear</button>
+</div>
+</div>
+</div>
+<div class="cm-section">
+<div class="cm-panel-title">Design</div>
+<div class="cm-control">
+<label>Template</label>
+<div class="cm-tpl-grid" id="cm-templates"></div>
+</div>
+<div class="cm-control">
+<label for="cm-font">Name &amp; Title Font</label>
+<select id="cm-font"></select>
+</div>
+<div class="cm-control">
+<label>Accent Color</label>
+<div class="cm-color-swatches" id="cm-swatches"></div>
+</div>
+<div class="cm-control">
+<label for="cm-size">Paper Size</label>
+<select id="cm-size"></select>
+</div>
+<div class="cm-control">
+<label for="cm-orientation">Orientation</label>
+<select id="cm-orientation">
+<option value="landscape">Landscape</option>
+<option value="portrait">Portrait</option>
+</select>
+</div>
+<div class="cm-control" id="cm-custom-size-row" style="display:none">
+<div class="cm-row">
+<div class="cm-control" style="margin-bottom:0">
+<label for="cm-custom-w">Custom width (mm)</label>
+<input type="number" id="cm-custom-w" min="100" max="600" step="1" value="297">
+</div>
+<div class="cm-control" style="margin-bottom:0">
+<label for="cm-custom-h">Custom height (mm)</label>
+<input type="number" id="cm-custom-h" min="100" max="600" step="1" value="210">
+</div>
+</div>
+</div>
+<div class="cm-control">
+<label><input type="checkbox" id="cm-qr" style="width:auto;margin-right:6px;vertical-align:middle"> Add a QR code with the certificate details</label>
+</div>
+<div class="cm-control">
+<label for="cm-seal-file">Seal / Logo</label>
+<input type="file" id="cm-seal-file" accept="image/png,image/jpeg,image/webp,image/svg+xml" style="display:none">
+<div class="cm-row">
+<button class="cm-btn" type="button" onclick="document.getElementById('cm-seal-file').click()">Upload Seal</button>
+<button class="cm-btn" type="button" id="cm-seal-clear" onclick="cmClearSeal()" style="display:none">Clear</button>
+</div>
+</div>
+</div>
+<div class="cm-section">
+<div class="cm-panel-title">Export</div>
+<button class="cm-btn cm-btn-primary" id="cm-download-png" type="button" onclick="cmDownloadPNG()">Download PNG (300 DPI)</button>
+<div style="height:6px"></div>
+<button class="cm-btn" id="cm-download-pdf" type="button" onclick="cmDownloadPDF()">Download PDF (Print)</button>
+<div style="height:6px"></div>
+<button class="cm-btn" id="cm-download-jpg" type="button" onclick="cmDownloadJPG()">Download JPG (Share)</button>
+<div class="cm-info">
+<strong>PNG:</strong> 300 DPI, print-ready.<br>
+<strong>PDF:</strong> exact paper dimensions.<br>
+<strong>JPG:</strong> 95% quality for sharing.
+</div>
+</div>
+</div>
+
+<div class="cm-canvas-stage" id="cm-stage">
+<div class="cm-frame" id="cm-frame">
+<canvas id="cm-canvas" width="3508" height="2480"></canvas>
+</div>
+<div class="cm-zoom-controls">
+<button onclick="cmZoom(0.9)" class="cm-zoom-btn" aria-label="Zoom out">−</button>
+<span class="cm-zoom-label" id="cm-zoom-label" style="font-size:.7rem;color:var(--cm-muted);align-self:center">100%</span>
+<button onclick="cmZoom(1.1)" class="cm-zoom-btn" aria-label="Zoom in">+</button>
+<button onclick="cmFitZoom()" class="cm-zoom-btn" aria-label="Fit to view">Fit</button>
+</div>
+</div>
+</div>
+
+<div class="cm-panel" style="margin-bottom:16px">
+<div class="cm-panel-title">Batch Mode - One PDF or ZIP, Many Names</div>
+<div class="cm-row" style="align-items:flex-start">
+<div class="cm-control" style="flex:3">
+<label for="cm-batch">Names (one per line), or CSV/TSV with a header row: name, course, date, serial</label>
+<textarea id="cm-batch" style="min-height:80px">Jane Doe
+Alice Johnson
+Ravi Patel
+Maria Garcia</textarea>
+<input type="file" id="cm-batch-file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values,text/plain" style="display:none">
+<button class="cm-btn" type="button" onclick="document.getElementById('cm-batch-file').click()" style="margin-top:6px">Upload CSV / TSV file</button>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:6px">
+<button class="cm-btn cm-btn-success" id="cm-batch-pdf" type="button" onclick="cmBatch()">Generate Batch PDF</button>
+<button class="cm-btn" id="cm-batch-zip" type="button" onclick="cmBatchZip()">Download ZIP of PNGs</button>
+<div class="cm-info" id="cm-batch-info" style="margin-top:0">Up to 100 names. Plain lists work; a CSV header can map name, course/award, date and serial per row.</div>
+</div>
+</div>
+</div>
+
+<div class="cm-stats" id="cm-stats"></div>
+</div>
+
+<div class="info-section">
+<h2>Why This Certificate Maker Is Different</h2>
+<p>Most free certificate tools (Canva, Adobe Express, Certificates Live, ClassBadger) require you to create an account before you can download anything, then watermark the free tier or lock the PDF behind a monthly plan. This tool runs entirely in your browser using HTML5 Canvas and JavaScript. Your recipient names, organization details and uploaded seal stay on your device. There is no account, no signup, no tracking, and no watermark on the output.</p>
+<p>You also get the things that make a certificate actually useful: print-ready resolution and batch fan-out. Every export is rendered at 300 DPI on the exact paper size and orientation you picked, so the PDF lines up when you hand it to a print shop. You can upload a seal or logo plus issuer and witness signature images, and add an optional offline QR code carrying the certificate details. Batch mode accepts a pasted name list or a CSV/TSV file with name, course, date and serial columns, then produces either one multi-page PDF or a ZIP of PNG files - the fastest way to issue a whole class, team or event in one download.</p>
+
+<h2>How to Make a Certificate</h2>
+<ol>
+<li><strong>Pick the type</strong> - <span>Choose Completion, Achievement, Appreciation, Participation, Award, Diploma or Recognition. The heading and the presentation line change automatically so the wording reads correctly for the situation.</span></li>
+<li><strong>Fill in the details</strong> - <span>Enter the recipient name, the "presented for" line, your organization, the date, a serial number, and the issuer and witness names. Every field is editable and updates the preview instantly.</span></li>
+<li><strong>Style it</strong> - <span>Pick one of six templates, a name and title font, an accent color, a paper size, landscape or portrait, and a custom width and height in millimetres if you need an unusual format. Upload a seal or logo and issuer or witness signature images if you have them; the seal sits centered between the signature lines and the signatures sit above them.</span></li>
+<li><strong>Export</strong> - <span>Download a single certificate as PNG (300 DPI), PDF (exact dimensions) or JPG. Or paste names or upload a CSV/TSV file into Batch Mode and download one multi-page PDF or a ZIP of PNG files where every page is a personalized certificate with its own serial number.</span></li>
+</ol>
+
+<h3>Frequently Asked Questions</h3>
+<details class="faq-item">
+<summary>Is the certificate maker really free?</summary>
+<p>Yes, completely free. No signup, no watermark, no daily limit and no upsell. Download unlimited PNG, PDF and JPG certificates, and build one multi-page batch PDF from a list of names. All processing happens in your browser, so every certificate stays private.</p>
+</details>
+<details class="faq-item">
+<summary>What certificate types can I make?</summary>
+<p>Seven: Completion, Achievement, Appreciation, Participation, Award, Diploma and Recognition. Each one changes the heading and the presentation line automatically, so the wording reads correctly for the situation.</p>
+</details>
+<details class="faq-item">
+<summary>Can I add my organization's logo or seal?</summary>
+<p>Yes. Click Upload Seal and choose a PNG, JPG, WebP or SVG. It is placed at the bottom center of the certificate between the two signature lines. A transparent PNG works best. You can also upload PNG, JPG or WebP images for the issuer and witness signatures, and tick the QR code option to print a scannable code carrying the recipient, course, organization, date and serial. All files stay on your device.</p>
+</details>
+<details class="faq-item">
+<summary>What file formats can I download?</summary>
+<p>Three formats. PNG at 300 DPI for print (the industry standard), a PDF at the exact paper dimensions so it lines up when you send it to a print shop, and a JPG for email and social media. None of them carry any tool branding.</p>
+</details>
+<details class="faq-item">
+<summary>How does batch mode work?</summary>
+<p>Paste one name per line (or separate names with commas) in the Batch box, or upload a CSV/TSV file with a header row (name, and optionally course/award, date, serial and organization columns). Up to 100 rows are rendered. Click Generate Batch PDF for one multi-page PDF or Download ZIP of PNGs for a ZIP of 300 DPI PNG files; every certificate gets its own sequential serial number unless the row supplies one. It is the fastest way to issue a whole class or team of certificates at once.</p>
+</details>
+<details class="faq-item">
+<summary>Can AI chatbots make a certificate?</summary>
+<p>AI chatbots can write the words of a certificate but cannot run a real WYSIWYG layout editor, position a seal between two signature lines, render the result at 300 DPI, or fan out a list of names into one print-ready multi-page PDF. Our tool does all of that deterministically in your browser.</p>
+</details>
+<details class="faq-item">
+<summary>Can I add signatures and a QR code?</summary>
+<p>Yes. Upload a PNG, JPG or WebP image for the issuer signature and another for the witness signature; each is drawn above its signature line. Tick the QR code box to place a scannable code in the bottom-right corner. The QR payload contains the certificate heading, recipient name, course or award, organization, date and serial number, so it can be checked offline without any server.</p>
+</details>
+<details class="faq-item">
+<summary>What sizes are available?</summary>
+<p>Five sizes: A4 (297 x 210 mm), US Letter (279 x 216 mm), 8 x 10 inches, 11 x 17 inches and a custom size in millimetres. Each can be used in landscape or portrait orientation, and the preview and exports update to match. A4 and Letter are the two most common certificate paper formats worldwide.</p>
+</details>
+<details class="faq-item">
+<summary>Will my certificates be saved or shared?</summary>
+<p>No. The tool runs entirely in your browser using HTML5 Canvas and JavaScript. Nothing you type or upload is sent to any server. You can verify this by opening the browser Network tab while using the tool: there is zero data collection.</p>
+</details>
+
+<h3>Tips for a Professional Certificate</h3>
+<ul>
+<li><strong>Match the paper</strong> - <span>Print on heavy cardstock (160-300 gsm) for a certificate that feels formal. A4 and US Letter are what most home and office printers and print shops handle out of the box.</span></li>
+<li><strong>Keep the name the star</strong> - <span>The recipient's name should be the largest text on the page. Use a display font for the name and a clean font for the surrounding lines.</span></li>
+<li><strong>Use a real seal</strong> - <span>An embossed-style logo or crest at the bottom center adds legitimacy. A transparent PNG logo looks best; it drops into the space between the signature lines.</span></li>
+<li><strong>Serial numbers matter</strong> - <span>A unique serial per certificate (the CD-2026-0001 format) is what turns a printable template into an official record. Batch mode numbers them sequentially for you.</span></li>
+<li><strong>Proof the full resolution</strong> - <span>Always download the 300 DPI PNG or PDF before printing. What you see in the preview is the same layout, but the export is the print-ready file.</span></li>
+</ul>
+
+<h3>Standard Certificate Sizes Worldwide</h3>
+<p>The default size in this tool is <strong>A4 landscape (297 x 210 mm)</strong>, the standard in Europe, Asia and most of the world. Switch the orientation selector to portrait or pick <strong>US Letter (11 x 8.5 in, 279 x 216 mm)</strong>, the most common certificate paper in North America. <strong>8 x 10 in (203 x 254 mm)</strong> is the popular "award size" for framed certificates and certificates of recognition, and <strong>11 x 17 in (279 x 432 mm)</strong> is the large tabloid size for diplomas and wall displays. All exports render at 300 DPI, which is the resolution professional print shops require.</p>
+
+<h3>References</h3>
+<ul>
+<li><a href="https://www.iso.org/standard/36631.html" target="_blank" rel="noopener noreferrer">ISO 216: Paper sizes A4, A3, A2</a> - International standard for paper sizes</li>
+<li><a href="https://en.wikipedia.org/wiki/Letter_paper" target="_blank" rel="noopener noreferrer">Letter paper (ANSI/ISO 216)</a> - US paper size standard</li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API" target="_blank" rel="noopener noreferrer">MDN Canvas API documentation</a> - The browser API that powers this tool</li>
+</ul>
+</div>
+</section>
+</main>
+<footer>
+<p>&copy; 2026 DevTools Hub | <a href="/">Free Developer Tools</a></p>
+</footer>
+<script src="/tools.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script>
+(function(){
+'use strict';
+
+var CM_TYPES = {
+completion:{heading:'CERTIFICATE OF COMPLETION',presented:'This certificate is proudly presented to',forLead:'in recognition of the successful completion of'},
+achievement:{heading:'CERTIFICATE OF ACHIEVEMENT',presented:'This certificate is proudly presented to',forLead:'in recognition of outstanding achievement in'},
+appreciation:{heading:'CERTIFICATE OF APPRECIATION',presented:'This certificate is presented to',forLead:'in grateful recognition of'},
+participation:{heading:'CERTIFICATE OF PARTICIPATION',presented:'This certificate is presented to',forLead:'for active participation in'},
+award:{heading:'AWARD CERTIFICATE',presented:'This award is presented to',forLead:'for the distinguished achievement of'},
+diploma:{heading:'DIPLOMA',presented:'is hereby awarded to',forLead:'upon successful completion of'},
+recognition:{heading:'CERTIFICATE OF RECOGNITION',presented:'This certificate is presented to',forLead:'in recognition of'}
+};
+
+var CM_FONTS = [
+{id:'Playfair',name:'Playfair Display',stack:"'Playfair Display', serif"},
+{id:'Cinzel',name:'Cinzel',stack:"'Cinzel', serif"},
+{id:'GreatVibes',name:'Great Vibes (script)',stack:"'Great Vibes', cursive"},
+{id:'Lora',name:'Lora (italic serif)',stack:"italic 'Lora', serif"},
+{id:'Montserrat',name:'Montserrat',stack:"'Montserrat', sans-serif"},
+{id:'Raleway',name:'Raleway',stack:"'Raleway', sans-serif"},
+{id:'Inter',name:'Inter',stack:"'Inter', sans-serif"}
+];
+
+var CM_SIZES = [
+{id:'a4',name:'A4 (297x210 mm)',mmW:297,mmH:210},
+{id:'letter',name:'US Letter (279x216 mm)',mmW:279.4,mmH:215.9},
+{id:'8x10',name:'8 x 10 in (254x203 mm)',mmW:254,mmH:203.2},
+{id:'11x17',name:'11 x 17 in (432x279 mm)',mmW:431.8,mmH:279.4},
+{id:'custom',name:'Custom size (mm)',mmW:297,mmH:210}
+];
+
+var CM_TEMPLATES = [
+{id:'classic',name:'Classic'},
+{id:'modern',name:'Modern'},
+{id:'elegant',name:'Elegant'},
+{id:'minimal',name:'Minimal'},
+{id:'award',name:'Award'},
+{id:'diploma',name:'Diploma'}
+];
+
+var CM_COLORS = ['#1a3a6b','#7a2e2e','#2e7a4f','#6b1e5c','#8a6d1f','#0e6b6b','#4a4a4a','#667eea'];
+
+var CM_STATE = {
+type:'completion',
+name:'Jane Doe',
+fortext:'Completing the 2026 Frontend Engineering Course with Distinction',
+org:'DevTools Academy',
+date:'2026-12-31',
+serial:'CD-2026-0001',
+issuer:'Alex Morgan',
+issuerTitle:'Program Director',
+witness:'Sam Rivera',
+witnessTitle:'Examiner',
+signatures:true,
+template:'classic',
+font:'Playfair',
+color:'#1a3a6b',
+sizeId:'a4',
+orientation:'landscape',
+customW:297,
+customH:210,
+qr:false,
+seal:null,
+sigIssuer:null,
+sigWitness:null,
+zoom:0.25
+};
+var cmLastCanvasKey = '';
+
+function cmFontStack(){
+for(var i=0;i<CM_FONTS.length;i++) if(CM_FONTS[i].id===CM_STATE.font) return CM_FONTS[i].stack;
+return "'Playfair Display', serif";
+}
+function cmSize(){
+var base=CM_SIZES[0];
+for(var i=0;i<CM_SIZES.length;i++) if(CM_SIZES[i].id===CM_STATE.sizeId) base=CM_SIZES[i];
+var wmm=base.mmW, hmm=base.mmH;
+if(base.id==='custom'){
+wmm=Math.max(100,Math.min(600,parseFloat(CM_STATE.customW)||297));
+hmm=Math.max(100,Math.min(600,parseFloat(CM_STATE.customH)||210));
+}
+if(base.id!=='custom' && CM_STATE.orientation==='portrait'){ var tmp=wmm; wmm=hmm; hmm=tmp; }
+return {
+id:base.id,
+name:base.name,
+mmW:wmm,
+mmH:hmm,
+orientation:CM_STATE.orientation,
+pxW:Math.round(wmm/25.4*300),
+pxH:Math.round(hmm/25.4*300),
+ptW:Math.round(wmm/25.4*72*100)/100,
+ptH:Math.round(hmm/25.4*72*100)/100
+};
+}
+function cmStateFromDOM(){
+CM_STATE.type=document.getElementById('cm-type').value;
+CM_STATE.name=document.getElementById('cm-name').value;
+CM_STATE.fortext=document.getElementById('cm-fortext').value;
+CM_STATE.org=document.getElementById('cm-org').value;
+var d=document.getElementById('cm-date').value; CM_STATE.date=d||'';
+CM_STATE.serial=document.getElementById('cm-serial').value;
+CM_STATE.issuer=document.getElementById('cm-issuer').value;
+CM_STATE.issuerTitle=document.getElementById('cm-issuer-title').value;
+CM_STATE.witness=document.getElementById('cm-witness').value;
+CM_STATE.witnessTitle=document.getElementById('cm-witness-title').value;
+CM_STATE.signatures=document.getElementById('cm-signatures').checked;
+CM_STATE.font=document.getElementById('cm-font').value;
+CM_STATE.sizeId=document.getElementById('cm-size').value;
+CM_STATE.orientation=document.getElementById('cm-orientation').value;
+CM_STATE.customW=parseFloat(document.getElementById('cm-custom-w').value)||297;
+CM_STATE.customH=parseFloat(document.getElementById('cm-custom-h').value)||210;
+CM_STATE.qr=document.getElementById('cm-qr').checked;
+}
+
+// text helpers
+function cmTruncate(ctx, text, maxW, font){
+ctx.font=font;
+if(ctx.measureText(text).width<=maxW) return text;
+var t=text;
+while(t.length>1 && ctx.measureText(t+'\u2026').width>maxW) t=t.slice(0,-1);
+return t+'\u2026';
+}
+function cmWrap(ctx, text, maxW, font){
+ctx.font=font;
+var words=String(text).split(/\s+/).filter(Boolean), lines=[], cur='';
+for(var i=0;i<words.length;i++){
+var test=cur?cur+' '+words[i]:words[i];
+if(ctx.measureText(test).width>maxW && cur){ lines.push(cur); cur=words[i]; }
+else cur=test;
+}
+if(cur) lines.push(cur);
+return lines.length?lines:[String(text)];
+}
+function cmDrawContain(ctx,img,x,y,w,h){
+var iw=img.naturalWidth||img.width, ih=img.naturalHeight||img.height;
+if(!iw||!ih) return;
+var r=Math.min(w/iw,h/ih), dw=iw*r, dh=ih*r;
+ctx.drawImage(img,x+(w-dw)/2,y+(h-dh)/2,dw,dh);
+}
+
+// per-template border + decoration
+function cmDrawDecor(ctx, W, H, tpl, color){
+var accent=color;
+function rect(x,y,w,h,lw,col){ ctx.lineWidth=lw; ctx.strokeStyle=col; ctx.strokeRect(x,y,w,h); }
+if(tpl==='classic'){
+rect(W*0.03,H*0.03,W*0.94,H*0.94,10,accent);
+rect(W*0.05,H*0.05,W*0.90,H*0.90,2,'#c9a227');
+} else if(tpl==='modern'){
+rect(0,0,W,H,0,'#fff');
+ctx.fillStyle=accent; ctx.fillRect(0,0,W*0.03,H);
+ctx.fillStyle=accent; ctx.fillRect(0,H-W*0.012,W,H*0.012);
+} else if(tpl==='elegant'){
+rect(W*0.04,H*0.04,W*0.92,H*0.92,2,accent);
+var c=H*0.04, r=c*0.6;
+[[c,c,0,0],[W-c,c,1,0],[c,H-c,0,1],[W-c,H-c,1,1]].forEach(function(p){
+var x=p[0],y=p[1],dx=p[2],dy=p[3];
+ctx.lineWidth=3; ctx.strokeStyle=accent;
+ctx.beginPath(); ctx.moveTo(x, y+dy? -(r*0.2):r*0.2); ctx.stroke();
+ctx.beginPath(); ctx.arc(x+(dx?-r*0.4:r*0.4), y+(dy?-r*0.4:r*0.4), r*0.5, 0, Math.PI*2); ctx.stroke();
+});
+} else if(tpl==='minimal'){
+rect(W*0.05,H*0.05,W*0.90,H*0.90,1,'#888');
+} else if(tpl==='award'){
+rect(W*0.03,H*0.03,W*0.94,H*0.94,6,accent);
+ctx.fillStyle=accent;
+var rw=W*0.22, rh=H*0.05, rx=(W-rw)/2, ry=H*0.06;
+ctx.beginPath();
+ctx.moveTo(rx,ry); ctx.lineTo(rx+rw,ry); ctx.lineTo(rx+rw-14,ry+rh/2); ctx.lineTo(rx+rw,ry+rh); ctx.lineTo(rx,ry+rh); ctx.lineTo(rx+14,ry+rh/2); ctx.closePath(); ctx.fill();
+ctx.fillStyle='#fff'; ctx.font='bold '+(H*0.028)+'px '+(CM_STATE.font==='GreatVibes'?cmFontStack():'Montserrat, sans-serif');
+ctx.textAlign='center'; ctx.fillText('OFFICIAL AWARD', W/2, ry+rh*0.66);
+ctx.lineWidth=4; ctx.strokeStyle='#c9a227';
+ctx.beginPath(); ctx.arc(W/2, H*0.72, H*0.075, 0, Math.PI*2); ctx.stroke();
+} else if(tpl==='diploma'){
+rect(W*0.03,H*0.03,W*0.94,H*0.94,8,accent);
+ctx.save();
+ctx.beginPath(); ctx.rect(W*0.03,H*0.03,W*0.94,H*0.94); ctx.clip();
+ctx.lineWidth=1; ctx.strokeStyle='rgba(0,0,0,0.10)';
+var step=W*0.03;
+for(var x=-H; x<W+H; x+=step){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x+W,H); ctx.stroke(); }
+for(var x2=0; x2<W*2; x2+=step){ ctx.beginPath(); ctx.moveTo(x2,0); ctx.lineTo(x2-W,H); ctx.stroke(); }
+ctx.restore();
+rect(W*0.05,H*0.05,W*0.90,H*0.90,2,'#c9a227');
+}
+}
+
+function cmQrPayload(state,name,serial){
+var t=CM_TYPES[state.type]||CM_TYPES.completion;
+var parts=[t.heading,name,String(state.fortext||''),String(state.org||''),String(state.date||''),'No. '+String(serial||'')];
+return parts.join(' | ').slice(0,320);
+}
+function cmDrawQR(ctx,W,H,payload){
+if(!state_qr_loaded()) return;
+try{
+var qr=qrcode(0,'M');
+qr.addData(payload);
+qr.make();
+var n=qr.getModuleCount(), size=Math.round(H*0.085), x=Math.round(W*0.92)-size, y=Math.round(H*0.92)-size;
+var pad=Math.max(2,Math.round(size*0.04));
+ctx.fillStyle='#fff'; ctx.fillRect(x-pad,y-pad,size+pad*2,size+pad*2);
+ctx.fillStyle='#111';
+var cell=size/n;
+for(var r=0;r<n;r++) for(var c=0;c<n;c++) if(qr.isDark(r,c)) ctx.fillRect(x+c*cell,y+r*cell,Math.ceil(cell),Math.ceil(cell));
+}catch(e){}
+}
+function state_qr_loaded(){ return typeof window.qrcode==='function'; }
+
+function cmDrawCertificate(ctx, W, H, state){
+ctx.clearRect(0,0,W,H);
+ctx.fillStyle='#ffffff'; ctx.fillRect(0,0,W,H);
+cmDrawDecor(ctx, W, H, state.template, state.color);
+
+var t=CM_TYPES[state.type]||CM_TYPES.completion;
+var name=state.name;
+var serial=state.serial;
+var F=cmFontStack();
+var accent=state.color;
+var center=(state.template==='modern');
+
+// organization top
+ctx.fillStyle='#555';
+ctx.font='600 '+(H*0.018)+'px Montserrat, sans-serif';
+ctx.textAlign=center?'left':'center';
+var orgMaxW=center?W*0.6:W*0.7;
+ctx.fillText(cmTruncate(ctx, String(state.org||'').toUpperCase(), orgMaxW, '600 '+(H*0.018)+'px Montserrat, sans-serif'), center?W*0.08:W/2, H*0.11);
+
+// heading
+ctx.fillStyle=accent;
+var hfont=(state.template==='minimal'?'':'900 ') + (H*0.03)+'px '+F;
+ctx.font=hfont;
+ctx.fillText(cmTruncate(ctx, t.heading, W*0.8, hfont), center?W*0.08:W/2, H*0.24);
+
+// divider
+ctx.fillStyle=accent;
+if(!center) ctx.fillRect(W*0.42, H*0.27, W*0.16, H*0.004);
+
+// presented line
+ctx.fillStyle='#333';
+ctx.font='italic '+(H*0.016)+'px Lora, serif';
+ctx.fillText(t.presented, center?W*0.08:W/2, H*0.34);
+
+// name
+ctx.fillStyle='#111';
+var nfont=(H*0.06)+'px '+F;
+ctx.font=nfont;
+ctx.fillText(cmTruncate(ctx, name, W*0.7, nfont), center?W*0.08:W/2, H*0.45);
+
+// underline under name
+ctx.fillStyle=accent;
+ctx.fillRect(center?W*0.08:W*0.36, H*0.475, W*0.24, H*0.003);
+
+// for line (wrapped)
+ctx.fillStyle='#333';
+ctx.font='400 '+(H*0.015)+'px Lora, serif';
+var forLines=cmWrap(ctx, t.forLead+' '+(state.fortext||''), center?W*0.5:W*0.5, '400 '+(H*0.015)+'px Lora, serif');
+var fy=H*0.53;
+forLines.slice(0,3).forEach(function(ln){ ctx.fillText(ln, center?W*0.08:W/2, fy); fy+=H*0.028; });
+
+// seal (center bottom)
+if(state.seal){
+var sw=H*0.12, sx=W/2-sw/2, sy=H*0.66;
+try{ cmDrawContain(ctx,state.seal,sx,sy,sw,sw); }catch(e){}
+}
+
+// date + serial
+ctx.fillStyle='#555'; ctx.font='400 '+(H*0.013)+'px Inter, sans-serif';
+ctx.textAlign='center';
+ctx.fillText('Date: '+(state.date||'____________')+'      No.: '+(serial||'____________'), W/2, H*0.84);
+
+// signature lines
+if(state.signatures){
+var sigY=H*0.78;
+function sig(x, name, title, img){
+ctx.strokeStyle='#333'; ctx.lineWidth=1;
+ctx.beginPath(); ctx.moveTo(x-W*0.1, sigY); ctx.lineTo(x+W*0.1, sigY); ctx.stroke();
+if(img){ try{ cmDrawContain(ctx,img,x-W*0.075,sigY-H*0.06,W*0.15,H*0.055); }catch(e){} }
+ctx.fillStyle='#333'; ctx.font='400 '+(H*0.014)+'px Inter, sans-serif';
+ctx.fillText(name||'', x, sigY+H*0.03);
+ctx.fillStyle='#777'; ctx.font='400 '+(H*0.011)+'px Inter, sans-serif';
+ctx.fillText(title||'', x, sigY+H*0.045);
+}
+sig(W*0.25, state.issuer, state.issuerTitle, state.sigIssuer);
+sig(W*0.75, state.witness, state.witnessTitle, state.sigWitness);
+}
+if(state.qr) cmDrawQR(ctx,W,H,cmQrPayload(state,name,serial));
+ctx.textAlign='center';
+}
+
+// render preview
+function cmRender(){
+var canvas=document.getElementById('cm-canvas');
+var sz=cmSize();
+var key=sz.pxW+'x'+sz.pxH;
+canvas.width=sz.pxW; canvas.height=sz.pxH;
+var ctx=canvas.getContext('2d');
+cmDrawCertificate(ctx, sz.pxW, sz.pxH, CM_STATE);
+cmRenderStats();
+if(key!==cmLastCanvasKey){ cmLastCanvasKey=key; cmFitZoom(); }
+}
+function cmRenderStats(){
+var sz=cmSize();
+var s=document.getElementById('cm-stats');
+s.innerHTML='<span class="cm-pill">'+sz.name+'</span>'+
+'<span class="cm-pill">'+sz.orientation+'</span>'+
+'<span class="cm-pill"><strong>'+sz.pxW+'x'+sz.pxH+'</strong> px</span>'+
+'<span class="cm-pill"><strong>300</strong> DPI</span>';
+}
+function cmZoom(f){ CM_STATE.zoom*=f; CM_STATE.zoom=Math.max(0.05,Math.min(2,CM_STATE.zoom)); cmApplyZoom(); }
+function cmFitZoom(){
+var stage=document.getElementById('cm-stage'), canvas=document.getElementById('cm-canvas');
+var aw=stage.clientWidth-36, ah=stage.clientHeight-36;
+var r=Math.min(aw/canvas.width, ah/canvas.height, 1);
+if(r<=0) r=0.2;
+CM_STATE.zoom=r; cmApplyZoom();
+}
+function cmApplyZoom(){
+var f=document.getElementById('cm-frame');
+f.style.transform='scale('+CM_STATE.zoom+')';
+document.getElementById('cm-zoom-label').textContent=Math.round(CM_STATE.zoom*100)+'%';
+}
+
+// exports
+function cmTriggerDownload(href, filename){
+var a=document.createElement('a');
+a.download=filename; a.href=href; a.style.display='none';
+document.body.appendChild(a); a.click();
+setTimeout(function(){ a.remove(); },1000);
+}
+function cmDownloadPNG(){
+var c=document.getElementById('cm-canvas');
+cmTriggerDownload(c.toDataURL('image/png'),'certificate-'+CM_STATE.type+'-'+Date.now()+'.png');
+cmToast('PNG downloaded (300 DPI)');
+}
+function cmDownloadJPG(){
+var c=document.getElementById('cm-canvas');
+cmTriggerDownload(c.toDataURL('image/jpeg',0.95),'certificate-'+CM_STATE.type+'-'+Date.now()+'.jpg');
+cmToast('JPG downloaded');
+}
+function cmDownloadPDF(){
+if(typeof window.jspdf==='undefined'){ cmToast('PDF library not loaded','error'); return; }
+var c=document.getElementById('cm-canvas'); var sz=cmSize();
+var pdf=new window.jspdf.jsPDF({orientation:sz.orientation,unit:'pt',format:[sz.ptW,sz.ptH]});
+pdf.addImage(c.toDataURL('image/jpeg',0.95),'JPEG',0,0,sz.ptW,sz.ptH);
+pdf.save('certificate-'+CM_STATE.type+'-'+Date.now()+'.pdf');
+cmToast('PDF downloaded (print-ready)');
+}
+
+// batch parsing: plain list or CSV/TSV with a header row
+function cmSplitDelimited(line, delim){
+var out=[], cur='', q=false;
+for(var i=0;i<line.length;i++){
+var ch=line[i];
+if(q){
+if(ch==='"'){ if(line[i+1]==='"'){ cur+='"'; i++; } else q=false; }
+else cur+=ch;
+} else if(ch==='"') q=true;
+else if(ch===delim){ out.push(cur.trim()); cur=''; }
+else cur+=ch;
+}
+out.push(cur.trim());
+return out;
+}
+function cmParseBatch(raw){
+var lines=String(raw||'').split(/\r?\n/).map(function(l){return l.trim();}).filter(Boolean);
+if(!lines.length) return {entries:[]};
+var first=lines[0];
+var tabs=first.split('\t').length-1, commas=first.split(',').length-1;
+var delim=(tabs>commas)?'\t':',';
+var header=cmSplitDelimited(first,delim).map(function(h){return h.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();});
+var nameIdx=-1;
+for(var hi=0;hi<header.length;hi++) if(/(^| )(name|recipient|student|person|full name)( |$)/.test(header[hi])){ nameIdx=hi; break; }
+if(nameIdx<0){
+var plain=[];
+if(lines.length===1 && first.indexOf(',')>=0){
+first.split(',').map(function(s){return s.trim();}).filter(Boolean).forEach(function(n){ plain.push({name:n}); });
+} else {
+lines.forEach(function(l){ plain.push({name:l}); });
+}
+return {entries:plain};
+}
+function findIdx(re){ for(var i=0;i<header.length;i++) if(re.test(header[i])) return i; return -1; }
+var courseIdx=findIdx(/(course|award|event|program|description|reason|presented|topic|title)/);
+var dateIdx=findIdx(/(date|issued)/);
+var serialIdx=findIdx(/(serial|id|number|certificate no|cert no|no)/);
+var orgIdx=findIdx(/(org|organization|school|company|institution)/);
+var entries=[];
+for(var li=1;li<lines.length;li++){
+var cells=cmSplitDelimited(lines[li],delim);
+var name=(cells[nameIdx]||'').trim();
+if(!name) continue;
+entries.push({
+name:name,
+fortext:courseIdx>=0?(cells[courseIdx]||'').trim():'',
+date:dateIdx>=0?(cells[dateIdx]||'').trim():'',
+serial:serialIdx>=0?(cells[serialIdx]||'').trim():'',
+org:orgIdx>=0?(cells[orgIdx]||'').trim():''
+});
+}
+return {entries:entries};
+}
+function cmBatchEntries(){
+var parsed=cmParseBatch(document.getElementById('cm-batch').value);
+return parsed.entries.slice(0,100);
+}
+function cmPad(n,w){ var s=String(n); while(s.length<w) s='0'+s; return s; }
+function cmSerialFor(base, idx){
+var m=String(base||'').match(/^(.*?)(\d+)$/);
+if(!m) return (base?base+'-':'')+cmPad(idx+1,3);
+return m[1]+cmPad(parseInt(m[2],10)+idx,m[2].length);
+}
+function cmApplyEntry(entry,autoIdx){
+var st={};
+for(var k in CM_STATE) st[k]=CM_STATE[k];
+st.name=entry.name;
+if(entry.fortext) st.fortext=entry.fortext;
+if(entry.date) st.date=entry.date;
+if(entry.org) st.org=entry.org;
+st.serial=entry.serial||cmSerialFor(CM_STATE.serial,autoIdx);
+return st;
+}
+function cmMakePdf(sz){
+return new window.jspdf.jsPDF({orientation:sz.orientation,unit:'pt',format:[sz.ptW,sz.ptH]});
+}
+function cmBatch(){
+if(typeof window.jspdf==='undefined'){ cmToast('PDF library not loaded','error'); return; }
+var entries=cmBatchEntries();
+if(!entries.length){ cmToast('Add at least one name or CSV row to the batch box','error'); return; }
+var sz=cmSize();
+var pdf=cmMakePdf(sz);
+var info=document.getElementById('cm-batch-info');
+var autoIdx=0;
+function step(i){
+if(i>=entries.length){
+pdf.save('certificates-batch-'+Date.now()+'.pdf');
+info.textContent=entries.length+' certificates generated into one PDF.';
+cmToast('Batch PDF downloaded ('+entries.length+' pages)');
+return;
+}
+var off=document.createElement('canvas'); off.width=sz.pxW; off.height=sz.pxH;
+var octx=off.getContext('2d');
+var entry=entries[i];
+cmDrawCertificate(octx, sz.pxW, sz.pxH, cmApplyEntry(entry,autoIdx));
+if(!entry.serial) autoIdx++;
+if(i>0) pdf.addPage([sz.ptW,sz.ptH], sz.orientation);
+pdf.addImage(off.toDataURL('image/jpeg',0.95),'JPEG',0,0,sz.ptW,sz.ptH);
+info.textContent='Rendering '+(i+1)+' / '+entries.length+'\u2026';
+setTimeout(function(){step(i+1);},40);
+}
+cmToast('Building batch\u2026');
+step(0);
+}
+function cmSafeName(s){ return String(s||'certificate').replace(/[^a-z0-9._-]+/gi,'_').replace(/^_+|_+$/g,'').slice(0,60)||'certificate'; }
+function cmBatchZip(){
+if(typeof window.JSZip==='undefined'){ cmToast('ZIP library not loaded','error'); return; }
+var entries=cmBatchEntries();
+if(!entries.length){ cmToast('Add at least one name or CSV row to the batch box','error'); return; }
+var sz=cmSize();
+var zip=new window.JSZip();
+var info=document.getElementById('cm-batch-info');
+var autoIdx=0;
+function step(i){
+if(i>=entries.length){
+info.textContent='Packaging '+entries.length+' PNGs\u2026';
+zip.generateAsync({type:'blob',compression:'STORE'}).then(function(blob){
+var url=URL.createObjectURL(blob);
+var a=document.createElement('a');
+a.href=url; a.download='certificates-png-'+Date.now()+'.zip'; document.body.appendChild(a); a.click(); a.remove();
+setTimeout(function(){URL.revokeObjectURL(url);},4000);
+info.textContent=entries.length+' PNG certificates packaged into one ZIP.';
+cmToast('ZIP downloaded ('+entries.length+' PNG files)');
+}).catch(function(){ cmToast('ZIP creation failed','error'); });
+return;
+}
+var off=document.createElement('canvas'); off.width=sz.pxW; off.height=sz.pxH;
+var octx=off.getContext('2d');
+var entry=entries[i];
+cmDrawCertificate(octx, sz.pxW, sz.pxH, cmApplyEntry(entry,autoIdx));
+if(!entry.serial) autoIdx++;
+var b64=off.toDataURL('image/png').split(',')[1];
+zip.file(cmPad(i+1,3)+'-'+cmSafeName(entry.name)+'.png', b64, {base64:true});
+info.textContent='Rendering '+(i+1)+' / '+entries.length+'\u2026';
+setTimeout(function(){step(i+1);},40);
+}
+cmToast('Building PNG batch\u2026');
+step(0);
+}
+
+// controls
+function cmRenderControls(){
+var tpl=document.getElementById('cm-templates');
+tpl.innerHTML=CM_TEMPLATES.map(function(t){
+return '<div class="cm-tpl-card'+(t.id===CM_STATE.template?' active':'')+'" data-tpl="'+t.id+'">'+t.name+'</div>';
+}).join('');
+var font=document.getElementById('cm-font');
+font.innerHTML=CM_FONTS.map(function(f){return '<option value="'+f.id+'"'+(f.id===CM_STATE.font?' selected':'')+' style="font-family:'+f.stack+'">'+f.name+'</option>';}).join('');
+var sw=document.getElementById('cm-swatches');
+sw.innerHTML=CM_COLORS.map(function(col){
+return '<div class="cm-swatch'+(col===CM_STATE.color?' active':'')+'" data-col="'+col+'" style="background:'+col+'"></div>';
+}).join('');
+var size=document.getElementById('cm-size');
+size.innerHTML=CM_SIZES.map(function(s){return '<option value="'+s.id+'"'+(s.id===CM_STATE.sizeId?' selected':'')+'>'+s.name+'</option>';}).join('');
+var ori=document.getElementById('cm-orientation');
+ori.value=CM_STATE.orientation;
+ori.disabled=(CM_STATE.sizeId==='custom');
+document.getElementById('cm-custom-size-row').style.display=(CM_STATE.sizeId==='custom')?'':'none';
+}
+function cmBindControls(){
+document.getElementById('cm-templates').addEventListener('click',function(e){
+var card=e.target.closest?e.target.closest('.cm-tpl-card'):null;
+if(!card) return;
+CM_STATE.template=card.dataset.tpl; cmRenderControls(); cmRender();
+});
+document.getElementById('cm-swatches').addEventListener('click',function(e){
+var sw=e.target.closest?e.target.closest('.cm-swatch'):null;
+if(!sw) return;
+CM_STATE.color=sw.dataset.col; cmRenderControls(); cmRender();
+});
+document.getElementById('cm-font').addEventListener('change',function(){
+CM_STATE.font=this.value; cmRender();
+var f=cmFontStack();
+if(document.fonts && document.fonts.load) document.fonts.load('700 48px '+f).then(function(){ cmRender(); }).catch(function(){});
+});
+document.getElementById('cm-size').addEventListener('change',function(){
+CM_STATE.sizeId=this.value;
+document.getElementById('cm-custom-size-row').style.display=(this.value==='custom')?'':'none';
+document.getElementById('cm-orientation').disabled=(this.value==='custom');
+cmRender();
+});
+document.getElementById('cm-orientation').addEventListener('change',function(){ CM_STATE.orientation=this.value; cmRender(); });
+['cm-custom-w','cm-custom-h'].forEach(function(id){
+document.getElementById(id).addEventListener('input',function(){ CM_STATE.customW=parseFloat(document.getElementById('cm-custom-w').value)||297; CM_STATE.customH=parseFloat(document.getElementById('cm-custom-h').value)||210; cmRender(); });
+});
+['cm-type','cm-name','cm-fortext','cm-org','cm-date','cm-serial','cm-issuer','cm-issuer-title','cm-witness','cm-witness-title'].forEach(function(id){
+document.getElementById(id).addEventListener('input',function(){ cmStateFromDOM(); cmRender(); });
+});
+document.getElementById('cm-signatures').addEventListener('change',function(){ CM_STATE.signatures=this.checked; cmRender(); });
+document.getElementById('cm-qr').addEventListener('change',function(){ CM_STATE.qr=this.checked; cmRender(); });
+document.getElementById('cm-seal-file').addEventListener('change',function(e){
+var f=e.target.files&&e.target.files[0]; if(!f) return;
+var reader=new FileReader();
+reader.onload=function(ev){
+var img=new Image();
+img.onload=function(){ CM_STATE.seal=img; document.getElementById('cm-seal-clear').style.display=''; cmRender(); cmToast('Seal added'); };
+img.src=ev.target.result;
+};
+reader.readAsDataURL(f); e.target.value='';
+});
+['issuer','witness'].forEach(function(role){
+document.getElementById('cm-sig-'+role+'-file').addEventListener('change',function(e){
+var f=e.target.files&&e.target.files[0]; if(!f) return;
+var reader=new FileReader();
+reader.onload=function(ev){
+var img=new Image();
+img.onload=function(){
+if(role==='issuer') CM_STATE.sigIssuer=img; else CM_STATE.sigWitness=img;
+document.getElementById('cm-sig-'+role+'-clear').style.display=''; cmRender(); cmToast(role==='issuer'?'Issuer signature added':'Witness signature added');
+};
+img.src=ev.target.result;
+};
+reader.readAsDataURL(f); e.target.value='';
+});
+});
+document.getElementById('cm-batch-file').addEventListener('change',function(e){
+var f=e.target.files&&e.target.files[0]; if(!f) return;
+var reader=new FileReader();
+reader.onload=function(ev){
+document.getElementById('cm-batch').value=String(ev.target.result||'');
+var entries=cmBatchEntries();
+document.getElementById('cm-batch-info').textContent=entries.length+(entries.length===1?' row loaded from file.':' rows loaded from file.');
+cmToast('Batch file loaded');
+};
+reader.readAsText(f); e.target.value='';
+});
+}
+function cmClearSeal(){ CM_STATE.seal=null; document.getElementById('cm-seal-clear').style.display='none'; cmRender(); cmToast('Seal removed'); }
+function cmClearSig(role){
+if(role==='issuer') CM_STATE.sigIssuer=null; else CM_STATE.sigWitness=null;
+document.getElementById('cm-sig-'+role+'-clear').style.display='none'; cmRender(); cmToast('Signature removed');
+}
+
+var cmToastTimer=null;
+function cmToast(msg,type){
+var t=document.getElementById('cm-toast');
+if(!t){ t=document.createElement('div'); t.id='cm-toast'; t.className='cm-toast'; document.body.appendChild(t); }
+t.textContent=msg; t.className='cm-toast show'+(type==='error'?' error':'');
+clearTimeout(cmToastTimer);
+cmToastTimer=setTimeout(function(){ t.className='cm-toast'+(type==='error'?' error':''); },2200);
+}
+
+window.cmZoom=cmZoom;
+window.cmFitZoom=cmFitZoom;
+window.cmDownloadPNG=cmDownloadPNG;
+window.cmDownloadPDF=cmDownloadPDF;
+window.cmDownloadJPG=cmDownloadJPG;
+window.cmBatch=cmBatch;
+window.cmBatchZip=cmBatchZip;
+window.cmClearSeal=cmClearSeal;
+window.cmClearSig=cmClearSig;
+
+function cmInit(){
+cmRenderControls();
+cmBindControls();
+cmStateFromDOM();
+cmRenderControls();
+cmRender();
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ cmRender(); });
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',cmInit); else cmInit();
+})();
+</script>
+</body>
+</html>

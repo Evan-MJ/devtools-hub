@@ -3,7 +3,7 @@
   "description": "Free collection of browser-based developer tools. No signup, no tracking, all client-side.",
   "version": "1.0.0",
   "homepage": "https://tools.scoreroute.com/",
-  "tool_count": 446,
+  "tool_count": 447,
   "categories": [
     "ai-language",
     "calculators",
@@ -3142,6 +3142,13 @@
       "category": "code-testing",
       "markdown_url": "https://tools.scoreroute.com/tools/github-actions-workflow-generator/.md",
       "description": "Build a GitHub Actions workflow from a form, then paste any workflow YAML to audit it for outdated action versions an..."
+    },
+    {
+      "name": "Certificate Maker - Free Printable Completion Awards",
+      "url": "https://tools.scoreroute.com/tools/certificate-maker/",
+      "category": "media",
+      "markdown_url": "https://tools.scoreroute.com/tools/certificate-maker/.md",
+      "description": "Free certificate maker. Create completion, achievement or award certificates with a logo, signature and batch CSV nam..."
     }
   ],
   "skills": [
@@ -6266,6 +6273,13 @@
       "category": "code-testing",
       "markdown_url": "https://tools.scoreroute.com/tools/github-actions-workflow-generator/.md",
       "description": "Build a GitHub Actions workflow from a form, then paste any workflow YAML to audit it for outdated action versions an..."
+    },
+    {
+      "name": "Certificate Maker - Free Printable Completion Awards",
+      "url": "https://tools.scoreroute.com/tools/certificate-maker/",
+      "category": "media",
+      "markdown_url": "https://tools.scoreroute.com/tools/certificate-maker/.md",
+      "description": "Free certificate maker. Create completion, achievement or award certificates with a logo, signature and batch CSV nam..."
     }
   ]
 }
