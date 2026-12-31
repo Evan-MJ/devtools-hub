@@ -1,6 +1,6 @@
 # DevTools Hub - Full Catalog
 
-> Complete catalog of 446 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
+> Complete catalog of 447 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
 
 ## Site Information
 
@@ -8,9 +8,9 @@
 - URL: https://tools.scoreroute.com/
 - Owner: BAOMING
 - Host: Cloudflare Pages
-- Total tools: 446
+- Total tools: 447
 - Categories: 11
-- Last updated: 2026-12-30
+- Last updated: 2026-12-31
 - License: Free to use, no signup, no tracking, 100% client-side
 
 ## Code Formatters (14 tools)
@@ -1577,7 +1577,7 @@ Compress any file to .gz or decompress .gz back to its original form, right in y
 
 Free Excel to Word converter. Turn XLSX or XLS spreadsheets into editable DOCX files with bordered tables and bold headers. No upload, no signup.
 
-## Media Tools (82 tools)
+## Media Tools (83 tools)
 
 Browse all: [Media Tools](https://tools.scoreroute.com/tools/media/.md)
 
@@ -2318,6 +2318,15 @@ Free online document scanner. Scan docs, receipts, IDs, whiteboards with camera.
 - Tags: audio, compressor, mp3, wav, reduce, size, free
 
 Free audio compressor. Shrink MP3, WAV, M4A, FLAC, OGG to exact target size (8 MB Discord, 25 MB email). No upload, no watermark, browser-only.
+
+### Certificate Maker - Free Printable Completion Awards
+
+- URL: https://tools.scoreroute.com/tools/certificate-maker/
+- Markdown: https://tools.scoreroute.com/tools/certificate-maker/.md
+- Category: Media Tools
+- Tags: certificate, certificate maker, certificate generator, free certificate maker, award certificate, completion certificate, diploma maker, printable certificate, batch certificate, csv, no signup, private
+
+Free certificate maker. Create completion, achievement or award certificates with a logo, signature and batch CSV names in one print-ready PDF. No signup.
 
 ## Network Tools (33 tools)
 
@@ -4073,7 +4082,7 @@ Free website content analyzer evaluating AI detectability, humanization quality,
 
 ## Pages
 
-- [Homepage](https://tools.scoreroute.com/): Browse all 446 tools
+- [Homepage](https://tools.scoreroute.com/): Browse all 447 tools
 - [About](https://tools.scoreroute.com/about/): Mission, technology stack, contact
 - [Privacy Policy](https://tools.scoreroute.com/privacy/): No tracking, no personal data collection
 - [Contact](https://tools.scoreroute.com/contact/): Report a bug, request a tool, or send feedback
