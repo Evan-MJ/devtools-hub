@@ -123,12 +123,16 @@ export async function onRequest(context) {
   }
   out += '\n';
 
+  // Max tool name length in llms.txt to keep file under 50KB (BUG-465 budget is 72KB but
+  // SquirrelScan's agentimization/llms-txt-size warns at 50KB). 43 chars saves ~4KB.
+  const MAX_NAME = 43;
   for (const cat of CAT_ORDER) {
     const items = byCat[cat] || [];
     if (items.length === 0) continue;
     out += '## ' + (CAT_NAMES[cat] || cat) + '\n';
     for (const t of items) {
-      out += '- [' + t.name + '](/tools/' + t.slug + '/.md)[HTML](/tools/' + t.slug + '/)\n';
+      const name = t.name.length > MAX_NAME ? t.name.slice(0, MAX_NAME - 1) + '…' : t.name;
+      out += '- [' + name + '](/tools/' + t.slug + '/.md)[HTML](/tools/' + t.slug + '/)\n';
     }
   }
 
