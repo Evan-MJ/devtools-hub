@@ -45,7 +45,7 @@ export async function onRequest(context) {
   }
 
   const cache = caches.default;
-  const cacheKey = new Request(context.request.url + '?v=5', context.request);
+  const cacheKey = new Request(context.request.url + '?v=6', context.request);
   const cached = await cache.match(cacheKey);
   if (cached) return cached;
 
