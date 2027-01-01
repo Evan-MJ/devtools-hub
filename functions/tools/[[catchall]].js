@@ -3401,10 +3401,11 @@ const _today = new Date().toISOString().split('T')[0];
       { q: 'Do these tools require an account or API key?', a: 'No. All {count} code-testing tools run client-side with no server API calls and no signup. You can use them offline once the page is loaded.' }
     ],
     'formatters': [
-      { q: 'Which languages and formats are supported?', a: 'The {count} formatters cover JSON, HTML, CSS, SQL, YAML, XML, and JSON Schema (Draft-07, 2019-09, 2020-12). All run in the browser; no code is uploaded.' },
-      { q: 'What is the difference between beautify and minify?', a: 'Beautify adds consistent indentation and line breaks to make code human-readable. Minify removes whitespace, comments, and optional tokens to shrink the file size for production. Most formatters offer both modes.' },
-      { q: 'How large a file can I format?', a: 'In practice files up to several megabytes format instantly because the work is done in the browser. Files larger than that may slow down the page or hit browser memory limits; for very large files use a CLI tool.' },
-      { q: 'Is my code sent to a server?', a: 'No. The formatters are pure JavaScript that run locally in your browser. Your code, schemas, and data never leave your device.' }
+      { q: 'Which free online formatters are available?', a: 'There are {count} free online formatters covering JSON, HTML, CSS, SQL, YAML, XML, and JSON Schema (Draft-07, 2019-09, 2020-12). Popular free tools include the free JSON formatter, free HTML formatter, free SQL formatter, free CSS beautifier, free YAML formatter, and free XML validator. All run in the browser with no upload.' },
+      { q: 'What is the difference between beautify and minify in a free formatter?', a: 'Beautify adds consistent indentation and line breaks to make code human-readable. Minify removes whitespace, comments, and optional tokens to shrink file size for production. Most free formatters offer both modes.' },
+      { q: 'How large a file can I format with the free JSON formatter?', a: 'In practice files up to several megabytes format instantly because the work is done in the browser. Files larger than that may slow down the page or hit browser memory limits; for very large files use a CLI tool.' },
+      { q: 'Is my code sent to a server when using the free formatters?', a: 'No. The free formatters are pure JavaScript that run locally in your browser. Your code, schemas, and data never leave your device.' },
+      { q: 'Why use a free online JSON formatter instead of an IDE plugin?', a: 'The free online JSON formatter requires no installation, works instantly in any browser, and provides exact error positions with line and character numbers. It is ideal for quick validation of API responses, config files, and minified JSON without opening an IDE.' }
     ],
     'network': [
       { q: 'What network diagnostics are available?', a: 'There are {count} tools: {names}.' },

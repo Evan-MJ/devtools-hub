@@ -17,7 +17,7 @@
 // named that one page; the class was all 11).
 
 export const CAT_DESCRIPTIONS = {
-  'formatters': 'Format, validate and beautify JSON, HTML, SQL, CSS, YAML and XML with exact error positions. Everything runs in your browser, so your code never leaves your device.',
+  'formatters': 'Free formatters for JSON, HTML, SQL, CSS, YAML, XML with exact error positions. Browser-based, no upload, your code stays private.',
   'calculators': 'Developer calculators for timestamps, dates, percentages, math, statistics and unit conversions. No signup, runs locally in your browser — your data never leaves the device.',
   'generators': 'Generate passwords, QR codes, UUIDs, hashes, random numbers and citations in one click. Secure, deterministic and standards-compliant, with nothing sent to a server.',
   // BUG-361: the first sentence is the one that gets published, so its length IS the description's
@@ -188,7 +188,7 @@ export const CAT_ORDER = [
 // Keep both facts when editing: length 120-155 AFTER HTML entity encoding
 // (`esc()` turns & into &amp;, +4 chars) and the suffix shape the gate checks.
 export const CAT_META_DESCRIPTIONS = {
-  'formatters': "DevTools Hub: format, validate and beautify JSON, HTML, SQL, CSS. Exact error positions, zero upload. Browse all {count} free online code formatters.",
+  'formatters': "DevTools Hub: free JSON, HTML, SQL, CSS, XML formatters. Exact error positions, zero upload. Browse all {count} free online code formatters.",
   'calculators': "DevTools Hub: timestamp, date, percentage and math calculators for developers. Local-only, zero upload. Browse all {count} free online calculators.",
   'generators': "DevTools Hub: generate secure passwords, UUIDs, QR codes, citations. Nothing leaves device. Browse all {count} free online generators.",
   'converters': "DevTools Hub: convert units, currencies, time zones, file formats. Deterministic, no server roundtrip. Browse all {count} free online converters.",
