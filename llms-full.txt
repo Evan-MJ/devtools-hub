@@ -1,6 +1,6 @@
 # DevTools Hub - Full Catalog
 
-> Complete catalog of 447 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
+> Complete catalog of 448 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
 
 ## Site Information
 
@@ -8,7 +8,7 @@
 - URL: https://tools.scoreroute.com/
 - Owner: BAOMING
 - Host: Cloudflare Pages
-- Total tools: 447
+- Total tools: 448
 - Categories: 11
 - Last updated: 2027-01-01
 - License: Free to use, no signup, no tracking, 100% client-side
@@ -1577,7 +1577,7 @@ Compress any file to .gz or decompress .gz back to its original form, right in y
 
 Free Excel to Word converter. Turn XLSX or XLS spreadsheets into editable DOCX files with bordered tables and bold headers. No upload, no signup.
 
-## Media Tools (83 tools)
+## Media Tools (84 tools)
 
 Browse all: [Media Tools](https://tools.scoreroute.com/tools/media/.md)
 
@@ -2327,6 +2327,15 @@ Free audio compressor. Shrink MP3, WAV, M4A, FLAC, OGG to exact target size (8 M
 - Tags: certificate, certificate maker, certificate generator, free certificate maker, award certificate, completion certificate, diploma maker, printable certificate, batch certificate, csv, no signup, private
 
 Free certificate maker. Create completion, achievement or award certificates with a logo, signature and batch CSV names in one print-ready PDF. No signup.
+
+### Audio Loudness Normalizer (LUFS) - Normalize for Platforms
+
+- URL: https://tools.scoreroute.com/tools/audio-loudness-normalizer/
+- Markdown: https://tools.scoreroute.com/tools/audio-loudness-normalizer/.md
+- Category: Media Tools
+- Tags: audio, loudness, normalizer, lufs, spotify, apple, youtube, ebu, atsc, podcast, normalize
+
+Free audio loudness normalizer. Normalize audio to Spotify, Apple, YouTube, EBU, ATSC standards. True peak limiting, batch processing, 100% private.
 
 ## Network Tools (33 tools)
 
@@ -4082,7 +4091,7 @@ Free website content analyzer evaluating AI detectability, humanization quality,
 
 ## Pages
 
-- [Homepage](https://tools.scoreroute.com/): Browse all 447 tools
+- [Homepage](https://tools.scoreroute.com/): Browse all 448 tools
 - [About](https://tools.scoreroute.com/about/): Mission, technology stack, contact
 - [Privacy Policy](https://tools.scoreroute.com/privacy/): No tracking, no personal data collection
 - [Contact](https://tools.scoreroute.com/contact/): Report a bug, request a tool, or send feedback
