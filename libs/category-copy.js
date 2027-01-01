@@ -18,7 +18,7 @@
 
 export const CAT_DESCRIPTIONS = {
   'formatters': 'Format, validate and beautify JSON, HTML, SQL, CSS, YAML and XML with exact error positions. Everything runs in your browser, so your code never leaves your device.',
-  'calculators': 'Free online calculators for arithmetic, percentages, BMI, age, dates, tips and tiling. No signup, no ads, every result computed locally in your browser.',
+  'calculators': 'Developer calculators for timestamps, dates, percentages, math, statistics and unit conversions. No signup, runs locally in your browser — your data never leaves the device.',
   'generators': 'Generate passwords, QR codes, UUIDs, hashes, random numbers and citations in one click. Secure, deterministic and standards-compliant, with nothing sent to a server.',
   // BUG-361: the first sentence is the one that gets published, so its length IS the description's
   // length. These three were below 120 (media 114 / converters 119 / pdf-tools 111) and
@@ -105,7 +105,7 @@ export const CAT_NOUNS = {
 // The gate that enforces both: test-scripts/bug618-category-h1-gate.js.
 export const CAT_H1_NOUNS = {
   'formatters': 'Beautifiers & Validators',
-  'calculators': 'Calculations & Solvers',
+  'calculators': 'Timestamp, Date & Math Utilities',
   'generators': 'Secrets & Identifiers',
   'converters': 'Transformers & Units',
   'media': 'Editors & Compressors',
@@ -123,7 +123,7 @@ export const CAT_H1_NOUNS = {
 // "{CAT_LABELS[cat]}: {CAT_TITLE_KEYWORDS[cat]} - {count} Tools | DevTools Hub"
 export const CAT_TITLE_KEYWORDS = {
   'formatters': 'JSON, HTML, SQL',
-  'calculators': 'Date, Loan, BMI',
+  'calculators': 'Timestamp, Date, Math',
   'generators': 'Password, QR, UUID',
   'converters': 'Unit, Currency, Color',
   'media': 'Image, Video, Audio',
@@ -189,7 +189,7 @@ export const CAT_ORDER = [
 // (`esc()` turns & into &amp;, +4 chars) and the suffix shape the gate checks.
 export const CAT_META_DESCRIPTIONS = {
   'formatters': "DevTools Hub: format, validate and beautify JSON, HTML, SQL, CSS. Exact error positions, zero upload. Browse all {count} free online code formatters.",
-  'calculators': "DevTools Hub: BMI, loan, date and percentage calculators. No signup, runs locally. Browse all {count} free online calculators.",
+  'calculators': "DevTools Hub: timestamp, date, percentage and math calculators for developers. Local-only, zero upload. Browse all {count} free online calculators.",
   'generators': "DevTools Hub: generate secure passwords, UUIDs, QR codes, citations. Nothing leaves device. Browse all {count} free online generators.",
   'converters': "DevTools Hub: convert units, currencies, time zones, file formats. Deterministic, no server roundtrip. Browse all {count} free online converters.",
   'media': "DevTools Hub: compress, resize, crop and transcribe images, video, audio. Private, no upload. Browse all {count} free online media tools.",
