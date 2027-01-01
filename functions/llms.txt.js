@@ -123,16 +123,27 @@ export async function onRequest(context) {
   }
   out += '\n';
 
-  // Max tool name length in llms.txt to keep file under 50KB (BUG-465 budget is 72KB but
-  // SquirrelScan's agentimization/llms-txt-size warns at 50KB). 43 chars saves ~4KB.
-  const MAX_NAME = 43;
+  // Max tool name length in llms.txt to keep the file under 50,000 (BUG-465's written budget
+  // is 72 KiB, but SquirrelScan's agentimization/llms-txt-size still measures 50,000).
+  // Two budgets have to hold: the scanner counts CHARACTERS, a byte counter counts BYTES.
+  // A U+2026 ellipsis is 1 char but 3 bytes, so 319 truncated names cost 638 extra bytes and
+  // the file sat at 50,509 B / 49,871 chars — green by one measure, red by the other. The
+  // suffix is therefore ASCII, and the cut lands on a word boundary so a truncated name still
+  // reads as a name and not as a broken string.
+  const MAX_NAME = 42;
+  const shortName = (n) => {
+    if (n.length <= MAX_NAME) return n;
+    let cut = n.slice(0, MAX_NAME);
+    const sp = cut.lastIndexOf(' ');
+    if (sp > MAX_NAME * 0.6) cut = cut.slice(0, sp);
+    return cut + '.';
+  };
   for (const cat of CAT_ORDER) {
     const items = byCat[cat] || [];
     if (items.length === 0) continue;
     out += '## ' + (CAT_NAMES[cat] || cat) + '\n';
     for (const t of items) {
-      const name = t.name.length > MAX_NAME ? t.name.slice(0, MAX_NAME - 1) + '…' : t.name;
-      out += '- [' + name + '](/tools/' + t.slug + '/.md)[HTML](/tools/' + t.slug + '/)\n';
+      out += '- [' + shortName(t.name) + '](/tools/' + t.slug + '/.md)[HTML](/tools/' + t.slug + '/)\n';
     }
   }
 
