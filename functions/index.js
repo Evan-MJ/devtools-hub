@@ -106,7 +106,7 @@ export function buildHomepageMarkdown(tools, HOMEPAGE_FAQS) {
     if (!knownCats.has(c)) CAT_ORDER.push([c, c]);
   }
   let md = '';
-  md += '# DevTools Hub — ' + totalCount + '+ Free Online Developer Tools' + nl + nl;
+  md += '# DevTools Hub - Free Online Developer Tools' + nl + nl;
   md += '> Free collection of ' + totalCount + '+ browser-based developer tools across ' + CAT_ORDER.length + ' categories. No signup, no tracking, all processing happens in your browser.' + nl + nl;
   // BUG-397: `agentimization/markdown-content-parity` — "Markdown versions are missing ~20% of
   // HTML content on average" (Error 1/2 of the 2026-10-25 review). Measured over that review's own

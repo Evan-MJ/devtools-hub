@@ -3746,6 +3746,8 @@ const _today = new Date().toISOString().split('T')[0];
     (CAT_PRIMARY_TOOL[category] ? '<p style="color:#b8bcc8;margin-bottom:24px;line-height:1.6;"><strong>Just one calculation?</strong> Use the <a href="/tools/' + CAT_PRIMARY_TOOL[category].slug + '/">' + esc(CAT_PRIMARY_TOOL[category].label) + '</a> for ' + esc(CAT_PRIMARY_TOOL[category].note) + '. Everything else in the collection is listed below.</p>' + nl : '') +
     '<p style="color:#b8bcc8;margin-bottom:24px;line-height:1.6;"><a href="/tools/">View all ' + siteToolCount + ' tools across all categories &rarr;</a></p>' + nl +
     catSearchHtml +
+    '<section class="section-block">' + nl +
+    '<div class="section-header"><h2>Tools in this Category</h2><span class="section-count">' + total + ' tools</span></div>' + nl +
     '<div class="tools-grid">' + toolsHtml + '</div>' + (catTotalPages > 1 ? (() => {
       const pageUrl = (n) => n === 1 ? '/tools/' + category + '/' : '/tools/' + category + '/?page=' + n;
       const parts = [];
@@ -3769,6 +3771,7 @@ const _today = new Date().toISOString().split('T')[0];
       parts.push(safeCatPage < catTotalPages ? '<a href="' + pageUrl(safeCatPage + 1) + '" class="page-link">Next &raquo;</a>' : '<span class="page-link disabled">Next &raquo;</span>');
       return '<nav class="pagination" aria-label="Category pages">' + parts.join('') + '<span class="page-info">Page ' + safeCatPage + ' of ' + catTotalPages + ' (' + total + ' tools)</span></nav>';
     })() : '') + nl +
+    '</section>' + nl +
     '</section>' + nl +
     // BUG-286: wrapper class was `about-section`, which home.css does not style and which
     // styles.css (not linked on category pages) used to style — so every category FAQ rendered
