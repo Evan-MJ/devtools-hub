@@ -389,7 +389,7 @@ export async function onRequest(context) {
     // The brand stays (it is the site's one hard-recognition asset) but the tail feature
     // list is what pushed it over; the three keywords below are the ones the homepage
     // actually renders as the first category cards.
-    '<title>Free Dev Tools for JSON, PDF, Image & AI | DevTools Hub</title>' + nl +
+    '<title>DevTools Hub - Free Online Developer Tools</title>' + nl +
     // BUG-172: trimmed to ≤155 chars while preserving 3 probe phrases ("free online developer tools", "JSON formatter online", "image compressor free") for SquirrelScan AI-citability (was 174/158 — Warning 1/17 `core/meta-description`)
     // BUG-571: stronger CTA in meta description per content quality feedback
     // BUG-579: meta description ≤160 chars (was 166)
