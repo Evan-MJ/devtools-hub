@@ -2105,7 +2105,7 @@ function categoryToMarkdown(displayName, total, catDescription, pagedTools, cate
   // em dash here while the <title> used a hyphen, so one heading was published two ways — the
   // 2026-11-16 review bot's [CONTENT QUALITY SCORES] named it on 3 of the 11 hubs.
   // SEO: Use the same enhanced H1 as the HTML H1 for consistency across surfaces.
-  const enhancedMdTitle = enhancedH1 || displayName + ' \u2014 ' + total + ' Free Online ' + (CAT_NOUNS[category] || displayName.toLowerCase());
+  const enhancedMdTitle = enhancedH1 || displayName + ' - ' + total + ' Free Online ' + (CAT_NOUNS[category] || displayName.toLowerCase());
   let md = '# ' + enhancedMdTitle + '\n\n';
   md += '> ' + catDescription + '\n\n';
   md += 'Browse all ' + total + ' free online ' + (CAT_NOUNS[category] || displayName.toLowerCase()) + ' on DevTools Hub.\n\n';
@@ -3487,10 +3487,12 @@ const _today = new Date().toISOString().split('T')[0];
     ? catTitleKeywords + ' - ' + total + ' Tools'
     : total + ' Free Online Tools';
   // SEO: Separate H1 from title — H1 is user-focused, title is SEO-focused.
-  // H1 format: "Category Name — N Free Online [noun phrase]"
+  // H1 format: "Category Name - N Free Online [noun phrase]"
   // Use CAT_H1_NOUNS (Title Case) to match CAT_LABELS capitalization and avoid
   // "Title/H1 keyword capitalization inconsistency" (SquirrelScan content-quality).
-  const enhancedH1 = displayName + ' \u2014 ' + total + ' Free Online ' + (CAT_H1_NOUNS[category] || displayName);
+  // BUG-550: use hyphen (same as <title> and homepage <h1>) for separator consistency
+  // across all surfaces (title, HTML h1, .md h1, homepage h1).
+  const enhancedH1 = displayName + ' - ' + total + ' Free Online ' + (CAT_H1_NOUNS[category] || displayName);
 
   // BUG-288: every one of the 11 CAT_FAQS answers below used to hardcode a tool count, and all
   // 11 were wrong (e.g. calculators said "There are 12 free online calculators" when the manifest
