@@ -26,7 +26,7 @@
 ## Code Formatters
 - [CSS Formatter and Validator - Beautify or.](/tools/css-formatter/.md)[HTML](/tools/css-formatter/)
 - [HTML Formatter - Format & Beautify HTML](/tools/html-formatter/.md)[HTML](/tools/html-formatter/)
-- [JSON Formatter - Format & Validate JSON](/tools/json-formatter/.md)[HTML](/tools/json-formatter/)
+- [JSON Formatter - Free JSON Formatter &.](/tools/json-formatter/.md)[HTML](/tools/json-formatter/)
 - [SQL Formatter - Format & Beautify SQL](/tools/sql-formatter/.md)[HTML](/tools/sql-formatter/)
 - [Free YAML Validator - Validate & Format.](/tools/yaml-validator/.md)[HTML](/tools/yaml-validator/)
 - [XML Formatter - Format, Validate &.](/tools/xml-formatter/.md)[HTML](/tools/xml-formatter/)

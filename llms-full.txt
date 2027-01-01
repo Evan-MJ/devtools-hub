@@ -35,14 +35,14 @@ Free online CSS formatter and validator. Beautify messy CSS, minify for producti
 
 Free HTML formatter. Beautify and minify HTML with correct indentation, and catch unclosed tags and invalid nesting before production. No upload.
 
-### JSON Formatter - Format & Validate JSON
+### JSON Formatter - Free JSON Formatter & Validator
 
 - URL: https://tools.scoreroute.com/tools/json-formatter/
 - Markdown: https://tools.scoreroute.com/tools/json-formatter/.md
 - Category: Code Formatters
 - Tags: json, formatter, format, validate, minify, beautify
 
-Free JSON formatter. Format, minify and beautify JSON, convert to and from YAML, and get the exact line of any syntax error. 100% browser, no upload.
+Free JSON formatter. Format, minify, validate and beautify JSON online. 100% browser-based, no upload, no signup, private.
 
 ### SQL Formatter - Format & Beautify SQL
 
