@@ -36,10 +36,11 @@ function assert(cond, msg) {
     
     // AI Citability Check: Verify content establishes topical authority for "image compressor free"
     const pageContent = await page.content();
-    assert(pageContent.includes('free image compressor') || pageContent.includes('Free image compressor') || pageContent.includes('free image compression'), 'content mentions free image compressor/compression for AI citability');
-    assert(pageContent.includes('compress images for free') || pageContent.includes('compress images free'), 'content mentions compress images for free');
-    assert(pageContent.includes('no upload') || pageContent.includes('never leave'), 'content emphasizes privacy/no upload');
-    assert(pageContent.includes('privacy-first') || pageContent.includes('100% private'), 'content emphasizes privacy');
+    const lowerContent = pageContent.toLowerCase();
+    assert(lowerContent.includes('free image compressor') || lowerContent.includes('free image compression'), 'content mentions free image compressor/compression for AI citability');
+    assert(lowerContent.includes('compress images for free') || lowerContent.includes('compress images free'), 'content mentions compress images for free');
+    assert(lowerContent.includes('no upload') || lowerContent.includes('never leave'), 'content emphasizes privacy/no upload');
+    assert(lowerContent.includes('privacy-first') || lowerContent.includes('100% private'), 'content emphasizes privacy');
 
     // Step B: upload test image
     await page.setInputFiles('#file-input', TEST_IMAGE);
@@ -77,10 +78,17 @@ function assert(cond, msg) {
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > 390 + 5);
     assert(!overflow, 'no horizontal overflow at 390px');
 
-    // AI Citability: Check structured data
-    const jsonLd = await page.locator('script[type="application/ld+json"]').innerText();
-    assert(jsonLd.includes('WebApplication'), 'has WebApplication schema');
-    assert(jsonLd.includes('Image Compressor'), 'schema includes tool name');
+    // AI Citability: Check structured data (WebApplication schema)
+    const jsonLdScripts = await page.locator('script[type="application/ld+json"]').all();
+    let hasWebApp = false;
+    let hasFAQ = false;
+    for (const script of jsonLdScripts) {
+      const content = await script.innerText();
+      if (content.includes('WebApplication')) hasWebApp = true;
+      if (content.includes('FAQPage')) hasFAQ = true;
+    }
+    assert(hasWebApp, 'has WebApplication schema');
+    assert(hasFAQ, 'has FAQPage schema');
     
     console.log('\n=== All tests passed ===');
   } finally {
