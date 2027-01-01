@@ -111,7 +111,7 @@
                 <div class="ew-sheets" id="ew-sheets" style="display:none;" role="group" aria-label="Worksheet preview selector"></div>
 
                 <div class="ew-tablewrap" id="ew-preview" style="display:none;">
-                    <table id="ew-preview-table" aria-label="Worksheet preview"></table>
+                    <div id="ew-preview-container"></div>
                 </div>
                 <div class="ew-tablewrap" id="ew-nopreview" style="display:none;">
                     <div class="ew-nofile">Load an Excel file to preview its worksheets</div>
@@ -301,9 +301,13 @@
             state.sheets.forEach(function(name, i) {
                 var b = document.createElement('button');
                 b.type = 'button';
+                b.id = 'ew-sheet-tab-' + i;
                 b.className = 'ew-sheetbtn' + (i === state.active ? ' active' : '');
                 b.textContent = name;
                 b.setAttribute('aria-pressed', i === state.active ? 'true' : 'false');
+                b.setAttribute('role', 'tab');
+                b.setAttribute('aria-selected', i === state.active ? 'true' : 'false');
+                b.setAttribute('aria-controls', 'ew-sheet-preview-' + i);
                 b.addEventListener('click', function() {
                     state.active = i;
                     renderSheetTabs();
@@ -315,40 +319,69 @@
         }
 
         function showPreview() {
-            var m = sheetMatrix(state.sheets[state.active], [50, 12]);
-            var t = document.createElement('table');
-            t.id = 'ew-preview-table';
-            t.setAttribute('aria-label', 'Worksheet preview');
-            var cap = document.createElement('caption');
-            cap.textContent = 'Preview: ' + state.sheets[state.active];
-            t.appendChild(cap);
-            if (m.rows.length) {
-                var thead = document.createElement('thead');
-                var hr = document.createElement('tr');
-                m.rows[0].forEach(function(v) {
-                    var th = document.createElement('th');
-                    th.textContent = String(v);
-                    hr.appendChild(th);
+            var container = $('ew-preview-container');
+            if (!container) return;
+            
+            // Create all sheet previews if not already created
+            if (!container.hasAttribute('data-initialized')) {
+                container.innerHTML = '';
+                state.sheets.forEach(function(name, i) {
+                    var m = sheetMatrix(name, [50, 12]);
+                    var wrap = document.createElement('div');
+                    wrap.id = 'ew-sheet-preview-' + i;
+                    wrap.className = 'ew-sheet-preview' + (i === 0 ? ' active' : '');
+                    wrap.style.display = i === 0 ? 'block' : 'none';
+                    wrap.setAttribute('data-sheet-index', i);
+                    wrap.setAttribute('role', 'tabpanel');
+                    wrap.setAttribute('aria-label', 'Preview: ' + name);
+                    wrap.setAttribute('aria-labelledby', 'ew-sheet-tab-' + i);
+                    
+                    var t = document.createElement('table');
+                    t.className = 'ew-preview-table';
+                    t.setAttribute('aria-label', 'Worksheet preview: ' + name);
+                    var cap = document.createElement('caption');
+                    cap.textContent = 'Preview: ' + name;
+                    t.appendChild(cap);
+                    if (m.rows.length) {
+                        var thead = document.createElement('thead');
+                        var hr = document.createElement('tr');
+                        m.rows[0].forEach(function(v) {
+                            var th = document.createElement('th');
+                            th.textContent = String(v);
+                            hr.appendChild(th);
+                        });
+                        thead.appendChild(hr);
+                        t.appendChild(thead);
+                        var tbody = document.createElement('tbody');
+                        m.rows.slice(1).forEach(function(r) {
+                            var tr = document.createElement('tr');
+                            r.forEach(function(v) {
+                                var td = document.createElement('td');
+                                td.textContent = String(v);
+                                tr.appendChild(td);
+                            });
+                            tbody.appendChild(tr);
+                        });
+                        t.appendChild(tbody);
+                    }
+                    wrap.appendChild(t);
+                    container.appendChild(wrap);
                 });
-                thead.appendChild(hr);
-                t.appendChild(thead);
-                var tbody = document.createElement('tbody');
-                m.rows.slice(1).forEach(function(r) {
-                    var tr = document.createElement('tr');
-                    r.forEach(function(v) {
-                        var td = document.createElement('td');
-                        td.textContent = String(v);
-                        tr.appendChild(td);
-                    });
-                    tbody.appendChild(tr);
-                });
-                t.appendChild(tbody);
+                container.setAttribute('data-initialized', 'true');
             }
-            previewTable.replaceWith(t);
-            previewTable = t;
-            $('ew-preview').style.display = m.rows.length ? 'block' : 'none';
-            $('ew-nopreview').style.display = m.rows.length ? 'none' : 'block';
-            $('ew-opts-panel').style.display = m.rows.length ? 'block' : 'none';
+            
+            // Show active sheet preview, hide others
+            var previews = container.querySelectorAll('.ew-sheet-preview');
+            previews.forEach(function(p, i) {
+                p.style.display = i === state.active ? 'block' : 'none';
+                p.classList.toggle('active', i === state.active);
+            });
+            
+            $('ew-preview').style.display = 'block';
+            $('ew-nopreview').style.display = 'none';
+            $('ew-opts-panel').style.display = 'block';
+            
+            var m = sheetMatrix(state.sheets[state.active], [50, 12]);
             if (m.rows.length > 50) $('ew-fdetail').textContent += ' (preview shows first 50 rows)';
         }
 
@@ -479,6 +512,8 @@
             $('ew-opts-panel').style.display = 'none';
             $('ew-preview').style.display = 'none';
             $('ew-nopreview').style.display = 'block';
+            var container = $('ew-preview-container');
+            if (container) container.removeAttribute('data-initialized');
             setStatus('', '');
         }
     })();
