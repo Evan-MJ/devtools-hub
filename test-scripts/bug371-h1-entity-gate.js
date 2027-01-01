@@ -79,10 +79,12 @@ ok(dirty.length === 0, 'no tool-page heading (h1-h6) ships a typographic named e
 // it cannot rot into "half the site was changed" the way a pinned character can.
 const fn = fs.readFileSync(path.join(ROOT, 'functions/tools/[[catchall]].js'), 'utf8');
 const homeFn = fs.readFileSync(path.join(ROOT, 'functions/index.js'), 'utf8');
-const htmlH1 = fn.match(/<h1[^>]*>' \+ esc\(displayName\) \+ ' ([^']+) ' \+ total \+ ' Free Online Tools/);
-const mdH1 = fn.match(/let md = '# ' \+ displayName \+ ' ([^']+) ' \+ total \+ ' Free Online Tools/);
-const titleT = fn.match(/<title>' \+ esc\(displayName\) \+ ' ([^']+) ' \+ total \+ ' Free Online Tools/);
-const homeH1 = homeFn.match(/<h1><a href="\/">DevTools Hub ([^']+?) ' \+ totalCount \+ ' Free Online Developer Tools/);
+// New code uses variables: enhancedH1, enhancedMdTitle, enhancedTitle
+const htmlH1 = fn.match(/const enhancedH1 = displayName \+ ' ([^']+) ' \+ total \+ ' Free Online /);
+const mdH1 = fn.match(/const enhancedMdTitle = enhancedH1 \|\| displayName \+ ' ([^']+) ' \+ total \+ ' Free Online /);
+// Title template spans multiple lines, match the separator in the ternary
+const titleT = fn.match(/catTitleKeywords \+ ' ([^']+) ' \+ total \+ ' Tools/);
+const homeH1 = homeFn.match(/<h1><a href="\/">DevTools Hub ([^']+?) Free Online Developer Tools/);
 ok(!!htmlH1, 'category HTML <h1> template found in functions/tools/[[catchall]].js');
 ok(!!mdH1, 'category .md  <h1> template found in categoryToMarkdown()');
 ok(!!titleT, 'category <title> template found in functions/tools/[[catchall]].js');
