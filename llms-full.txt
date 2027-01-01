@@ -10,7 +10,7 @@
 - Host: Cloudflare Pages
 - Total tools: 447
 - Categories: 11
-- Last updated: 2026-12-31
+- Last updated: 2027-01-01
 - License: Free to use, no signup, no tracking, 100% client-side
 
 ## Code Formatters (14 tools)
@@ -1085,7 +1085,7 @@ Free llms.txt generator. Build a clean markdown site index with grouped page lin
 - Category: Generators
 - Tags: og, meta, twitter, social, seo, citability
 
-Generate Open Graph and Twitter meta tags for social sharing and AI citability. Validate character budgets (120-155 chars decoded) and image dimensions.
+Generate Open Graph and Twitter meta tags for social sharing and AI citability. Validate character budgets (70-160 chars) and image dimensions.
 
 ### Digital Business Card Maker - vCard & QR
 
