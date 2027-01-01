@@ -72,7 +72,6 @@ const RAW_TEXT_RE = /<(script|textarea)\b[^>]*>[\s\S]*?<\/\1>/gi;
 const LEDGER = {
   'ai-crawler-log-analyzer': ['ac-pivot'],
   'csv-to-sql': ['cs-preview'],
-  'excel-to-word': ['ew-preview-table'],
   'html-table-generator': ['htgTable'],
   'image-to-excel': ['dataTable'],
   'json-to-excel': ['previewTable'],
