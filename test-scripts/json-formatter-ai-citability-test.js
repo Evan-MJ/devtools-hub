@@ -84,7 +84,7 @@ function assert(cond, msg) {
       const content = await script.innerText();
       if (content.includes('WebApplication')) {
         hasWebApp = true;
-        if (content.includes('"price":"0"') || content.includes('"price":0')) {
+        if (content.includes('"price"') && (content.includes('"price":"0"') || content.includes('"price":0') || content.includes('"price": "0"'))) {
           webAppHasPriceZero = true;
         }
       }
