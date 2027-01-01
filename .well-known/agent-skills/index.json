@@ -3,7 +3,7 @@
   "description": "Free collection of browser-based developer tools. No signup, no tracking, all client-side.",
   "version": "1.0.0",
   "homepage": "https://tools.scoreroute.com/",
-  "tool_count": 447,
+  "tool_count": 448,
   "categories": [
     "ai-language",
     "calculators",
@@ -3149,6 +3149,13 @@
       "category": "media",
       "markdown_url": "https://tools.scoreroute.com/tools/certificate-maker/.md",
       "description": "Free certificate maker. Create completion, achievement or award certificates with a logo, signature and batch CSV nam..."
+    },
+    {
+      "name": "Audio Loudness Normalizer (LUFS) - Normalize for Platforms",
+      "url": "https://tools.scoreroute.com/tools/audio-loudness-normalizer/",
+      "category": "media",
+      "markdown_url": "https://tools.scoreroute.com/tools/audio-loudness-normalizer/.md",
+      "description": "Free audio loudness normalizer. Normalize audio to Spotify, Apple, YouTube, EBU, ATSC standards. True peak limiting, ..."
     }
   ],
   "skills": [
@@ -6280,6 +6287,13 @@
       "category": "media",
       "markdown_url": "https://tools.scoreroute.com/tools/certificate-maker/.md",
       "description": "Free certificate maker. Create completion, achievement or award certificates with a logo, signature and batch CSV nam..."
+    },
+    {
+      "name": "Audio Loudness Normalizer (LUFS) - Normalize for Platforms",
+      "url": "https://tools.scoreroute.com/tools/audio-loudness-normalizer/",
+      "category": "media",
+      "markdown_url": "https://tools.scoreroute.com/tools/audio-loudness-normalizer/.md",
+      "description": "Free audio loudness normalizer. Normalize audio to Spotify, Apple, YouTube, EBU, ATSC standards. True peak limiting, ..."
     }
   ]
 }
