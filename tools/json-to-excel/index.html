@@ -90,6 +90,13 @@
         .jte-sheet-tab { background: #0f0f23; border: 1px solid #2a2a4a; color: #888; padding: 6px 12px; border-radius: 6px 6px 0 0; cursor: pointer; font-size: 0.8rem; }
         .jte-sheet-tab:hover { border-color: #7eb3ff; color: #ccc; }
         .jte-sheet-tab.active { background: #252545; border-color: #7eb3ff; color: #7eb3ff; }
+        .jte-sheet-preview { display: none; }
+        .jte-sheet-preview.active { display: block; }
+        .jte-preview-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+        .jte-preview-table th { background: #252545; color: #7eb3ff; padding: 8px 10px; text-align: left; border: 1px solid #2a2a4a; position: sticky; top: 0; z-index: 1; white-space: nowrap; }
+        .jte-preview-table td { padding: 6px 10px; border: 1px solid #2a2a4a; color: #ccc; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .jte-preview-table tr:nth-child(even) { background: #0f0f23; }
+        .jte-preview-table tr:hover { background: #1a1a3e; }
         .jte-error { display: none; padding: 12px 16px; background: #3e1a1a; color: #ff9999; border-radius: 8px; border: 1px solid #aa3333; font-size: 0.9rem; margin-bottom: 16px; }
         .jte-error.visible { display: block; }
         .jte-success { display: none; padding: 12px 16px; background: #1a3e2a; color: #88ff88; border-radius: 8px; border: 1px solid #33aa33; font-size: 0.9rem; margin-bottom: 16px; }
@@ -259,11 +266,9 @@ Bob,25,London,62000,true"></textarea>
                             <span id="statSize">Size: -</span>
                         </div>
 
-                        <div id="sheetTabs" class="jte-sheet-tabs" style="display:none;"></div>
+                        <div id="sheetTabs" class="jte-sheet-tabs" style="display:none;" role="group" aria-label="Sheet preview selector"></div>
 
-                        <div id="previewContainer" class="jte-preview-wrap" style="display:none;">
-                            <table id="previewTable"><caption class="sr-only">Data preview table showing converted rows and columns</caption><thead></thead><tbody></tbody></table>
-                        </div>
+                        <div id="previewContainer" class="jte-preview-wrap" style="display:none;"></div>
                     </div>
                 </div>
             </div>
@@ -759,44 +764,90 @@ Bob,25,London,62000,true"></textarea>
         }
 
         function renderSheetTabs() {
-            var container = document.getElementById('sheetTabs');
-            container.innerHTML = '';
-            for (var i = 0; i < currentSheetNames.length; i++) {
-                var name = currentSheetNames[i];
+            var tabs = document.getElementById('sheetTabs');
+            var container = document.getElementById('previewContainer');
+            
+            // Create all sheet previews if not already created
+            if (!container.hasAttribute('data-initialized')) {
+                container.innerHTML = '';
+                currentSheetNames.forEach(function(name, i) {
+                    var sheetData = currentSheets[name];
+                    if (!sheetData) return;
+                    var keys = sheetData.keys;
+                    var data = sheetData.data;
+                    
+                    var wrap = document.createElement('div');
+                    wrap.id = 'jte-sheet-preview-' + i;
+                    wrap.className = 'jte-sheet-preview' + (i === 0 ? ' active' : '');
+                    wrap.style.display = i === 0 ? 'block' : 'none';
+                    wrap.setAttribute('data-sheet-index', i);
+                    wrap.setAttribute('role', 'tabpanel');
+                    wrap.setAttribute('aria-label', 'Preview: ' + name);
+                    wrap.setAttribute('aria-labelledby', 'jte-sheet-tab-' + i);
+                    
+                    var table = document.createElement('table');
+                    table.className = 'jte-preview-table';
+                    table.setAttribute('aria-label', 'Sheet preview: ' + name);
+                    var cap = document.createElement('caption');
+                    cap.className = 'sr-only';
+                    cap.textContent = 'Data preview for sheet: ' + name;
+                    table.appendChild(cap);
+                    
+                    var html = '<thead><tr>';
+                    for (var k = 0; k < keys.length; k++) {
+                        html += '<th>' + escapeHtml(String(keys[k])) + '</th>';
+                    }
+                    html += '</tr></thead><tbody>';
+                    var maxRows = Math.min(data.length, 200);
+                    for (var r = 0; r < maxRows; r++) {
+                        html += '<tr>';
+                        for (var j = 0; j < keys.length; j++) {
+                            var val = data[r][keys[j]];
+                            if (typeof val === 'object' && val !== null) val = JSON.stringify(val);
+                            html += '<td>' + escapeHtml(String(val !== undefined && val !== null ? val : '')) + '</td>';
+                        }
+                        html += '</tr>';
+                    }
+                    if (data.length > 200) {
+                        html += '<tr><td colspan="' + keys.length + '" style="text-align:center;color:#888;font-style:italic;">... and ' + (data.length - 200) + ' more rows (preview limited)</td></tr>';
+                    }
+                    html += '</tbody>';
+                    table.innerHTML = html;
+                    wrap.appendChild(table);
+                    container.appendChild(wrap);
+                });
+                container.setAttribute('data-initialized', 'true');
+            }
+            
+            // Render tabs with proper ARIA attributes
+            tabs.innerHTML = '';
+            currentSheetNames.forEach(function(name, i) {
                 var btn = document.createElement('button');
+                btn.type = 'button';
+                btn.id = 'jte-sheet-tab-' + i;
                 btn.className = 'jte-sheet-tab' + (name === activeSheetName ? ' active' : '');
                 btn.textContent = name;
-                btn.onclick = (function(n) { return function() { activeSheetName = n; renderSheetTabs(); renderPreview(n); }; })(name);
-                container.appendChild(btn);
-            }
+                btn.setAttribute('role', 'tab');
+                btn.setAttribute('aria-selected', name === activeSheetName ? 'true' : 'false');
+                btn.setAttribute('aria-controls', 'jte-sheet-preview-' + i);
+                btn.onclick = (function(n, idx) { return function() { activeSheetName = n; renderSheetTabs(); showPreview(idx); }; })(name, i);
+                tabs.appendChild(btn);
+            });
+            tabs.style.display = 'flex';
+        }
+
+        function showPreview(activeIndex) {
+            var previews = document.getElementById('previewContainer').querySelectorAll('.jte-sheet-preview');
+            previews.forEach(function(p, i) {
+                p.style.display = i === activeIndex ? 'block' : 'none';
+                p.classList.toggle('active', i === activeIndex);
+            });
         }
 
         function renderPreview(sheetName) {
-            var sheetData = currentSheets[sheetName];
-            if (!sheetData) return;
-            var keys = sheetData.keys;
-            var data = sheetData.data;
-            var table = document.getElementById('previewTable');
-            var html = '<thead><tr>';
-            for (var k = 0; k < keys.length; k++) {
-                html += '<th>' + escapeHtml(String(keys[k])) + '</th>';
-            }
-            html += '</tr></thead><tbody>';
-            var maxRows = Math.min(data.length, 200);
-            for (var i = 0; i < maxRows; i++) {
-                html += '<tr>';
-                for (var j = 0; j < keys.length; j++) {
-                    var val = data[i][keys[j]];
-                    if (typeof val === 'object' && val !== null) val = JSON.stringify(val);
-                    html += '<td>' + escapeHtml(String(val !== undefined && val !== null ? val : '')) + '</td>';
-                }
-                html += '</tr>';
-            }
-            if (data.length > 200) {
-                html += '<tr><td colspan="' + keys.length + '" style="text-align:center;color:#888;font-style:italic;">... and ' + (data.length - 200) + ' more rows (preview limited)</td></tr>';
-            }
-            html += '</tbody>';
-            table.innerHTML = html;
+            // Kept for compatibility but now delegates to showPreview
+            var idx = currentSheetNames.indexOf(sheetName);
+            if (idx >= 0) showPreview(idx);
         }
 
         function updateStats(data) {
@@ -821,6 +872,8 @@ Bob,25,London,62000,true"></textarea>
             document.getElementById('sheetTabs').style.display = 'none';
             document.getElementById('previewContainer').style.display = 'none';
             document.getElementById('sheetTabs').innerHTML = '';
+            var container = document.getElementById('previewContainer');
+            container.removeAttribute('data-initialized');
             currentSheets = {};
             currentSheetNames = [];
             activeSheetName = null;
