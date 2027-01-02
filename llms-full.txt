@@ -1,6 +1,6 @@
 # DevTools Hub - Full Catalog
 
-> Complete catalog of 449 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
+> Complete catalog of 450 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
 
 ## Site Information
 
@@ -8,7 +8,7 @@
 - URL: https://tools.scoreroute.com/
 - Owner: BAOMING
 - Host: Cloudflare Pages
-- Total tools: 449
+- Total tools: 450
 - Categories: 11
 - Last updated: 2027-01-02
 - License: Free to use, no signup, no tracking, 100% client-side
@@ -2346,7 +2346,7 @@ Free certificate maker. Create completion, achievement or award certificates wit
 
 Free audio loudness normalizer. Normalize audio to Spotify, Apple, YouTube, EBU, ATSC standards. True peak limiting, batch processing, 100% private.
 
-## Network Tools (33 tools)
+## Network Tools (34 tools)
 
 Browse all: [Network Tools](https://tools.scoreroute.com/tools/network/.md)
 
@@ -2646,6 +2646,15 @@ Free OAuth PKCE generator creates secure code verifier, S256 challenge, and stat
 - Tags: ssh, key, generator, ed25519, rsa, ecdsa, openssh, pem, passphrase
 
 Free online SSH key generator. Create Ed25519, RSA-4096, ECDSA keys in your browser with passphrase encryption. No upload, 100% private.
+
+### Passkey Playground - WebAuthn Registration & Auth Test
+
+- URL: https://tools.scoreroute.com/tools/passkey-playground/
+- Markdown: https://tools.scoreroute.com/tools/passkey-playground/.md
+- Category: Network Tools
+- Tags: passkey, webauthn, authentication, registration, fido2, security, credential, cbor, cose
+
+Free WebAuthn playground to register and authenticate passkeys. Test resident keys, user verification, and view raw CBOR/COSE data. No signup.
 
 ## Code Testing (26 tools)
 
@@ -4100,7 +4109,7 @@ Free website content analyzer evaluating AI detectability, humanization quality,
 
 ## Pages
 
-- [Homepage](https://tools.scoreroute.com/): Browse all 449 tools
+- [Homepage](https://tools.scoreroute.com/): Browse all 450 tools
 - [About](https://tools.scoreroute.com/about/): Mission, technology stack, contact
 - [Privacy Policy](https://tools.scoreroute.com/privacy/): No tracking, no personal data collection
 - [Contact](https://tools.scoreroute.com/contact/): Report a bug, request a tool, or send feedback
