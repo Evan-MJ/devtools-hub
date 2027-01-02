@@ -18,7 +18,10 @@
     <link rel="canonical" href="https://tools.scoreroute.com/tools/feedback/">
     <link rel="stylesheet" href="/styles.css">
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"WebApplication","datePublished":"2026-05-21","dateModified":"2026-12-15","author":{"@type":"Person","name":"BAOMING"},"name":"Report a Bug or Suggest a Tool | DevTools Hub","description":"Report a bug, a wrong result, or suggest a missing tool on DevTools Hub, the free online developer tools. Your feedback helps us fix and improve our tools.","url":"https://tools.scoreroute.com/tools/feedback/","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+    {"@context":"https://schema.org","@type":"WebApplication","datePublished":"2026-05-21","dateModified":"2027-01-02","author":{"@type":"Person","name":"BAOMING"},"name":"Report a Bug or Suggest a Tool | DevTools Hub","description":"Report a bug, a wrong result, or suggest a missing tool on DevTools Hub, the free online developer tools. Your feedback helps us fix and improve our tools.","url":"https://tools.scoreroute.com/tools/feedback/","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Free bug reporting for hundreds of developer tools","Feature suggestion submission","Content error correction","Performance issue reporting","No signup required","No tracking, 100% private"]}
+    </script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the feedback tool free to use?","acceptedAnswer":{"@type":"Answer","text":"Yes! The feedback tool is completely free. You can report bugs, suggest features, or submit content errors for any of our hundreds of free online developer tools without any signup, payment, or subscription."}},{"@type":"Question","name":"What types of feedback can I submit?","acceptedAnswer":{"@type":"Answer","text":"You can submit bug reports, feature suggestions, content error corrections, performance issue reports, and general feedback. All categories are equally welcome."}},{"@type":"Question","name":"Do I need to create an account to submit feedback?","acceptedAnswer":{"@type":"Answer","text":"No signup required. The feedback tool works without any account. You can optionally provide your email for follow-up, but it's never published or shared."}},{"@type":"Question","name":"How long does it take to fix a reported bug?","acceptedAnswer":{"@type":"Answer","text":"Critical bugs that break tool functionality are typically fixed within 24 hours. Minor issues and feature suggestions are reviewed weekly. You can track progress on this page — open issues are listed on the left and resolved ones on the right."}},{"@type":"Question","name":"Is my feedback data private?","acceptedAnswer":{"@type":"Answer","text":"Yes. Your feedback is used only to improve our tools. If you provide an email, it's used solely to reply to you and is never published, never shared with third parties, and never used for marketing."}}]}
     </script>
     <style>
         .feedback-form-container {
@@ -229,12 +232,49 @@
             resize: vertical;
             min-height: 80px;
         }
+        .faq-section {
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+        }
+        .faq-section h2 {
+            margin-bottom: 24px;
+            font-size: 1.5rem;
+        }
+        .faq-item {
+            margin-bottom: 16px;
+        }
+        .faq-item details {
+            background: var(--surface);
+            border-radius: 8px;
+            padding: 16px;
+        }
+        .faq-item summary {
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text);
+            list-style: none;
+        }
+        .faq-item summary::-webkit-details-marker { display: none; }
+        .faq-item summary::after {
+            content: '+';
+            float: right;
+            transition: transform 0.2s;
+        }
+        .faq-item details[open] summary::after {
+            transform: rotate(45deg);
+        }
+        .faq-item p {
+            margin-top: 12px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
     </style>
 </head>
 <body>
     <header>
         <div class="container">
-            <h1>Report a Bug or Suggest a Tool</h1>
+            <h1>Feedback Tool - Free Bug Reporting & Feature Suggestion</h1>
             <p class="subtitle">Help Us Improve Our Free Developer Tools</p>
             <nav class="breadcrumb">
                 <a href="/">Home</a> &gt; <span>Feedback</span>
@@ -246,7 +286,7 @@
         <section class="tool-page">
             <div class="tool-main">
                 <div class="feedback-form-container">
-                    <h2>Submit Feedback</h2>
+                    <h2>Submit Free Feedback</h2>
                     
                     <form id="feedback-form" action="#" method="post">
                         <div class="form-group">
@@ -283,9 +323,6 @@
                         <div class="form-group">
                             <label for="email">Email (optional, for follow-up)</label>
                             <input type="email" id="email" name="email" placeholder="your@email.com" enterkeyhint="send" autocomplete="email">
-                            <!-- BUG-401: the address is only used to answer you. It is never
-                                 published: the public feedback API does not return it and no
-                                 page on this site renders it. -->
                             <p class="hint">Used only to reply to you. Never published, never shared.</p>
                         </div>
 
@@ -323,36 +360,50 @@
                 <p>When reporting a problem, include the specific tool you were using, what you expected to happen, and what actually happened. Browser name and version help us reproduce issues faster. For layout or visual bugs, attaching a screenshot or screen recording is extremely helpful. If you encountered an error message, please include the exact text or a screenshot of it.</p>
                 <p>Feature suggestions are always welcome. Describe what you want to accomplish, how the feature would work ideally, and which existing tools it relates to. We evaluate suggestions based on usefulness to the broader developer community.</p>
                 
-                <div class="faq-item">
-                    <h3>What should I include in a bug report?</h3>
-                    <p>Please include: what you were trying to do, what went wrong, and any error messages you saw. Screenshots are helpful! Also note which browser and device you are using (Chrome, Firefox, Safari, mobile, desktop).</p>
-                </div>
+                <div class="faq-section">
+                    <h2>Frequently Asked Questions</h2>
+                    
+                    <div class="faq-item">
+                        <details>
+                            <summary>Is the feedback tool free to use?</summary>
+                            <p>Yes! The feedback tool is completely free. You can report bugs, suggest features, or submit content errors for any of our hundreds of free online developer tools without any signup, payment, or subscription.</p>
+                        </details>
+                    </div>
 
-                <div class="faq-item">
-                    <h3>What happens after I submit?</h3>
-                    <p>We review all feedback and fix critical bugs as soon as possible. You can include your email if you want us to follow up. Resolved issues are marked with a green badge so you can track progress. Major fixes are deployed daily.</p>
-                </div>
+                    <div class="faq-item">
+                        <details>
+                            <summary>What types of feedback can I submit?</summary>
+                            <p>You can submit bug reports, feature suggestions, content error corrections, performance issue reports, and general feedback. All categories are equally welcome.</p>
+                        </details>
+                    </div>
 
-                <div class="faq-item">
-                    <h3>What kind of feedback do you accept?</h3>
-                    <p>We accept bug reports, feature suggestions, content error corrections, performance issue reports, and general feedback. All categories are equally welcome. For security vulnerabilities, please include a detailed description so we can address them urgently.</p>
-                </div>
+                    <div class="faq-item">
+                        <details>
+                            <summary>Do I need to create an account to submit feedback?</summary>
+                            <p>No signup required. The feedback tool works without any account. You can optionally provide your email for follow-up, but it's never published or shared.</p>
+                        </details>
+                    </div>
 
-                <div class="faq-item">
-                    <h3>How long does it take to fix a bug?</h3>
-                    <p>Critical bugs that break tool functionality are typically fixed within 24 hours. Minor issues and feature suggestions are reviewed weekly. The status of your report is visible on this page — open issues are listed in the left column and resolved ones on the right.</p>
-                </div>
+                    <div class="faq-item">
+                        <details>
+                            <summary>How long does it take to fix a reported bug?</summary>
+                            <p>Critical bugs that break tool functionality are typically fixed within 24 hours. Minor issues and feature suggestions are reviewed weekly. You can track progress on this page — open issues are listed on the left and resolved ones on the right.</p>
+                        </details>
+                    </div>
 
-                <div class="faq-item">
-                    <h3>Is feedback really free?</h3>
-                    <p>Yes! Reporting problems is completely free and requires no login. There are no hidden charges, no subscription required, and we never share your email with third parties if you choose to provide it.</p>
+                    <div class="faq-item">
+                        <details>
+                            <summary>Is my feedback data private?</summary>
+                            <p>Yes. Your feedback is used only to improve our tools. If you provide an email, it's used solely to reply to you and is never published, never shared with third parties, and never used for marketing.</p>
+                        </details>
+                    </div>
                 </div>
             </div>
         </section>
     </main>
 
     <footer>
-        <p>&copy; 2026 DevTools Hub | Free Developer Tools | <a href="/sitemap.xml">Sitemap</a></p>
+        <p>&copy; 2027 DevTools Hub | Free Developer Tools | <a href="/sitemap.xml">Sitemap</a></p>
     </footer>
 
     <script>
@@ -523,9 +574,6 @@
         function createFeedbackHTML(f, isResolved) {
             const desc = f.description || '';
             const isLong = desc.length > 280 || desc.split('\n').length > 6;
-            // BUG-401: no address in the payload any more — the public API withholds it
-            // (the owner's admin request still carries it), so this list can no longer
-            // tell "who wrote this" and must not pretend to.
             const isAutoAudit = /^Site Audit Report /m.test(desc) || /^自动质检发现问题/m.test(desc) || /^Issue Report\s*\n\s*Tool:/m.test(desc) || /^反馈问题\s*\n/m.test(desc);
             const defaultCollapsed = isAutoAudit;
             const descClass = 'feedback-description' + (isLong ? ' collapsible' : '');
@@ -584,17 +632,13 @@
             });
         }
 
-        // Form submit handler (replaces inline onsubmit which was unreliable)
         document.getElementById('feedback-form').addEventListener('submit', submitFeedback);
-        // Direct click handler on submit button as fallback (ensures reliability)
         document.getElementById('submitBtn').addEventListener('click', function(e) {
             e.preventDefault();
             const f = document.getElementById('feedback-form');
-            // Trigger the submit event so the submit handler runs
             if (typeof f.requestSubmit === 'function') {
                 f.requestSubmit();
             } else {
-                // Fallback: call submitFeedback directly with a fake event
                 submitFeedback({ target: f, preventDefault: function() {} });
             }
         });
@@ -603,7 +647,7 @@
         loadFeedback();
     </script>
     <footer style="text-align:center;padding:30px 20px;color:#888;font-size:0.9rem;border-top:1px solid #1a1a3e;margin-top:40px;">
-        <p style="margin-bottom:8px;">&copy; 2026 <a href="/" style="color:#667eea;text-decoration:none;">DevTools Hub</a> &middot; <a href="/about/" style="color:#667eea;text-decoration:none;">About</a> &middot; <a href="/privacy/" style="color:#667eea;text-decoration:none;">Privacy</a> &middot; <a href="/tools/feedback/" style="color:#667eea;text-decoration:none;">Feedback</a></p>
+        <p style="margin-bottom:8px;">&copy; 2027 <a href="/" style="color:#667eea;text-decoration:none;">DevTools Hub</a> &middot; <a href="/about/" style="color:#667eea;text-decoration:none;">About</a> &middot; <a href="/privacy/" style="color:#667eea;text-decoration:none;">Privacy</a> &middot; <a href="/tools/feedback/" style="color:#667eea;text-decoration:none;">Feedback</a></p>
         <p style="font-size:0.8rem;color:#666;">Hundreds of free browser-based developer tools. No signup. 100% private.</p>
     </footer>
 </body>
