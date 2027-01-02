@@ -36,7 +36,8 @@
         .pattern-chip .swatch { display: block; width: 100%; height: 24px; border-radius: 4px; margin-bottom: 6px; border: 1px solid rgba(255,255,255,0.15); }
         .pt-preview { background: #0f0f23; border-radius: 10px; padding: 14px; border: 1px solid #1f2638; }
         .pt-preview h4 { color: #8b9ef5; font-size: 0.85rem; margin: 0 0 8px; letter-spacing: 0.5px; }
-        .pt-sheet-preview { background: #fff; border-radius: 4px; padding: 12px; max-height: 320px; overflow: auto; color: #111; }
+        .pt-sheet-preview { background: #fff; border-radius: 4px; padding: 12px; max-height: 320px; overflow: auto; color: #111; display: none; }
+        .pt-sheet-preview.active { display: block; }
         .wizard-box { background: #0f0f23; border-radius: 10px; padding: 14px; border: 1px solid #1f2638; }
         .wizard-box h4 { color: #8b9ef5; font-size: 0.85rem; margin: 0 0 8px; letter-spacing: 0.5px; }
         .wizard-box label { font-size: 0.8rem; color: #b3b8c0; }
@@ -116,16 +117,20 @@
                             <span class="spacer"></span>
                             <span style="font-size:0.8rem;color:#8b9ef5;">Choose a sheet:</span>
                         </div>
-                        <div class="pattern-grid" id="pattern-grid">
-                            <div class="pattern-chip active" data-p="full"><span class="swatch" style="background:linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#000,#fff)"></span>Full Test</div>
-                            <div class="pattern-chip" data-p="color"><span class="swatch" style="background:linear-gradient(90deg,#00ffff,#ff00ff,#ffff00,#000000,#ff0000,#00ff00,#0000ff,#fff)"></span>Color</div>
-                            <div class="pattern-chip" data-p="nozzle"><span class="swatch" style="background:repeating-linear-gradient(#000 0 1px,#fff 1px 4px)"></span>Nozzle &amp; Banding</div>
-                            <div class="pattern-chip" data-p="alignment"><span class="swatch" style="background:radial-gradient(circle,#fff 30%,#000 31% 40%,#fff 41%)"></span>Alignment</div>
-                            <div class="pattern-chip" data-p="text"><span class="swatch" style="background:repeating-linear-gradient(90deg,#000 0 2px,#fff 2px 5px)"></span>Text Sharpness</div>
+                        <div class="pattern-grid" id="pattern-grid" role="tablist">
+                            <button class="pattern-chip active" id="pt-tab-full" role="tab" aria-selected="true" aria-controls="pt-preview-full" data-p="full"><span class="swatch" style="background:linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#000,#fff)"></span>Full Test</button>
+                            <button class="pattern-chip" id="pt-tab-color" role="tab" aria-selected="false" aria-controls="pt-preview-color" data-p="color"><span class="swatch" style="background:linear-gradient(90deg,#00ffff,#ff00ff,#ffff00,#000000,#ff0000,#00ff00,#0000ff,#fff)"></span>Color</button>
+                            <button class="pattern-chip" id="pt-tab-nozzle" role="tab" aria-selected="false" aria-controls="pt-preview-nozzle" data-p="nozzle"><span class="swatch" style="background:repeating-linear-gradient(#000 0 1px,#fff 1px 4px)"></span>Nozzle &amp; Banding</button>
+                            <button class="pattern-chip" id="pt-tab-alignment" role="tab" aria-selected="false" aria-controls="pt-preview-alignment" data-p="alignment"><span class="swatch" style="background:radial-gradient(circle,#fff 30%,#000 31% 40%,#fff 41%)"></span>Alignment</button>
+                            <button class="pattern-chip" id="pt-tab-text" role="tab" aria-selected="false" aria-controls="pt-preview-text" data-p="text"><span class="swatch" style="background:repeating-linear-gradient(90deg,#000 0 2px,#fff 2px 5px)"></span>Text Sharpness</button>
                         </div>
                         <div class="pt-preview">
                             <h2>Sheet Preview</h2>
-                            <div class="pt-sheet-preview" id="pt-preview"></div>
+                            <div class="pt-sheet-preview active" id="pt-preview-full" role="tabpanel" aria-labelledby="pt-tab-full"></div>
+                            <div class="pt-sheet-preview" id="pt-preview-color" role="tabpanel" aria-labelledby="pt-tab-color"></div>
+                            <div class="pt-sheet-preview" id="pt-preview-nozzle" role="tabpanel" aria-labelledby="pt-tab-nozzle"></div>
+                            <div class="pt-sheet-preview" id="pt-preview-alignment" role="tabpanel" aria-labelledby="pt-tab-alignment"></div>
+                            <div class="pt-sheet-preview" id="pt-preview-text" role="tabpanel" aria-labelledby="pt-tab-text"></div>
                             <div class="pt-print-hint">In the print dialog choose <b>100% / Actual Size</b>, disable headers &amp; footers, then select your printer (or "Save as PDF").</div>
                         </div>
                         <div id="status" class="status"></div>
@@ -376,13 +381,23 @@
         return '<div class="sheet">' + spec.build() + '</div>';
     }
 
+    function initPreviews() {
+        var modes = ['full', 'color', 'nozzle', 'alignment', 'text'];
+        modes.forEach(function(mode) {
+            var html = buildSheet(mode);
+            document.getElementById('pt-preview-' + mode).innerHTML = html;
+            document.getElementById('print-sheet').innerHTML = html;
+        });
+    }
+
     function renderSheet(mode) {
         ACTIVE = mode;
-        var html = buildSheet(mode);
-        document.getElementById('print-sheet').innerHTML = html;
-        document.getElementById('pt-preview').innerHTML = html;
+        document.querySelectorAll('.pt-sheet-preview').forEach(function(p) { p.classList.remove('active'); });
+        document.getElementById('pt-preview-' + mode).classList.add('active');
         document.querySelectorAll('.pattern-chip').forEach(function(c) {
-            c.classList.toggle('active', c.getAttribute('data-p') === mode);
+            var isActive = c.getAttribute('data-p') === mode;
+            c.classList.toggle('active', isActive);
+            c.setAttribute('aria-selected', isActive);
         });
         var advice = SYMPTOM_ADVICE[mode];
         if (advice) document.getElementById('pt-advice').innerHTML = advice;
@@ -455,6 +470,7 @@
             document.getElementById('pt-symptom').value = 'full';
         });
     });
+    initPreviews();
     renderSheet('full');
     </script>
 </body>
