@@ -1,6 +1,6 @@
 # DevTools Hub
 
-> 448 free browser-based developer tools across 11 categories. No signup, no tracking.
+> 449 free browser-based developer tools across 11 categories. No signup, no tracking.
 
 > Full catalog: [/llms-full.txt](/llms-full.txt)
 
@@ -38,6 +38,7 @@
 - [Python Formatter](/tools/python-formatter/.md)[HTML](/tools/python-formatter/)
 - [HTML Validator - Free Online HTML5.](/tools/html-validator/.md)[HTML](/tools/html-validator/)
 - [OpenAPI Validator - Validate.](/tools/openapi-validator/.md)[HTML](/tools/openapi-validator/)
+- [Schema Markup Validator](/tools/schema-validator/.md)[HTML](/tools/schema-validator/)
 ## Calculators
 - [Age Calculator - Months, Days, Birthday &.](/tools/age-calculator/.md)[HTML](/tools/age-calculator/)
 - [Free BMI Calculator - Body Mass Index.](/tools/bmi-calculator/.md)[HTML](/tools/bmi-calculator/)
