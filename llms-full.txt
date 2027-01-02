@@ -1,6 +1,6 @@
 # DevTools Hub - Full Catalog
 
-> Complete catalog of 448 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
+> Complete catalog of 449 browser-based developer tools. For a compact index see [/llms.txt](https://tools.scoreroute.com/llms.txt).
 
 ## Site Information
 
@@ -8,12 +8,12 @@
 - URL: https://tools.scoreroute.com/
 - Owner: BAOMING
 - Host: Cloudflare Pages
-- Total tools: 448
+- Total tools: 449
 - Categories: 11
-- Last updated: 2027-01-01
+- Last updated: 2027-01-02
 - License: Free to use, no signup, no tracking, 100% client-side
 
-## Code Formatters (14 tools)
+## Code Formatters (15 tools)
 
 Browse all: [Code Formatters](https://tools.scoreroute.com/tools/formatters/.md)
 
@@ -142,6 +142,15 @@ Free online HTML5 validator. Checks syntax, unclosed tags, invalid nesting, depr
 - Tags: openapi, swagger, validator, validate, json, yaml, api, specification
 
 Free OpenAPI/Swagger validator. Validate OpenAPI 3.0/3.1 and Swagger 2.0 specs with detailed errors and line numbers. JSON/YAML conversion. 100% private.
+
+### Schema Markup Validator
+
+- URL: https://tools.scoreroute.com/tools/schema-validator/
+- Markdown: https://tools.scoreroute.com/tools/schema-validator/.md
+- Category: Code Formatters
+- Tags: schema, validator, json-ld, structured, data, validator, rich, results, seo, google, schema.org
+
+Free Schema Markup Validator. Validate JSON-LD, Microdata, RDFa. Line-by-line errors, fix suggestions, Google Rich Results check. 100% private.
 
 ## Calculators (43 tools)
 
@@ -4091,7 +4100,7 @@ Free website content analyzer evaluating AI detectability, humanization quality,
 
 ## Pages
 
-- [Homepage](https://tools.scoreroute.com/): Browse all 448 tools
+- [Homepage](https://tools.scoreroute.com/): Browse all 449 tools
 - [About](https://tools.scoreroute.com/about/): Mission, technology stack, contact
 - [Privacy Policy](https://tools.scoreroute.com/privacy/): No tracking, no personal data collection
 - [Contact](https://tools.scoreroute.com/contact/): Report a bug, request a tool, or send feedback

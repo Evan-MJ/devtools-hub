@@ -3,7 +3,7 @@
   "description": "Free collection of browser-based developer tools. No signup, no tracking, all client-side.",
   "version": "1.0.0",
   "homepage": "https://tools.scoreroute.com/",
-  "tool_count": 448,
+  "tool_count": 449,
   "categories": [
     "ai-language",
     "calculators",
@@ -3156,6 +3156,13 @@
       "category": "media",
       "markdown_url": "https://tools.scoreroute.com/tools/audio-loudness-normalizer/.md",
       "description": "Free audio loudness normalizer. Normalize audio to Spotify, Apple, YouTube, EBU, ATSC standards. True peak limiting, ..."
+    },
+    {
+      "name": "Schema Markup Validator",
+      "url": "https://tools.scoreroute.com/tools/schema-validator/",
+      "category": "formatters",
+      "markdown_url": "https://tools.scoreroute.com/tools/schema-validator/.md",
+      "description": "Free Schema Markup Validator. Validate JSON-LD, Microdata, RDFa. Line-by-line errors, fix suggestions, Google Rich Re..."
     }
   ],
   "skills": [
@@ -6294,6 +6301,13 @@
       "category": "media",
       "markdown_url": "https://tools.scoreroute.com/tools/audio-loudness-normalizer/.md",
       "description": "Free audio loudness normalizer. Normalize audio to Spotify, Apple, YouTube, EBU, ATSC standards. True peak limiting, ..."
+    },
+    {
+      "name": "Schema Markup Validator",
+      "url": "https://tools.scoreroute.com/tools/schema-validator/",
+      "category": "formatters",
+      "markdown_url": "https://tools.scoreroute.com/tools/schema-validator/.md",
+      "description": "Free Schema Markup Validator. Validate JSON-LD, Microdata, RDFa. Line-by-line errors, fix suggestions, Google Rich Re..."
     }
   ]
 }
