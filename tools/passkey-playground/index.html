@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta property="og:image" content="/og-image.png">
+<title>Passkey Playground - WebAuthn Registration &amp; Auth Test</title>
+<meta name="description" content="Free WebAuthn playground to register and authenticate passkeys. Test resident keys, user verification, and view raw CBOR/COSE data. No signup.">
+<link rel="canonical" href="https://tools.scoreroute.com/tools/passkey-playground/">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1, ai-train:no, ai-input:no">
+<meta property="og:title" content="Passkey Playground - WebAuthn Registration &amp; Auth Test">
+<meta property="og:description" content="Free WebAuthn playground to register and authenticate passkeys. Test resident keys, user verification, and view raw CBOR/COSE data. No signup.">
+<meta property="og:url" content="https://tools.scoreroute.com/tools/passkey-playground/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Passkey Playground - WebAuthn Registration &amp; Auth Test">
+<meta name="twitter:description" content="Free WebAuthn playground to register and authenticate passkeys. Test resident keys, user verification, and view raw CBOR/COSE data. No signup.">
+<meta name="twitter:image" content="/og-image.png">
+<meta name="twitter:url" content="https://tools.scoreroute.com/tools/passkey-playground/">
+<script type="application/ld+json>
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "author": {"@type": "Organization", "name": "DevTools Hub"},
+  "name": "Passkey Playground - WebAuthn Registration &amp; Auth Test",
+  "description": "Free WebAuthn playground to register and authenticate passkeys. Test resident keys, user verification, and view raw CBOR/COSE data. No signup.",
+  "url": "https://tools.scoreroute.com/tools/passkey-playground/",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": "All",
+  "browserRequirement": "Requires JavaScript and WebAuthn API (Chrome 67+, Firefox 60+, Safari 14+, Edge 79+)",
+  "featureList": [
+    "Passkey registration (createCredential) with configurable options",
+    "Passkey authentication (getCredential) with conditional UI support",
+    "Resident key / discoverable credential testing",
+    "User verification requirement options (required, preferred, discouraged)",
+    "Authenticator attachment selection (platform, cross-platform)",
+    "Attestation conveyance options (none, indirect, direct)",
+    "Raw CBOR/COSE credential data display with parsing",
+    "Authenticator data and client data JSON parsing",
+    "COSE key parameter decoding (alg, crv, x, y for EC2; n, e for RSA)",
+    "Credential ID export/import for testing",
+    "100% client-side WebAuthn API, no server required"
+  ],
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+}
+</script>
+<script type="application/ld+json>
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "What is a passkey?", "acceptedAnswer": {"@type": "Answer", "text": "A passkey is a FIDO2/WebAuthn credential that replaces passwords. It uses public-key cryptography where the private key never leaves your device (or password manager). You authenticate with biometrics, PIN, or device unlock instead of typing a password."}},
+    {"@type": "Question", "name": "What is WebAuthn?", "acceptedAnswer": {"@type": "Answer", "text": "WebAuthn (Web Authentication) is a W3C standard API that enables passwordless authentication using public-key cryptography. It allows websites to register and authenticate users with hardware security keys, platform authenticators (Touch ID, Face ID, Windows Hello), and passkeys synced via password managers."}},
+    {"@type": "Question", "name": "What is a resident key (discoverable credential)?", "acceptedAnswer": {"@type": "Answer", "text": "A resident key is a credential stored on the authenticator itself, allowing passwordless login without entering a username first. The browser can discover available credentials and present them for selection (conditional UI). Non-resident keys require the credential ID to be sent from the server."}},
+    {"@type": "Question", "name": "What is user verification?", "acceptedAnswer": {"@type": "Answer", "text": "User verification confirms the person holding the authenticator is the legitimate user (via biometric, PIN, or device unlock). Required means the authenticator must verify the user. Preferred tries but falls back. Discouraged skips verification (only presence check)."}},
+    {"@type": "Question", "name": "What are platform vs cross-platform authenticators?", "acceptedAnswer": {"@type": "Answer", "text": "Platform authenticators are built into the device (Touch ID, Face ID, Windows Hello, Android fingerprint). Cross-platform authenticators are removable (USB security keys like YubiKey, Bluetooth/NFC keys). Platform authenticators typically support resident keys; cross-platform may or may not."}},
+    {"@type": "Question", "name": "What is attestation?", "acceptedAnswer": {"@type": "Answer", "text": "Attestation is a statement from the authenticator manufacturer proving the credential was created on a genuine device. None skips it (privacy-friendly). Indirect provides a certificate chain. Direct includes the full attestation object. Most relying parties use none or indirect."}},
+    {"@type": "Question", "name": "Can I use this tool offline?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, once loaded. The WebAuthn API works offline for registration and authentication against credentials stored on your authenticators. No network requests are made by this tool."}},
+    {"@type": "Question", "name": "Why can't AI chatbots do this?", "acceptedAnswer": {"@type": "Answer", "text": "AI text models cannot access the WebAuthn API, interact with hardware authenticators, perform cryptographic operations, or manage credential storage. This tool runs real WebAuthn ceremonies in your browser using actual platform APIs that AI cannot replicate."}}
+  ]
+}
+</script>
+<link rel="stylesheet" href="/styles.css">
+<style>
+:root {
+  --pk-bg: #0f0f23;
+  --pk-card: #1a1a2e;
+  --pk-border: #2a2a4a;
+  --pk-text: #fff;
+  --pk-muted: #9ca3af;
+  --pk-dim: #6b7280;
+  --pk-primary: #667eea;
+  --pk-primary-dark: #5568d3;
+  --pk-success: #10b981;
+  --pk-warn: #f59e0b;
+  --pk-danger: #ef4444;
+  --pk-accent: #a855f7;
+}
+.pk-wrap { max-width: 1100px; margin: 0 auto; }
+.pk-section {
+  background: var(--pk-card);
+  border: 1px solid var(--pk-border);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.pk-section h2 { color: inherit; font-size: 1.17em; margin: 0 0 16px; display: flex; align-items: center; gap: 8px; }
+.pk-section h2::before { content: ''; width: 4px; height: 24px; background: var(--pk-primary); border-radius: 2px; }
+.pk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.pk-field { display: flex; flex-direction: column; gap: 6px; }
+.pk-field label { color: var(--pk-muted); font-size: 0.85em; font-weight: 500; }
+.pk-field select, .pk-field input[type="text"] {
+  background: var(--pk-bg);
+  border: 1px solid var(--pk-border);
+  color: var(--pk-text);
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.95em;
+  transition: border-color 0.2s;
+}
+.pk-field select:focus, .pk-field input:focus { outline: none; border-color: var(--pk-primary); }
+.pk-field select option { background: var(--pk-card); color: var(--pk-text); }
+.pk-toggle-row { display: flex; align-items: center; gap: 12px; }
+.pk-toggle-row label { flex: 1; color: var(--pk-text); font-size: 0.95em; }
+.pk-toggle {
+  display: inline-block;
+  width: 48px;
+  height: 26px;
+  background: #555;
+  border-radius: 13px;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.pk-toggle::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 22px;
+  height: 22px;
+  background: #fff;
+  border-radius: 50%;
+  transition: left 0.2s;
+}
+.pk-toggle.on { background: var(--pk-primary); }
+.pk-toggle.on::after { left: 24px; }
+.pk-btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+.pk-btn {
+  background: var(--pk-primary);
+  color: #fff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.95em;
+  font-weight: 600;
+  transition: background 0.2s, transform 0.1s;
+}
+.pk-btn:hover:not(:disabled) { background: var(--pk-primary-dark); transform: translateY(-1px); }
+.pk-btn:active:not(:disabled) { transform: translateY(0); }
+.pk-btn:disabled { background: #555; cursor: not-allowed; transform: none; }
+.pk-btn-secondary {
+  background: var(--pk-bg);
+  border: 1px solid var(--pk-border);
+  color: var(--pk-text);
+}
+.pk-btn-secondary:hover:not(:disabled) { background: rgba(102,126,234,0.12); border-color: var(--pk-primary); }
+.pk-btn-danger { background: var(--pk-danger); }
+.pk-btn-danger:hover:not(:disabled) { background: #dc2626; }
+.pk-status {
+  margin-top: 12px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 0.9em;
+  display: none;
+  line-height: 1.5;
+}
+.pk-status.info { background: rgba(102,126,234,0.12); color: var(--pk-primary); display: block; }
+.pk-status.success { background: rgba(16,185,129,0.15); color: var(--pk-success); display: block; }
+.pk-status.error { background: rgba(239,68,68,0.15); color: var(--pk-danger); display: block; }
+.pk-status.warning { background: rgba(245,158,11,0.15); color: var(--pk-warn); display: block; }
+.pk-cred-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+.pk-cred-item {
+  background: var(--pk-bg);
+  border: 1px solid var(--pk-border);
+  border-radius: 8px;
+  padding: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.pk-cred-info { flex: 1; min-width: 200px; }
+.pk-cred-id { font-family: monospace; font-size: 0.8em; color: var(--pk-primary); word-break: break-all; margin-bottom: 4px; }
+.pk-cred-meta { display: flex; gap: 12px; flex-wrap: wrap; font-size: 0.78em; color: var(--pk-muted); }
+.pk-cred-meta span { background: var(--pk-card); padding: 2px 8px; border-radius: 4px; border: 1px solid var(--pk-border); }
+.pk-cred-actions { display: flex; gap: 8px; }
+.pk-json-viewer {
+  background: var(--pk-bg);
+  border: 1px solid var(--pk-border);
+  border-radius: 8px;
+  padding: 16px;
+  margin-top: 12px;
+  max-height: 500px;
+  overflow: auto;
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  font-size: 0.8em;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.pk-json-key { color: #a5b4fc; }
+.pk-json-string { color: #4ade80; }
+.pk-json-number { color: #fbbf24; }
+.pk-json-boolean { color: #f472b6; }
+.pk-json-null { color: var(--pk-muted); }
+.pk-tabs { display: flex; gap: 4px; margin-bottom: 12px; border-bottom: 1px solid var(--pk-border); padding-bottom: 4px; }
+.pk-tab {
+  padding: 8px 16px;
+  background: transparent;
+  border: none;
+  color: var(--pk-muted);
+  cursor: pointer;
+  font-size: 0.9em;
+  font-weight: 500;
+  border-radius: 6px 6px 0 0;
+  transition: all 0.2s;
+  position: relative;
+  bottom: -1px;
+}
+.pk-tab:hover { color: var(--pk-text); background: rgba(102,126,234,0.1); }
+.pk-tab.active { color: var(--pk-primary); background: rgba(102,126,234,0.15); }
+.pk-tab-panel { display: none; }
+.pk-tab-panel.active { display: block; animation: pk-fade 0.2s; }
+@keyframes pk-fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+.pk-empty { text-align: center; color: var(--pk-muted); padding: 40px 20px; }
+.pk-empty .icon { font-size: 3em; margin-bottom: 12px; opacity: 0.5; }
+.pk-badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.7em; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+.pk-badge.platform { background: rgba(16,185,129,0.2); color: #34d399; border: 1px solid #34d399; }
+.pk-badge.cross-platform { background: rgba(102,126,234,0.2); color: #a5b4fc; border: 1px solid #667eea; }
+.pk-badge.resident { background: rgba(245,158,11,0.2); color: #fbbf24; border: 1px solid #f59e0b; }
+.pk-badge.non-resident { background: rgba(148,163,184,0.2); color: #94a3b8; border: 1px solid #64748b; }
+.pk-why {
+  background: linear-gradient(135deg, rgba(102,126,234,0.1), rgba(168,85,247,0.1));
+  border: 1px solid var(--pk-border);
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+.pk-why h2 { color: var(--pk-primary); font-size: 1.17em; margin: 0 0 8px; }
+.pk-why p { color: var(--pk-muted); line-height: 1.6; margin: 0; }
+.pk-related {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.pk-related a {
+  background: var(--pk-bg);
+  border: 1px solid var(--pk-border);
+  padding: 6px 12px;
+  border-radius: 20px;
+  color: var(--pk-primary);
+  text-decoration: none;
+  font-size: 0.88em;
+  transition: all 0.2s;
+}
+.pk-related a:hover { background: rgba(102,126,234,0.12); }
+.pk-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.pk-info-item {
+  background: var(--pk-bg);
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--pk-border);
+}
+.pk-info-item .label { color: var(--pk-muted); font-size: 0.78em; display: block; margin-bottom: 4px; }
+.pk-info-item .value { color: var(--pk-text); font-weight: 600; font-family: monospace; font-size: 0.85em; word-break: break-all; }
+.pk-expand { cursor: pointer; user-select: none; }
+.pk-expand::before { content: '▸ '; transition: transform 0.2s; display: inline-block; }
+.pk-expand.open::before { transform: rotate(90deg); }
+.pk-collapsed { display: none; }
+.pk-alert {
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-size: 0.9em;
+  display: none;
+}
+.pk-alert.warning { background: rgba(245,158,11,0.15); border: 1px solid var(--pk-warn); color: var(--pk-warn); display: block; }
+.pk-alert.error { background: rgba(239,68,68,0.15); border: 1px solid var(--pk-danger); color: var(--pk-danger); display: block; }
+.pk-alert.success { background: rgba(16,185,129,0.15); border: 1px solid var(--pk-success); color: var(--pk-success); display: block; }
+</style>
+</head>
+<body>
+<header>
+<div class="container">
+<h1>Passkey Playground</h1>
+<p class="subtitle">WebAuthn Registration &amp; Authentication Test — Register passkeys, authenticate, inspect CBOR/COSE data. 100% client-side.</p>
+<nav class="breadcrumb">
+<a href="/">Home</a> &gt; <a href="/tools/network/">Network Tools</a> &gt; <span>Passkey Playground</span>
+<a href="/tools/feedback/" class="feedback-link" title="Report a Problem">Report Problem</a>
+</nav>
+</div>
+</header>
+
+<main class="container">
+<section class="tool-page">
+<div class="tool-main">
+<div class="pk-why">
+<h2>Why this tool is different</h2>
+<p>AI chatbots cannot access the WebAuthn API, interact with hardware authenticators, perform cryptographic operations, or manage credential storage. This tool runs <strong>real WebAuthn ceremonies</strong> in your browser using actual platform APIs — Touch ID, Face ID, Windows Hello, YubiKey, passkey managers — that AI cannot replicate. All processing is local; no data leaves your device.</p>
+</div>
+
+<div id="pkBrowserAlert" class="pk-alert warning">
+⚠️ <strong>WebAuthn not supported</strong> — Your browser doesn't support the WebAuthn API. Passkeys require Chrome 67+, Firefox 60+, Safari 14+, or Edge 79+. Some features may not work in private/incognito mode or on unsupported platforms.
+</div>
+
+<div class="pk-wrap">
+
+<div class="pk-section">
+<h2>1. Relying Party &amp; User Configuration</h2>
+<div class="pk-grid">
+<div class="pk-field">
+<label for="pkRpName">Relying Party Name</label>
+<input type="text" id="pkRpName" name="pk-rp-name" value="DevTools Hub Demo" placeholder="Your site name">
+</div>
+<div class="pk-field">
+<label for="pkRpId">Relying Party ID (domain)</label>
+<input type="text" id="pkRpId" name="pk-rp-id" value="tools.scoreroute.com" placeholder="example.com">
+</div>
+<div class="pk-field">
+<label for="pkUserName">User Name</label>
+<input type="text" id="pkUserName" name="pk-user-name" value="demo-user" placeholder="Display name">
+</div>
+<div class="pk-field">
+<label for="pkUserId">User ID (base64url)</label>
+<input type="text" id="pkUserId" name="pk-user-id" value="ZGVtby11c2Vy" placeholder="Base64URL encoded user handle">
+</div>
+</div>
+</div>
+
+<div class="pk-section">
+<h2>2. Registration Options (createCredential)</h2>
+<div class="pk-grid">
+<div class="pk-field">
+<label for="pkAttestation">Attestation Conveyance</label>
+<select id="pkAttestation" name="pk-attestation">
+<option value="none">none (recommended, privacy-friendly)</option>
+<option value="indirect">indirect (certificate chain)</option>
+<option value="direct">direct (full attestation object)</option>
+</select>
+</div>
+<div class="pk-field">
+<label for="pkAuthAttachment">Authenticator Attachment</label>
+<select id="pkAuthAttachment" name="pk-auth-attachment">
+<option value="">Any (platform or cross-platform)</option>
+<option value="platform">Platform (Touch ID, Face ID, Windows Hello)</option>
+<option value="cross-platform">Cross-platform (USB/NFC/BLE security key)</option>
+</select>
+</div>
+<div class="pk-field">
+<label for="pkResidentKey">Resident Key (Discoverable Credential)</label>
+<select id="pkResidentKey" name="pk-resident-key">
+<option value="preferred">preferred (create if supported)</option>
+<option value="required">required (fail if not supported)</option>
+<option value="discouraged">discouraged (non-resident)</option>
+</select>
+</div>
+<div class="pk-field">
+<label for="pkUserVerification">User Verification</label>
+<select id="pkUserVerification" name="pk-user-verification">
+<option value="preferred">preferred (try biometric/PIN)</option>
+<option value="required">required (must verify user)</option>
+<option value="discouraged">discouraged (presence only)</option>
+</select>
+</div>
+<div class="pk-field">
+<label for="pkTimeout">Timeout (ms)</label>
+<input type="text" id="pkTimeout" name="pk-timeout" value="60000" placeholder="60000">
+</div>
+<div class="pk-field">
+<label for="pkExcludeCreds">Exclude Existing Credentials</label>
+<select id="pkExcludeCreds" name="pk-exclude-creds">
+<option value="true">Yes (prevent duplicate registrations)</option>
+<option value="false">No (allow multiple for same user)</option>
+</select>
+</div>
+</div>
+<div class="pk-btn-row">
+<button type="button" class="pk-btn" id="pkRegisterBtn" name="pk-register" data-testid="pk-register" aria-label="Register a new passkey">Register Passkey</button>
+<button type="button" class="pk-btn pk-btn-secondary" id="pkClearRegBtn" name="pk-clear-reg" data-testid="pk-clear-reg" aria-label="Clear registration results">Clear Results</button>
+</div>
+<div id="pkRegStatus" class="pk-status"></div>
+<div id="pkRegResult" class="pk-json-viewer pk-collapsed"></div>
+</div>
+
+<div class="pk-section">
+<h2>3. Registered Passkeys <span id="pkCredCount" class="pk-badge" style="font-size:0.75em; vertical-align:middle; margin-left:8px;">0</span></h2>
+<div id="pkCredList" class="pk-cred-list">
+<div class="pk-empty">
+<div class="icon">🔐</div>
+<div>No passkeys registered yet. Click "Register Passkey" above to create one.</div>
+<div style="margin-top:8px; font-size:0.9em;">Registered passkeys persist in this browser session and can be used for authentication below.</div>
+</div>
+</div>
+</div>
+
+<div class="pk-section">
+<h2>4. Authentication Options (getCredential)</h2>
+<div class="pk-grid">
+<div class="pk-field">
+<label for="pkAuthUserVerification">User Verification</label>
+<select id="pkAuthUserVerification" name="pk-auth-user-verification">
+<option value="preferred">preferred</option>
+<option value="required">required</option>
+<option value="discouraged">discouraged</option>
+</select>
+</div>
+<div class="pk-field">
+<label for="pkAuthTimeout">Timeout (ms)</label>
+<input type="text" id="pkAuthTimeout" name="pk-auth-timeout" value="60000" placeholder="60000">
+</div>
+<div class="pk-field">
+<label for="pkAuthRpId">Relying Party ID</label>
+<input type="text" id="pkAuthRpId" name="pk-auth-rp-id" value="tools.scoreroute.com" placeholder="example.com">
+</div>
+<div class="pk-field">
+<label for="pkAllowCreds">Allowed Credentials</label>
+<select id="pkAllowCreds" name="pk-allow-creds">
+<option value="auto">Auto (use all registered)</option>
+<option value="specific">Specific (select below)</option>
+</select>
+</div>
+</div>
+<div class="pk-btn-row">
+<button type="button" class="pk-btn" id="pkAuthenticateBtn" name="pk-authenticate" data-testid="pk-authenticate" aria-label="Authenticate with a passkey" disabled>Authenticate</button>
+<button type="button" class="pk-btn pk-btn-secondary" id="pkConditionalBtn" name="pk-conditional" data-testid="pk-conditional" aria-label="Start conditional UI (autofill)">Conditional UI (Autofill)</button>
+<button type="button" class="pk-btn pk-btn-secondary" id="pkClearAuthBtn" name="pk-clear-auth" data-testid="pk-clear-auth" aria-label="Clear authentication results">Clear Results</button>
+</div>
+<div id="pkAuthStatus" class="pk-status"></div>
+<div id="pkAuthResult" class="pk-json-viewer pk-collapsed"></div>
+</div>
+
+<div class="pk-section">
+<h2>5. Raw Credential Data Inspector</h2>
+<div class="pk-tabs">
+<button type="button" class="pk-tab active" data-tab="pkTabReg">Registration Response</button>
+<button type="button" class="pk-tab" data-tab="pkTabAuth">Authentication Response</button>
+<button type="button" class="pk-tab" data-tab="pkTabCose">COSE Key</button>
+</div>
+<div id="pkTabReg" class="pk-tab-panel active">
+<div class="pk-json-viewer" id="pkRegRaw"></div>
+</div>
+<div id="pkTabAuth" class="pk-tab-panel">
+<div class="pk-json-viewer" id="pkAuthRaw"></div>
+</div>
+<div id="pkTabCose" class="pk-tab-panel">
+<div class="pk-json-viewer" id="pkCoseRaw"></div>
+</div>
+</div>
+
+<div class="info-section">
+<h2>How Passkeys Work</h2>
+<p>Passkeys are FIDO2/WebAuthn credentials that replace passwords with public-key cryptography. Each passkey consists of a public/private key pair:</p>
+<ul>
+<li><strong>Registration (createCredential):</strong> The authenticator generates a new key pair. The private key never leaves the authenticator. The public key, credential ID, and attestation data are sent to the relying party.</li>
+<li><strong>Authentication (getCredential):</strong> The relying party sends a challenge. The authenticator signs the challenge with the private key (after user verification). The signature and authenticator data are sent back for verification.</li>
+</ul>
+
+<h3>Resident Keys (Discoverable Credentials)</h3>
+<p>Resident keys store the credential ID and user handle on the authenticator itself. This enables <strong>conditional UI</strong> (autofill-style passkey selection) where the browser presents available passkeys without the user entering a username first. Non-resident keys require the server to send the credential ID for each authentication.</p>
+
+<h3>User Verification vs Presence</h3>
+<ul>
+<li><strong>User Verification (UV):</strong> Confirms the person is the legitimate user (biometric, PIN, device unlock). Sets the UV flag in authenticator data.</li>
+<li><strong>User Presence (UP):</strong> Confirms a human is physically present (touch, button press). Always set for WebAuthn.</li>
+</ul>
+
+<h3>Attestation</h3>
+<p>Attestation proves the credential was created on a genuine authenticator model. <code>none</code> (recommended) skips it for privacy. <code>indirect</code> provides a certificate chain to the manufacturer. <code>direct</code> includes the full attestation object with AAGUID.</p>
+
+<h3>COSE Key Formats</h3>
+<p>Public keys use CBOR Object Signing and Encryption (COSE) format:</p>
+<ul>
+<li><strong>EC2 (P-256 / ES256):</strong> alg=-7, crv=1, x/y coordinates</li>
+<li><strong>RSA (RS256):</strong> alg=-257, n (modulus), e (exponent)</li>
+<li><strong>OKP (Ed25519):</strong> alg=-8, crv=6, x coordinate</li>
+</ul>
+
+<h3>Browser Support</h3>
+<p>WebAuthn Level 1: Chrome 67+, Firefox 60+, Safari 14+, Edge 79+. Level 2 (conditional UI, resident keys): Chrome 108+, Firefox 122+, Safari 16+, Edge 108+. Passkey sync via iCloud Keychain, Google Password Manager, 1Password, Bitwarden requires platform support.</p>
+</div>
+
+<div class="info-section">
+<h2>Privacy &amp; Security</h2>
+<p>This tool runs entirely in your browser using the WebAuthn API. No credentials, keys, or challenges are transmitted to any server. Registered passkeys are stored by your platform authenticator or password manager — this tool only holds references in memory for the current session. Close the tab to clear all session data.</p>
+</div>
+
+<div class="info-section">
+<h2>Related Tools</h2>
+<div class="pk-related">
+<a href="/tools/2fa-authenticator/">2FA Authenticator</a>
+<a href="/tools/jwt-decoder/">JWT Decoder</a>
+<a href="/tools/jwt-generator/">JWT Generator</a>
+<a href="/tools/oauth-pkce-generator/">OAuth PKCE Generator</a>
+<a href="/tools/cors-header-generator/">CORS Header Generator</a>
+<a href="/tools/security-headers-scanner/">Security Headers Scanner</a>
+<a href="/tools/ssl-checker/">SSL Certificate Checker</a>
+<a href="/tools/aes-encrypt-decrypt/">AES Encrypt/Decrypt</a>
+<a href="/tools/hash-generator/">Hash Generator</a>
+<a href="/tools/uuid-generator/">UUID Generator</a>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+</main>
+<footer>
+<p>&copy; 2026 DevTools Hub | <a href="/">Free Developer Tools</a> | <a href="/tools/feedback/">Feedback</a></p>
+</footer>
+<script src="/tools.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  // ---------- State ----------
+  var pkState = {
+    credentials: [],
+    lastRegResponse: null,
+    lastAuthResponse: null,
+    conditionalAbortController: null
+  };
+
+  // ---------- Helpers ----------
+  function pkGetSel(id) { return document.getElementById(id); }
+  function pkSetStatus(elId, msg, type) {
+    var el = document.getElementById(elId);
+    el.className = 'pk-status ' + (type || 'info');
+    el.textContent = msg;
+  }
+  function pkClearStatus(elId) {
+    var el = document.getElementById(elId);
+    el.className = 'pk-status';
+    el.textContent = '';
+  }
+  function pkSetButtonsEnabled(enabled) {
+    document.getElementById('pkAuthenticateBtn').disabled = !enabled || pkState.credentials.length === 0;
+    document.getElementById('pkConditionalBtn').disabled = !enabled || pkState.credentials.length === 0;
+  }
+  function pkB64ToBuf(b64) {
+    var bin = atob(b64.replace(/-/g, '+').replace(/_/g, '/'));
+    var buf = new ArrayBuffer(bin.length);
+    var view = new Uint8Array(buf);
+    for (var i = 0; i < bin.length; i++) view[i] = bin.charCodeAt(i);
+    return buf;
+  }
+  function pkBufToB64(buf) {
+    var bytes = new Uint8Array(buf);
+    var bin = '';
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '');
+  }
+  function pkBufToHex(buf) {
+    return Array.from(new Uint8Array(buf)).map(function(b){ return ('0'+b.toString(16)).slice(-2); }).join('');
+  }
+  function pkParseCOSEKey(coseBuf) {
+    // CBOR decode (simplified for COSE_Key map)
+    // COSE_Key is a CBOR map with integer keys
+    // We'll do a basic parse for common parameters
+    var data = new Uint8Array(coseBuf);
+    var result = {};
+    var i = 0;
+    if (data[i] !== 0xA0 && (data[i] & 0xE0) !== 0xA0) return { error: 'Not a CBOR map' };
+    var len = data[i] & 0x1F; i++;
+    if (len === 0x1F) { len = data[i]; i++; } // 8-bit
+    else if (len === 0x1E) { len = (data[i]<<8)|data[i+1]; i+=2; } // 16-bit
+    for (var k = 0; k < len; k++) {
+      // Key (integer)
+      var key = data[i]; i++;
+      // Value
+      var maj = data[i] >> 5;
+      var val = data[i] & 0x1F; i++;
+      if (maj === 0) { // unsigned int
+        if (val <= 23) { result[key] = val; }
+        else if (val === 24) { result[key] = data[i]; i++; }
+        else if (val === 25) { result[key] = (data[i]<<8)|data[i+1]; i+=2; }
+        else if (val === 26) { result[key] = (data[i]<<24)|(data[i+1]<<16)|(data[i+2]<<8)|data[i+3]; i+=4; }
+      } else if (maj === 2) { // byte string
+        var vlen = val;
+        if (vlen === 24) { vlen = data[i]; i++; }
+        else if (vlen === 25) { vlen = (data[i]<<8)|data[i+1]; i+=2; }
+        else if (vlen === 26) { vlen = (data[i]<<24)|(data[i+1]<<16)|(data[i+2]<<8)|data[i+3]; i+=4; }
+        var bytes = data.slice(i, i+vlen); i+=vlen;
+        result[key] = pkBufToB64(bytes.buffer);
+      } else if (maj === 3) { // text string
+        var tlen = val;
+        if (tlen === 24) { tlen = data[i]; i++; }
+        else if (tlen === 25) { tlen = (data[i]<<8)|data[i+1]; i+=2; }
+        result[key] = String.fromCharCode.apply(null, data.slice(i, i+tlen)); i+=tlen;
+      } else {
+        result[key] = 'unsupported_type_' + maj;
+      }
+    }
+    // Map COSE key parameters to names
+    var paramNames = {
+      1: 'kty', 3: 'alg', 4294967295: 'crv', 4294967294: 'x', 4294967293: 'y', 4294967292: 'd',
+      4294967291: 'n', 4294967290: 'e', 4294967289: 'p', 4294967288: 'q', 4294967287: 'dp', 4294967286: 'dq', 4294967285: 'qi',
+      4294967284: 'oth'
+    };
+    var named = {};
+    for (var pk in result) {
+      var kn = parseInt(pk, 10);
+      // Handle negative keys (CBOR major type 1)
+      if (kn > 2147483647) kn = kn - 4294967296;
+      named[paramNames[kn] || ('param_'+pk)] = result[pk];
+    }
+    return named;
+  }
+  function pkFormatJSON(obj, indent) {
+    if (indent === undefined) indent = 2;
+    var seen = [];
+    return JSON.stringify(obj, function(key, val) {
+      if (val instanceof ArrayBuffer || val instanceof Uint8Array) {
+        return pkBufToB64(val.buffer || val);
+      }
+      if (typeof val === 'object' && val !== null) {
+        if (seen.indexOf(val) !== -1) return '[Circular]';
+        seen.push(val);
+      }
+      return val;
+    }, indent);
+  }
+  function pkSyntaxHighlight(json) {
+    return json
+      .replace(/("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?)/g, function(m) {
+        return /:$/.test(m) ? '<span class="pk-json-key">' + m + '</span>' : '<span class="pk-json-string">' + m + '</span>';
+      })
+      .replace(/(-?\d+\.?\d*)/g, '<span class="pk-json-number">$1</span>')
+      .replace(/\b(true|false)\b/g, '<span class="pk-json-boolean">$1</span>')
+      .replace(/\bnull\b/g, '<span class="pk-json-null">null</span>');
+  }
+  function pkShowJSON(elId, obj) {
+    var el = document.getElementById(elId);
+    el.innerHTML = pkSyntaxHighlight(pkFormatJSON(obj));
+  }
+  function pkUpdateCredCount() {
+    document.getElementById('pkCredCount').textContent = pkState.credentials.length;
+    pkSetButtonsEnabled(true);
+  }
+  function pkRenderCredList() {
+    var list = document.getElementById('pkCredList');
+    if (pkState.credentials.length === 0) {
+      list.innerHTML = '<div class="pk-empty"><div class="icon">🔐</div><div>No passkeys registered yet. Click "Register Passkey" above to create one.</div><div style="margin-top:8px; font-size:0.9em;">Registered passkeys persist in this browser session and can be used for authentication below.</div></div>';
+      return;
+    }
+    var html = '';
+    pkState.credentials.forEach(function(cred, idx) {
+      var isResident = cred.isResident || false;
+      var attachment = cred.authenticatorAttachment || 'unknown';
+      html += '<div class="pk-cred-item">' +
+        '<div class="pk-cred-info">' +
+          '<div class="pk-cred-id">' + cred.id + '</div>' +
+          '<div class="pk-cred-meta">' +
+            '<span class="pk-badge ' + (attachment === 'platform' ? 'platform' : 'cross-platform') + '">' + attachment + '</span>' +
+            '<span class="pk-badge ' + (isResident ? 'resident' : 'non-resident') + '">' + (isResident ? 'Resident' : 'Non-resident') + '</span>' +
+            '<span class="pk-badge" style="background:rgba(168,85,247,0.2);color:#c084fc;border-color:#a855f7;">' + cred.type + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="pk-cred-actions">' +
+          '<button type="button" class="pk-btn pk-btn-secondary" onclick="pkUseCred(' + idx + ')">Use for Auth</button>' +
+          '<button type="button" class="pk-btn pk-btn-danger" onclick="pkDeleteCred(' + idx + ')">Delete</button>' +
+        '</div>' +
+      '</div>';
+    });
+    list.innerHTML = html;
+  }
+  function pkUpdateAuthAllowCreds() {
+    var sel = document.getElementById('pkAllowCreds');
+    if (pkState.credentials.length === 0) {
+      sel.innerHTML = '<option value="auto" disabled>No credentials registered</option>';
+      return;
+    }
+    var html = '<option value="auto">Auto (use all registered)</option>';
+    pkState.credentials.forEach(function(cred, idx) {
+      html += '<option value="' + idx + '">Cred ' + (idx+1) + ': ' + cred.id.substring(0, 20) + '…</option>';
+    });
+    sel.innerHTML = html;
+  }
+
+  // ---------- WebAuthn Support Check ----------
+  function pkCheckSupport() {
+    var supported = window.PublicKeyCredential && typeof PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable === 'function';
+    document.getElementById('pkBrowserAlert').style.display = supported ? 'none' : 'block';
+    return supported;
+  }
+
+  // ---------- Registration ----------
+  window.pkRegister = async function () {
+    if (!pkCheckSupport()) return;
+    var btn = document.getElementById('pkRegisterBtn');
+    btn.disabled = true;
+    pkClearStatus('pkRegStatus');
+    pkSetStatus('pkRegStatus', 'Requesting passkey registration…', 'info');
+    document.getElementById('pkRegResult').classList.add('pk-collapsed');
+
+    try {
+      var rpName = document.getElementById('pkRpName').value.trim() || 'DevTools Hub Demo';
+      var rpId = document.getElementById('pkRpId').value.trim() || 'tools.scoreroute.com';
+      var userName = document.getElementById('pkUserName').value.trim() || 'demo-user';
+      var userIdB64 = document.getElementById('pkUserId').value.trim() || 'ZGVtby11c2Vy';
+      var userId = pkB64ToBuf(userIdB64);
+
+      var attestation = document.getElementById('pkAttestation').value;
+      var authAttachment = document.getElementById('pkAuthAttachment').value || undefined;
+      var residentKey = document.getElementById('pkResidentKey').value;
+      var userVerification = document.getElementById('pkUserVerification').value;
+      var timeout = parseInt(document.getElementById('pkTimeout').value, 10) || 60000;
+      var excludeCreds = document.getElementById('pkExcludeCreds').value === 'true';
+
+      var excludeList = [];
+      if (excludeCreds && pkState.credentials.length > 0) {
+        pkState.credentials.forEach(function(c) {
+          excludeList.push({ type: 'public-key', id: pkB64ToBuf(c.rawId), transports: c.transports });
+        });
+      }
+
+      var challenge = new Uint8Array(32);
+      window.crypto.getRandomValues(challenge);
+
+      var pubKeyCredParams = [
+        { type: 'public-key', alg: -7 },  // ES256
+        { type: 'public-key', alg: -257 }, // RS256
+        { type: 'public-key', alg: -8 }   // EdDSA
+      ];
+
+      var options = {
+        publicKey: {
+          rp: { name: rpName, id: rpId },
+          user: { id: userId, name: userName, displayName: userName },
+          challenge: challenge,
+          pubKeyCredParams: pubKeyCredParams,
+          timeout: timeout,
+          attestation: attestation,
+          authenticatorSelection: {
+            authenticatorAttachment: authAttachment,
+            residentKey: residentKey,
+            requireResidentKey: residentKey === 'required',
+            userVerification: userVerification
+          },
+          excludeCredentials: excludeList
+        }
+      };
+
+      var cred = await navigator.credentials.create(options);
+      if (!cred) throw new Error('No credential returned');
+
+      var rawId = pkBufToB64(cred.rawId);
+      var response = cred.response;
+      var clientDataJSON = pkBufToB64(response.clientDataJSON);
+      var attestationObject = response.attestationObject ? pkBufToB64(response.attestationObject) : null;
+      var transports = response.getTransports ? response.getTransports() : [];
+
+      // Parse clientDataJSON
+      var clientData = JSON.parse(atob(clientDataJSON.replace(/-/g, '+').replace(/_/g, '/')));
+
+      // Parse attestationObject if present (CBOR)
+      var attestationParsed = null;
+      if (attestationObject) {
+        try {
+          var attBuf = pkB64ToBuf(attestationObject);
+          attestationParsed = pkParseAttestation(attBuf);
+        } catch (e) {
+          attestationParsed = { error: 'CBOR parse failed: ' + e.message };
+        }
+      }
+
+      var credInfo = {
+        id: cred.id,
+        rawId: rawId,
+        type: cred.type,
+        transports: transports,
+        isResident: residentKey !== 'discouraged',
+        authenticatorAttachment: cred.authenticatorAttachment || 'unknown',
+        clientDataJSON: clientData,
+        attestationObject: attestationParsed,
+        createdAt: new Date().toISOString()
+      };
+
+      pkState.credentials.push(credInfo);
+      pkState.lastRegResponse = credInfo;
+
+      pkUpdateCredCount();
+      pkRenderCredList();
+      pkUpdateAuthAllowCreds();
+
+      pkShowJSON('pkRegRaw', credInfo);
+      document.getElementById('pkRegResult').classList.remove('pk-collapsed');
+      pkShowJSON('pkCoseRaw', credInfo.attestationObject?.authData?.credentialPublicKey ? pkParseCOSEKey(pkB64ToBuf(credInfo.attestationObject.authData.credentialPublicKey)) : {});
+
+      pkSetStatus('pkRegStatus', 'Passkey registered successfully! Credential ID: ' + rawId.substring(0, 32) + '…', 'success');
+    } catch (err) {
+      pkSetStatus('pkRegStatus', 'Registration failed: ' + err.message + (err.name ? ' (' + err.name + ')' : ''), 'error');
+      if (err.name === 'NotAllowedError') {
+        pkSetStatus('pkRegStatus', pkGetStatus('pkRegStatus') + ' — User cancelled or biometric/PIN failed.', 'error');
+      } else if (err.name === 'InvalidStateError') {
+        pkSetStatus('pkRegStatus', pkGetStatus('pkRegStatus') + ' — Credential already exists for this user/RP. Try with different user ID or clear exclude list.', 'error');
+      } else if (err.name === 'NotSupportedError') {
+        pkSetStatus('pkRegStatus', pkGetStatus('pkRegStatus') + ' — Authenticator does not support requested options (e.g., resident key required but not supported).', 'error');
+      }
+    } finally {
+      btn.disabled = false;
+    }
+  };
+
+  function pkGetStatus(elId) {
+    return document.getElementById(elId).textContent;
+  }
+
+  // Simplified CBOR attestation parser
+  function pkParseAttestation(buf) {
+    var data = new Uint8Array(buf);
+    var i = 0;
+    var result = {};
+    function readMap() {
+      var maj = data[i] >> 5;
+      var len = data[i] & 0x1F; i++;
+      if (maj !== 5) return null; // not a map
+      if (len === 0x1F) { len = data[i]; i++; }
+      else if (len === 0x1E) { len = (data[i]<<8)|data[i+1]; i+=2; }
+      var map = {};
+      for (var k = 0; k < len; k++) {
+        var key = data[i]; i++; // integer key
+        var val = readValue();
+        map[key] = val;
+      }
+      return map;
+    }
+    function readValue() {
+      var maj = data[i] >> 5;
+      var val = data[i] & 0x1F; i++;
+      if (maj === 0) { // unsigned int
+        if (val <= 23) return val;
+        if (val === 24) return data[i++];
+        if (val === 25) return (data[i]<<8)|data[i+1]; i+=2;
+        if (val === 26) return (data[i]<<24)|(data[i+1]<<16)|(data[i+2]<<8)|data[i+3]; i+=4;
+      } else if (maj === 1) { // negative int
+        var nval = val;
+        if (nval === 24) { nval = data[i]; i++; }
+        else if (nval === 25) { nval = (data[i]<<8)|data[i+1]; i+=2; }
+        else if (nval === 26) { nval = (data[i]<<24)|(data[i+1]<<16)|(data[i+2]<<8)|data[i+3]; i+=4; }
+        return -1 - nval;
+      } else if (maj === 2) { // byte string
+        var vlen = val;
+        if (vlen === 24) { vlen = data[i]; i++; }
+        else if (vlen === 25) { vlen = (data[i]<<8)|data[i+1]; i+=2; }
+        else if (vlen === 26) { vlen = (data[i]<<24)|(data[i+1]<<16)|(data[i+2]<<8)|data[i+3]; i+=4; }
+        var bytes = data.slice(i, i+vlen); i+=vlen;
+        return pkBufToB64(bytes.buffer);
+      } else if (maj === 3) { // text string
+        var tlen = val;
+        if (tlen === 24) { tlen = data[i]; i++; }
+        else if (tlen === 25) { tlen = (data[i]<<8)|data[i+1]; i+=2; }
+        var str = String.fromCharCode.apply(null, data.slice(i, i+tlen)); i+=tlen;
+        return str;
+      } else if (maj === 4) { // array
+        var alen = val;
+        if (alen === 24) { alen = data[i]; i++; }
+        else if (alen === 25) { alen = (data[i]<<8)|data[i+1]; i+=2; }
+        var arr = [];
+        for (var a=0; a<alen; a++) arr.push(readValue());
+        return arr;
+      } else if (maj === 5) { // map
+        return readMap();
+      } else if (maj === 7) { // simple/float
+        if (val === 24) return data[i++];
+        if (val === 25) return (data[i]<<8)|data[i+1]; i+=2;
+        if (val === 26) {
+          var f = new DataView(data.slice(i, i+4).buffer).getFloat32(0); i+=4; return f;
+        }
+        if (val === 27) {
+          var d = new DataView(data.slice(i, i+8).buffer).getFloat64(0); i+=8; return d;
+        }
+        return { simple: val };
+      }
+      return null;
+    }
+    var top = readMap();
+    if (!top) return { error: 'Not a CBOR map' };
+    // Map attestation object keys: 0=authData, 1=fmt, 2=attStmt, 3=attCA
+    result.fmt = top[1] || 'unknown';
+    result.authData = top[0] ? pkParseAuthData(pkB64ToBuf(top[0])) : null;
+    result.attStmt = top[2] ? '(CBOR map)' : null;
+    return result;
+  }
+
+  function pkParseAuthData(buf) {
+    var data = new Uint8Array(buf);
+    var i = 0;
+    var result = {};
+    // rpIdHash (32 bytes)
+    result.rpIdHash = pkBufToHex(data.slice(i, i+32).buffer); i+=32;
+    // flags (1 byte)
+    var flags = data[i++];
+    result.flags = {
+      UP: !!(flags & 0x01),
+      UV: !!(flags & 0x04),
+      BE: !!(flags & 0x08),
+      BS: !!(flags & 0x10),
+      AT: !!(flags & 0x40),
+      ED: !!(flags & 0x80)
+    };
+    // signCount (4 bytes)
+    result.signCount = (data[i]<<24)|(data[i+1]<<16)|(data[i+2]<<8)|data[i+3]; i+=4;
+    // attestedCredentialData (if AT flag)
+    if (result.flags.AT) {
+      // aaguid (16 bytes)
+      result.aaguid = pkBufToHex(data.slice(i, i+16).buffer); i+=16;
+      // credentialId length (2 bytes)
+      var credIdLen = (data[i]<<8)|data[i+1]; i+=2;
+      result.credentialId = pkBufToB64(data.slice(i, i+credIdLen).buffer); i+=credIdLen;
+      // credentialPublicKey (COSE_Key)
+      var coseKeyBuf = data.slice(i).buffer;
+      result.credentialPublicKey = pkBufToB64(coseKeyBuf);
+      result.coseKeyParsed = pkParseCOSEKey(coseKeyBuf);
+    }
+    return result;
+  }
+
+  // ---------- Authentication ----------
+  window.pkAuthenticate = async function () {
+    if (!pkCheckSupport()) return;
+    if (pkState.credentials.length === 0) {
+      pkSetStatus('pkAuthStatus', 'No passkeys registered. Register one first.', 'error');
+      return;
+    }
+    var btn = document.getElementById('pkAuthenticateBtn');
+    btn.disabled = true;
+    pkClearStatus('pkAuthStatus');
+    pkSetStatus('pkAuthStatus', 'Requesting passkey authentication…', 'info');
+    document.getElementById('pkAuthResult').classList.add('pk-collapsed');
+
+    try {
+      var rpId = document.getElementById('pkAuthRpId').value.trim() || 'tools.scoreroute.com';
+      var userVerification = document.getElementById('pkAuthUserVerification').value;
+      var timeout = parseInt(document.getElementById('pkAuthTimeout').value, 10) || 60000;
+      var allowCredsMode = document.getElementById('pkAllowCreds').value;
+
+      var allowCredentials = [];
+      if (allowCredsMode === 'specific') {
+        var idx = parseInt(document.getElementById('pkAllowCreds').value, 10);
+        if (!isNaN(idx) && pkState.credentials[idx]) {
+          allowCredentials.push({ type: 'public-key', id: pkB64ToBuf(pkState.credentials[idx].rawId) });
+        }
+      } else {
+        pkState.credentials.forEach(function(c) {
+          allowCredentials.push({ type: 'public-key', id: pkB64ToBuf(c.rawId) });
+        });
+      }
+
+      var challenge = new Uint8Array(32);
+      window.crypto.getRandomValues(challenge);
+
+      var options = {
+        publicKey: {
+          rpId: rpId,
+          challenge: challenge,
+          allowCredentials: allowCredentials,
+          timeout: timeout,
+          userVerification: userVerification
+        }
+      };
+
+      var assertion = await navigator.credentials.get(options);
+      if (!assertion) throw new Error('No assertion returned');
+
+      var rawId = pkBufToB64(assertion.rawId);
+      var response = assertion.response;
+      var clientDataJSON = pkBufToB64(response.clientDataJSON);
+      var authenticatorData = pkBufToB64(response.authenticatorData);
+      var signature = pkBufToB64(response.signature);
+      var userHandle = response.userHandle ? pkBufToB64(response.userHandle) : null;
+
+      var clientData = JSON.parse(atob(clientDataJSON.replace(/-/g, '+').replace(/_/g, '/')));
+
+      var authInfo = {
+        id: assertion.id,
+        rawId: rawId,
+        type: assertion.type,
+        clientDataJSON: clientData,
+        authenticatorData: pkParseAuthData(pkB64ToBuf(authenticatorData)),
+        signature: signature,
+        userHandle: userHandle,
+        authenticatedAt: new Date().toISOString()
+      };
+
+      pkState.lastAuthResponse = authInfo;
+
+      pkShowJSON('pkAuthRaw', authInfo);
+      document.getElementById('pkAuthResult').classList.remove('pk-collapsed');
+
+      pkSetStatus('pkAuthStatus', 'Authentication successful! Credential ID: ' + rawId.substring(0, 32) + '…', 'success');
+    } catch (err) {
+      pkSetStatus('pkAuthStatus', 'Authentication failed: ' + err.message + (err.name ? ' (' + err.name + ')' : ''), 'error');
+      if (err.name === 'NotAllowedError') {
+        pkSetStatus('pkAuthStatus', pkGetStatus('pkAuthStatus') + ' — User cancelled or no matching credential.', 'error');
+      } else if (err.name === 'NotSupportedError') {
+        pkSetStatus('pkAuthStatus', pkGetStatus('pkAuthStatus') + ' — Operation not supported.', 'error');
+      }
+    } finally {
+      btn.disabled = false;
+    }
+  };
+
+  // ---------- Conditional UI (Autofill) ----------
+  window.pkStartConditional = async function () {
+    if (!pkCheckSupport()) return;
+    if (pkState.credentials.length === 0) {
+      pkSetStatus('pkAuthStatus', 'No passkeys registered.', 'error');
+      return;
+    }
+    var btn = document.getElementById('pkConditionalBtn');
+    if (pkState.conditionalAbortController) {
+      pkState.conditionalAbortController.abort();
+      pkState.conditionalAbortController = null;
+      btn.textContent = 'Conditional UI (Autofill)';
+      btn.classList.remove('pk-btn-danger');
+      btn.classList.add('pk-btn-secondary');
+      pkClearStatus('pkAuthStatus');
+      return;
+    }
+    pkState.conditionalAbortController = new AbortController();
+    btn.textContent = 'Stop Conditional UI';
+    btn.classList.remove('pk-btn-secondary');
+    btn.classList.add('pk-btn-danger');
+    pkClearStatus('pkAuthStatus');
+    pkSetStatus('pkAuthStatus', 'Conditional UI active — check your password manager / browser autofill.', 'info');
+
+    try {
+      var rpId = document.getElementById('pkAuthRpId').value.trim() || 'tools.scoreroute.com';
+      var challenge = new Uint8Array(32);
+      window.crypto.getRandomValues(challenge);
+
+      var cred = await navigator.credentials.get({
+        publicKey: {
+          rpId: rpId,
+          challenge: challenge,
+          timeout: 300000, // 5 min
+          userVerification: 'preferred'
+        },
+        signal: pkState.conditionalAbortController.signal,
+        mediation: 'conditional'
+      });
+
+      if (cred) {
+        var rawId = pkBufToB64(cred.rawId);
+        var response = cred.response;
+        var clientDataJSON = pkBufToB64(response.clientDataJSON);
+        var authenticatorData = pkBufToB64(response.authenticatorData);
+        var signature = pkBufToB64(response.signature);
+        var userHandle = response.userHandle ? pkBufToB64(response.userHandle) : null;
+        var clientData = JSON.parse(atob(clientDataJSON.replace(/-/g, '+').replace(/_/g, '/')));
+        var authInfo = {
+          id: cred.id,
+          rawId: rawId,
+          type: cred.type,
+          clientDataJSON: clientData,
+          authenticatorData: pkParseAuthData(pkB64ToBuf(authenticatorData)),
+          signature: signature,
+          userHandle: userHandle,
+          authenticatedAt: new Date().toISOString()
+        };
+        pkState.lastAuthResponse = authInfo;
+        pkShowJSON('pkAuthRaw', authInfo);
+        document.getElementById('pkAuthResult').classList.remove('pk-collapsed');
+        pkSetStatus('pkAuthStatus', 'Conditional UI authentication successful! Credential ID: ' + rawId.substring(0, 32) + '…', 'success');
+      }
+    } catch (err) {
+      if (err.name === 'AbortError') {
+        pkSetStatus('pkAuthStatus', 'Conditional UI stopped.', 'info');
+      } else if (err.name !== 'NotAllowedError') {
+        pkSetStatus('pkAuthStatus', 'Conditional UI error: ' + err.message, 'error');
+      }
+    } finally {
+      pkState.conditionalAbortController = null;
+      btn.textContent = 'Conditional UI (Autofill)';
+      btn.classList.remove('pk-btn-danger');
+      btn.classList.add('pk-btn-secondary');
+    }
+  };
+
+  // ---------- Credential Management ----------
+  window.pkUseCred = function (idx) {
+    var sel = document.getElementById('pkAllowCreds');
+    sel.value = String(idx);
+  };
+  window.pkDeleteCred = function (idx) {
+    pkState.credentials.splice(idx, 1);
+    pkUpdateCredCount();
+    pkRenderCredList();
+    pkUpdateAuthAllowCreds();
+    if (pkState.credentials.length === 0) {
+      document.getElementById('pkRegResult').classList.add('pk-collapsed');
+      document.getElementById('pkAuthResult').classList.add('pk-collapsed');
+    }
+  };
+
+  // ---------- Clear Results ----------
+  window.pkClearReg = function () {
+    pkState.lastRegResponse = null;
+    document.getElementById('pkRegResult').classList.add('pk-collapsed');
+    pkClearStatus('pkRegStatus');
+  };
+  window.pkClearAuth = function () {
+    pkState.lastAuthResponse = null;
+    document.getElementById('pkAuthResult').classList.add('pk-collapsed');
+    pkClearStatus('pkAuthStatus');
+  };
+
+  // ---------- Tab Switching ----------
+  function pkInitTabs() {
+    var tabs = document.querySelectorAll('.pk-tab');
+    tabs.forEach(function(tab) {
+      tab.addEventListener('click', function() {
+        tabs.forEach(function(t) { t.classList.remove('active'); });
+        document.querySelectorAll('.pk-tab-panel').forEach(function(p) { p.classList.remove('active'); });
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.tab).classList.add('active');
+      });
+    });
+  }
+
+  // ---------- Event Binding ----------
+  function pkInit() {
+    pkInitTabs();
+    pkCheckSupport();
+    pkUpdateCredCount();
+    pkRenderCredList();
+    pkUpdateAuthAllowCreds();
+
+    document.getElementById('pkRegisterBtn').addEventListener('click', pkRegister);
+    document.getElementById('pkAuthenticateBtn').addEventListener('click', pkAuthenticate);
+    document.getElementById('pkConditionalBtn').addEventListener('click', pkStartConditional);
+    document.getElementById('pkClearRegBtn').addEventListener('click', pkClearReg);
+    document.getElementById('pkClearAuthBtn').addEventListener('click', pkClearAuth);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', pkInit);
+  } else {
+    pkInit();
+  }
+})();
+</script>
+</body>
+</html>

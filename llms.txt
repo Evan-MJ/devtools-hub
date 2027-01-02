@@ -1,6 +1,6 @@
 # DevTools Hub
 
-> 449 free browser-based developer tools across 11 categories. No signup, no tracking.
+> 450 free browser-based developer tools across 11 categories. No signup, no tracking.
 
 > Full catalog: [/llms-full.txt](/llms-full.txt)
 
@@ -319,6 +319,7 @@
 - [GEO Audit - Free AI Visibility Checker.](/tools/geo-audit/.md)[HTML](/tools/geo-audit/)
 - [OAuth PKCE Generator - Free Code Verifier.](/tools/oauth-pkce-generator/.md)[HTML](/tools/oauth-pkce-generator/)
 - [SSH Key Generator - Ed25519, RSA, ECDSA.](/tools/ssh-key-generator/.md)[HTML](/tools/ssh-key-generator/)
+- [Passkey Playground - WebAuthn.](/tools/passkey-playground/.md)[HTML](/tools/passkey-playground/)
 ## Code Testing
 - [Free Grammar Checker - AI Error.](/tools/grammar-checker/.md)[HTML](/tools/grammar-checker/)
 - [JWT Decoder - Decode & Verify Tokens](/tools/jwt-decoder/.md)[HTML](/tools/jwt-decoder/)

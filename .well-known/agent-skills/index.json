@@ -3,7 +3,7 @@
   "description": "Free collection of browser-based developer tools. No signup, no tracking, all client-side.",
   "version": "1.0.0",
   "homepage": "https://tools.scoreroute.com/",
-  "tool_count": 449,
+  "tool_count": 450,
   "categories": [
     "ai-language",
     "calculators",
@@ -3163,6 +3163,13 @@
       "category": "formatters",
       "markdown_url": "https://tools.scoreroute.com/tools/schema-validator/.md",
       "description": "Free Schema Markup Validator. Validate JSON-LD, Microdata, RDFa. Line-by-line errors, fix suggestions, Google Rich Re..."
+    },
+    {
+      "name": "Passkey Playground - WebAuthn Registration & Auth Test",
+      "url": "https://tools.scoreroute.com/tools/passkey-playground/",
+      "category": "network",
+      "markdown_url": "https://tools.scoreroute.com/tools/passkey-playground/.md",
+      "description": "Free WebAuthn playground to register and authenticate passkeys. Test resident keys, user verification, and view raw C..."
     }
   ],
   "skills": [
@@ -6308,6 +6315,13 @@
       "category": "formatters",
       "markdown_url": "https://tools.scoreroute.com/tools/schema-validator/.md",
       "description": "Free Schema Markup Validator. Validate JSON-LD, Microdata, RDFa. Line-by-line errors, fix suggestions, Google Rich Re..."
+    },
+    {
+      "name": "Passkey Playground - WebAuthn Registration & Auth Test",
+      "url": "https://tools.scoreroute.com/tools/passkey-playground/",
+      "category": "network",
+      "markdown_url": "https://tools.scoreroute.com/tools/passkey-playground/.md",
+      "description": "Free WebAuthn playground to register and authenticate passkeys. Test resident keys, user verification, and view raw C..."
     }
   ]
 }
