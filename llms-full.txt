@@ -3494,7 +3494,7 @@ Draw names for your Secret Santa gift exchange right in the browser. Exclusion p
 - Category: Daily Life
 - Tags: child support, child support calculator, state guideline, child support estimate, family law, baby support, parenting time, custody, add-on, free, no signup
 
-Free child support calculator using each state's actual guideline percentages, income caps and add-on rules. No signup, runs in your browser, 100% private.
+Free child support calculator with each state's guideline percentages, income caps and add-on rules. No signup, runs in your browser.
 
 ## Money & Markets (25 tools)
 
